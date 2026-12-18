@@ -168,7 +168,7 @@ plot_cyto_graph_fusion<-function(cyto_list=NULL,list_from_cyto=NULL,ref_list="GR
     legend(x=1,y= y_below-0.03,legend=fusion_legend_data$display_name,
            fill=fusion_legend_data$color,xjust=1,yjust=1,cex=0.7,
            ncol=max(1, ceiling(n_leg/3)), xpd=NA,
-           title=if (any(grepl("=", fusion_legend_data$fusion_type, fixed=TRUE))) "Tags" else "Fusion Types")
+           title=fusion_legend_title(fusion_legend_data$fusion_type))
   } else {
     # Fallback legend for non-fusion data
     legend(x=1,y= y_below-0.03,legend=c("No Fusion Data"),fill=c("#CCCCCC"),xjust=1,yjust=1,cex=0.7)

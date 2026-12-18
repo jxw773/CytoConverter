@@ -77,10 +77,10 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       keys <- unique(r$key[r$rule == "vocabulary"])
       selectInput("colorby", "Colour fusion graph and ideograms by",
                   choices = c(setNames(as.list(keys), keys), list("fusion type" = "type")),
-                  selected = if ("group" %in% keys) "group" else "type")
+                  selected = if ("detail" %in% keys) "detail" else "type")
     })
     colour_by <- function(x) {
-      key <- if (is.null(input$colorby) || !nzchar(input$colorby)) "group" else input$colorby
+      key <- if (is.null(input$colorby) || !nzchar(input$colorby)) "detail" else input$colorby
       mod_fusiontags$retype_by_tag(x, key)
     }
     # this session's colours, for one drawing only (other sessions keep theirs)

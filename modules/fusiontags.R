@@ -213,8 +213,11 @@ tag_color_section <- function(keys, file = "modules/fusion_tag_colors.tsv",
     o <- if (file.exists(original)) utils::read.delim(original, colClasses = "character", quote = "", check.names = FALSE) else t[0, ]
     src <- ifelse(paste(t$key, t$value, t$color) %in% paste(o$key, o$value, o$color), "default", "saved")
     c("", "## Graph colours", "",
-      "The fusion graph and the ideograms colour each rebuilt chromosome by one key, `group` by default",
-      "(`main.R --color-by event`, any key; `--color-by type` for the full fusion types). Colours set here:", "",
+      "The fusion graph and the ideograms colour each rebuilt chromosome by one key: `detail` by default,",
+      "one value per legacy fusion type, each in the colour family of its group (exchange violet and blue,",
+      "intrachromosomal green, copy change yellow, centromere red and orange, unidentified grey).",
+      "`main.R --color-by group` shows the five groups, `--color-by event` or any key another level, and",
+      "`--color-by type` the legacy fusion types. Colours set here:", "",
       "| Key | Value | Colour | Source |", "|---|---|---|---|",
       paste0("| ", t$key, " | `", t$value, "` | `", t$color, "` | ", src, " |"), "",
       "Values without a colour take the palette in the order the vocabulary declares them, so a value",

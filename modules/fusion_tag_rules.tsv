@@ -11,6 +11,7 @@ vocabulary		shape		linear or ring
 vocabulary		material		whether all of the chromosome's material is identified
 vocabulary		neocentromere		whether a new centromere was written (neo)
 vocabulary		group		supergroup of the descriptor
+vocabulary		detail		one value per legacy fusion type: the default level of the fusion graph colours
 vocabulary		unmapped		descriptor with no rule: add one
 vocabulary		event	t	translocation
 vocabulary		event	del	deletion
@@ -336,3 +337,67 @@ descriptor	fragile	centromeres	1
 descriptor	fragile	copy	neutral	
 descriptor	fragile	shape	linear	
 descriptor	fragile	group	intrachromosomal	
+vocabulary		detail	t_balanced	balanced translocation
+vocabulary		detail	der_t	derivative chromosome from a translocation
+vocabulary		detail	der_t_whole_arm	derivative from a whole-arm translocation
+vocabulary		detail	t	translocation, balance not known
+vocabulary		detail	rob	Robertsonian translocation
+vocabulary		detail	der_rob	derivative from a Robertsonian translocation
+vocabulary		detail	ins_donor	chromosome that gave the inserted segment
+vocabulary		detail	ins_recipient	chromosome that took an inserted segment
+vocabulary		detail	der_ins_recipient	derivative that took an inserted segment
+vocabulary		detail	rec	recombinant chromosome
+vocabulary		detail	inv	inversion
+vocabulary		detail	ins	insertion within one chromosome
+vocabulary		detail	fra	fragile site
+vocabulary		detail	del	deletion
+vocabulary		detail	dup	duplication
+vocabulary		detail	trp	triplication
+vocabulary		detail	qdp	quadruplication
+vocabulary		detail	hsr	homogeneously staining region
+vocabulary		detail	i	isochromosome
+vocabulary		detail	der_i	isochromosome of a derivative
+vocabulary		detail	ider	isoderivative chromosome
+vocabulary		detail	idic	isodicentric chromosome
+vocabulary		detail	dic	dicentric chromosome
+vocabulary		detail	trc	tricentric chromosome
+vocabulary		detail	tas	telomeric association
+vocabulary		detail	r	ring chromosome
+vocabulary		detail	dicr	dicentric ring chromosome
+vocabulary		detail	trcr	tricentric ring chromosome
+vocabulary		detail	fis	centric fission
+vocabulary		detail	neo	neocentric chromosome
+vocabulary		detail	add	additional material of unknown origin
+vocabulary		detail	der	derivative chromosome named by more than one change
+descriptor	translocation_balanced	detail	t_balanced	
+descriptor	derivative_chrom::translocation	detail	der_t	
+descriptor	derivative_chrom::whole_arm_translocation	detail	der_t_whole_arm	
+descriptor	translocation	detail	t	
+descriptor	translocation_robertsonian	detail	rob	
+descriptor	derivative_chrom::translocation_robertsonian	detail	der_rob	
+descriptor	insertion_chrom::donor_chrom	detail	ins_donor	
+descriptor	insertion_chrom::recipiant_chrom	detail	ins_recipient	
+descriptor	derivative_chrom::insertion_recipiant_chrom	detail	der_ins_recipient	
+descriptor	recombinate_chrom	detail	rec	
+descriptor	inversion	detail	inv	
+descriptor	insertion	detail	ins	
+descriptor	fragile	detail	fra	
+descriptor	deletion	detail	del	
+descriptor	duplication	detail	dup	
+descriptor	triplication	detail	trp	
+descriptor	quadruplication	detail	qdp	
+descriptor	homogeneously_staining_region	detail	hsr	
+descriptor	isometric_chrom	detail	i	
+descriptor	derivative_chrom::isometric_chrom	detail	der_i	
+descriptor	ider::isochrom::der	detail	ider	
+descriptor	concentric_chrom::dicentric_chrom::isometric_chrom	detail	idic	
+descriptor	centric_chrom::dicentric_chrom	detail	dic	
+descriptor	centric_chrom_tri	detail	trc	
+descriptor	telomeric_association	detail	tas	
+descriptor	ring_chrom	detail	r	
+descriptor	ring_chrom::dicentric_chrom	detail	dicr	
+descriptor	ring_chrom::tricentric_chrom	detail	trcr	
+descriptor	fission_centromere	detail	fis	
+descriptor	neocentric_chrom	detail	neo	
+descriptor	additional_material	detail	add	
+descriptor	derivative_chrom	detail	der	

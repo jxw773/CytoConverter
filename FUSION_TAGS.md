@@ -166,6 +166,45 @@ supergroup of the descriptor
 | `centromere` | 4 Centromere and symmetry changes | default |
 | `unidentified` | 5 Partly unidentified | default |
 
+### detail
+
+one value per legacy fusion type: the default level of the fusion graph colours
+
+| Value | Meaning | Source |
+|---|---|---|
+| `t_balanced` | balanced translocation | saved |
+| `der_t` | derivative chromosome from a translocation | saved |
+| `der_t_whole_arm` | derivative from a whole-arm translocation | saved |
+| `t` | translocation, balance not known | saved |
+| `rob` | Robertsonian translocation | saved |
+| `der_rob` | derivative from a Robertsonian translocation | saved |
+| `ins_donor` | chromosome that gave the inserted segment | saved |
+| `ins_recipient` | chromosome that took an inserted segment | saved |
+| `der_ins_recipient` | derivative that took an inserted segment | saved |
+| `rec` | recombinant chromosome | saved |
+| `inv` | inversion | saved |
+| `ins` | insertion within one chromosome | saved |
+| `fra` | fragile site | saved |
+| `del` | deletion | saved |
+| `dup` | duplication | saved |
+| `trp` | triplication | saved |
+| `qdp` | quadruplication | saved |
+| `hsr` | homogeneously staining region | saved |
+| `i` | isochromosome | saved |
+| `der_i` | isochromosome of a derivative | saved |
+| `ider` | isoderivative chromosome | saved |
+| `idic` | isodicentric chromosome | saved |
+| `dic` | dicentric chromosome | saved |
+| `trc` | tricentric chromosome | saved |
+| `tas` | telomeric association | saved |
+| `r` | ring chromosome | saved |
+| `dicr` | dicentric ring chromosome | saved |
+| `trcr` | tricentric ring chromosome | saved |
+| `fis` | centric fission | saved |
+| `neo` | neocentric chromosome | saved |
+| `add` | additional material of unknown origin | saved |
+| `der` | derivative chromosome named by more than one change | saved |
+
 ### unmapped
 
 descriptor with no rule: add one
@@ -178,38 +217,38 @@ descriptor with no rule: add one
 
 | Descriptor | Tag | Source |
 |---|---|---|
-| `translocation_balanced` | `event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;arms=segment;balance=balanced;copy=neutral;shape=linear;group=exchange` | default |
-| `derivative_chrom::translocation` | `event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;arms=segment;balance=unbalanced;copy=mixed;shape=linear;group=exchange` | default |
-| `derivative_chrom::whole_arm_translocation` | `event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;arms=whole;balance=unbalanced;copy=mixed;shape=linear;group=exchange` | default |
-| `translocation` | `event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;balance=unknown;copy=unknown;shape=linear;group=exchange` | default |
-| `translocation_robertsonian` | `event=rob;product=derivative;chromosomes=2;centromeres=1;arms=whole;balance=unbalanced;copy=loss;shape=linear;group=exchange` | default |
-| `derivative_chrom::translocation_robertsonian` | `event=rob;product=derivative;chromosomes=2;centromeres=1;arms=whole;balance=unbalanced;copy=loss;shape=linear;group=exchange` | default |
-| `insertion_chrom::donor_chrom` | `event=ins;product=derivative;role=donor;chromosomes=1;centromeres=1;copy=loss;shape=linear;group=exchange` | default |
-| `insertion_chrom::recipiant_chrom` | `event=ins;product=derivative;role=recipient;chromosomes=2;centromeres=1;copy=gain;shape=linear;group=exchange` | default |
-| `derivative_chrom::insertion_recipiant_chrom` | `event=ins;product=derivative;role=recipient;chromosomes=2;centromeres=1;balance=unbalanced;copy=gain;shape=linear;group=exchange` | default |
-| `inversion` | `event=inv;product=rearranged;chromosomes=1;centromeres=1;arms=segment;balance=balanced;copy=neutral;shape=linear;group=intrachromosomal` | default |
-| `insertion` | `event=ins;product=rearranged;chromosomes=1;centromeres=1;balance=balanced;copy=neutral;shape=linear;group=intrachromosomal` | default |
-| `deletion` | `event=del;product=rearranged;chromosomes=1;centromeres=1;balance=unbalanced;copy=loss;shape=linear;group=copy_change` | default |
-| `duplication` | `event=dup;product=rearranged;chromosomes=1;centromeres=1;balance=unbalanced;copy=gain;shape=linear;group=copy_change` | default |
-| `triplication` | `event=trp;product=rearranged;chromosomes=1;centromeres=1;balance=unbalanced;copy=gain;shape=linear;group=copy_change` | default |
-| `quadruplication` | `event=qdp;product=rearranged;chromosomes=1;centromeres=1;balance=unbalanced;copy=gain;shape=linear;group=copy_change` | default |
-| `homogeneously_staining_region` | `event=hsr;product=rearranged;chromosomes=1;centromeres=1;balance=unbalanced;copy=amplification;shape=linear;material=unknown;group=copy_change` | default |
-| `isometric_chrom` | `event=i;product=isochromosome;chromosomes=1;centromeres=1;arms=whole;balance=unbalanced;copy=mixed;shape=linear;group=centromere` | default |
-| `ider::isochrom::der` | `event=ider;product=isochromosome;centromeres=1;balance=unbalanced;copy=mixed;shape=linear;group=centromere` | default |
-| `derivative_chrom::isometric_chrom` | `event=i;product=isochromosome;chromosomes=1;centromeres=1;balance=unbalanced;copy=mixed;shape=linear;group=centromere` | default |
-| `concentric_chrom::dicentric_chrom::isometric_chrom` | `event=idic;product=isochromosome;chromosomes=1;centromeres=2;balance=unbalanced;copy=mixed;shape=linear;group=centromere` | default |
-| `centric_chrom::dicentric_chrom` | `event=dic;product=dicentric;chromosomes=2;centromeres=2;balance=unbalanced;copy=mixed;shape=linear;group=centromere` | default |
-| `centric_chrom_tri` | `event=trc;product=tricentric;chromosomes=3+;centromeres=3;balance=unbalanced;copy=mixed;shape=linear;group=centromere` | default |
-| `telomeric_association` | `event=tas;product=dicentric;chromosomes=2;centromeres=2;copy=neutral;shape=linear;group=centromere` | default |
-| `ring_chrom` | `event=r;product=ring;chromosomes=1;centromeres=1;balance=unbalanced;copy=loss;shape=ring;group=centromere` | default |
-| `ring_chrom::dicentric_chrom` | `event=dicr;product=ring;centromeres=2;balance=unbalanced;copy=mixed;shape=ring;group=centromere` | default |
-| `fission_centromere` | `event=fis;product=fragment;chromosomes=1;centromeres=1;copy=neutral;shape=linear;group=centromere` | default |
-| `additional_material` | `event=add;product=derivative;chromosomes=1;centromeres=1;balance=unbalanced;copy=unknown;shape=linear;material=unknown;group=unidentified` | default |
-| `derivative_chrom` | `event=der;product=derivative;centromeres=1;balance=unknown;copy=unknown;shape=linear;group=unidentified` | default |
-| `recombinate_chrom` | `event=rec;product=derivative;centromeres=1;balance=unbalanced;copy=mixed;shape=linear;group=exchange` | default |
-| `neocentric_chrom` | `event=neo;product=rearranged;centromeres=1;balance=unbalanced;copy=unknown;shape=linear;group=centromere` | default |
-| `ring_chrom::tricentric_chrom` | `event=trcr;product=ring;centromeres=3;balance=unbalanced;copy=mixed;shape=ring;group=centromere` | default |
-| `fragile` | `event=fra;product=rearranged;chromosomes=1;centromeres=1;copy=neutral;shape=linear;group=intrachromosomal` | default |
+| `translocation_balanced` | `event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;arms=segment;balance=balanced;copy=neutral;shape=linear;group=exchange;detail=t_balanced` | default, saved |
+| `derivative_chrom::translocation` | `event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;arms=segment;balance=unbalanced;copy=mixed;shape=linear;group=exchange;detail=der_t` | default, saved |
+| `derivative_chrom::whole_arm_translocation` | `event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;arms=whole;balance=unbalanced;copy=mixed;shape=linear;group=exchange;detail=der_t_whole_arm` | default, saved |
+| `translocation` | `event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;balance=unknown;copy=unknown;shape=linear;group=exchange;detail=t` | default, saved |
+| `translocation_robertsonian` | `event=rob;product=derivative;chromosomes=2;centromeres=1;arms=whole;balance=unbalanced;copy=loss;shape=linear;group=exchange;detail=rob` | default, saved |
+| `derivative_chrom::translocation_robertsonian` | `event=rob;product=derivative;chromosomes=2;centromeres=1;arms=whole;balance=unbalanced;copy=loss;shape=linear;group=exchange;detail=der_rob` | default, saved |
+| `insertion_chrom::donor_chrom` | `event=ins;product=derivative;role=donor;chromosomes=1;centromeres=1;copy=loss;shape=linear;group=exchange;detail=ins_donor` | default, saved |
+| `insertion_chrom::recipiant_chrom` | `event=ins;product=derivative;role=recipient;chromosomes=2;centromeres=1;copy=gain;shape=linear;group=exchange;detail=ins_recipient` | default, saved |
+| `derivative_chrom::insertion_recipiant_chrom` | `event=ins;product=derivative;role=recipient;chromosomes=2;centromeres=1;balance=unbalanced;copy=gain;shape=linear;group=exchange;detail=der_ins_recipient` | default, saved |
+| `inversion` | `event=inv;product=rearranged;chromosomes=1;centromeres=1;arms=segment;balance=balanced;copy=neutral;shape=linear;group=intrachromosomal;detail=inv` | default, saved |
+| `insertion` | `event=ins;product=rearranged;chromosomes=1;centromeres=1;balance=balanced;copy=neutral;shape=linear;group=intrachromosomal;detail=ins` | default, saved |
+| `deletion` | `event=del;product=rearranged;chromosomes=1;centromeres=1;balance=unbalanced;copy=loss;shape=linear;group=copy_change;detail=del` | default, saved |
+| `duplication` | `event=dup;product=rearranged;chromosomes=1;centromeres=1;balance=unbalanced;copy=gain;shape=linear;group=copy_change;detail=dup` | default, saved |
+| `triplication` | `event=trp;product=rearranged;chromosomes=1;centromeres=1;balance=unbalanced;copy=gain;shape=linear;group=copy_change;detail=trp` | default, saved |
+| `quadruplication` | `event=qdp;product=rearranged;chromosomes=1;centromeres=1;balance=unbalanced;copy=gain;shape=linear;group=copy_change;detail=qdp` | default, saved |
+| `homogeneously_staining_region` | `event=hsr;product=rearranged;chromosomes=1;centromeres=1;balance=unbalanced;copy=amplification;shape=linear;material=unknown;group=copy_change;detail=hsr` | default, saved |
+| `isometric_chrom` | `event=i;product=isochromosome;chromosomes=1;centromeres=1;arms=whole;balance=unbalanced;copy=mixed;shape=linear;group=centromere;detail=i` | default, saved |
+| `ider::isochrom::der` | `event=ider;product=isochromosome;centromeres=1;balance=unbalanced;copy=mixed;shape=linear;group=centromere;detail=ider` | default, saved |
+| `derivative_chrom::isometric_chrom` | `event=i;product=isochromosome;chromosomes=1;centromeres=1;balance=unbalanced;copy=mixed;shape=linear;group=centromere;detail=der_i` | default, saved |
+| `concentric_chrom::dicentric_chrom::isometric_chrom` | `event=idic;product=isochromosome;chromosomes=1;centromeres=2;balance=unbalanced;copy=mixed;shape=linear;group=centromere;detail=idic` | default, saved |
+| `centric_chrom::dicentric_chrom` | `event=dic;product=dicentric;chromosomes=2;centromeres=2;balance=unbalanced;copy=mixed;shape=linear;group=centromere;detail=dic` | default, saved |
+| `centric_chrom_tri` | `event=trc;product=tricentric;chromosomes=3+;centromeres=3;balance=unbalanced;copy=mixed;shape=linear;group=centromere;detail=trc` | default, saved |
+| `telomeric_association` | `event=tas;product=dicentric;chromosomes=2;centromeres=2;copy=neutral;shape=linear;group=centromere;detail=tas` | default, saved |
+| `ring_chrom` | `event=r;product=ring;chromosomes=1;centromeres=1;balance=unbalanced;copy=loss;shape=ring;group=centromere;detail=r` | default, saved |
+| `ring_chrom::dicentric_chrom` | `event=dicr;product=ring;centromeres=2;balance=unbalanced;copy=mixed;shape=ring;group=centromere;detail=dicr` | default, saved |
+| `fission_centromere` | `event=fis;product=fragment;chromosomes=1;centromeres=1;copy=neutral;shape=linear;group=centromere;detail=fis` | default, saved |
+| `additional_material` | `event=add;product=derivative;chromosomes=1;centromeres=1;balance=unbalanced;copy=unknown;shape=linear;material=unknown;group=unidentified;detail=add` | default, saved |
+| `derivative_chrom` | `event=der;product=derivative;centromeres=1;balance=unknown;copy=unknown;shape=linear;group=unidentified;detail=der` | default, saved |
+| `recombinate_chrom` | `event=rec;product=derivative;centromeres=1;balance=unbalanced;copy=mixed;shape=linear;group=exchange;detail=rec` | default, saved |
+| `neocentric_chrom` | `event=neo;product=rearranged;centromeres=1;balance=unbalanced;copy=unknown;shape=linear;group=centromere;detail=neo` | default, saved |
+| `ring_chrom::tricentric_chrom` | `event=trcr;product=ring;centromeres=3;balance=unbalanced;copy=mixed;shape=ring;group=centromere;detail=trcr` | default, saved |
+| `fragile` | `event=fra;product=rearranged;chromosomes=1;centromeres=1;copy=neutral;shape=linear;group=intrachromosomal;detail=fra` | default, saved |
 
 ## Pattern rules
 
@@ -237,11 +276,46 @@ To keep your rules for every run, `main.R --add-tags my_tags.tsv` saves them int
 
 ## Graph colours
 
-The fusion graph and the ideograms colour each rebuilt chromosome by one key, `group` by default
-(`main.R --color-by event`, any key; `--color-by type` for the full fusion types). Colours set here:
+The fusion graph and the ideograms colour each rebuilt chromosome by one key: `detail` by default,
+one value per legacy fusion type, each in the colour family of its group (exchange violet and blue,
+intrachromosomal green, copy change yellow, centromere red and orange, unidentified grey).
+`main.R --color-by group` shows the five groups, `--color-by event` or any key another level, and
+`--color-by type` the legacy fusion types. Colours set here:
 
 | Key | Value | Colour | Source |
 |---|---|---|---|
+| detail | `t_balanced` | `#1855aa` | default |
+| detail | `der_t` | `#446de4` | default |
+| detail | `der_t_whole_arm` | `#1e30d2` | default |
+| detail | `t` | `#7770eb` | default |
+| detail | `rob` | `#3718aa` | default |
+| detail | `der_rob` | `#7f44e4` | default |
+| detail | `ins_donor` | `#7d1ed2` | default |
+| detail | `ins_recipient` | `#c470eb` | default |
+| detail | `der_ins_recipient` | `#9318aa` | default |
+| detail | `rec` | `#e444e4` | default |
+| detail | `inv` | `#0fb361` | default |
+| detail | `ins` | `#39efc9` | default |
+| detail | `fra` | `#12cdde` | default |
+| detail | `del` | `#bd7905` | default |
+| detail | `dup` | `#fac02e` | default |
+| detail | `trp` | `#eabc06` | default |
+| detail | `qdp` | `#fbe960` | default |
+| detail | `hsr` | `#bdb705` | default |
+| detail | `i` | `#aa1818` | default |
+| detail | `der_i` | `#e44a44` | default |
+| detail | `ider` | `#d22d1e` | default |
+| detail | `idic` | `#eb8070` | default |
+| detail | `dic` | `#aa3118` | default |
+| detail | `trc` | `#e46644` | default |
+| detail | `tas` | `#d24c1e` | default |
+| detail | `r` | `#eb9570` | default |
+| detail | `dicr` | `#aa4a18` | default |
+| detail | `trcr` | `#e48144` | default |
+| detail | `fis` | `#d26a1e` | default |
+| detail | `neo` | `#eba970` | default |
+| detail | `add` | `#595959` | default |
+| detail | `der` | `#9e9e9e` | default |
 | group | `exchange` | `#6a4ce2` | default |
 | group | `intrachromosomal` | `#00b894` | default |
 | group | `copy_change` | `#f2a600` | default |

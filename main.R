@@ -126,7 +126,7 @@ option_list = list(
         type="character",
         dest="color_by",
         default=NULL,
-        help="Colour the fusion graph and the ideograms by one tag key (default group; e.g. event, copy, balance, centromeres, or a key of your own), or by the full fusion type with --color-by type. Colours come from modules/fusion_tag_colors.tsv (see --colors). The written tables keep their Type.",
+        help="Colour the fusion graph and the ideograms by one tag key (default detail, one value per legacy fusion type in the colour family of its group; group for the five supergroups; e.g. event, copy, balance, centromeres, or a key of your own), or by the full fusion type with --color-by type. Colours come from modules/fusion_tag_colors.tsv (see --colors). The written tables keep their Type.",
         metavar="key"
     ),
     optparse::make_option(
@@ -305,9 +305,10 @@ if (!is.null(opt$tag_doc) && !is.null(result$Tag_rules)) {
     mod_fusiontags$tag_lookup_document(result$Tag_rules, opt$tag_doc)
 }
 
-# colour the graphs by one tag key (default group; "type" keeps the fusion types)
+# colour the graphs by one tag key (default detail, the level of the legacy
+# fusion types; group for the five supergroups; "type" keeps the fusion types)
 plot_fusion_table <- result$Fusion_table; plot_derivatives <- result$Derivative_table
-if (is.null(opt$color_by)) opt$color_by <- "group"
+if (is.null(opt$color_by)) opt$color_by <- "detail"
 if (opt$color_by != "type") {
     mod_fusiontags <- modules::use('modules/fusiontags.R')
     plot_fusion_table <- mod_fusiontags$retype_by_tag(plot_fusion_table, opt$color_by)

@@ -1,4 +1,36 @@
 key	value	color	description
+detail	t_balanced	#1855aa	exchange: balanced translocation
+detail	der_t	#446de4	exchange: derivative chromosome from a translocation
+detail	der_t_whole_arm	#1e30d2	exchange: derivative from a whole-arm translocation
+detail	t	#7770eb	exchange: translocation, balance not known
+detail	rob	#3718aa	exchange: Robertsonian translocation
+detail	der_rob	#7f44e4	exchange: derivative from a Robertsonian translocation
+detail	ins_donor	#7d1ed2	exchange: chromosome that gave the inserted segment
+detail	ins_recipient	#c470eb	exchange: chromosome that took an inserted segment
+detail	der_ins_recipient	#9318aa	exchange: derivative that took an inserted segment
+detail	rec	#e444e4	exchange: recombinant chromosome
+detail	inv	#0fb361	intrachromosomal: inversion
+detail	ins	#39efc9	intrachromosomal: insertion within one chromosome
+detail	fra	#12cdde	intrachromosomal: fragile site
+detail	del	#bd7905	copy_change: deletion
+detail	dup	#fac02e	copy_change: duplication
+detail	trp	#eabc06	copy_change: triplication
+detail	qdp	#fbe960	copy_change: quadruplication
+detail	hsr	#bdb705	copy_change: homogeneously staining region
+detail	i	#aa1818	centromere: isochromosome
+detail	der_i	#e44a44	centromere: isochromosome of a derivative
+detail	ider	#d22d1e	centromere: isoderivative chromosome
+detail	idic	#eb8070	centromere: isodicentric chromosome
+detail	dic	#aa3118	centromere: dicentric chromosome
+detail	trc	#e46644	centromere: tricentric chromosome
+detail	tas	#d24c1e	centromere: telomeric association
+detail	r	#eb9570	centromere: ring chromosome
+detail	dicr	#aa4a18	centromere: dicentric ring chromosome
+detail	trcr	#e48144	centromere: tricentric ring chromosome
+detail	fis	#d26a1e	centromere: centric fission
+detail	neo	#eba970	centromere: neocentric chromosome
+detail	add	#595959	unidentified: additional material of unknown origin
+detail	der	#9e9e9e	unidentified: derivative chromosome named by more than one change
 group	exchange	#6a4ce2	material exchanged between chromosomes
 group	intrachromosomal	#00b894	rearranged within one chromosome
 group	copy_change	#f2a600	segment lost or gained within one chromosome

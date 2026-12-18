@@ -200,6 +200,15 @@ create_fusion_color_mapping <- function(fusion_types) {
     }
   }
   
+  # tag values in the colour table's order, then the vocabulary's (so the
+  # legend lists them group by group); legacy types stay sorted
+  if (all(tagged)) {
+    ord <- match(paste(key, val), paste(tab$key, tab$value))
+    voc <- unlist(lapply(unique(key), .vocabulary_values))
+    ord2 <- match(val, voc)
+    colors <- colors[order(is.na(ord), ord, ord2, val)]
+  }
+  
   return(colors)
 }
 
@@ -308,8 +317,9 @@ generate_fusion_legend_data <- function(color_mapping) {
   tagged <- grepl("=", names(color_mapping), fixed = TRUE)
   if (any(tagged)) {
     kv <- names(color_mapping)[tagged]
-    display_names[tagged] <- paste0(sub("=.*$", "", kv), ": ",
-                                    gsub("_", " ", sub("^[^=]*=", "", kv)))
+    k <- sub("=.*$", "", kv); v <- gsub("_", " ", sub("^[^=]*=", "", kv))
+    # one key: the legend title names it, the entries show the values
+    display_names[tagged] <- if (length(unique(k)) == 1) v else paste0(k, ": ", v)
   }
   
   return(data.frame(
@@ -336,7 +346,14 @@ generate_fusion_legend_data <- function(color_mapping) {
 # ---------------------------------------------------------------------------
 original_colors_file <- "modules/fusion_tag_colors_default.tsv"
 default_colors_file <- "modules/fusion_tag_colors.tsv"
-fusion_color_by_default <- "group"
+fusion_color_by_default <- "detail"
+
+# legend title for a set of fusion types: "Tag: <key>" when coloured by one tag key
+fusion_legend_title <- function(types, default = "Fusion Types") {
+  if (length(types) == 0 || !all(grepl("=", types, fixed = TRUE))) return(default)
+  k <- unique(sub("=.*$", "", types))
+  if (length(k) == 1) paste0("Tag: ", k) else "Tags"
+}
 
 .read_color_table <- function(x) {
     if (is.null(x)) return(data.frame(key = character(0), value = character(0), color = character(0), stringsAsFactors = FALSE))

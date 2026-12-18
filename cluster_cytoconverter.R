@@ -74,7 +74,8 @@
 #'   fusion table. NULL keeps the built-in categories read from Type
 #' @param color_key fusion tag key whose values colour the fusion_table block
 #'   (as main.R --color-by, colours from modules/fusion_tag_colors.tsv);
-#'   "auto" (default) uses "group" when the fusion table has a Tags column;
+#'   "auto" (default) uses "detail" (the level of the legacy fusion types)
+#'   when the fusion table has a Tags column;
 #'   NULL or "type" colours by the full fusion type
 #' @param method hclust linkage: ward.D2 (default), ward.D, complete, average,
 #'   single, mcquitty, median or centroid
@@ -158,7 +159,7 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
     }
     gl <- std(gainloss, 5)
     fu <- if (any(c("fusion", "fusion_table") %in% c(features, if (is.null(show)) character(0) else show))) std(fusion_table, 5) else NULL
-    if (identical(color_key, "auto")) color_key <- if (!is.null(fu) && !is.null(fu$tags)) "group" else NULL
+    if (identical(color_key, "auto")) color_key <- if (!is.null(fu) && !is.null(fu$tags)) "detail" else NULL
     if (identical(color_key, "type")) color_key <- NULL
     if (!is.null(fu) && (!is.null(category_key) || !is.null(color_key)) && is.null(fu$tags))
         stop("category_key and color_key need the Tags column of the fusion table (CytoConverter with fusions)")

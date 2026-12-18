@@ -305,12 +305,12 @@ event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;arms=segment
 | Keep your tag rules for every run | `--add-tags my_tags.tsv` | `add_tag_rules("my_tags.tsv")` |
 | Back to the original rules (saved rules are lost) | `--reset-tags --confirm` | `reset_tag_rules(confirm = TRUE)` |
 | Write the lookup document | `--tag-doc tags.md` | `tag_lookup_document(rules, "tags.md")` |
-| Colour graphs by a tag key (default `group`) | `--color-by event` (`--color-by type` for the fusion types) | `retype_by_tag(fusion_table, "event")` |
+| Colour graphs by a tag key (default `detail`: one colour per legacy fusion type, in the colour family of its group) | `--color-by group` for the five supergroups, `--color-by event` or any key (`--color-by type` for the legacy fusion types) | `retype_by_tag(fusion_table, "event")` |
 | Your own colours for a run | `--colors my_colors.tsv` | `set_fusion_colors(c(exchange = "#1b9e77"), key = "group")` |
 | Keep your colours for every run | `--save-colors my_colors.tsv` | `set_fusion_colors("my_colors.tsv", save = TRUE)` |
 | Back to the original colours (saved colours are lost) | `--reset-colors --confirm` | `reset_fusion_colors(confirm = TRUE)` |
 
-Without `--confirm` the reset options only print a warning and change nothing. Rule files have the columns `rule, match, key, value, description`; colour files have `key, value, color`. The web app has the same options under "Fusion tags": rules and colours uploaded there apply to that session only. `cluster_cytoconverter()` takes `category_key` (cluster on a tag key) and `color_key` (default `group` when the fusion table has Tags).
+Without `--confirm` the reset options only print a warning and change nothing. Rule files have the columns `rule, match, key, value, description`; colour files have `key, value, color`. The web app has the same options under "Fusion tags": rules and colours uploaded there apply to that session only. `cluster_cytoconverter()` takes `category_key` (cluster on a tag key) and `color_key` (default `detail` when the fusion table has Tags).
 
 ### Fusion Visualization
 
