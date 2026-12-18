@@ -31,7 +31,13 @@
 #'   are the cohort: samples with no gain/loss or fusion rows (normal or
 #'   balanced results) still take part, with a flat profile. NULL uses the
 #'   samples present in the tables, with no side colour key.
-#' @param features "gainloss", "fusion" or both
+#' @param features any of "gainloss", "fusion_table" and "fusion":
+#'   gainloss is the net copy change; fusion_table is every segment of the
+#'   fusion table (the reference pieces that make up each rebuilt chromosome),
+#'   by rearrangement type (translocation, deletion, inversion, isochromosome,
+#'   insertion, duplication/amplification, dicentric/ring, other), compared by
+#'   type in the distance and drawn in the type's colour; fusion is the
+#'   breakpoints alone
 #' @param ref_list reference build of the run (GRCh38, hg19, hg18)
 #' @param bin_size bin width in bp
 #' @param cap absolute cap on the net copy change of a bin
@@ -53,14 +59,14 @@
 #'   and regions (drawn order), sample_tree, region_tree, clusters (when k is
 #'   given), annotation (drawn order)
 cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NULL,
-                                  features = c("gainloss", "fusion"), ref_list = "GRCh38",
+                                  features = c("gainloss", "fusion_table", "fusion"), ref_list = "GRCh38",
                                   bin_size = 5e6, cap = 2, fusion_weight = 1,
                                   balance_blocks = TRUE, cluster_samples = TRUE, cluster_regions = FALSE,
                                   method = "ward.D2", distance = "cosine", k = NULL,
                                   merge_clones = TRUE, file = NULL, width = 2400, height = 1500,
                                   title = "CytoConverter cohort clustering") {
-    features <- match.arg(features, c("gainloss", "fusion"), several.ok = TRUE)
-    if (is.null(fusion_table)) features <- setdiff(features, "fusion")
+    features <- match.arg(features, c("gainloss", "fusion_table", "fusion"), several.ok = TRUE)
+    if (is.null(fusion_table)) features <- setdiff(features, c("fusion", "fusion_table"))
     if (length(features) == 0) stop("no features to cluster on")
 
     # ---- genome bins from the build's band table
@@ -86,7 +92,7 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
         x[x$chr %in% chrs & x$end > x$start, , drop = FALSE]
     }
     gl <- std(gainloss, 5)
-    fu <- if ("fusion" %in% features) std(fusion_table, 5) else NULL
+    fu <- if (any(c("fusion", "fusion_table") %in% features)) std(fusion_table, 5) else NULL
     base_id <- function(x) if (merge_clones) sub("_[0-9]+$", "", x) else x
     gl$sid <- base_id(gl$id)
     if (!is.null(fu)) fu$sid <- base_id(fu$id)
@@ -117,11 +123,30 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
         }
         m
     }
-    blocks <- list()
+    blocks <- list(); dist_blocks <- list()
     if ("gainloss" %in% features) {
         v <- ifelse(gl$type == "Gain", 1, ifelse(gl$type == "Loss", -1, 0))
         g <- overlap_fill(gl, v)
-        g[] <- pmax(-cap, pmin(cap, g)); blocks$gainloss <- g
+        g[] <- pmax(-cap, pmin(cap, g)); blocks$gainloss <- g; dist_blocks$gainloss <- g
+    }
+    if ("fusion_table" %in% features) {
+        # every fusion-table segment, by rearrangement type: one presence
+        # matrix per type for the distance, and the type covering most of each
+        # bin for the drawing
+        cat_of <- .fusion_category(if (is.null(fu)) character(0) else fu$type)
+        cover <- list()
+        for (ci in seq_along(.fusion_categories)) {
+            r <- if (is.null(fu)) NULL else fu[cat_of == .fusion_categories[ci], , drop = FALSE]
+            x <- overlap_fill(r, rep(1, if (is.null(r)) 0 else nrow(r))); x[] <- pmin(1, x)
+            cover[[ci]] <- x
+        }
+        code <- matrix(0, length(samples), nrow(bins), dimnames = list(samples, bins$id))
+        best <- code
+        for (ci in seq_along(cover)) { w <- cover[[ci]] > best; code[w] <- ci; best[w] <- cover[[ci]][w] }
+        blocks$fusion_table <- code
+        present <- vapply(cover, function(x) any(x > 0), logical(1))
+        dist_blocks$fusion_table <- do.call(cbind, cover[present])
+        if (is.null(dist_blocks$fusion_table)) dist_blocks$fusion_table <- code
     }
     if ("fusion" %in% features) {
         f <- matrix(0, nrow = length(samples), ncol = nrow(bins), dimnames = list(samples, bins$id))
@@ -137,15 +162,16 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
                 if (length(bj)) f[si, bj[1]] <- 1
             }
         }
-        blocks$fusion <- f * fusion_weight
+        blocks$fusion <- f * fusion_weight; dist_blocks$fusion <- f * fusion_weight
     }
     # each block gets the same total weight, so the many bins of a whole
     # chromosome gain do not drown the two breakpoints of a translocation
-    if (balance_blocks && length(blocks) > 1) {
-        tv <- vapply(blocks, function(b) sum(apply(b, 2, stats::var)), numeric(1))
-        for (b in names(blocks)) if (tv[[b]] > 0) blocks[[b]] <- blocks[[b]] / sqrt(tv[[b]]) * sqrt(mean(tv))
+    if (balance_blocks && length(dist_blocks) > 1) {
+        tv <- vapply(dist_blocks, function(b) sum(apply(b, 2, stats::var)), numeric(1))
+        for (b in names(dist_blocks)) if (tv[[b]] > 0) dist_blocks[[b]] <- dist_blocks[[b]] / sqrt(tv[[b]]) * sqrt(mean(tv))
     }
-    M <- do.call(cbind, blocks)
+    X <- do.call(cbind, dist_blocks)   # what the distance is computed on
+    M <- do.call(cbind, blocks)        # what is drawn
     block_of <- rep(names(blocks), vapply(blocks, ncol, numeric(1)))
     region_bin <- rep(seq_len(nrow(bins)), length(blocks))
 
@@ -153,7 +179,7 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
     s_tree <- NULL; r_tree <- NULL
     s_ord <- seq_len(nrow(M)); r_ord <- seq_len(ncol(M))
     if (cluster_samples) {
-        s_tree <- stats::hclust(.cluster_dist(M, distance), method = method)
+        s_tree <- stats::hclust(.cluster_dist(X, distance), method = method)
         s_ord <- s_tree$order
     }
     if (cluster_regions) {
@@ -163,7 +189,9 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
         for (b in names(blocks)) {
             keep <- which(block_of == b & apply(M, 2, function(x) any(x != 0)))
             if (length(keep) < 2) { r_ord <- c(r_ord, keep); next }
-            r_tree[[b]] <- stats::hclust(.cluster_dist(t(M[, keep, drop = FALSE]), distance), method = method)
+            R <- M[, keep, drop = FALSE]
+            if (b == "fusion_table") R <- (R > 0) * 1
+            r_tree[[b]] <- stats::hclust(.cluster_dist(t(R), distance), method = method)
             r_ord <- c(r_ord, keep[r_tree[[b]]$order])
         }
     }
@@ -198,6 +226,22 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
                    sample_tree = s_tree, region_tree = r_tree,
                    clusters = if (is.null(clusters)) NULL else clusters[s_ord],
                    annotation = if (is.null(ann)) NULL else ann[s_ord, , drop = FALSE]))
+}
+
+# rearrangement types of the fusion table (main tag before "|chrom_N")
+.fusion_categories <- c("Translocation", "Deletion", "Inversion", "Isochromosome", "Insertion",
+                        "Duplication / amplification", "Dicentric / ring", "Other")
+# darker steps of the palette hues (translocation in violet, away from the
+# blue of a loss), so fusion types and annotation categories do not share a colour
+.fusion_category_colors <- c("#4b3bb5", "#a84a1a", "#00715b", "#8c6100", "#a3306a", "#005c0f", "#1f1f1f", "#8a8a8a")
+.fusion_category <- function(type) {
+    t <- sub("\\|.*$", "", type)
+    out <- rep("Other", length(t))
+    rules <- list(c("dicentric|ring", "Dicentric / ring"), c("duplication|triplication|quadruplication|homogeneously", "Duplication / amplification"),
+                  c("insertion", "Insertion"), c("isometric|ider|isochrom", "Isochromosome"), c("inversion", "Inversion"),
+                  c("deletion", "Deletion"), c("translocation", "Translocation"))
+    for (r in rules) out[grepl(r[1], t)] <- r[2]
+    out
 }
 
 # categorical colours: the validated default palette in fixed order, then
@@ -238,7 +282,8 @@ draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, 
     }
     fcol <- function(v) ifelse(v > 0, "#3d3d3d", "#ffffff")
     img <- matrix(NA_character_, n, p)
-    for (j in seq_len(p)) img[, j] <- if (block[j] == "fusion") fcol(M[, j]) else div(M[, j])
+    ftcol <- function(v) ifelse(v > 0, .fusion_category_colors[pmax(1, v)], "#ffffff")
+    for (j in seq_len(p)) img[, j] <- switch(block[j], fusion = fcol(M[, j]), fusion_table = ftcol(M[, j]), div(M[, j]))
     graphics::rasterImage(as.raster(img), x_heat0, y_heat[1], x_heat1, y_heat[2], interpolate = FALSE)
     graphics::rect(x_heat0, y_heat[1], x_heat1, y_heat[2], border = "#c2c2c2", lwd = 0.6)
 
@@ -247,7 +292,8 @@ draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, 
         j <- range(which(block == b))
         if (j[1] > 1) graphics::segments(xr(j[1]), y_heat[1], xr(j[1]), y_heat[2] + 0.03, col = ink, lwd = 1.6)
         graphics::text((xr(j[1]) + xr(j[2] + 1)) / 2, y_top + 0.022,
-                       if (b == "fusion") "Fusion breakpoints" else "Gains and losses", cex = 0.9, col = ink, font = 2)
+                       switch(b, fusion = "Fusion breakpoints", fusion_table = "Fusion table", "Gains and losses"),
+                       cex = 0.9, col = ink, font = 2)
         if (!regions_clustered) {
             cc <- bins$chr[j[1]:j[2]]
             starts <- j[1] - 1 + which(c(TRUE, cc[-1] != cc[-length(cc)]))
@@ -328,6 +374,12 @@ draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, 
     if (any(block == "gainloss")) {
         graphics::text(lx, ly, "Net copy change", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03
         for (v in c(cap, 1, 0, -1, -cap)) { sw(ly, div(v), if (v == 0) "no change" else sprintf("%+d", v)); ly <- ly - 0.024 }
+        ly <- ly - 0.02
+    }
+    if (any(block == "fusion_table")) {
+        graphics::text(lx, ly, "Fusion table (type)", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03
+        used <- sort(unique(as.vector(M[, block == "fusion_table"])))
+        for (ci in used[used > 0]) { sw(ly, .fusion_category_colors[ci], .fusion_categories[ci]); ly <- ly - 0.024 }
         ly <- ly - 0.02
     }
     if (any(block == "fusion")) {

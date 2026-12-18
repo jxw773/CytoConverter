@@ -24,8 +24,9 @@ ann <- if (file.exists(ann_file)) {
 k <- length(unique(ann[["Cancer type"]]))
 
 runs <- list(
-    samples           = list(cluster_regions = FALSE, features = c("gainloss", "fusion")),
-    samples_regions   = list(cluster_regions = TRUE,  features = c("gainloss", "fusion")),
+    samples           = list(cluster_regions = FALSE, features = c("gainloss", "fusion_table", "fusion")),
+    breakpoints_only  = list(cluster_regions = FALSE, features = c("gainloss", "fusion")),
+    samples_regions   = list(cluster_regions = TRUE,  features = c("gainloss", "fusion_table", "fusion")),
     gainloss_only     = list(cluster_regions = FALSE, features = "gainloss")
 )
 summary <- NULL

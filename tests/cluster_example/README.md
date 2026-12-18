@@ -3,7 +3,8 @@
 `cluster_cytoconverter.R` (repository root) is a stand-alone helper, not part
 of `CytoConverter()`. It reads the gain/loss output and the fusion table of a
 CytoConverter run, builds one profile per sample over 5 Mb genome bins (net
-copy change, and fusion breakpoints), clusters the samples and optionally the
+copy change; every fusion-table segment by rearrangement type; fusion
+breakpoints), clusters the samples and optionally the
 regions (cosine distance, Ward linkage, the two blocks weighted equally) and
 draws a heatmap with side colour keys for independent variables such as
 cancer type. The variables must be in its input (`annotation`).
@@ -26,7 +27,7 @@ Rscript tests/cluster_example/run_cluster_example.R <dir>
 ```
 
 Cut into seven clusters, the samples match cancer type with an adjusted Rand
-index of 0.28 using gains, losses and fusions, and 0.11 with gains and losses
-only. Translocation-defined types (CML, APL, Ewing sarcoma, follicular
+index of 0.33 using gains, losses, the whole fusion table and breakpoints,
+0.28 with gains, losses and breakpoints, and 0.11 with gains and losses only. Translocation-defined types (CML, APL, Ewing sarcoma, follicular
 lymphoma) form their own clusters; myeloma and meningioma partly do; CLL and
 the cases with few changes share one large cluster.
