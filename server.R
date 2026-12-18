@@ -97,9 +97,12 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
                        "Text" = list(CytotableString()), "File" = list(CytotableFile()))
         gl <- do.call(rbind, lapply(runs, function(r) as.data.frame(r$Result, check.names = FALSE)))
         bp <- do.call(rbind, lapply(runs, function(r) r$Breakpoint_table))
+        ft <- do.call(rbind, lapply(runs, function(r) r$Fusion_table))
+        mode <- if (identical(input$cohortfusions, "segments") && NROW(ft) > 0) "segments" else "breakpoints"
         session_colors()
         key <- if (is.null(input$colorby) || !nzchar(input$colorby)) "detail" else input$colorby
         plot_cohort_ideogram(gl, bp, ref_list = input$radio, color_key = key, file = file,
+                             fusions = mode, fusion_table = ft,
                              title = "CytoConverter cohort: gains, losses and fusion breakpoints")
       }
     )

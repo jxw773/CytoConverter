@@ -10,6 +10,11 @@
 #' @param gainloss CytoConverter Result (Sample ID, Chr, Start, End, Type)
 #' @param breakpoints CytoConverter Breakpoint_table (needs Kind, Chr,
 #'   Position and Tags; only junctions are counted), or NULL
+#' @param fusions "breakpoints" counts samples with a junction end in a bin;
+#'   "segments" counts samples whose rebuilt chromosomes contain the bin (every
+#'   section of the fusion table, not just the joins)
+#' @param fusion_table CytoConverter Fusion_table (Sample ID, Chr, Start,
+#'   End, Type, Tags), needed for fusions = "segments"
 #' @param ref_list build (GRCh38, hg19, hg18, hg17)
 #' @param color_key tag key that colours the breakpoints ("detail", "group",
 #'   any key), or "type" for the legacy fusion types
@@ -25,6 +30,7 @@
 #' plot_cohort_ideogram(res$Result, res$Breakpoint_table, file = "cohort_ideogram.png")
 #' }
 plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh38", color_key = "detail",
+                                 fusions = c("breakpoints", "segments"), fusion_table = NULL,
                                  bin_size = 1e6, fusion_bin_size = 4e6, merge_clones = TRUE, n_samples = NULL,
                                  title = "Gains, losses and fusion breakpoints", file = NULL,
                                  width = 2400, height = 1700) {
@@ -35,6 +41,14 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
     bands <- bands[bands[, 1] %in% chrs, ]
     clen <- vapply(chrs, function(c) max(bands[bands[, 1] == c, 3]), numeric(1))
     base_id <- function(x) if (merge_clones) sub("_[0-9]+$", "", x) else x
+    fusions <- match.arg(fusions)
+    tag_cat <- function(tags, type) {
+        if (identical(color_key, "type") || is.null(tags)) return(sub("\\|chrom_.*$", "", sub("^#", "", type)))
+        v <- vapply(strsplit(as.character(tags), ";", fixed = TRUE), function(p) {
+            h <- startsWith(p, paste0(color_key, "=")); if (any(h)) substring(p[which(h)[1]], nchar(color_key) + 2) else "none"
+        }, character(1))
+        paste0(color_key, "=", v)
+    }
 
     gl <- as.data.frame(gainloss, stringsAsFactors = FALSE)
     if (nrow(gl) > 0 && identical(as.character(gl[1, 2]), "Chr")) gl <- gl[-1, ]
@@ -42,20 +56,22 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
     gl$start <- as.numeric(gl$start); gl$end <- as.numeric(gl$end)
     gl$chr <- ifelse(grepl("^chr", gl$chr), gl$chr, paste0("chr", gl$chr))
     gl$sid <- base_id(gl$id)
-    bp <- NULL
-    if (!is.null(breakpoints) && NROW(breakpoints) > 0) {
+    bp <- NULL; seg <- NULL
+    if (fusions == "segments") {
+        if (is.null(fusion_table) || NROW(fusion_table) == 0) stop("fusions = \"segments\" needs the fusion table")
+        seg <- as.data.frame(fusion_table, stringsAsFactors = FALSE, check.names = FALSE)
+        seg <- data.frame(sid = base_id(seg[["Sample ID"]]),
+                          chr = ifelse(grepl("^chr", seg$Chr), seg$Chr, paste0("chr", seg$Chr)),
+                          start = as.numeric(seg$Start), end = as.numeric(seg$End),
+                          cat = tag_cat(seg$Tags, seg$Type), stringsAsFactors = FALSE)
+    } else if (!is.null(breakpoints) && NROW(breakpoints) > 0) {
         bp <- as.data.frame(breakpoints, stringsAsFactors = FALSE, check.names = FALSE)
         bp <- bp[bp$Kind == "junction", , drop = FALSE]
         bp$sid <- base_id(bp[["Sample ID"]])
         bp$pos <- as.numeric(bp$Position)
-        bp$cat <- if (identical(color_key, "type") || !"Tags" %in% colnames(bp)) sub("^#", "", bp$Type) else {
-            v <- vapply(strsplit(bp$Tags, ";", fixed = TRUE), function(p) {
-                h <- startsWith(p, paste0(color_key, "=")); if (any(h)) substring(p[which(h)[1]], nchar(color_key) + 2) else "none"
-            }, character(1))
-            paste0(color_key, "=", v)
-        }
+        bp$cat <- tag_cat(bp$Tags, bp$Type)
     }
-    if (is.null(n_samples)) n_samples <- length(unique(c(gl$sid, bp$sid)))
+    if (is.null(n_samples)) n_samples <- length(unique(c(gl$sid, bp$sid, seg$sid)))
 
     # samples with a change in each bin
     nb <- ceiling(clen / bin_size); fnb <- ceiling(clen / fusion_bin_size)
@@ -72,7 +88,22 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
     gain <- count_ranges(gl[gl$type == "Gain", ])
     loss <- count_ranges(gl[gl$type == "Loss", ])
     cats <- character(0); fus <- NULL
-    if (!is.null(bp) && nrow(bp) > 0) {
+    if (!is.null(seg) && nrow(seg) > 0) {
+        seg <- seg[seg$chr %in% chrs & seg$end > seg$start, ]
+        cmap <- create_fusion_color_mapping(unique(seg$cat))
+        cats <- names(cmap)
+        b0 <- floor(seg$start / fusion_bin_size) + 1; b1 <- floor((seg$end - 1) / fusion_bin_size) + 1
+        k <- unique(data.frame(sid = rep(seg$sid, b1 - b0 + 1), chr = rep(seg$chr, b1 - b0 + 1),
+                               bin = unlist(mapply(seq, b0, b1, SIMPLIFY = FALSE)),
+                               cat = rep(seg$cat, b1 - b0 + 1), stringsAsFactors = FALSE))
+        k$bin <- pmin(k$bin, fnb[k$chr])
+        fus <- lapply(chrs, function(c) {
+            m <- matrix(0, fnb[c], length(cats), dimnames = list(NULL, cats))
+            kc <- k[k$chr == c, ]
+            for (j in seq_along(cats)) m[, j] <- tabulate(kc$bin[kc$cat == cats[j]], fnb[c])
+            m
+        }); names(fus) <- chrs
+    } else if (!is.null(bp) && nrow(bp) > 0) {
         bp <- bp[bp$Chr %in% chrs & !is.na(bp$pos), ]
         cmap <- create_fusion_color_mapping(unique(bp$cat))
         cats <- names(cmap)
@@ -101,7 +132,7 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
     graphics::plot.new(); graphics::plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
     graphics::text(0.01, 0.975, title, adj = c(0, 0.5), cex = 1.25, col = ink)
     graphics::text(0.01, 0.945, paste0(n_samples, " samples; left of each chromosome: share with a loss, right: with a gain",
-                                       if (!is.null(fus)) ", then with a fusion breakpoint" else "",
+                                       if (!is.null(fus)) paste0(", then with a fusion ", if (fusions == "segments") "segment (any section of a rebuilt chromosome)" else "breakpoint") else "",
                                        ""), adj = c(0, 0.5), cex = 0.8, col = ink2)
     rows <- list(chrs[1:12], chrs[13:24])
     per <- if (length(cats)) ceiling(length(cats) / 4) else 0
@@ -141,7 +172,7 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
     graphics::rect(0.17, sy, 0.17 + gw, sy + 0.012, col = gcol, border = NA)
     graphics::text(0.17 + gw + 0.004, sy + 0.006, paste0("gain: full width = ", round(100 * gmax), "% of samples"), adj = c(0, 0.5), cex = 0.7, col = ink2)
     if (!is.null(fus)) {
-        graphics::text(0.33, sy + 0.006, paste0("fusion breakpoints (", fusion_bin_size / 1e6, " Mb bins, stacked by ", color_key, "): full width = ", round(100 * fmax, 1), "% of samples"),
+        graphics::text(0.33, sy + 0.006, paste0("fusion ", if (fusions == "segments") "segments" else "breakpoints", " (", fusion_bin_size / 1e6, " Mb bins, stacked by ", color_key, "): full width = ", round(100 * fmax, 1), "% of samples"),
                        adj = c(0, 0.5), cex = 0.7, col = ink2)
         lab <- generate_fusion_legend_data(cmap)$display_name
         for (j in seq_along(cats)) {

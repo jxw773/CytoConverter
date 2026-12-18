@@ -137,6 +137,14 @@ option_list = list(
         help="Draw <output>_cohort_ideogram.png: every chromosome as a banded ideogram with the share of samples with a loss (left), a gain (right) and a fusion breakpoint (stacked by the --color-by tag). Turns on --breakpoints."
     ),
     optparse::make_option(
+        c("--cohort-fusions"),
+        type="character",
+        dest="cohort_fusions",
+        default="breakpoints",
+        help="What the fusion lane of --cohort-ideogram counts: breakpoints (default, the junction ends) or segments (every section of the rebuilt chromosomes, from the fusion table).",
+        metavar="breakpoints|segments"
+    ),
+    optparse::make_option(
         c("--chromosome-pictures"),
         action="store_true",
         dest="chromosome_pictures",
@@ -354,6 +362,8 @@ if (opt$cohort_ideogram && nrow(as.data.frame(result$Result)) > 0) {
     source("plot_cohort_ideogram.R")
     plot_cohort_ideogram(result$Result, result$Breakpoint_table, ref_list = opt$build,
                          color_key = opt$color_by, n_samples = length(unique(input_m[, 1])),
+                         fusions = match.arg(opt$cohort_fusions, c("breakpoints", "segments")),
+                         fusion_table = result$Fusion_table,
                          title = paste0(basename(stem), ": gains, losses and fusion breakpoints"),
                          file = paste0(stem, "_cohort_ideogram.png"))
 }
