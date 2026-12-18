@@ -488,6 +488,14 @@ rowparse <- function(
             val_remainder = val_remainder[1]
             val_divider = val_divider[1]
           }
+          # a wide count range (41-73) can fit several ploidies: keep the
+          # one closest to the expected count
+          if (length(val_divider) > 1)
+          {
+            pick <- which.min(abs(val_divider))
+            val_divider <- val_divider[pick]
+            val_remainder <- val_remainder[pick]
+          }
           
           print(c(val, idealval, val_remainder, val_divider))
           print(c(diffval,orgval))

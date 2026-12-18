@@ -581,6 +581,15 @@ CytoConverter_core <- function(
             detailed_rows <- list()
             rp_sample <- cyto_sample
             det_idx <- grep("->", cyto_sample, fixed = TRUE)
+            # same-chromosome rearrangements (der(1)t(1;1)(p31;q32), dic(20;20),
+            # t(11;12;12)): the engine keys breakpoints by chromosome number and
+            # the two homologs collide, so take these from the derivative too
+            same_chr <- function(x) {
+                g <- regmatches(x, gregexpr("[a-z]+\\(([0-9XY]+(;[0-9XY]+)+)\\)", x))[[1]]
+                any(vapply(g, function(o) { ch <- strsplit(sub("^[a-z]+\\((.*)\\)$", "\\1", o), ";")[[1]]; anyDuplicated(ch) > 0 }, logical(1)))
+            }
+            sc_idx <- setdiff(which(vapply(cyto_sample, same_chr, logical(1)) & seq_along(cyto_sample) > 1), det_idx)
+            det_idx <- sort(c(det_idx, sc_idx))
             if (length(det_idx) > 0) {
                 if (is.null(fp_res)) {
                     fp_res <- tryCatch(mod_fusionpaths$build_sample(cyto_ref_table, cyto_sample,
@@ -593,6 +602,7 @@ CytoConverter_core <- function(
                     gl <- if (is.null(fp_res)) NULL else tryCatch(
                         mod_fusionpaths$gainloss_from_derivatives(fp_res$derivatives, cyto_sample[di], fp_bidx),
                         error = function(e) NULL)
+                    if (is.null(gl) && di %in% sc_idx) next   # left to the engine
                     if (is.null(gl)) {
                         Dump_table <- rbind(Dump_table, c(Con_data[i, ], paste0(
                             "Warning in ", cyto_sample[di], ": detailed-system chromosome could not be rebuilt; ",
@@ -601,7 +611,9 @@ CytoConverter_core <- function(
                     }
                     drop <- c(drop, di)
                     Dump_table <- rbind(Dump_table, c(Con_data[i, ], paste0(
-                        "Note in ", cyto_sample[di], ": detailed-system chromosome, gain/loss taken from the rebuilt derivative")))
+                        "Note in ", cyto_sample[di], if (di %in% sc_idx)
+                            ": same-chromosome rearrangement, gain/loss taken from the rebuilt derivative"
+                        else ": detailed-system chromosome, gain/loss taken from the rebuilt derivative")))
                 }
                 if (length(drop) > 0) {
                     rp_sample <- cyto_sample[-drop]
@@ -1246,7 +1258,7 @@ CytoConverter <- function(
                 } else if (meth %in% c("ogm", "seq") && grepl("^[+-]?(add|del|der|dic|dup|ins|inv|i|idic|r|t|trp)\\(", body)) {
                     # karyotype-format ogm/seq: drop nucleotide groups and HGVS strings, run the banded part
                     kb <- gsub("\\((?=[^()]*(?:\\d{4}|_))(?:[0-9,_~:;? ]|pter|qter)+\\)", "", body, perl = TRUE)
-                    kb <- gsub("\\s+NC_\\S+", "", kb)
+                    kb <- sub("\\s+N[CGMR]_.*$", "", kb)   # the HGVS string runs to the end, spaces included
                     # ogm detailed form: "_" joins the ends of a segment, as "->" does in
                     # the karyotype detailed system; (9pter_9q34.3)::(5q34_5q35.1) is one
                     # chromosome written group by group

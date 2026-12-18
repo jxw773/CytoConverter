@@ -451,7 +451,15 @@ prefix_detailed <- function(k) {
               "der(\\1)(\\1qter->\\1q\\3::\\1p\\2->\\1qter)", k)
     # parental origin after a detailed-system chromosome (dmat, pat ...) is not
     # needed for gain/loss and stops the rebuild
-    k <- gsub("(\\([^()]*->[^()]*\\))d?(mat|pat|dn)\\b", "\\1", k, perl = TRUE)
+    k <- gsub("(\\([^()]*->[^()]*\\))d?(mat|pat|dn|inh)\\b", "\\1", k, perl = TRUE)
+    # sequence-level leftovers glued after a detailed group (146206645inv;aa]])
+    k <- gsub("(\\([^()]*->[^()]*\\))[^,()/\\[]*[0-9a-z;]+\\]+", "\\1", k, perl = TRUE)
+    # a single ':' at either end of a detailed group is a break, i.e. the
+    # segment ends there; neo marks new (neocentric) material on that segment
+    k <- gsub("\\(:(?!:)", "(", k, perl = TRUE)
+    k <- gsub("(?<!:):\\)", ")", k, perl = TRUE)
+    k <- gsub("->neo->", "->", k, fixed = TRUE)
+    k <- gsub("(->|::)neo([0-9XY]+(?:pter|qter))", "\\1\\2", k, perl = TRUE)
     m <- gregexpr("[a-z]+\\([0-9XY]+\\)\\([^()]*->[^()]*\\)", k, perl = TRUE)
     pcs <- regmatches(k, m)[[1]]
     if (length(pcs) == 0) return(k)

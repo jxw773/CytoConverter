@@ -155,6 +155,11 @@ drop_empty <- function(p) {
 locate <- function(p, chr, pos) {
     w <- which(p$chr == chr & p$start <= pos & (p$end >= pos))
     if (length(w) == 0) return(NA)
+    # a break that falls on an existing junction and also inside an untouched
+    # segment (the second t(9;22)(q34;q11) of der(9;9)t(9;9)...) means the
+    # untouched copy
+    inner <- w[p$start[w] < pos & p$end[w] > pos]
+    if (length(inner) > 0 && length(inner) < length(w)) w <- inner
     if (length(w) == 1 || !any(p$cen)) return(w[1])
     len <- p$end - p$start
     offset <- c(0, cumsum(len))[seq_len(nrow(p))]
@@ -367,11 +372,18 @@ valid_chr <- function(bidx, chrs) all(chrs %in% names(bidx))
 
 #' Parse an ISCN long-form description "1pter->1q21::3q21->3qter"
 long_form_path <- function(bidx, txt) {
+    txt <- gsub("(^:+(?!:))|((?<!:):+$)", "", txt, perl = TRUE)
     parts <- strsplit(txt, "::")[[1]]
     out <- empty_path()
     for (pt in parts) {
+        # unknown material (::?::) adds nothing that can be placed
+        if (pt %in% c("?", "")) next
+        pt <- gsub("neo", "", pt, fixed = TRUE)
+        pt <- sub("->$", "", pt)
         ends <- strsplit(pt, "->|~>")[[1]]
         if (length(ends) == 1) ends <- c(ends, ends)
+        # a chain 3q11->3q26->3qter (neo marker removed) runs end to end
+        if (length(ends) > 2) ends <- ends[c(1, length(ends))]
         parse_end <- function(e) {
             mm <- regmatches(e, regexec("^([0-9]+|X|Y)(pter|qter|cen|[pq][0-9.]*)$", e))[[1]]
             if (length(mm) == 0) stop(paste("cannot read long form end", e))
@@ -708,6 +720,24 @@ build_component <- function(bidx, comp, translocs = list()) {
     if (!valid_chr(bidx, head$chrs)) return(unsupported(paste("unknown chromosome in", comp)))
     # long form der(1)(1pter->1q21::3q21->3qter)
     if (!is.null(head$bands) && any(grepl("->|::", head$bands))) {
+        # t(9;9)(9qter->...;9pter->...): one detailed derivative per chromosome
+        if (length(head$chrs) > 1 && length(head$bands) == length(head$chrs)) {
+            res <- list()
+            for (i in seq_along(head$bands)) {
+                p <- tryCatch(long_form_path(bidx, head$bands[i]), error = function(e) unsupported(conditionMessage(e)))
+                if (inherits(p, "fp_unsupported")) return(p)
+                # the derivative is named after the chromosome whose centromere it carries
+                own <- unique(p$chr)
+                mc <- head$chrs[i]
+                for (ch in own) {
+                    cp <- chr_centromere(bidx, ch)
+                    if (any(p$chr == ch & pmin(p$start, p$end) <= cp & pmax(p$start, p$end) >= cp)) { mc <- ch; break }
+                }
+                p <- mark_centromere(bidx, p, mc)
+                res[[i]] <- entry(comp, p, head$chrs[i], tag)
+            }
+            return(res)
+        }
         p <- tryCatch(long_form_path(bidx, paste(head$bands, collapse = ";")),
                       error = function(e) unsupported(conditionMessage(e)))
         if (inherits(p, "fp_unsupported")) return(p)
@@ -947,6 +977,12 @@ build_sample <- function(cyto_ref_table, cyto_sample, sample_id, translocs = lis
         for (d in res) {
             fid <- fid + 1
             p <- d$path
+            if (nrow(p) == 0) {
+                # everything but the centromere was deleted (dic(20;20)(p11;p11)
+                # with both q arms deleted): keep a zero-length centromere
+                mc <- c(d$replaces, sub("^[a-z]+\\(([0-9XY]+).*$", "\\1", d$name))[1]
+                if (!is.null(bidx[[mc]])) { cp <- chr_centromere(bidx, mc); p <- seg(mc, cp, cp, "+", TRUE) }
+            }
             label <- paste0("fus_", fid)
             if (length(d$replaces) > 0) replaced <- c(replaced, rep(d$replaces, d$copies))
             derivs[[length(derivs) + 1]] <- data.frame(
@@ -1064,7 +1100,7 @@ gainloss_from_derivatives <- function(derivatives, item, bidx) {
         for (k in seq_len(nrow(x))) add_ev(sub("^chr", "", x$Chr[k]), as.numeric(x$Start[k]), as.numeric(x$End[k]), cp)
         if (!isTRUE(as.logical(x$Added[1]))) {
             r <- strsplit(as.character(x$Replaces[1]), ";")[[1]]
-            for (ch in unique(r[r != "" & !is.na(r)])) if (!is.null(bidx[[ch]])) add_ev(ch, 0, chr_length(bidx, ch), -cp)
+            for (ch in r[r != "" & !is.na(r)]) if (!is.null(bidx[[ch]])) add_ev(ch, 0, chr_length(bidx, ch), -cp)
         }
     }
     out <- list()

@@ -29,16 +29,20 @@ numbers), counted as examples that give gain/loss rows:
 | microarray | 108 | 156 |
 | ogm | 68 | 96 |
 | rsa | 33 | 83 |
-| sequencing | 49 | 71 |
+| sequencing | 50 | 71 |
 
 Most of the rest are normal or balanced results, which give no rows. 167 give no
 rows with a warning (`?`, `~` and `or` uncertainty, markers, copy-neutral `hmz`,
-methylation). 5 fail: one notation the book abbreviates with "…", two breakpoint-less
-items (`der(5)t(2;5)dmat`, `rec(21)del(21)ins(21)`), an `rsa` D4Z4 repeat and
-a garbled `seq` HGVS string. `rec(...)dup(...)inv(...)` recombinants, `t(1;1)`
-between homologues and detailed-system/`ogm` "_" strings now convert. The `guess_mode_*` columns rerun everything with guess,
+methylation). 4 fail: one notation the book abbreviates with "…", two breakpoint-less
+items (`der(5)t(2;5)dmat`, `rec(21)del(21)ins(21)`) and an `rsa` D4Z4 repeat.
+`rec(...)dup(...)inv(...)` recombinants, same-chromosome rearrangements
+(`t(1;1)`, `dic(13;13)`, `der(21;21)`) and detailed-system/`ogm` "_" strings,
+including single-colon breaks (`:3q28->3qter`), `neo` segments and `seq`
+detailed forms, now convert from the rebuilt derivative. A `t(9;9)` written in
+the detailed system can come out unbalanced: the book tells the homologues apart
+by underlining, which plain text loses. The `guess_mode_*` columns rerun everything with guess,
 guess_q, guess_by_first_val and allow_Shorthand on. That converts 13 more of the
-`?` cases but turns 14 others into errors, so it isn't a better default.
+`?` cases but turns 13 others into errors, so it isn't a better default.
 
 A microarray male result such as `arr (X,Y)x1` gives no rows: the sex is read
 from the karyotype's last cell line, or from the result's own X/Y copy numbers
