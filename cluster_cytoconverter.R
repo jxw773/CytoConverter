@@ -46,7 +46,18 @@
 #'   total variance, so each counts equally in the distance
 #' @param cluster_samples,cluster_regions which dimensions to cluster; regions
 #'   that are flat across the cohort are dropped before clustering them
-#' @param method hclust linkage (default ward.D2)
+#' @param algorithm "hierarchical" (hclust, tree drawn, cut into k clusters),
+#'   "kmeans" (stats::kmeans, 25 starts; on unit-length profiles with cosine)
+#'   or "pam" (cluster::pam, k-medoids on the chosen distance); kmeans and pam
+#'   need k and draw the clusters as blocks instead of a tree
+#' @param combine "joint" clusters on all chosen features together; "separate"
+#'   runs one clustering per feature, each with its own heatmap
+#'   (file_<feature>.png), and returns a list of results
+#' @param show blocks to draw (default: the features clustered on), e.g.
+#'   cluster on gainloss but show = c("gainloss", "fusion_table")
+#' @param seed random seed for kmeans and pam
+#' @param method hclust linkage: ward.D2 (default), ward.D, complete, average,
+#'   single, mcquitty, median or centroid
 #' @param distance dist() method, or "cosine" (default), which compares the
 #'   pattern of a profile rather than its size, so a hyperdiploid karyotype
 #'   does not sit apart from everything only because it changes more
@@ -62,12 +73,35 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
                                   features = c("gainloss", "fusion_table", "fusion"), ref_list = "GRCh38",
                                   bin_size = 5e6, cap = 2, fusion_weight = 1,
                                   balance_blocks = TRUE, cluster_samples = TRUE, cluster_regions = FALSE,
-                                  method = "ward.D2", distance = "cosine", k = NULL,
+                                  algorithm = c("hierarchical", "kmeans", "pam"), combine = c("joint", "separate"),
+                                  method = "ward.D2", distance = "cosine", k = NULL, show = NULL,
                                   merge_clones = TRUE, file = NULL, width = 2400, height = 1500,
-                                  title = "CytoConverter cohort clustering") {
-    features <- match.arg(features, c("gainloss", "fusion_table", "fusion"), several.ok = TRUE)
+                                  title = "CytoConverter cohort clustering", seed = 1) {
+    algorithm <- match.arg(algorithm); combine <- match.arg(combine)
+    mods <- c("gainloss", "fusion_table", "fusion")
+    features <- match.arg(features, mods, several.ok = TRUE)
     if (is.null(fusion_table)) features <- setdiff(features, c("fusion", "fusion_table"))
     if (length(features) == 0) stop("no features to cluster on")
+    if (combine == "separate" && length(features) > 1) {
+        # one clustering per modality, each with its own heatmap
+        # (<file>_<modality>.png) and its own result
+        out <- list()
+        for (f in features) {
+            ff <- if (is.null(file)) NULL else sub("(\\.[A-Za-z]+)$", paste0("_", f, "\\1"), file)
+            out[[f]] <- cluster_cytoconverter(gainloss, fusion_table, annotation, features = f, ref_list = ref_list,
+                bin_size = bin_size, cap = cap, fusion_weight = fusion_weight, balance_blocks = balance_blocks,
+                cluster_samples = cluster_samples, cluster_regions = cluster_regions, algorithm = algorithm,
+                combine = "joint", method = method, distance = distance, k = k,
+                show = if (is.null(show)) f else show, merge_clones = merge_clones, file = ff, width = width,
+                height = height, title = paste0(title, " (", .modality_label[[f]], ")"), seed = seed)
+            if (is.null(file) && f != features[length(features)]) grDevices::dev.flush()
+        }
+        return(invisible(out))
+    }
+    show <- if (is.null(show)) features else match.arg(show, mods, several.ok = TRUE)
+    if (is.null(fusion_table)) show <- setdiff(show, c("fusion", "fusion_table"))
+    if (length(show) == 0) show <- features
+    build <- union(features, show)
 
     # ---- genome bins from the build's band table
     bt <- utils::read.delim(file.path("Builds", paste0("cytoBand_", ref_list, ".txt")), header = FALSE,
@@ -92,7 +126,7 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
         x[x$chr %in% chrs & x$end > x$start, , drop = FALSE]
     }
     gl <- std(gainloss, 5)
-    fu <- if (any(c("fusion", "fusion_table") %in% features)) std(fusion_table, 5) else NULL
+    fu <- if (any(c("fusion", "fusion_table") %in% c(features, if (is.null(show)) character(0) else show))) std(fusion_table, 5) else NULL
     base_id <- function(x) if (merge_clones) sub("_[0-9]+$", "", x) else x
     gl$sid <- base_id(gl$id)
     if (!is.null(fu)) fu$sid <- base_id(fu$id)
@@ -124,12 +158,12 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
         m
     }
     blocks <- list(); dist_blocks <- list()
-    if ("gainloss" %in% features) {
+    if ("gainloss" %in% build) {
         v <- ifelse(gl$type == "Gain", 1, ifelse(gl$type == "Loss", -1, 0))
         g <- overlap_fill(gl, v)
         g[] <- pmax(-cap, pmin(cap, g)); blocks$gainloss <- g; dist_blocks$gainloss <- g
     }
-    if ("fusion_table" %in% features) {
+    if ("fusion_table" %in% build) {
         # every fusion-table segment, by rearrangement type: one presence
         # matrix per type for the distance, and the type covering most of each
         # bin for the drawing
@@ -140,15 +174,23 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
             x <- overlap_fill(r, rep(1, if (is.null(r)) 0 else nrow(r))); x[] <- pmin(1, x)
             cover[[ci]] <- x
         }
+        # drawn by the full fusion type, coloured as in CytoConverter's fusion graph
+        full <- if (is.null(fu)) character(0) else sub("\\|chrom_.*$", "", sub("^#", "", fu$type))
+        fusion_types <- sort(unique(full))
         code <- matrix(0, length(samples), nrow(bins), dimnames = list(samples, bins$id))
         best <- code
-        for (ci in seq_along(cover)) { w <- cover[[ci]] > best; code[w] <- ci; best[w] <- cover[[ci]][w] }
+        for (ti in seq_along(fusion_types)) {
+            r <- fu[full == fusion_types[ti], , drop = FALSE]
+            x <- overlap_fill(r, rep(1, nrow(r))); w <- x > best
+            code[w] <- ti; best[w] <- x[w]
+        }
+        attr(code, "fusion_types") <- fusion_types
         blocks$fusion_table <- code
         present <- vapply(cover, function(x) any(x > 0), logical(1))
         dist_blocks$fusion_table <- do.call(cbind, cover[present])
         if (is.null(dist_blocks$fusion_table)) dist_blocks$fusion_table <- code
     }
-    if ("fusion" %in% features) {
+    if ("fusion" %in% build) {
         f <- matrix(0, nrow = length(samples), ncol = nrow(bins), dimnames = list(samples, bins$id))
         if (!is.null(fu) && nrow(fu) > 0) {
             # breakpoints: segment ends of a rebuilt chromosome that are not
@@ -166,11 +208,14 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
     }
     # each block gets the same total weight, so the many bins of a whole
     # chromosome gain do not drown the two breakpoints of a translocation
+    dist_blocks <- dist_blocks[intersect(mods, features)]
+    blocks <- blocks[intersect(mods, show)]
     if (balance_blocks && length(dist_blocks) > 1) {
         tv <- vapply(dist_blocks, function(b) sum(apply(b, 2, stats::var)), numeric(1))
         for (b in names(dist_blocks)) if (tv[[b]] > 0) dist_blocks[[b]] <- dist_blocks[[b]] / sqrt(tv[[b]]) * sqrt(mean(tv))
     }
     X <- do.call(cbind, dist_blocks)   # what the distance is computed on
+    ft_types <- if (is.null(blocks$fusion_table)) character(0) else attr(blocks$fusion_table, "fusion_types")
     M <- do.call(cbind, blocks)        # what is drawn
     block_of <- rep(names(blocks), vapply(blocks, ncol, numeric(1)))
     region_bin <- rep(seq_len(nrow(bins)), length(blocks))
@@ -178,9 +223,29 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
     # ---- clustering
     s_tree <- NULL; r_tree <- NULL
     s_ord <- seq_len(nrow(M)); r_ord <- seq_len(ncol(M))
+    clusters <- NULL
     if (cluster_samples) {
-        s_tree <- stats::hclust(.cluster_dist(X, distance), method = method)
-        s_ord <- s_tree$order
+        D <- .cluster_dist(X, distance)
+        if (algorithm == "hierarchical") {
+            s_tree <- stats::hclust(D, method = method)
+            s_ord <- s_tree$order
+            if (!is.null(k)) clusters <- stats::cutree(s_tree, k = k)
+        } else {
+            if (is.null(k)) stop("kmeans and pam need k")
+            set.seed(seed)
+            clusters <- if (algorithm == "kmeans") {
+                # k-means on the profiles (cosine: on unit-length profiles)
+                Y <- X
+                if (distance == "cosine") { nr <- sqrt(rowSums(Y^2)); Y <- Y / ifelse(nr > 0, nr, 1) }
+                stats::kmeans(Y, centers = k, nstart = 25, iter.max = 100)$cluster
+            } else cluster::pam(D, k = k, diss = TRUE)$clustering
+            # number clusters by size and draw them in that order; within a
+            # cluster, samples follow a hierarchical order (no tree drawn)
+            sz <- table(clusters); rel <- match(clusters, as.integer(names(sz)[order(-sz)]))
+            clusters <- stats::setNames(rel, rownames(X))
+            h <- stats::hclust(D, method = method)$order
+            s_ord <- h[order(clusters[h])]
+        }
     }
     if (cluster_regions) {
         # regions are clustered within each block (gain/loss bins, fusion
@@ -195,8 +260,6 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
             r_ord <- c(r_ord, keep[r_tree[[b]]$order])
         }
     }
-    clusters <- NULL
-    if (!is.null(k) && !is.null(s_tree)) clusters <- stats::cutree(s_tree, k = k)
 
     ann <- NULL
     if (!is.null(annotation)) {
@@ -219,13 +282,27 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
     draw_cluster_heatmap(M[s_ord, r_ord, drop = FALSE], bins[region_bin[r_ord], ], block_of[r_ord],
                          s_tree, if (cluster_regions) r_tree else NULL, ann[s_ord, , drop = FALSE],
                          if (is.null(clusters)) NULL else clusters[s_ord], cap, fusion_weight, title,
-                         cluster_regions)
+                         cluster_regions,
+                         info = paste0("; clustered on ", paste(unlist(.modality_label[features]), collapse = " + "),
+                                       " by ", if (algorithm == "hierarchical") paste0("hierarchical (", method, ")") else algorithm,
+                                       ", ", distance, " distance"), ft_types = ft_types)
 
     invisible(list(matrix = M[s_ord, r_ord, drop = FALSE], samples = samples[s_ord],
                    regions = colnames(M)[r_ord], blocks = block_of[r_ord],
                    sample_tree = s_tree, region_tree = r_tree,
                    clusters = if (is.null(clusters)) NULL else clusters[s_ord],
                    annotation = if (is.null(ann)) NULL else ann[s_ord, , drop = FALSE]))
+}
+
+# colours of CytoConverter's fusion graph (modules/fusion_colors.R): the
+# sorted fusion types of the run, palette in that order
+.fusion_graph_colors <- function(types) {
+    if (length(types) == 0) return(character(0))
+    if (!exists("create_fusion_color_mapping", mode = "function")) {
+        env <- new.env(); sys.source("modules/fusion_colors.R", envir = env)
+        return(unname(env$create_fusion_color_mapping(types)[types]))
+    }
+    unname(create_fusion_color_mapping(types)[types])
 }
 
 # rearrangement types of the fusion table (main tag before "|chrom_N")
@@ -250,7 +327,7 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
                           "#6a4ce2", "#ec4647", "#1757ac", "#a84a1a", "#00715b", "#8c6100")
 
 draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, cap, fusion_weight,
-                                 title, regions_clustered) {
+                                 title, regions_clustered, info = "", ft_types = character(0)) {
     ink <- "#191919"; ink2 <- "#666666"
     op <- graphics::par(no.readonly = TRUE); on.exit(graphics::par(op))
     graphics::par(mar = c(0, 0, 0, 0), oma = c(0, 0, 0, 0), family = "sans")
@@ -266,23 +343,21 @@ draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, 
     y_heat <- c(0.10, if (is.null(r_tree)) 0.86 else 0.76)
     y_top <- y_heat[2] + 0.035
     graphics::text(0.01, 0.975, title, adj = c(0, 0.5), cex = 1.25, col = ink)
-    graphics::text(0.01, 0.948, paste0(n, " samples, ", sum(block == block[1]), " regions per block",
+    graphics::text(0.01, 0.948, paste0(n, " samples, ", sum(block == block[1]), " regions per block", info,
                                        if (regions_clustered) " (regions clustered, flat regions left out)" else ""),
                    adj = c(0, 0.5), cex = 0.8, col = ink2)
     xr <- function(j) x_heat0 + (j - 1) / p * (x_heat1 - x_heat0)
     yr <- function(i) y_heat[2] - i / n * (y_heat[2] - y_heat[1])   # row i occupies yr(i)..yr(i-1)
 
     # heatmap cells
-    div <- function(v) {
-        # diverging blue <- grey -> red, equal steps per arm
-        cols_neg <- grDevices::colorRampPalette(c("#efefef", "#84b9f3", "#257de0", "#0f4a96"))(51)
-        cols_pos <- grDevices::colorRampPalette(c("#efefef", "#f5a3a3", "#ec4647", "#9e1b1c"))(51)
-        t <- pmin(1, abs(v) / cap)
-        ifelse(v < 0, cols_neg[1 + round(t * 50)], cols_pos[1 + round(t * 50)])
-    }
+    # colours of CytoConverter's gain/loss graph: gain red, loss
+    # semi-transparent blue (on its gray90 background), homozygous loss orange
+    gl_none <- "#E5E5E5"; gl_gain <- "#FF0000"; gl_loss <- "#7272F2"; gl_double <- "#FFA500"
+    div <- function(v) ifelse(v >= 0.5, gl_gain, ifelse(v <= -1.5, gl_double, ifelse(v <= -0.5, gl_loss, gl_none)))
     fcol <- function(v) ifelse(v > 0, "#3d3d3d", "#ffffff")
     img <- matrix(NA_character_, n, p)
-    ftcol <- function(v) ifelse(v > 0, .fusion_category_colors[pmax(1, v)], "#ffffff")
+    ft_pal <- .fusion_graph_colors(ft_types)
+    ftcol <- function(v) ifelse(v > 0, ft_pal[pmax(1, v)], "#ffffff")
     for (j in seq_len(p)) img[, j] <- switch(block[j], fusion = fcol(M[, j]), fusion_table = ftcol(M[, j]), div(M[, j]))
     graphics::rasterImage(as.raster(img), x_heat0, y_heat[1], x_heat1, y_heat[2], interpolate = FALSE)
     graphics::rect(x_heat0, y_heat[1], x_heat1, y_heat[2], border = "#c2c2c2", lwd = 0.6)
@@ -372,14 +447,18 @@ draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, 
         graphics::text(lx + 0.02, y, lab, adj = c(0, 0.5), cex = 0.68, col = ink)
     }
     if (any(block == "gainloss")) {
-        graphics::text(lx, ly, "Net copy change", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03
-        for (v in c(cap, 1, 0, -1, -cap)) { sw(ly, div(v), if (v == 0) "no change" else sprintf("%+d", v)); ly <- ly - 0.024 }
+        graphics::text(lx, ly, "Gains and losses", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03
+        for (e in list(c(gl_gain, "Gain"), c(gl_loss, "Hemizygous loss"), c(gl_double, "Homozygous loss"), c(gl_none, "No change"))) {
+            sw(ly, e[1], e[2]); ly <- ly - 0.024 }
         ly <- ly - 0.02
     }
     if (any(block == "fusion_table")) {
-        graphics::text(lx, ly, "Fusion table (type)", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03
+        graphics::text(lx, ly, "Fusion types", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.028
         used <- sort(unique(as.vector(M[, block == "fusion_table"])))
-        for (ci in used[used > 0]) { sw(ly, .fusion_category_colors[ci], .fusion_categories[ci]); ly <- ly - 0.024 }
+        for (ci in used[used > 0]) {
+            graphics::rect(lx, ly - 0.007, lx + 0.011, ly + 0.007, col = ft_pal[ci], border = NA)
+            graphics::text(lx + 0.016, ly, ft_types[ci], adj = c(0, 0.5), cex = 0.5, col = ink); ly <- ly - 0.017
+        }
         ly <- ly - 0.02
     }
     if (any(block == "fusion")) {
@@ -411,6 +490,8 @@ draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, 
     D <- 1 - S; D[D < 0] <- 0
     stats::as.dist(D)
 }
+
+.modality_label <- list(gainloss = "gains and losses", fusion_table = "fusion table", fusion = "fusion breakpoints")
 
 #' Adjusted Rand index between two labelings (cluster vs a known grouping)
 adjusted_rand_index <- function(a, b) {

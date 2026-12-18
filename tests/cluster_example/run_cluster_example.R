@@ -51,3 +51,24 @@ for (nm in names(runs)) {
 }
 print(summary)
 write.table(summary, file.path(dir, "cohort_cluster_summary.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+
+# clustering methods and modalities compared (agreement with cancer type)
+cmp <- NULL
+add <- function(label, cl) cmp <<- rbind(cmp, data.frame(setting = label,
+    adjusted_rand_index = round(adjusted_rand_index(cl$clusters, cl$annotation[["Cancer type"]]), 3)))
+for (a in c("hierarchical", "kmeans", "pam"))
+    add(paste("all three blocks,", a), cluster_cytoconverter(gl, fus, ann, k = k, algorithm = a,
+        file = file.path(dir, paste0("cohort_clusters_", a, ".png")),
+        title = paste("Mitelman cohort: all blocks,", a)))
+for (m in c("complete", "average"))
+    add(paste("all three blocks, hierarchical", m), cluster_cytoconverter(gl, fus, ann, k = k, method = m, file = NULL))
+sep <- cluster_cytoconverter(gl, fus, ann, k = k, combine = "separate",
+                             file = file.path(dir, "cohort_clusters_separate.png"), title = "Mitelman cohort")
+for (f in names(sep)) add(paste(f, "alone"), sep[[f]])
+add("gainloss + fusion_table (all blocks drawn)",
+    cluster_cytoconverter(gl, fus, ann, k = k, features = c("gainloss", "fusion_table"),
+                          show = c("gainloss", "fusion_table", "fusion"),
+                          file = file.path(dir, "cohort_clusters_gainloss_fusiontable.png"),
+                          title = "Mitelman cohort: clustered on gains/losses and fusion table, breakpoints shown"))
+print(cmp)
+write.table(cmp, file.path(dir, "cohort_cluster_methods.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
