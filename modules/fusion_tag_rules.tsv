@@ -34,6 +34,8 @@ vocabulary		event	der	derivative chromosome named by more than one change
 vocabulary		event	rob	Robertsonian translocation
 vocabulary		event	rec	recombinant chromosome
 vocabulary		event	fra	fragile site
+vocabulary		event	neo	neocentric chromosome (new centromere)
+vocabulary		event	trcr	tricentric ring chromosome
 vocabulary		product	derivative	structurally rearranged chromosome with one centromere
 vocabulary		product	isochromosome	mirror-image chromosome
 vocabulary		product	dicentric	chromosome with two centromeres
@@ -313,6 +315,20 @@ descriptor	recombinate_chrom	balance	unbalanced
 descriptor	recombinate_chrom	copy	mixed	
 descriptor	recombinate_chrom	shape	linear	
 descriptor	recombinate_chrom	group	exchange	
+descriptor	neocentric_chrom	event	neo	
+descriptor	neocentric_chrom	product	rearranged	
+descriptor	neocentric_chrom	centromeres	1	
+descriptor	neocentric_chrom	balance	unbalanced	
+descriptor	neocentric_chrom	copy	unknown	
+descriptor	neocentric_chrom	shape	linear	
+descriptor	neocentric_chrom	group	centromere	
+descriptor	ring_chrom::tricentric_chrom	event	trcr	
+descriptor	ring_chrom::tricentric_chrom	product	ring	
+descriptor	ring_chrom::tricentric_chrom	centromeres	3	
+descriptor	ring_chrom::tricentric_chrom	balance	unbalanced	
+descriptor	ring_chrom::tricentric_chrom	copy	mixed	
+descriptor	ring_chrom::tricentric_chrom	shape	ring	
+descriptor	ring_chrom::tricentric_chrom	group	centromere	
 descriptor	fragile	event	fra	
 descriptor	fragile	product	rearranged	
 descriptor	fragile	chromosomes	1	

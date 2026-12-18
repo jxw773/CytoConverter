@@ -48,6 +48,8 @@ ISCN operation that made the chromosome
 | `rob` | Robertsonian translocation | default |
 | `rec` | recombinant chromosome | default |
 | `fra` | fragile site | default |
+| `neo` | neocentric chromosome (new centromere) | default |
+| `trcr` | tricentric ring chromosome | default |
 
 ### product
 
@@ -205,6 +207,8 @@ descriptor with no rule: add one
 | `additional_material` | `event=add;product=derivative;chromosomes=1;centromeres=1;balance=unbalanced;copy=unknown;shape=linear;material=unknown;group=unidentified` | default |
 | `derivative_chrom` | `event=der;product=derivative;centromeres=1;balance=unknown;copy=unknown;shape=linear;group=unidentified` | default |
 | `recombinate_chrom` | `event=rec;product=derivative;centromeres=1;balance=unbalanced;copy=mixed;shape=linear;group=exchange` | default |
+| `neocentric_chrom` | `event=neo;product=rearranged;centromeres=1;balance=unbalanced;copy=unknown;shape=linear;group=centromere` | default |
+| `ring_chrom::tricentric_chrom` | `event=trcr;product=ring;centromeres=3;balance=unbalanced;copy=mixed;shape=ring;group=centromere` | default |
 | `fragile` | `event=fra;product=rearranged;chromosomes=1;centromeres=1;copy=neutral;shape=linear;group=intrachromosomal` | default |
 
 ## Pattern rules
