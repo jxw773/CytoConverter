@@ -9,7 +9,18 @@ dir <- if (length(args)) args[1] else "tests/cluster_example/results"
 source("cluster_cytoconverter.R")
 gl  <- read.delim(file.path(dir, "cohort.tsv"), header = FALSE, stringsAsFactors = FALSE)
 fus <- read.delim(file.path(dir, "cohort_fusion_table.tsv"), check.names = FALSE, stringsAsFactors = FALSE)
-ann <- read.delim("tests/cluster_example/mitelman_cohort_annotation.tsv", check.names = FALSE, stringsAsFactors = FALSE)
+# cancer type: from the annotation file, or, when it is missing, looked up in
+# the Mitelman export by RefNo and CaseNo (the sample ids are MIT<RefNo>_<CaseNo>)
+ann_file <- "tests/cluster_example/mitelman_cohort_annotation.tsv"
+ann <- if (file.exists(ann_file)) {
+    read.delim(ann_file, check.names = FALSE, stringsAsFactors = FALSE)
+} else {
+    source("tests/cluster_example/mitelman_annotation.R")
+    ids <- read.delim("tests/cluster_example/mitelman_cohort_input.tsv", header = FALSE, stringsAsFactors = FALSE)[[1]]
+    a <- mitelman_annotation(ids)[, c("Sample ID", "Cancer type")]
+    write.table(a, ann_file, sep = "\t", quote = FALSE, row.names = FALSE)
+    a
+}
 k <- length(unique(ann[["Cancer type"]]))
 
 runs <- list(

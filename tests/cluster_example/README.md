@@ -6,9 +6,12 @@ CytoConverter run, builds one profile per sample over 5 Mb genome bins (net
 copy change, and fusion breakpoints), clusters the samples and optionally the
 regions (cosine distance, Ward linkage, the two blocks weighted equally) and
 draws a heatmap with side colour keys for independent variables such as
-cancer type. With no annotation, the cancer type of ids that carry a Mitelman
-RefNo and CaseNo (`MIT<RefNo>_<CaseNo>`) is looked up in the public Mitelman
-export (`mitelman_annotation()`).
+cancer type. The variables must be in its input (`annotation`).
+
+For this example only, `run_cluster_example.R` takes the cancer types from
+`mitelman_cohort_annotation.tsv`, or, when that file is missing, looks them up
+in the public Mitelman export by RefNo and CaseNo (the ids are
+`MIT<RefNo>_<CaseNo>`) with `mitelman_annotation.R` and writes the file.
 
 Example cohort: 210 single-clone karyotypes from the Mitelman Database of
 Chromosome Aberrations and Gene Fusions in Cancer (Mitelman F, Johansson B,

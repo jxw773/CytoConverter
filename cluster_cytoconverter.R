@@ -30,9 +30,7 @@
 #'   columns are drawn as categories, numeric columns as a ramp). Its samples
 #'   are the cohort: samples with no gain/loss or fusion rows (normal or
 #'   balanced results) still take part, with a flat profile. NULL uses the
-#'   samples present in the tables, and, with mitelman = TRUE, looks up the
-#'   cancer type of ids that carry a Mitelman RefNo and CaseNo (see
-#'   mitelman_annotation()).
+#'   samples present in the tables, with no side colour key.
 #' @param features "gainloss", "fusion" or both
 #' @param ref_list reference build of the run (GRCh38, hg19, hg18)
 #' @param bin_size bin width in bp
@@ -59,8 +57,7 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
                                   bin_size = 5e6, cap = 2, fusion_weight = 1,
                                   balance_blocks = TRUE, cluster_samples = TRUE, cluster_regions = FALSE,
                                   method = "ward.D2", distance = "cosine", k = NULL,
-                                  merge_clones = TRUE, mitelman = TRUE, mitelman_pattern = "^MIT([0-9]+)_(.+)$",
-                                  file = NULL, width = 2400, height = 1500,
+                                  merge_clones = TRUE, file = NULL, width = 2400, height = 1500,
                                   title = "CytoConverter cohort clustering") {
     features <- match.arg(features, c("gainloss", "fusion"), several.ok = TRUE)
     if (is.null(fusion_table)) features <- setdiff(features, "fusion")
@@ -94,12 +91,6 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
     gl$sid <- base_id(gl$id)
     if (!is.null(fu)) fu$sid <- base_id(fu$id)
 
-    if (is.null(annotation) && mitelman) {
-        # no annotation: take the cancer type of Mitelman cases from the database
-        ids <- unique(c(gl$sid, fu$sid))
-        annotation <- mitelman_annotation(ids, id_pattern = mitelman_pattern)[, c("Sample ID", "Cancer type")]
-        if (all(is.na(annotation[["Cancer type"]]))) annotation <- NULL
-    }
     samples <- if (!is.null(annotation)) {
         a <- as.character(annotation[[1]])
         if (!merge_clones) {
@@ -376,50 +367,4 @@ adjusted_rand_index <- function(a, b) {
     s <- sum(c2(tab)); sa <- sum(c2(rowSums(tab))); sb <- sum(c2(colSums(tab)))
     e <- sa * sb / c2(n)
     (s - e) / ((sa + sb) / 2 - e)
-}
-
-#' Cancer type (and other case data) for Mitelman cases, from the database
-#'
-#' Used by cluster_cytoconverter() when no annotation is given and the sample
-#' ids carry a Mitelman RefNo and CaseNo. Downloads the public export
-#' (Mitelman F, Johansson B, Mertens F, eds. Mitelman Database of Chromosome
-#' Aberrations and Gene Fusions in Cancer, https://mitelmandatabase.isb-cgc.org)
-#' once into db_dir.
-#' @param ids sample ids
-#' @param id_pattern regular expression with two groups, RefNo and CaseNo
-#'   (default "MIT<RefNo>_<CaseNo>", as in tests/cluster_example). A data.frame
-#'   with columns id, RefNo, CaseNo can be passed as `cases` instead.
-#' @param cases optional data.frame(id, RefNo, CaseNo)
-#' @param db_dir where the export is (or is downloaded to)
-#' @return data.frame: Sample ID, Cancer type (morphology name), Morphology code,
-#'   Topography, Sex, Age; NA where a case is not found
-mitelman_annotation <- function(ids, id_pattern = "^MIT([0-9]+)_(.+)$", cases = NULL,
-                                db_dir = file.path(tempdir(), "mitelman_db")) {
-    if (is.null(cases)) {
-        m <- regmatches(ids, regexec(id_pattern, ids))
-        cases <- data.frame(id = ids,
-                            RefNo = vapply(m, function(x) if (length(x) == 3) x[2] else NA_character_, character(1)),
-                            CaseNo = vapply(m, function(x) if (length(x) == 3) x[3] else NA_character_, character(1)),
-                            stringsAsFactors = FALSE)
-    }
-    gen <- file.path(db_dir, "CYTOGEN.TXT.DATA"); kod <- file.path(db_dir, "KODER.TXT.DATA")
-    if (!file.exists(gen) || !file.exists(kod)) {
-        dir.create(db_dir, showWarnings = FALSE, recursive = TRUE)
-        zip <- file.path(db_dir, "mitelman_db.zip")
-        utils::download.file("https://storage.googleapis.com/mitelman-data-files/prod/mitelman_db.zip", zip, mode = "wb", quiet = TRUE)
-        utils::unzip(zip, files = c("CYTOGEN.TXT.DATA", "KODER.TXT.DATA"), exdir = db_dir)
-    }
-    rd <- function(f) utils::read.delim(f, quote = "", stringsAsFactors = FALSE, colClasses = "character",
-                                        encoding = "UTF-8", check.names = FALSE)
-    g <- rd(gen); k <- rd(kod)
-    morph <- k[k$KodTyp == "MORPH", ]; topo <- k[k$KodTyp == "TOP", ]
-    key <- paste(trimws(g$RefNo), trimws(g$CaseNo))
-    w <- match(paste(cases$RefNo, cases$CaseNo), key)
-    mc <- trimws(g$Morph[w]); tc <- trimws(g$Topo[w])
-    data.frame("Sample ID" = cases$id,
-               "Cancer type" = morph$Benamning[match(mc, morph$Kod)],
-               "Morphology code" = mc,
-               "Topography" = topo$Benamning[match(tc, topo$Kod)],
-               "Sex" = trimws(g$Sex[w]), "Age" = suppressWarnings(as.numeric(g$Age[w])),
-               check.names = FALSE, stringsAsFactors = FALSE)
 }
