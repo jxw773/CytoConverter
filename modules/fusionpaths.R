@@ -1269,3 +1269,65 @@ item_bands_valid <- function(item, bidx) {
     }
     TRUE
 }
+
+#' New chromosome breakpoints: one row for each end of each junction of a
+#' rebuilt chromosome (where two pieces of reference sequence are joined), and
+#' one for each new chromosome end that is not a reference telomere (a
+#' terminal deletion or the outer end of a piece that ends at a break).
+#' @param derivatives Derivative_table (build_sample()$derivatives, all samples)
+#' @param junctions Fusion_junctions (build_sample()$junctions, all samples)
+#' @param bidx band index (make_band_index)
+#' @return data.frame: Sample ID, Fusion_ID, Abnormality, Kind (junction or
+#'   terminal break), Chr, Position, Band, Partner (the band joined to it, for
+#'   junctions), Junction, Copies, Added, Type, Rebuilt
+breakpoint_table <- function(derivatives, junctions, bidx) {
+    cols <- c("Sample ID", "Fusion_ID", "Abnormality", "Kind", "Chr", "Position", "Band", "Partner",
+              "Junction", "Copies", "Added", "Type", "Rebuilt")
+    empty <- as.data.frame(matrix(character(0), nrow = 0, ncol = length(cols)), stringsAsFactors = FALSE)
+    colnames(empty) <- cols
+    if (is.null(derivatives) || nrow(derivatives) == 0) return(empty)
+    d <- as.data.frame(derivatives, stringsAsFactors = FALSE, check.names = FALSE)
+    key <- paste(d[["Sample ID"]], d$Fusion_ID)
+    info <- d[!duplicated(key), c("Sample ID", "Fusion_ID", "Abnormality", "Copies", "Added", "Type", "Rebuilt")]
+    rownames(info) <- paste(info[["Sample ID"]], info$Fusion_ID)
+    rows <- list()
+    add <- function(k, kind, chr, pos, band, partner, junction) {
+        i <- info[k, ]
+        rows[[length(rows) + 1]] <<- data.frame(
+            "Sample ID" = i[["Sample ID"]], Fusion_ID = i$Fusion_ID, Abnormality = i$Abnormality,
+            Kind = kind, Chr = chr, Position = pos, Band = band, Partner = partner, Junction = junction,
+            Copies = i$Copies, Added = i$Added, Type = sub("\\|chrom_.*$", "", i$Type), Rebuilt = i$Rebuilt,
+            check.names = FALSE, stringsAsFactors = FALSE)
+    }
+    if (!is.null(junctions) && nrow(junctions) > 0) {
+        j <- as.data.frame(junctions, stringsAsFactors = FALSE, check.names = FALSE)
+        for (r in seq_len(nrow(j))) {
+            k <- paste(j[["Sample ID"]][r], j$Fusion_ID[r])
+            ab <- strsplit(j$Junction[r], "::", fixed = TRUE)[[1]]
+            if (length(ab) != 2) ab <- c("?", "?")
+            add(k, "junction", j$Chr_A[r], as.numeric(j$Pos_A[r]), ab[1], ab[2], j$Junction[r])
+            add(k, "junction", j$Chr_B[r], as.numeric(j$Pos_B[r]), ab[2], ab[1], j$Junction[r])
+        }
+    }
+    # outer ends of each rebuilt chromosome that are breaks, not telomeres
+    for (k in unique(key)) {
+        x <- d[key == k, , drop = FALSE]
+        x <- x[order(as.numeric(x$Segment)), , drop = FALSE]
+        if (grepl("ring", x$Rebuilt[1])) next
+        ends <- list(list(s = x[1, ], first = TRUE), list(s = x[nrow(x), ], first = FALSE))
+        for (e in ends) {
+            s <- e$s
+            if (s$Chr == "?") next
+            ch <- sub("^chr", "", s$Chr)
+            if (is.null(bidx[[ch]])) next
+            pos <- if (e$first == (s$Strand == "+")) as.numeric(s$Start) else as.numeric(s$End)
+            if (pos <= 0 || pos >= chr_length(bidx, ch)) next
+            if (as.numeric(s$End) <= as.numeric(s$Start)) next
+            add(k, "terminal break", s$Chr, pos, paste0(ch, break_band(bidx, ch, pos)), "", "")
+        }
+    }
+    if (length(rows) == 0) return(empty)
+    out <- do.call(rbind, rows)
+    rownames(out) <- NULL
+    out
+}

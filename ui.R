@@ -90,6 +90,11 @@ tabPanel("Main Page",
                      choices = list("auto (when detected)" = "auto", "yes" = "yes", "no" = "no"), 
                      selected = "auto"),
         
+        ##table of the new chromosome breakpoints made by each karyotype
+        radioButtons("radio11", label = h3("Breakpoint table (BETA)"),
+                     choices = list("yes" = T, "no" = F),
+                     selected = F),
+        
         ##which band of a range such as q21-32 to use
         radioButtons("radio10", label = h3("Band ranges (e.g. q21-32)"),
                      choices = list("first band (q21)" = "first", "second band (q32)" = "second"),
@@ -118,6 +123,9 @@ tabPanel("Main Page",
        br(),
        br(),
        downloadButton("downloadIdeograms", "Download Ideograms (PDF)"),
+       br(),
+       br(),
+       downloadButton("downloadBreakpoints", "Download Breakpoints"),
        br(),
        br(),
        
@@ -250,6 +258,14 @@ tabPanel("Main Page",
                     hover = hoverOpts(id = "plot_hover", delayType = "throttle"),
                     brush = brushOpts(id = "plot_brush")),
          value="File Result"
+       ),
+       
+       ##breakpoint table
+       conditionalPanel(
+         condition = "input.radio11 == 'TRUE' && ((input.dataset != 'File' && input.text != '') || ((input.dataset == 'File' || input.dataset == 'Both') && output.fileUploaded))",
+         headerPanel("New Chromosome Breakpoints"),
+         br(),
+         tableOutput("breakpointtable")
        ),
        
        ##text output ideograms

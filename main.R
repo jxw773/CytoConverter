@@ -100,6 +100,12 @@ option_list = list(
         metavar="first|second"
     ),
     optparse::make_option(
+        c("-k", "--breakpoints"),
+        action="store_true",
+        default=FALSE,
+        help="Write the new chromosome breakpoints created by each karyotype (<output>_breakpoints.tsv): both ends of every junction in the rebuilt chromosomes, with band, partner band, junction and abnormality, plus new chromosome ends that are breaks rather than telomeres (terminal deletions). Turns on --fusions."
+    ),
+    optparse::make_option(
         c("-l", "--log"),
         type="character",
         default=NULL,
@@ -112,7 +118,7 @@ opt_parser = optparse::OptionParser(option_list=option_list)
 opt = optparse::parse_args(opt_parser)
 opt$view <- match.arg(tolower(opt$view), c("involved", "derivatives", "full"))
 if (opt$view != "involved") opt$ideogram <- TRUE
-if (opt$ideogram) opt$fusions <- TRUE
+if (opt$ideogram || opt$breakpoints) opt$fusions <- TRUE
 
 # Validate required arguments
 if (is.null(opt$output)) {
@@ -176,6 +182,7 @@ if (opt$fusions) {
     write_tsv(result$Fusion_junctions, "_junctions.tsv")
     write_tsv(result$Fusion_notes, "_fusion_notes.tsv")
 }
+if (opt$breakpoints) write_tsv(result$Breakpoint_table, "_breakpoints.tsv")
 
 if (opt$graph) {
     `%overlaps%` <- DescTools::`%overlaps%`  # used by the graph generators

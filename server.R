@@ -58,7 +58,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       # input$radio = build selection, input$radio2 = constitutional mode
       # input$radio3 = guess mode, input$radio4 = guess_q mode  
       # input$radio5 = include normals, input$radio6 = count fusions
-      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10)
+      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10)
       })
     
     #' Process Uploaded File Karyotypes
@@ -83,7 +83,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       }
       
       # Apply same parameter configuration as text input processing
-      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10)
+      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10)
     })
     
     ##return booleaen on length of error log
@@ -138,6 +138,23 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
           write.table(fusionDatasetInput()[[1]], file,quote=F,sep='\t',row.names = F)
         }
         
+      )
+      
+      # new chromosome breakpoints (both ends of every junction, terminal breaks)
+      breakpointInput <- reactive({
+        switch(input$dataset,
+               "Both" = rbind(CytotableString()$Breakpoint_table, CytotableFile()$Breakpoint_table),
+               "Text" = CytotableString()$Breakpoint_table,
+               "File" = CytotableFile()$Breakpoint_table)
+      })
+      output$breakpointtable <- renderTable({ breakpointInput() })
+      output$downloadBreakpoints <- downloadHandler(
+        filename = function() { "CytoConverter_Breakpoints.txt" },
+        content = function(file) {
+          b <- breakpointInput()
+          if (is.null(b)) b <- data.frame()
+          write.table(b, file, quote = F, sep = '\t', row.names = F)
+        }
       )
       
       output$downloadFusionErrorLog <- downloadHandler(

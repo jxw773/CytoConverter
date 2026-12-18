@@ -1090,6 +1090,11 @@ CytoConverter_core <- function(
     result$Derivative_table <- Derivative_table
     result$Fusion_junctions <- Junction_table
     result$Fusion_notes <- Fusion_notes
+    # every new chromosome breakpoint: both ends of each junction, and new
+    # chromosome ends that are breaks rather than telomeres
+    result$Breakpoint_table <- tryCatch(
+        mod_fusionpaths$breakpoint_table(Derivative_table, Junction_table, fp_bidx),
+        error = function(e) NULL)
     result$Fusion_table_legacy <- Fusion_table_legacy
 
     return(result)
@@ -1295,6 +1300,10 @@ CytoConverter <- function(
             if (is.list(sr)) {
                 if (!is.null(sr$Result) && NROW(sr$Result) > 0) extra[[length(extra) + 1]] <- as.data.frame(sr$Result, stringsAsFactors = FALSE)
                 if (!is.null(sr$Error_log) && NROW(sr$Error_log) > 0) res$Error_log <- rbind(res$Error_log, sr$Error_log)
+                # chromosomes rebuilt from ogm/seq/ish segments join the fusion tables
+                for (nm in c("Derivative_table", "Fusion_junctions", "Breakpoint_table")) {
+                    if (!is.null(sr[[nm]]) && NROW(sr[[nm]]) > 0) res[[nm]] <- rbind(res[[nm]], sr[[nm]])
+                }
             }
         }
         if (length(extra)) {
