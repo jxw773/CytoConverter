@@ -177,8 +177,9 @@ parse_array <- function(s, sample_id, build = "GRCh38", sex = "XX", bt = NULL) {
     notes <- character(0)
     s <- gsub("×", "x", s); s <- gsub("[–−]", "-", s); s <- gsub("∼", "~", s)
     tech <- regmatches(s, regexpr(TECH_RE, s, perl = TRUE))
-    m <- regmatches(s, regexec("^[a-z -]+(\\[([^]]+)\\])?\\s*(.*)$", s))[[1]]
+    m <- regmatches(s, regexec("^(?:nuc ish|ish|arr|sseq|rsa-ms|rsa|ogm|seq)(\\[([^]]+)\\])?\\s*(.*)$", s, perl = TRUE))[[1]]
     sbuild <- m[3]; body <- m[4]
+    if (length(m) == 0) return(list(rows = NULL, notes = paste("not a microarray-format result:", s)))
     if (nchar(sbuild) > 0) {
         same <- (sbuild %in% c("GRCh38", "hg38") && build == "GRCh38") ||
             (sbuild %in% c("GRCh37", "hg19") && build == "hg19") || (sbuild == build)
@@ -195,7 +196,7 @@ parse_array <- function(s, sample_id, build = "GRCh38", sex = "XX", bt = NULL) {
             it <- trimws(sub("^(cx|cth|chp|cha) ", "", it))
             it <- sub("^<[0-9]*n>", "", it)                       # ploidy prefix <4n>
             it <- sub("(x\\d+(~\\d+)?[a-z]*)( (mat|pat|dn|inh|htz|hmz))+$", "\\1", it)  # "x4mat pat"
-            it <- gsub("~([pq]?[0-9.]+)(?=[pq(]|$)", "", it, perl = TRUE)  # band ranges 17p13.3~p13.1: keep outer band
+            it <- gsub("~([pq]?[0-9.]+)(?=[pq(])", "", it, perl = TRUE)  # band ranges 17p13.3~p13.1: keep outer band
             frac <- regmatches(it, regexpr("\\[[^]]*\\]$", it))
             cells <- "unknown"
             if (length(frac) == 1) {
@@ -209,9 +210,13 @@ parse_array <- function(s, sample_id, build = "GRCh38", sex = "XX", bt = NULL) {
             cnm <- regmatches(it, regexec("x(\\d+)(?:~(\\d+))?([a-z]*)$|(amp)$", it, perl = TRUE))[[1]]
             extended <- length(cnm) == 0 && grepl("\\(.*_.*x\\d.*\\)[a-z]*$", it)
             if (length(cnm) == 0 && !extended) { notes <- c(notes, paste("no copy number, not converted:", it)); next }
+            cn_hi <- NA
             if (extended) {
                 cn <- NA; extra <- sub("^.*\\)", "", it)
-            } else if (!is.na(cnm[5]) && nchar(cnm[5]) > 0) { cn <- 3; extra <- "amp" } else { cn <- as.numeric(cnm[2]); extra <- cnm[4] }
+            } else if (!is.na(cnm[5]) && nchar(cnm[5]) > 0) { cn <- 3; extra <- "amp" } else {
+                cn <- as.numeric(cnm[2]); extra <- cnm[4]
+                if (!is.na(cnm[3]) && nchar(cnm[3]) > 0) cn_hi <- as.numeric(cnm[3])
+            }
             loc <- if (extended) sub("\\)[a-z]*$", ")", it) else sub("x\\d+(~\\d+)?[a-z]*$|amp$", "", it, perl = TRUE)
             loc <- sub("(met|gom|lom)$", "", loc)
             segs <- list()
@@ -252,7 +257,15 @@ parse_array <- function(s, sample_id, build = "GRCh38", sex = "XX", bt = NULL) {
             }
             for (sg in segs) {
                 if (is.na(sg$start) || is.na(sg$end)) { notes <- c(notes, paste("coordinates not found:", it)); next }
-                d <- sg$cn - normal_copies(sg$chr, sex)
+                nc <- normal_copies(sg$chr, sex)
+                d <- sg$cn - nc
+                if (!is.na(cn_hi) && d == 0 && cn_hi != nc) {
+                    # a range that includes normal (x2~4): report the direction it reaches, once
+                    d <- sign(cn_hi - nc)
+                    notes <- c(notes, paste0(it, ": copy number range ", sg$cn, "~", cn_hi, ", reported as one ", if (d > 0) "gain" else "loss"))
+                } else if (!is.na(cn_hi) && sign(cn_hi - nc) == sign(d)) {
+                    d <- sign(d) * min(abs(d), abs(cn_hi - nc))
+                }
                 if (d == 0) {
                     if (grepl("hmz", extra)) notes <- c(notes, paste0(it, ": copy-neutral loss of heterozygosity (no gain/loss row)"))
                     next
@@ -272,6 +285,52 @@ parse_array <- function(s, sample_id, build = "GRCh38", sex = "XX", bt = NULL) {
 
 #' Sex chromosome complement from a karyotype string ("XX", "XY", ...)
 karyotype_sex <- function(s) {
+    lines <- trimws(unlist(strsplit(s, "/+")))
+    lines <- lines[grepl("^(mos |chi )?\\d", lines)]
+    if (length(lines)) s <- lines[length(lines)]
     m <- regmatches(s, regexec("^(?:mos |chi )?\\d{1,3}(?:~\\d{1,3})?(?:<[0-9n]+>)?,([XYU]+)", s, perl = TRUE))[[1]]
     if (length(m) == 0) NA_character_ else m[2]
+}
+
+#' Sex chromosome complement implied by a non-karyotype result
+#'
+#' arr/rsa/ogm/seq give X and Y copy numbers ("(X,Y)x1", "Yp11.32p11.2(..)x1",
+#' "(DXZ1x1,DYZ3x1)"); any Y at one copy or more means a male profile.
+#' Returns "XY", "XX" or NA when nothing is said about Y.
+result_sex <- function(s) {
+    s <- gsub("\u00d7", "x", s)
+    if (grepl("\\(X,Y\\)\\s*(\\([^)]*\\))?x[1-9]|\\bY[pq0-9.]*\\([^)]*\\)x[1-9]|\\(Y\\)x[1-9]|DYZ\\d+x[1-9]|SRYx[1-9]|Y\\(SRY\\)x[1-9]|\\bY\\(", s)) return("XY")
+    if (grepl("\\(X,Y\\)x0|Yx0|DYZ\\d+x0|SRYx0", s)) return("XX")
+    NA_character_
+}
+
+#' Targeted (rsa) chromosome results that list structural chromosomes
+#'
+#' ISCN 10.2.1: \code{rsa (21)x1,i(21)(q10)x1} lists the normal homologues and
+#' the rearranged ones with their copy numbers. Returns a karyotype segment
+#' (\code{-21,+i(21)(q10)}) to run through the karyotype engine, or NA when the
+#' result has no structural item.
+rsa_structural_segment <- function(s) {
+    body <- sub("^(nuc ish|ish|arr|sseq|rsa-ms|rsa|ogm|seq)(\\[[^]]+\\])?\\s*", "", gsub("\u00d7", "x", s))
+    body <- sub("\\[[^]]*\\]$", "", body)
+    items <- split_top(body, ",")
+    st <- grepl("^(add|del|der|dic|dup|i|idic|ins|inv|r|t|trp)\\(", items)
+    if (!any(st)) return(NA_character_)
+    seg <- character(0)
+    has_normals <- any(grepl("^\\([0-9XY,]+\\)x\\d", items))
+    for (it in items) {
+        m <- regmatches(it, regexec("^(.*?)x(\\d+)[a-z]*$", it))[[1]]
+        if (length(m) == 0) next
+        what <- m[2]; k <- as.integer(m[3])
+        if (grepl("^\\(", what)) {
+            for (ch in trimws(unlist(strsplit(gsub("[()]", "", what), ",")))) {
+                d <- k - 2
+                if (d > 0) seg <- c(seg, rep(paste0("+", ch), d))
+                if (d < 0) seg <- c(seg, rep(paste0("-", ch), -d))
+            }
+        } else {
+            seg <- c(seg, rep(paste0(if (has_normals) "+" else "", what), k))
+        }
+    }
+    paste(seg, collapse = ",")
 }

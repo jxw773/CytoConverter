@@ -19,21 +19,28 @@ handles the karyotype-style ones.
   rebuilt derivatives.
 
 CytoConverter results (mixed methods and segments on "auto", FISH decoder
-installed), counted as examples that give gain/loss rows:
+installed, sex taken from the karyotype's last cell line or from X/Y copy
+numbers), counted as examples that give gain/loss rows:
 
 | technology | converted | of |
 |---|---|---|
-| karyotype | 395 | 553 |
+| karyotype | 394 | 553 |
 | ish (FISH) | 115 | 180 |
-| microarray | 117 | 156 |
-| ogm | 64 | 96 |
+| microarray | 108 | 156 |
+| ogm | 63 | 96 |
 | rsa | 33 | 83 |
-| sequencing | 49 | 71 |
+| sequencing | 48 | 71 |
 
-Most of the rest are normal or balanced results, which give no rows. 152 give no
+Most of the rest are normal or balanced results, which give no rows. 162 give no
 rows with a warning (`?`, `~` and `or` uncertainty, markers, copy-neutral `hmz`,
-methylation). 16 fail: `rec(...)` recombinants, `t(1;1)` between homologues,
+methylation). 19 fail: `rec(...)` recombinants, `t(1;1)` between homologues,
 breakpoint-less repeats such as `der(5)t(2;5)dmat`, and detailed-system `ogm`
-or `seq` strings. The `guess_mode_*` columns rerun everything with guess,
-guess_q, guess_by_first_val and allow_Shorthand on. That converts 17 more of the
+or `seq` strings, plus one notation the book abbreviates with "…". The `guess_mode_*` columns rerun everything with guess,
+guess_q, guess_by_first_val and allow_Shorthand on. That converts 15 more of the
 `?` cases but turns 14 others into errors, so it isn't a better default.
+
+A microarray male result such as `arr (X,Y)x1` gives no rows: the sex is read
+from the karyotype's last cell line, or from the result's own X/Y copy numbers
+when there is no karyotype. Copy-number ranges (`x2~4`) give one gain or loss
+with a note, and `rsa` structural results (`rsa (21)x1,i(21)(q10)x1`) are run
+as karyotype segments.

@@ -1135,7 +1135,10 @@ CytoConverter <- function(
         extra <- list(); seg_in <- list(); fish_tables <- list()
         for (i in seq_along(ids)) {
             p <- splits[[i]]$parts
-            sx <- if (nchar(sex_of[i]) > 0) sex_of[i] else "XX"
+            sx <- if (nchar(sex_of[i]) > 0) sex_of[i] else {
+                rs <- mod_methods$result_sex(paste(p$text[p$method != "karyotype"], collapse = " "))
+                if (is.na(rs)) "XX" else rs
+            }
             for (j in seq_len(nrow(p))) {
                 meth <- p$method[j]; txt <- p$text[j]
                 if (meth == "karyotype") {
@@ -1143,7 +1146,7 @@ CytoConverter <- function(
                     next
                 }
                 sid <- paste0(ids[i], "_", gsub(" ", "", meth))
-                body <- sub("^[a-z -]+(\\[[^]]+\\])?\\s*", "", txt)
+                body <- sub("^(nuc ish|ish|arr|sseq|rsa-ms|rsa|ogm|seq)(\\[[^]]+\\])?\\s*", "", txt)
                 if (meth %in% c("ish", "nuc ish")) {
                     if (!is.null(fish)) {
                         fr <- tryCatch(fish$DecodeFISH(paste0("46,", sx, ".", txt), sample = sid, build = build),
@@ -1178,6 +1181,10 @@ CytoConverter <- function(
                     kb <- gsub("\\s+NC_\\S+", "", kb)
                     kb <- trimws(sub("\\[[^]]*\\]$", "", kb))
                     seg_in[[length(seg_in) + 1]] <- c(sid, mod_methods$segment_karyotype(kb, sx))
+                    method_rows[[length(method_rows) + 1]] <- c(sid, meth, txt, NA)
+                } else if (meth == "rsa" && !is.na(mod_methods$rsa_structural_segment(txt))) {
+                    # targeted chromosome analysis listing rearranged chromosomes (ISCN 10.2.1)
+                    seg_in[[length(seg_in) + 1]] <- c(sid, mod_methods$segment_karyotype(mod_methods$rsa_structural_segment(txt), sx))
                     method_rows[[length(method_rows) + 1]] <- c(sid, meth, txt, NA)
                 } else if (meth == "rsa-ms") {
                     note(sid, txt, "Note: methylation-specific result, no gain/loss rows")
