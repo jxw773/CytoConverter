@@ -46,13 +46,6 @@ option_list = list(
         metavar="character"
     ),
     optparse::make_option(
-        c("-f", "--fish"),
-        type="character",
-        default=NULL,
-        help="Output file for decoded FISH (ish / nuc ish) results (optional). One row per probe signal with gene coordinates.",
-        metavar="character"
-    ),
-    optparse::make_option(
         c("-b", "--build"),
         type="character",
         default="GRCh38",
@@ -111,7 +104,3 @@ if (!is.null(opt$log)) {
 }
 
 
-# Decoded FISH results (optional): probe, gene, coordinates in the selected build, signal and call
-if (!is.null(opt$fish)) {
-    write.table(result$Fish_table, file=opt$fish, quote=FALSE, sep='\t', col.names=T, row.names=F, na="")
-}

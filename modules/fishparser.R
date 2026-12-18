@@ -328,7 +328,7 @@ resolve_probe <- function(probe, build = "GRCh38", locus = NULL, cyto = NULL,
     }
 
     # 4. Fall back to the band written before the probe group
-    if (!is.null(locus)) {
+    if (!is.null(locus) && !identical(locus$fallback, FALSE)) {
         coords <- band_to_coords(locus$chr, locus$band, cyto)
         if (!is.null(coords)) {
             return(resolved(name, locus$chr, coords, "written band",
@@ -387,11 +387,15 @@ split_groups <- function(item) {
                 tail <- paste0(tail, chars[k])
                 k <- k + 1
             }
-            mult <- regmatches(tail, regexec("^\\s*x\\s*([0-9]+(~[0-9]+)?|>[0-9]+)", tail))[[1]]
+            mult <- regmatches(tail, regexec("^\\s*x\\s*([0-9]+(~[0-9]+)?|>[0-9]+)c?", tail))[[1]]
+            if (length(mult) == 0) {
+                st <- regmatches(tail, regexec("^\\s*(amp|enh|dim)\\b", tail))[[1]]
+                if (length(st) > 0) mult <- c(st[1], st[2])
+            }
             groups[[length(groups) + 1]] <- list(
                 lead = lead, content = content,
                 mult = if (length(mult) > 0) mult[2] else NA,
-                tail = if (length(mult) > 0) sub("^\\s*x\\s*[0-9~>]+", "", tail) else tail
+                tail = if (length(mult) > 0) sub("^\\s*(x\\s*[0-9~>]+c?|amp|enh|dim)", "", tail) else tail
             )
             lead <- groups[[length(groups)]]$tail
             i <- k
@@ -406,7 +410,7 @@ split_groups <- function(item) {
 is_structure_group <- function(content) {
     c2 <- gsub("\\s", "", content)
     grepl("^[0-9XY;]+$", c2) ||
-        grepl("^(([0-9]{1,2}|X|Y)?(cen|pter|qter|ter|p|q)[0-9.]*[~;\\-]?|::|->|\\?)+$", c2)
+        grepl("^(([0-9]{1,2}|X|Y)?(cen|pter|qter|ter|p|q)[0-9.?]*[~;\\-]?|::|->|\\?)+$", c2)
 }
 
 #' Parse one signal token inside a probe group
@@ -414,11 +418,19 @@ is_structure_group <- function(content) {
 parse_token <- function(tok, mult) {
     tok <- trimws(tok)
     if (tok == "") return(list())
+    group_state <- if (!is.na(mult) && mult %in% c("amp", "enh", "dim")) mult else NA
+    if (!is.na(group_state)) mult <- NA
+    tok <- sub("(x\\s*[0-9]+(~[0-9]+)?)c$", "\\1", tok)
+    # "RUNX1amp" written without a space, unless the whole token is a gene symbol (e.g. CAMP)
+    if (grepl("[^ ]amp$", tok)) {
+        al <- load_alias_table()
+        if (is.null(al) || !(toupper(tok) %in% al$key)) tok <- sub("amp$", " amp", tok)
+    }
     rel <- regmatches(tok, regexec("^(.*?)\\s+(con|sep)\\s+(.*?)\\s*(?:x\\s*([0-9]+(?:~[0-9]+)?))?$",
                                    tok, perl = TRUE))[[1]]
     if (length(rel) > 0) {
         count <- if (rel[5] != "") rel[5] else if (!is.na(mult)) mult else "1"
-        return(list(list(probe = trimws(rel[2]), signal = paste0(rel[3], " x", count),
+        return(list(list(probe = trimws(strsplit(rel[2], "/|::")[[1]][1]), signal = paste0(rel[3], " x", count),
                          copies = count, partner = trimws(rel[4]), relation = rel[3])))
     }
     m <- regmatches(tok, regexec(paste0(
@@ -427,6 +439,7 @@ parse_token <- function(tok, mult) {
     if (length(m) == 0) return(list())
     state <- gsub("\\s", "", m[3])
     if (state == "" && !is.na(mult)) state <- paste0("x", mult)
+    if (state == "" && !is.na(group_state)) state <- group_state
     copies <- if (grepl("^x", state)) sub("^x", "", state) else NA
     # Dual-colour names written as one probe, e.g. BCR/ABL1 or BCR::ABL1
     names <- trimws(strsplit(m[2], "/|::")[[1]])
@@ -528,7 +541,8 @@ DecodeFISH <- function(karyotype, sample = "sample", build = "GRCh38",
             next
         }
         for (pop in split_top(block$text, "/")) {
-            pop <- trimws(pop)
+            # chi (chimera) and mos (mosaic) labels before a population
+            pop <- trimws(sub("^\\s*(chi|mos)\\s+", "", pop))
             if (pop == "") next
             pop_index <- pop_index + 1
             cells <- regmatches(pop, regexec(cell_pattern, pop, perl = TRUE))[[1]]
@@ -574,6 +588,12 @@ DecodeFISH <- function(karyotype, sample = "sample", build = "GRCh38",
                 chroms <- if (length(structure_groups) > 0) {
                     strsplit(gsub("\\s", "", structure_groups[[1]]$content), ";")[[1]]
                 } else character(0)
+                # Bands written for each chromosome: t(2;17)(q32;q24.3) -> q32, q24.3
+                bands <- if (length(structure_groups) > 1) {
+                    gsub("\\?", "", strsplit(gsub("\\s", "", structure_groups[[2]]$content), ";")[[1]])
+                } else if (length(structure_groups) == 1 && !grepl("^[0-9XY;]+$", structure_groups[[1]]$content)) {
+                    character(0)
+                } else character(0)
                 if (length(probe_groups) == 0) {
                     warns <- c(warns, paste0("FISH segment has no probes: ", item))
                     next
@@ -586,7 +606,12 @@ DecodeFISH <- function(karyotype, sample = "sample", build = "GRCh38",
                                 hint <- locus
                                 if (is.null(hint) && length(chroms) >= pi &&
                                     grepl("^([0-9]{1,2}|X|Y)$", chroms[pi])) {
-                                    hint <- list(chr = chroms[pi], band = "")
+                                    hint <- list(chr = chroms[pi], band = "", fallback = FALSE)
+                                    if (length(bands) >= pi && grepl("^(p|q)[0-9.]+$", bands[pi])) {
+                                        # Used only to choose between same-named genes; an unknown probe
+                                        # is not placed at the breakpoint, since it may come from the partner
+                                        hint <- list(chr = chroms[pi], band = bands[pi], fallback = FALSE)
+                                    }
                                 }
                                 res <- resolve_probe(sig$probe, build, hint, cyto)
                                 if (res$by == "unresolved") {

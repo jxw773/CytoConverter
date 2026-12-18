@@ -30,9 +30,6 @@
 #'     \item Provide detailed breakpoint information for structural aberrations
 #'     \item Support visualization with cyto_graph_fusion()
 #'   }
-#' @param decode_fish Boolean flag to decode FISH (ish / nuc ish) results into Fish_table
-#'   (default: TRUE). Probe and gene names are resolved to coordinates in the selected build.
-#'   When FALSE, FISH results are only reported in the error log, as before.
 #' @param include_normals_graph Boolean flag for including normal samples in fusion graphs (default: FALSE).
 #'   Used in conjunction with fusion analysis for comparative visualization.
 #' 
@@ -48,9 +45,6 @@
 #'     }
 #'   }
 #'   \item{Error_log}{Data frame containing any errors or warnings encountered during processing}
-#'   \item{Fish_table}{One row per FISH probe signal: probe, resolved gene, coordinates in the
-#'     selected build, signal, copies, expected copies and call (Gain, Loss, Fusion, Split ...).
-#'     See modules/fishparser.R}
 #' 
 #' @details
 #' The function supports comprehensive cytogenetic analysis including:
@@ -97,7 +91,6 @@
 
 mod_rowparser <- modules::use('modules/rowparser.R')
 mod_colparser <- modules::use('modules/colparser.R')
-mod_fishparser <- modules::use('modules/fishparser.R')
 
 
 CytoConverter <- function(
@@ -112,8 +105,7 @@ CytoConverter <- function(
         sexstimate = F,
         allow_Shorthand = F,
         count_fusions=F,
-        include_normals_graph=F,
-        decode_fish=T
+        include_normals_graph=F
 ) {
     
     # Load the cyto reference table, cyto_ref_table
@@ -206,50 +198,22 @@ CytoConverter <- function(
     Dump_table <- matrix(ncol = 3, nrow = 0)
 
     
-    # Handle FISH (fluorescence in situ hybridization) results.
-    # The ish part ("46,XY.ish del(22)(q11.2q11.2)(HIRA-)" or "nuc ish(ABL1,BCR)x3[150/200]")
-    # is decoded into Fish_table with probe coordinates for the selected build, then removed
-    # so the conventional karyotype is processed as before.
-    Fish_table <- matrix(ncol = length(mod_fishparser$FISH_COLUMNS), nrow = 0)
-    colnames(Fish_table) <- mod_fishparser$FISH_COLUMNS
-    fish_rows <- grep("ish", in_data[, 2])
-    for (fr in fish_rows) {
-        if (decode_fish) {
-            decoded <- tryCatch(
-                mod_fishparser$DecodeFISH(
-                    as.character(in_data[fr, 2]), as.character(in_data[fr, 1]),
-                    build = build, cyto_ref_table = cyto_ref_table
-                ),
-                error = function(e) NULL
-            )
-            if (is.null(decoded)) {
-                Dump_table <- rbind(Dump_table, c(in_data[fr, 1:2], "Warning in fish reading"))
-            } else {
-                Fish_table <- rbind(Fish_table, decoded$Fish_table)
-                for (w in decoded$Warnings) {
-                    Dump_table <- rbind(Dump_table, c(in_data[fr, 1:2], paste("Warning in fish reading:", w)))
-                }
-            }
-        } else {
-            Dump_table <- rbind(Dump_table, c(in_data[fr, 1:2], "Warning in fish reading"))
-        }
-        # Now take out the ish reading (also drops the "." or "nuc " left before "ish")
-        in_data[fr, 2] <- mod_fishparser$strip_ish(as.character(in_data[fr, 2]))
-    }
-    # FISH-only entries ("nuc ish(...)" with no karyotype) have nothing left to parse
-    fish_only <- fish_rows[in_data[fish_rows, 2] == ""]
-    if (length(fish_only) > 0) {
-        in_data <- in_data[-fish_only, , drop = FALSE]
-    }
-    if (nrow(in_data) == 0) {
-        empty_result <- matrix(ncol = 6, nrow = 0)
-        colnames(empty_result) <- c("Sample ID", "Chr", "Start", "End", "Type", "Cells Present")
-        colnames(Dump_table) <- c("Sample ID", "Karyotype", "Error Message")
-        result <- list(empty_result, Dump_table, Final_fusion_table, NULL, Fish_table)
-        names(result) <- list("Result", "Error_log", "Fusion_table", "List_of_samples", "Fish_table")
-        return(result)
-    }
+    # Double check that this does not delete later data potentially
+    # Handle FISH (fluorescence in situ hybridization) data separately
+    # FISH results are flagged as warnings since they require different processing
+    fish_table <- in_data[grep("ish.*$", in_data[, 2]), ]
+    if (is.vector(fish_table) && length(fish_table) > 0) {
+        Dump_table <- rbind(Dump_table, c(fish_table, "Warning in fish reading"))
+        # Now take out ish readings
+        in_data[, 2] <- gsub("ish.*$", "", as.character(in_data[, 2]))
+      
+    } else {
+        Dump_table <- rbind(Dump_table, cbind(fish_table, "Warning in fish reading"))
+        # Now take out ish readings
+        in_data[, 2] <- gsub("ish.*$", "", as.character(in_data[, 2]))
 
+    }
+    
     # Set everything to lowercase, then set x and y to uppercase
     in_data[, 2] <- tolower(in_data[, 2])
     in_data[, 2] <- chartr("x", "X", in_data[, 2])
@@ -972,20 +936,20 @@ CytoConverter <- function(
       {
         if(include_normals_graph==F)
         {
-          result <- list(Final_Final_table, Dump_table,sorted_sample_fusion_table,NULL,Fish_table)
-          names(result) <- list("Result", "Error_log","Fusion_table","List_of_samples","Fish_table")
+          result <- list(Final_Final_table, Dump_table,sorted_sample_fusion_table,NULL)
+          names(result) <- list("Result", "Error_log","Fusion_table","List_of_samples")
         }else{
-          result <- list(Final_Final_table, Dump_table,sorted_sample_fusion_table,Con_data[,1],Fish_table)
-          names(result) <- list("Result", "Error_log","Fusion_table","List_of_samples","Fish_table")
+          result <- list(Final_Final_table, Dump_table,sorted_sample_fusion_table,Con_data[,1])
+          names(result) <- list("Result", "Error_log","Fusion_table","List_of_samples")
         }
     }else{
       if(include_normals_graph==F)
       {
-        result <- list(Final_Final_table, Dump_table,Final_fusion_table,NULL,Fish_table)
-        names(result) <- list("Result", "Error_log","Fusion_table","List_of_samples","Fish_table")
+        result <- list(Final_Final_table, Dump_table,Final_fusion_table,NULL)
+        names(result) <- list("Result", "Error_log","Fusion_table","List_of_samples")
       }else{
-        result <- list(Final_Final_table, Dump_table,Final_fusion_table,Con_data[,1],Fish_table)
-        names(result) <- list("Result", "Error_log","Fusion_table","List_of_samples","Fish_table")
+        result <- list(Final_Final_table, Dump_table,Final_fusion_table,Con_data[,1])
+        names(result) <- list("Result", "Error_log","Fusion_table","List_of_samples")
       }
     }
     

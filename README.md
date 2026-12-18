@@ -297,16 +297,18 @@ CytoConverter provides specialized visualization capabilities for fusion data:
 
 ## FISH (ish) Decoding
 
-CytoConverter decodes the FISH part of a karyotype (everything from `ish` or `nuc ish` onward) into
-`result$Fish_table`, one row per probe signal, and still processes the conventional karyotype as before.
-Turn it off with `decode_fish = FALSE`.
+`modules/fishparser.R` decodes the FISH part of a karyotype (everything from `ish` or `nuc ish` onward)
+into a table with one row per probe signal. The mixed-methods wrapper in `CytoConverter()` calls it for
+ish / nuc ish sections and returns the table as `result$Fish_table`. It can also be used on its own:
 
 ```r
-res <- CytoConverter("46,XY,t(9;22)(q34;q11.2)[20].nuc ish(ABL1,BCR)x3(ABL1 con BCRx2)[150/200]", build = "GRCh38")
-res$Fish_table
+fish <- modules::use("modules/fishparser.R")
+fish$DecodeFISH("46,XY,t(9;22)(q34;q11.2)[20].nuc ish(ABL1,BCR)x3(ABL1 con BCRx2)[150/200]",
+                sample = "CML1", build = "GRCh38")$Fish_table
 ```
 
-From the command line: `./main.R -i cyto_fish_examples.txt -o out.txt -f fish.txt --build hg19`.
+Sex chromosome expectations come from a leading sex complement ("46,XY."); without it X and Y probes get
+Expected NA. `fish$set_fish_data_dir()` points the decoder at another copy of `Builds/`.
 
 Columns: Sample ID, Population, Mode (`nuc ish` or `ish`), Aberration, Probe (as written), Gene, Chr, Start, End,
 Resolved By, Signal, Copies, Expected, Call (Gain, Loss, Normal, Fusion, Split (rearranged), Amplification,

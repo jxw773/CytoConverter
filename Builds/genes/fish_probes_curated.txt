@@ -59,3 +59,5 @@ D22Z1	centromere	22	cross-hybridizes with 14
 D13Z1/D21Z1	centromere	13	cross-hybridizes with 21
 D14Z1/D22Z1	centromere	14	cross-hybridizes with 22
 SRY	gene	SRY	Yp11.2
+D21S65	sts	21q22	Down syndrome region probe (exact band not curated)
+D21S64	sts	21q22	Down syndrome region probe (exact band not curated)
