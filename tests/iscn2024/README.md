@@ -24,7 +24,7 @@ installed), counted as examples that give gain/loss rows:
 | technology | converted | of |
 |---|---|---|
 | karyotype | 395 | 553 |
-| ish (FISH) | 117 | 180 |
+| ish (FISH) | 115 | 180 |
 | microarray | 117 | 156 |
 | ogm | 64 | 96 |
 | rsa | 33 | 83 |
