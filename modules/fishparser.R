@@ -67,6 +67,114 @@ ABERRATION_KEYWORDS <- c(
     "fra", "inc", "neo", "tel", "trc", "rec", "dn", "e", "h", "s", "upd", "+", "-"
 )
 
+# User-supplied gene lists, probe lists and builds. Kept apart from fish_cache so
+# set_fish_data_dir() does not drop them.
+fish_user <- new.env()
+fish_user$genes <- list()
+fish_user$probes <- NULL
+fish_user$cytobands <- list()
+
+GENE_COLUMNS <- c("symbol", "chr", "start", "end", "strand", "band", "n_transcripts")
+PROBE_COLUMNS <- c("probe", "kind", "target", "note")
+
+#' Read a user table from a file (tab-delimited, header row) or take a data.frame
+read_user_table <- function(x, required, optional) {
+    tab <- if (is.data.frame(x)) x else utils::read.delim(x, header = TRUE, sep = "\t", quote = "",
+                                                           stringsAsFactors = FALSE,
+                                                           colClasses = "character",
+                                                           comment.char = "#")
+    colnames(tab) <- tolower(trimws(colnames(tab)))
+    missing <- setdiff(required, colnames(tab))
+    if (length(missing) > 0) {
+        stop("list is missing column(s): ", paste(missing, collapse = ", "),
+             " (needs ", paste(required, collapse = ", "), ")")
+    }
+    for (col in names(optional)) {
+        if (!(col %in% colnames(tab))) tab[[col]] <- optional[[col]]
+    }
+    tab[] <- lapply(tab, as.character)
+    tab
+}
+
+clear_merged_cache <- function() {
+    rm(list = grep("^merged_genes:|^cyto:", ls(fish_cache), value = TRUE), envir = fish_cache)
+}
+
+#' Use a user gene list, added to the default list or in its place
+#'
+#' @param x File (tab-delimited with a header) or data.frame with columns symbol, chr, start,
+#'   end; optional strand, band (e.g. 7q31.2) and aliases (other names, separated by |).
+#'   chr may be written 7 or chr7. Coordinates are in the build named by \code{build}.
+#' @param mode "append" adds the rows to the default list, and a row replaces a default gene
+#'   of the same symbol; "replace" uses only this list.
+#' @param build Build the coordinates belong to, e.g. "GRCh38" or a name registered with
+#'   set_cytoband(). "*" (default) applies the list to whichever build is selected.
+#' @return Invisibly, the number of genes read
+set_gene_list <- function(x, mode = c("append", "replace"), build = "*") {
+    mode <- match.arg(mode)
+    tab <- read_user_table(x, c("symbol", "chr", "start", "end"),
+                           list(strand = ".", band = "", n_transcripts = "", aliases = ""))
+    tab$chr <- paste0("chr", sub("^chr", "", tab$chr, ignore.case = TRUE))
+    if (any(is.na(suppressWarnings(as.numeric(tab$start)))) ||
+        any(is.na(suppressWarnings(as.numeric(tab$end))))) {
+        stop("gene list has start or end values that are not numbers")
+    }
+    fish_user$genes[[build]] <- list(table = tab, mode = mode)
+    clear_merged_cache()
+    invisible(nrow(tab))
+}
+
+#' Use a user FISH probe list, added to the curated list or in its place
+#'
+#' @param x File or data.frame with columns probe, kind, target; optional note. kind is
+#'   "gene" (target is a gene symbol), "sts" or "band" (target is a band such as 7q31.2) or
+#'   "centromere" (target is a chromosome such as 7 or X).
+#' @param mode "append" (a row replaces a curated probe of the same name) or "replace".
+set_probe_list <- function(x, mode = c("append", "replace")) {
+    mode <- match.arg(mode)
+    tab <- read_user_table(x, c("probe", "kind", "target"), list(note = ""))
+    bad <- setdiff(unique(tab$kind), c("gene", "sts", "band", "centromere"))
+    if (length(bad) > 0) stop("unknown probe kind(s): ", paste(bad, collapse = ", "))
+    fish_user$probes <- list(table = tab, mode = mode)
+    invisible(nrow(tab))
+}
+
+#' Register a build from a UCSC cytoBand-format file (chr, start, end, band, stain)
+#'
+#' @param build Name to use for the build, e.g. "T2T-CHM13"
+#' @param file Path to the cytoBand file
+set_cytoband <- function(build, file) {
+    if (!file.exists(file)) stop("cytoband file not found: ", file)
+    fish_user$cytobands[[build]] <- file
+    clear_merged_cache()
+    invisible(build)
+}
+
+#' Drop all user gene lists, probe lists and builds
+reset_user_lists <- function() {
+    fish_user$genes <- list()
+    fish_user$probes <- NULL
+    fish_user$cytobands <- list()
+    clear_merged_cache()
+    invisible(TRUE)
+}
+
+#' Find a user-listed gene by symbol or by one of its aliases
+user_gene_match <- function(key, build) {
+    for (b in c(build, "*")) {
+        user <- fish_user$genes[[b]]
+        if (is.null(user)) next
+        t <- user$table
+        hit <- which(toupper(t$symbol) == key)
+        if (length(hit) == 0) {
+            hit <- which(sapply(strsplit(toupper(t$aliases), "\\|"), function(a) key %in% trimws(a)))
+        }
+        if (length(hit) > 0) return(t$symbol[hit[1]])
+        return(NULL)
+    }
+    NULL
+}
+
 #' Read a tab-delimited table from the gene data folder (cached)
 read_fish_file <- function(name) {
     key <- paste0("file:", name)
@@ -86,10 +194,27 @@ read_fish_file <- function(name) {
 
 #' Gene coordinates for one build, or NULL when the build has none
 load_gene_table <- function(build) {
+    key <- paste0("merged_genes:", build)
+    if (exists(key, envir = fish_cache, inherits = FALSE)) {
+        return(get(key, envir = fish_cache, inherits = FALSE))
+    }
     tab <- read_fish_file(paste0("genes_", build, ".txt.gz"))
+    # User gene lists: one registered for this build, then one for any build ("*")
+    for (b in c(build, "*")) {
+        user <- fish_user$genes[[b]]
+        if (is.null(user)) next
+        if (user$mode == "replace" || is.null(tab)) {
+            tab <- user$table
+        } else {
+            keep <- !(toupper(tab$symbol) %in% toupper(user$table$symbol))
+            tab <- rbind(tab[keep, GENE_COLUMNS], user$table[, GENE_COLUMNS])
+        }
+        break
+    }
     if (!is.null(tab)) {
         tab$key <- toupper(tab$symbol)
     }
+    assign(key, tab, envir = fish_cache)
     tab
 }
 
@@ -103,6 +228,15 @@ load_alias_table <- function() {
 
 load_curated_probes <- function() {
     tab <- read_fish_file("fish_probes_curated.txt")
+    user <- fish_user$probes
+    if (!is.null(user)) {
+        if (user$mode == "replace" || is.null(tab)) {
+            tab <- user$table
+        } else {
+            keep <- !(toupper(tab$probe) %in% toupper(user$table$probe))
+            tab <- rbind(tab[keep, PROBE_COLUMNS], user$table[, PROBE_COLUMNS])
+        }
+    }
     if (!is.null(tab)) {
         tab$key <- toupper(tab$probe)
     }
@@ -116,7 +250,11 @@ load_cytobands <- function(build, cyto_ref_table = NULL) {
     } else {
         key <- paste0("cyto:", build)
         if (!exists(key, envir = fish_cache, inherits = FALSE)) {
-            assign(key, utils::read.delim(CYTOBAND_FILES[[build]], header = FALSE,
+            path <- if (!is.null(fish_user$cytobands[[build]])) fish_user$cytobands[[build]]
+                    else if (build %in% names(CYTOBAND_FILES)) CYTOBAND_FILES[[build]]
+                    else if (file.exists(build)) build
+                    else stop("unknown build '", build, "': register it with set_cytoband()")
+            assign(key, utils::read.delim(path, header = FALSE, comment.char = "#",
                                           stringsAsFactors = FALSE,
                                           colClasses = "character"),
                    envir = fish_cache)
@@ -297,7 +435,18 @@ resolve_probe <- function(probe, build = "GRCh38", locus = NULL, cyto = NULL,
                         "subtelomere"))
     }
 
-    # 3. HGNC symbols: approved, then previous, then alias
+    # 3. Genes from a user gene list, by symbol or alias
+    user_sym <- user_gene_match(key, build)
+    if (!is.null(user_sym)) {
+        hit <- gene_coords(user_sym, build, cyto, "", locus)
+        if (!is.null(hit)) {
+            hit$by <- "user gene list"
+            if (toupper(user_sym) != key) hit$note <- paste0(name, " = ", user_sym, " (user list)")
+            return(hit)
+        }
+    }
+
+    # 4. HGNC symbols: approved, then previous, then alias
     aliases <- load_alias_table()
     if (!is.null(aliases)) {
         hits <- aliases[aliases$key == key, ]
@@ -327,7 +476,7 @@ resolve_probe <- function(probe, build = "GRCh38", locus = NULL, cyto = NULL,
         }
     }
 
-    # 4. Fall back to the band written before the probe group
+    # 5. Fall back to the band written before the probe group
     if (!is.null(locus) && !identical(locus$fallback, FALSE)) {
         coords <- band_to_coords(locus$chr, locus$band, cyto)
         if (!is.null(coords)) {

@@ -325,6 +325,21 @@ Probe names are resolved for the build selected in options:
 | IG and TR loci (not in refGene) | `Builds/genes/fish_loci_coordinates.txt` | IGH, IGK, IGL, TRA, TRB, TRG, TRD |
 | Cytoband fallback | `Builds/cytoBand_<build>.txt` | gene's HGNC band, or the band written before the probe |
 
+User lists and builds (call before decoding; they last for the R session):
+
+```r
+fish$set_gene_list("my_genes.txt", mode = "append", build = "GRCh38")  # or mode = "replace"
+fish$set_probe_list("my_probes.txt", mode = "append")
+fish$set_cytoband("T2T-CHM13", "cytoBand_chm13.txt")   # then DecodeFISH(..., build = "T2T-CHM13")
+fish$reset_user_lists()
+```
+
+A gene list is tab-delimited with columns symbol, chr, start, end and optional strand, band and
+aliases (separated by `|`). In append mode a listed symbol replaces the default gene of that name;
+in replace mode only the user list has coordinates, and other genes fall back to their HGNC band.
+`build = "*"` (the default) applies the list to every build, so give the build when the coordinates
+belong to one. A probe list has columns probe, kind (gene, sts, band or centromere), target and note.
+
 hg17 has no gene coordinate table yet, so genes are placed at their HGNC cytoband on the hg17 band table.
 Rebuild the gene tables with `python3 tools/build_gene_tables.py <download_dir>` (sources are listed in the script).
 Probes that cannot be resolved are reported in the error log.
