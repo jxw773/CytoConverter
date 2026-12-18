@@ -1,0 +1,15 @@
+symbol	build	chr	start	end	note
+IGH	GRCh38	chr14	105586437	106879844	IG heavy chain locus (not in refGene)
+IGH	hg19	chr14	106032614	107288051	IG heavy chain locus (not in refGene)
+IGK	GRCh38	chr2	88857361	90235368	IG kappa locus
+IGK	hg19	chr2	89156674	90274235	IG kappa locus
+IGL	GRCh38	chr22	22026076	22922913	IG lambda locus
+IGL	hg19	chr22	22380474	23265085	IG lambda locus
+TRA	GRCh38	chr14	21621904	22552132	T-cell receptor alpha locus
+TRA	hg19	chr14	22090057	23021075	T-cell receptor alpha locus
+TRB	GRCh38	chr7	142299011	142813287	T-cell receptor beta locus
+TRB	hg19	chr7	141998851	142510972	T-cell receptor beta locus
+TRG	GRCh38	chr7	38240024	38368055	T-cell receptor gamma locus
+TRG	hg19	chr7	38279625	38407656	T-cell receptor gamma locus
+TRD	GRCh38	chr14	22422546	22466577	T-cell receptor delta locus
+TRD	hg19	chr14	22891537	22935569	T-cell receptor delta locus
