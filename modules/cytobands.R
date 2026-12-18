@@ -164,7 +164,7 @@ getCytoBands <- function(
       for (j in 1:length(longform_table))
       {
         # Find positions of p and q arms in the description
-        stringdx <- str_locate_all(pattern = "p|q", longform_table[[j]])
+        stringdx <- stringr::str_locate_all(pattern = "p|q", longform_table[[j]])
         # Extract chromosome name (everything before the first p or q)
         chr_name_long <-
           substr(longform_table[[j]][1], 0, stringdx[[1]][1] - 1)

@@ -668,7 +668,7 @@ colparse <- function(
 
         } else if (
             grepl("der|rec", Cyto_sample[coln])
-            && !is.na(derMods)
+            && !is.na(derMods[1])
             && length(derMods) > 1
             && grepl("^r\\(", derMods[2])
         ) {
@@ -720,12 +720,12 @@ colparse <- function(
                 # else this thing crashes
                 if (
                     length(transloctable) > 0
-                    && grepl(
+                    && any(grepl(
                         derMods[2],
                         names(transloctable),
                         perl = F,
                         fixed = T
-                    )
+                    ))
                 ) {
                     # last chunk of translocation indicating position
                     addOnTrans <- names(transloctable)[
@@ -736,7 +736,7 @@ colparse <- function(
                             fixed = T
                         )
                     ]
-                    addOnTrans <- strsplit(addOnTrans, "\\)")[[1]][2]
+                    addOnTrans <- strsplit(addOnTrans[1], "\\)")[[1]][2]
                     addOnTransTemp <- strsplit(gsub("\\(|\\)", "", addOnTrans), ";")
 
                     # if the string is longer than just the translocation
@@ -1282,7 +1282,7 @@ colparse <- function(
                                 (length(temp) >= lengthcount * 2)
                                 && (
                                     !grepl("p|q|->|:", derMods[length(temp)])
-                                    || IsOdd(length(temp))
+                                    || length(temp) %% 2 == 1
                                 )
                             ) {
                                 temp[lengthcount * 2:length(temp)]
@@ -1693,11 +1693,11 @@ colparse <- function(
                     temp[[lengthcount * 2 - 1]] <- rep(temp[[lengthcount * 2 - 1]], 2)
           
                     # location to split string (2nd q or p)
-                    splitloc <- str_locate_all(temp[[lengthcount * 2]], "p|q")[[1]][, 1][2]
+                    splitloc <- stringr::str_locate_all(temp[[lengthcount * 2]], "p|q")[[1]][, 1][2]
           
                     temp[[lengthcount * 2]] <- c(
-                        str_sub(temp[[lengthcount * 2]], 1, splitloc - 1),
-                        str_sub(
+                        stringr::str_sub(temp[[lengthcount * 2]], 1, splitloc - 1),
+                        stringr::str_sub(
                             temp[[lengthcount * 2]],
                             splitloc,
                             stringr::str_length(temp[[lengthcount * 2]])
@@ -1909,7 +1909,7 @@ colparse <- function(
             
                             # get data for each read of something->something
                             for (j in 1:length(longform_table)) {
-                                stringdx <- str_locate_all(pattern = "p|q", longform_table[[j]])
+                                stringdx <- stringr::str_locate_all(pattern = "p|q", longform_table[[j]])
                                 chr_name_long <- substr(longform_table[[j]][1], 0, stringdx[[1]][1] - 1)
                                 positions <- as.vector(
                                     cbind(
@@ -2226,7 +2226,7 @@ colparse <- function(
 
             if (
                 !is.vector(tempChr)
-                && grepl("t\\(", tempChr[, 4])
+                && any(grepl("t\\(", tempChr[, 4]))
                 && nchar(addBool) > 0
             ) {
                 # sub out translocations--delete areas of no overlap, mainchr only,
@@ -2575,7 +2575,7 @@ colparse <- function(
             constitutional == T
             | (
                 constitutional == F
-                & !grepl("(c$)|(c\\?$)", coord[, 4])
+                & any(!grepl("(c$)|(c\\?$)", coord[, 4]))
             )
         )
     ) {
@@ -2590,7 +2590,7 @@ colparse <- function(
                 if (
                     any(
                         nrow(excoord) > 0
-                        && grepl("multi", excoord[, 4])
+                        && any(grepl("multi", excoord[, 4]))
                     )
                 ) {
                     multitemp <- excoord[grep("multi", excoord[, 4]), ]
@@ -2602,7 +2602,7 @@ colparse <- function(
                 if (
                     any(
                         nrow(excoord) > 0
-                        && grepl("multi", excoord[, 4])
+                        && any(grepl("multi", excoord[, 4]))
                     )
                 ) {
                     multimasterexcoord <- rbind(

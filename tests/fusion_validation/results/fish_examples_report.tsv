@@ -1,0 +1,21 @@
+id	karyotype	clone	derivatives	junctions	rebuild	duplicate	copynumber	fusion	gainloss_error	notes	detail	rebuilt
+FISH001	46,XY,t(9;22)(q34;q11.2).ish der(9)t(9;22)(ABL1+,BCR+),der(22)t(9;22)(BCR+,ABL1+)	FISH001_1	2	2	pass	pass	pass					der(9)t(9;22)(q34;q11.2) = 9pter->9q34::22q11.2->22qter | der(22)t(9;22)(q34;q11.2) = 22pter->22q11.2::9q34->9qter
+FISH002	46,XX,t(15;17)(q24;q21).ish t(15;17)(PML+,RARA+;RARA+,PML+)	FISH002_1	2	2	pass	pass	pass					der(15)t(15;17)(q24;q21) = 15pter->15q24::17q21->17qter | der(17)t(15;17)(q24;q21) = 17pter->17q21::15q24->15qter
+FISH003	46,XX,inv(16)(p13.1q22).ish inv(16)(p13.1q22)(5'CBFB+,MYH11+;MYH11+,3'CBFB+)	FISH003_1	1	2	pass	pass	pass					inv(16)(p13.1q22) = 16pter->16p13.1::16q22->16p13.1::16q22->16qter
+FISH004	46,XY,t(11;19)(q23;p13.3).ish t(11;19)(5'KMT2A+;3'KMT2A+)	FISH004_1	2	2	pass	pass	pass					der(11)t(11;19)(q23;p13.3) = 11pter->11q23::19p13.3->19pter | der(19)t(11;19)(q23;p13.3) = 11qter->11q23::19p13.3->19qter
+FISH005	46,XX,add(19)(p13.3).ish der(19)t(11;19)(q23;p13.3)(KMT2A+)	FISH005_1	1	1	pass	pass	not checked (clones, polyploid or unknown material)					add(19)(p13.3) = ?::19p13.3->19qter
+FISH006	47,XY,+mar.ish der(8)(wcp8+)	FISH006_1	0	0	pass	pass	not checked (clones, polyploid or unknown material)					
+FISH007	46,XX.ish del(22)(q11.2q11.2)(HIRA-)	FISH007_1	0	0	pass	pass	pass					
+FISH008	46,XY.ish del(7)(q11.23q11.23)(ELN-)	FISH008_1	0	0	pass	pass	pass					
+FISH009	46,XX.ish del(5)(q31q31)(EGR1-)	FISH009_1	0	0	pass	pass	pass					
+FISH010	46,XY.ish idic(Y)(p11.32)(SRY++,DYZ3++)	FISH010_1	0	0	pass	pass	pass					
+FISH011	46,XX.ish 22q11.2(HIRAx1),22q13(ARSAx2)	FISH011_1	0	0	pass	pass	pass					
+FISH012	nuc ish(ABL1,BCR)x3(ABL1 con BCRx2)	FISH012_1	0	0	pass	pass	not checked (clones, polyploid or unknown material)					
+FISH013	nuc ish(BCR,ABL1)x2	FISH013_1	0	0	pass	pass	not checked (clones, polyploid or unknown material)					
+FISH014	nuc ish(KMT2Ax2)(5'KMT2A sep 3'KMT2Ax1)	FISH014_1	0	0	pass	pass	not checked (clones, polyploid or unknown material)					
+FISH015	nuc ish(ETV6,RUNX1)x3(ETV6 con RUNX1x1)	FISH015_1	0	0	pass	pass	not checked (clones, polyploid or unknown material)					
+FISH016	nuc ish(D7Z1x2,D7S486x1)	FISH016_1	0	0	pass	pass	not checked (clones, polyploid or unknown material)					
+FISH017	nuc ish(TP53x1,D17Z1x2)	FISH017_1	0	0	pass	pass	not checked (clones, polyploid or unknown material)					
+FISH018	nuc ish(CCND1,IGH)x3(CCND1 con IGHx2)	FISH018_1	0	0	pass	pass	not checked (clones, polyploid or unknown material)					
+FISH019	nuc ish 8q24(MYCx2)(5'MYC sep 3'MYCx1)	FISH019_1	0	0	pass	pass	not checked (clones, polyploid or unknown material)					
+FISH020	nuc ish(ERBB2x8~10,D17Z1x2)	FISH020_1	0	0	pass	pass	not checked (clones, polyploid or unknown material)					

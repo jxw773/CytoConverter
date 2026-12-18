@@ -213,6 +213,37 @@ Fusion events are marked with descriptive tags:
 - `#ring_chrom` - Ring chromosomes
 - `#dicentric` - Dicentric chromosomes
 
+### Derivative chromosome tables (count_fusions = TRUE)
+
+With `count_fusions = TRUE` the result also carries, built by `modules/fusionpaths.R`
+from the karyotype on the same build as the run:
+
+- `Derivative_table`: one row per segment of every abnormal chromosome, in order
+  from pter to qter. Columns: Sample ID, Fusion_ID (fus_N), Abnormality, Copies,
+  Added (TRUE for +der, +i ...), Segment, Chr, Start, End, Strand (`+` pter->qter,
+  `-` qter->pter), Start_band, End_band, Type (`#tag|chrom_N`), Replaces (the
+  normal homologs it stands in for), Rebuilt (ISCN long form of the whole chromosome).
+- `Fusion_junctions`: one row per junction between two segments that are not
+  continuous on the reference, e.g. `9q34::22q11.2`, with coordinates. Ring
+  closures are included.
+- `Fusion_notes`: abnormalities that could not be rebuilt, with the reason.
+- `Fusion_table`: the 5-column table (Sample ID, Chr, Start, End, Type) now comes
+  from `Derivative_table`, so every row is tagged and labelled and a segment only
+  repeats when it is present twice on that chromosome (dup, i(), idic, t(1;1) ...).
+  The previous per-segment tagging is kept as `Fusion_table_legacy`.
+
+```
+der(9)t(9;22)(q34;q11.2)   9pter->9q34::22q11.2->22qter
+der(22)t(9;22)(q34;q11.2)  22pter->22q11.2::9q34->9qter
+```
+
+Breakpoint conventions match the gain/loss table: a single break in a p band
+falls at the band's end and in a q band at its start (the named band goes with
+the distal piece); intervals (del, dup, inserted pieces, rings) include both
+named bands; p10/q10 are the centromere and keep the named arm.
+
+Validation against Mitelman examples: `tests/fusion_validation/README.md`.
+
 ## Reference Genome Builds
 
 Supported builds with 850-resolution cytobands:

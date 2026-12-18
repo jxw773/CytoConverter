@@ -1222,6 +1222,7 @@ fusion<-function(temp_fusion_table,
   # print(multi)
   # for future implementation: switch to searching at ex table if temp table is empty,
   # default is temp_fusion_table
+  deletions <- F
   pointerConditional <- temp_fusion_table
   
   if (nrow(temp_fusion_table) > 0) {

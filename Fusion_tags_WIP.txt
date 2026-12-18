@@ -62,6 +62,19 @@ The chromosome label pairs together modifications that occur in the same chromos
 - **`#ider::isochrom::der`** - Isochromosome for derivative chromosome
 - **`#guess`** - Computationally inferred fusion (when exact breakpoints are ambiguous)
 
+### Tags added by the derivative path builder (modules/fusionpaths.R)
+- **`#derivative_chrom::whole_arm_translocation`** - der(A;B)(q10;p10) whole-arm joins
+- **`#insertion_chrom::donor_chrom`** - The chromosome that lost the inserted piece
+- **`#telomeric_association`** - tas(A;B)
+- **`#deletion`**, **`#duplication`**, **`#triplication`**, **`#quadruplication`** - single-chromosome changes, listed so every abnormal chromosome can be rebuilt
+- **`#additional_material`** - add(); the unknown piece is a `?` segment in Derivative_table
+- **`#homogeneously_staining_region`**, **`#fragile`** - no change to the segment path
+
+In the tables built from derivative paths, `chrom_N` numbers the abnormal
+chromosomes of a clone in the order they are written; for t(9;22) chrom_1 is
+der(9) and chrom_2 is der(22). The order of segments within a chromosome is in
+Derivative_table (Segment, Strand) and Rebuilt gives the ISCN long form.
+
 ## Usage Examples
 
 ### Example Tag Interpretations:

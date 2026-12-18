@@ -91,6 +91,7 @@
 
 mod_rowparser <- modules::use('modules/rowparser.R')
 mod_colparser <- modules::use('modules/colparser.R')
+mod_fusionpaths <- modules::use('modules/fusionpaths.R')
 
 
 CytoConverter <- function(
@@ -184,6 +185,16 @@ CytoConverter <- function(
     # Table with desired output for fusions
     Final_fusion_table <- matrix(ncol = 5, nrow = 0)
     colnames(Final_fusion_table) <- c("Sample ID", "Chr", "Start", "End", "Type")
+
+    # Derivative chromosome paths (fusion nomenclature): one ordered list of
+    # segments per abnormal chromosome, its junctions, and anything that could
+    # not be rebuilt. Built only when count_fusions is TRUE.
+    Derivative_table <- NULL
+    Junction_table <- NULL
+    Fusion_notes <- NULL
+    fp_bidx <- mod_fusionpaths$make_band_index(cyto_ref_table)
+    fp_translocs <- list()
+    fp_prev_base <- NULL
     
     # Convert any single string into a table
     # This ensures consistent input format - single karyotypes are converted
@@ -205,12 +216,12 @@ CytoConverter <- function(
     if (is.vector(fish_table) && length(fish_table) > 0) {
         Dump_table <- rbind(Dump_table, c(fish_table, "Warning in fish reading"))
         # Now take out ish readings
-        in_data[, 2] <- gsub("ish.*$", "", as.character(in_data[, 2]))
+        in_data[, 2] <- gsub("\\.?\\s*(nuc\\s*)?ish.*$", "", as.character(in_data[, 2]))
       
     } else {
         Dump_table <- rbind(Dump_table, cbind(fish_table, "Warning in fish reading"))
         # Now take out ish readings
-        in_data[, 2] <- gsub("ish.*$", "", as.character(in_data[, 2]))
+        in_data[, 2] <- gsub("\\.?\\s*(nuc\\s*)?ish.*$", "", as.character(in_data[, 2]))
 
     }
     
@@ -577,6 +588,34 @@ CytoConverter <- function(
             )
             && grepl("[[:digit:]]", cyto_sample[1])
         ) {
+            if (count_fusions == T) {
+                # shorthand t(9;22) in a later clone of the same sample refers back
+                # to the breakpoints given earlier, so keep the lookup per sample
+                fp_name <- strsplit(as.character(Con_data[i, 1]), "_")[[1]]
+                fp_base <- paste(fp_name[-length(fp_name)], collapse = "_")
+                if (!identical(fp_base, fp_prev_base)) fp_translocs <- list()
+                fp_prev_base <- fp_base
+                fp_res <- tryCatch(
+                    mod_fusionpaths$build_sample(
+                        cyto_ref_table, cyto_sample, as.character(Con_data[i, 1]),
+                        fp_translocs, bidx = fp_bidx
+                    ),
+                    error = function(e) {
+                        Dump_table <<- rbind(
+                            Dump_table,
+                            c(Con_data[i, ], paste("Error in fusion paths:", conditionMessage(e)))
+                        )
+                        NULL
+                    }
+                )
+                if (!is.null(fp_res)) {
+                    fp_translocs <- fp_res$translocs
+                    Derivative_table <- rbind(Derivative_table, fp_res$derivatives)
+                    Junction_table <- rbind(Junction_table, fp_res$junctions)
+                    Fusion_notes <- rbind(Fusion_notes, fp_res$notes)
+                }
+            }
+
             # print(Con_data[i, ])
             tottable <- tryCatch({
                 mod_rowparser$rowparse(
@@ -662,7 +701,7 @@ CytoConverter <- function(
                     curname <- strsplit(Con_data[i, 1], "_")[[1]]
                     nextname <- strsplit(Con_data[i + 1, 1], "_")[[1]]
                     if (
-                        curname[-length(curname)] == nextname[-length(nextname)]
+                        identical(curname[-length(curname)], nextname[-length(nextname)])
                         & as.numeric(curname[length(curname)]) + 1
                             == as.numeric(nextname[length(nextname)])
                     ) {
@@ -773,7 +812,7 @@ CytoConverter <- function(
                       curname <- strsplit(Con_data[i, 1], "_")[[1]]
                       nextname <- strsplit(Con_data[i + 1, 1], "_")[[1]]
                       if (
-                        curname[-length(curname)] == nextname[-length(nextname)]
+                        identical(curname[-length(curname)], nextname[-length(nextname)])
                         & as.numeric(curname[length(curname)]) + 1
                         == as.numeric(nextname[length(nextname)])
                       ) {
@@ -932,6 +971,21 @@ CytoConverter <- function(
 
     colnames(Dump_table) <- c("Sample ID", "Karyotype", "Error Message")
     
+    if (count_fusions == T) {
+        # The fusion table is now built from the derivative paths: every row is
+        # tagged and labelled (|chrom_N), nothing is listed twice unless it is
+        # present twice on that chromosome. The output of the older per-segment
+        # tagging is kept as Fusion_table_legacy for comparison.
+        Fusion_table_legacy <- Final_fusion_table
+        if (is.null(Derivative_table)) {
+            Final_fusion_table <- Final_fusion_table[0, , drop = FALSE]
+        } else {
+            Final_fusion_table <- mod_fusionpaths$as_fusion_table(Derivative_table)
+        }
+    } else {
+        Fusion_table_legacy <- NULL
+    }
+
     if(count_fusions==F)
       {
         if(include_normals_graph==F)
@@ -953,6 +1007,11 @@ CytoConverter <- function(
       }
     }
     
+    result$Derivative_table <- Derivative_table
+    result$Fusion_junctions <- Junction_table
+    result$Fusion_notes <- Fusion_notes
+    result$Fusion_table_legacy <- Fusion_table_legacy
+
     return(result)
 
 }
