@@ -68,6 +68,12 @@ tabPanel("Main Page",
                      choices = list("yes" = T, "no" = F), 
                      selected = F),
         
+        ##buttons for drawing karyotype ideograms of the derivative chromosomes
+        ##(turns on the fusion calculation it needs)
+        radioButtons("radio7", label = h3("Display Ideograms (BETA)"),
+                     choices = list("yes" = T, "no" = F), 
+                     selected = F),
+        
         ##buttons for displaying normal values in graphs
         radioButtons("radio5", label = h3("Display Normal Karyotypes in Graph (BETA)"),
                      choices = list("yes" = T, "no" = F), 
@@ -88,6 +94,9 @@ tabPanel("Main Page",
        br(),
        br(),
        downloadButton("downloadFusionErrorLog", "Download Fusion Error Log"),
+       br(),
+       br(),
+       downloadButton("downloadIdeograms", "Download Ideograms (PDF)"),
        br(),
        br(),
        
@@ -179,7 +188,7 @@ tabPanel("Main Page",
         
        ##text output fusions
        conditionalPanel(
-         condition = "(input.dataset == 'Text'||input.dataset == 'Both') && input.text != ''",
+         condition = "(input.dataset == 'Text'||input.dataset == 'Both') && input.text != '' && input.radio6 == 'TRUE'",
          headerPanel("Text Result Fusion"),
          br(),
          ##indicates error in text output
@@ -202,7 +211,7 @@ tabPanel("Main Page",
        
        ##table output fusions
        conditionalPanel(
-         condition = "(input.dataset == 'File'||input.dataset == 'Both') && output.fileUploaded",
+         condition = "(input.dataset == 'File'||input.dataset == 'Both') && output.fileUploaded && input.radio6 == 'TRUE'",
          
          headerPanel("File Result Fusion"),
          
@@ -220,6 +229,24 @@ tabPanel("Main Page",
                     hover = hoverOpts(id = "plot_hover", delayType = "throttle"),
                     brush = brushOpts(id = "plot_brush")),
          value="File Result"
+       ),
+       
+       ##text output ideograms
+       conditionalPanel(
+         condition = "(input.dataset == 'Text'||input.dataset == 'Both') && input.text != '' && input.radio7 == 'TRUE'",
+         headerPanel("Text Result Ideograms"),
+         br(),
+         uiOutput("ideogram_pick_text"),
+         plotOutput("ideogram_text", height="760px", width="100%")
+       ),
+       
+       ##file output ideograms
+       conditionalPanel(
+         condition = "(input.dataset == 'File'||input.dataset == 'Both') && output.fileUploaded && input.radio7 == 'TRUE'",
+         headerPanel("File Result Ideograms"),
+         br(),
+         uiOutput("ideogram_pick_file"),
+         plotOutput("ideogram_file", height="760px", width="100%")
        )
       
       )

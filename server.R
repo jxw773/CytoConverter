@@ -17,6 +17,7 @@ source("cyto_graph.R")
 source("cyto_graph_fusion.R")
 source("plot_cyto_graph.R")
 source("plot_cyto_graph_fusion.R")
+source("plot_ideogram_fusion.R")
 example_table<-read.delim(file="cyto_example.txt",sep='\t',header=F)
 colnames(example_table)<-NULL
 example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
@@ -57,7 +58,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       # input$radio = build selection, input$radio2 = constitutional mode
       # input$radio3 = guess mode, input$radio4 = guess_q mode  
       # input$radio5 = include normals, input$radio6 = count fusions
-      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=input$radio6)
+      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE"))
       })
     
     #' Process Uploaded File Karyotypes
@@ -82,7 +83,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       }
       
       # Apply same parameter configuration as text input processing
-      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=input$radio6)
+      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE"))
     })
     
     ##return booleaen on length of error log
@@ -388,6 +389,56 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
                                  list_of_samples=CytotableFile()[[4]])
         }
       },height=800,width=1200)
+      
+      ##ideograms of the derivative chromosomes, one clone at a time
+      ##colours follow the fusion graph (same fusion table, same palette)
+      ideogram_clones <- function(res) {
+        d <- res$Derivative_table
+        if (is.null(d) || nrow(d) == 0) character(0) else unique(as.character(d[["Sample ID"]]))
+      }
+      
+      output$ideogram_pick_text <- renderUI({
+        clones <- ideogram_clones(CytotableString())
+        if (length(clones) == 0) return(p("No structural changes to draw"))
+        selectInput("ideogram_clone_text", "Clone:", choices = clones)
+      })
+      
+      output$ideogram_pick_file <- renderUI({
+        clones <- ideogram_clones(CytotableFile())
+        if (length(clones) == 0) return(p("No structural changes to draw"))
+        selectInput("ideogram_clone_file", "Clone:", choices = clones)
+      })
+      
+      output$ideogram_text <- renderPlot({
+        res <- CytotableString()
+        req(input$ideogram_clone_text %in% ideogram_clones(res))
+        plot_ideogram_fusion(res$Derivative_table, res[[3]], ref_list = input$radio,
+                             samples = input$ideogram_clone_text,
+                             karyotypes = stats::setNames(input$text, input$ideogram_clone_text))
+      }, height = 760, width = "auto")
+      
+      output$ideogram_file <- renderPlot({
+        res <- CytotableFile()
+        req(input$ideogram_clone_file %in% ideogram_clones(res))
+        plot_ideogram_fusion(res$Derivative_table, res[[3]], ref_list = input$radio,
+                             samples = input$ideogram_clone_file)
+      }, height = 760, width = "auto")
+      
+      output$downloadIdeograms <- downloadHandler(
+        filename = function() { "CytoConverter_Ideograms.pdf" },
+        content = function(file) {
+          grDevices::pdf(file, width = 11, height = 8.5)
+          for (res in switch(input$dataset,
+                             "Both" = list(CytotableString(), CytotableFile()),
+                             "Text" = list(CytotableString()),
+                             "File" = list(CytotableFile()))) {
+            if (length(ideogram_clones(res)) > 0) {
+              plot_ideogram_fusion(res$Derivative_table, res[[3]], ref_list = input$radio)
+            }
+          }
+          grDevices::dev.off()
+        }
+      )
       
       output$tablelog<-renderTable({CytotableString()[[2]]})
       output$filetablelog<-renderTable({CytotableFile()[[2]]})
