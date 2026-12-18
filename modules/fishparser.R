@@ -191,8 +191,8 @@ split_location <- function(location) {
 #' Parse a locus written before a probe group: "7q31", "22q11.2", "7cen", "7qter", "X"
 parse_locus <- function(prefix) {
     prefix <- gsub("\\s", "", prefix)
-    m <- regmatches(prefix, regexec("^([0-9]{1,2}|X|Y)(cen|pter|qter|p[0-9.]*|q[0-9.]*)?(~.*)?$",
-                                    prefix, ignore.case = TRUE))[[1]]
+    m <- regmatches(prefix, regexec("^([0-9]{1,2}|X|Y)(cen|pter|qter|(?:p|q)[0-9.]*(?:(?:p|q)[0-9.]*)?)?(~.*)?$",
+                                    prefix, ignore.case = TRUE, perl = TRUE))[[1]]
     if (length(m) == 0 || prefix == "") {
         return(NULL)
     }
@@ -408,9 +408,9 @@ split_groups <- function(item) {
 
 #' TRUE when a group holds chromosomes ("9;22") or bands ("q34;q11.2", "p13.1q22", "q10")
 is_structure_group <- function(content) {
-    c2 <- gsub("\\s", "", content)
+    c2 <- gsub("\\s", "", sub("\\s+or\\s+.*$", "", content))  # "q13.13q13.3 or q13.3"
     grepl("^[0-9XY;]+$", c2) ||
-        grepl("^(([0-9]{1,2}|X|Y)?(cen|pter|qter|ter|p|q)[0-9.?]*[~;\\-]?|::|->|\\?)+$", c2)
+        grepl("^(([0-9]{1,2}|X|Y)?(cen|pter|qter|ter|p|q)[0-9.?]*[~;\\-]?|::|:|->|\\?)+$", c2)
 }
 
 #' Parse one signal token inside a probe group
@@ -443,10 +443,51 @@ parse_token <- function(tok, mult) {
     copies <- if (grepl("^x", state)) sub("^x", "", state) else NA
     # Dual-colour names written as one probe, e.g. BCR/ABL1 or BCR::ABL1
     names <- trimws(strsplit(m[2], "/|::")[[1]])
-    lapply(names[names != ""], function(nm) {
-        list(probe = nm, signal = if (state == "") "+" else state, copies = copies,
-             partner = "", relation = "")
-    })
+    names <- names[names != ""]
+    list(list(probe = trimws(m[2]), names = names, signal = if (state == "") "+" else state,
+              copies = copies, partner = "", relation = ""))
+}
+
+#' Combine the resolutions of a contig (A/B/C on one chromosome) into one span
+merge_resolutions <- function(res_list) {
+    ok <- Filter(function(r) !is.na(r$chr), res_list)
+    if (length(ok) == 0) return(res_list[[1]])
+    list(gene = paste(unique(sapply(ok, `[[`, "gene")), collapse = "/"), chr = ok[[1]]$chr,
+         start = min(sapply(ok, `[[`, "start")), end = max(sapply(ok, `[[`, "end")),
+         by = paste(unique(sapply(ok, `[[`, "by")), collapse = ", "),
+         note = paste(unique(Filter(nzchar, sapply(ok, `[[`, "note"))), collapse = "; "))
+}
+
+#' Extra signals that come from fusions are not gains
+#'
+#' A probe in k fusion (con) signals shows (expected - 1 + k) signals with a balanced
+#' dual-fusion probe set, e.g. (ABL1,BCR)x3(ABL1 con BCRx2). Those rows are called
+#' "Rearranged (fusion signals)" in place of Gain.
+adjust_fusion_counts <- function(rows, item_start, build, cyto) {
+    if (length(rows) < item_start) return(rows)
+    idx <- item_start:length(rows)
+    fus <- Filter(function(i) rows[[i]][14] == "Fusion", idx)
+    if (length(fus) == 0) return(rows)
+    k <- list()
+    for (i in fus) {
+        n <- suppressWarnings(as.numeric(rows[[i]][12]))
+        if (is.na(n)) n <- 1
+        partner <- resolve_probe(rows[[i]][15], build, NULL, cyto)$gene
+        for (gname in unique(c(rows[[i]][6], partner))) {
+            k[[gname]] <- (if (is.null(k[[gname]])) 0 else k[[gname]]) + n
+        }
+    }
+    for (i in idx) {
+        r <- rows[[i]]
+        if (r[14] == "Gain" && !is.null(k[[r[6]]]) && !is.na(r[12])) {
+            vals <- suppressWarnings(as.numeric(strsplit(r[12], "~")[[1]]))
+            exp <- suppressWarnings(as.numeric(r[13]))
+            if (!any(is.na(vals)) && !is.na(exp) && all(vals <= exp - 1 + k[[r[6]]])) {
+                rows[[i]][14] <- "Rearranged (fusion signals)"
+            }
+        }
+    }
+    rows
 }
 
 #' Read the sex chromosome complement from the karyotype ("46,XY" -> X=1, Y=1)
@@ -471,13 +512,18 @@ expected_copies <- function(chr, sex, ploidy = 2) {
 }
 
 #' Call gain, loss, fusion and so on for one signal
-call_signal <- function(sig, expected, context) {
+call_signal <- function(sig, expected, context, keyword = "") {
     if (sig$relation == "con") return("Fusion")
     if (sig$relation == "sep") return("Split (rearranged)")
     s <- sig$signal
     if (s == "amp") return("Amplification")
     if (s == "dim") return("Diminished signal")
     if (s == "enh") return("Enhanced signal")
+    if (context == "aberration" && keyword == "inv") {
+        # In an inversion a missing signal at one band means the probe moved, not that it was lost
+        if (s == "-") return("Absent at band (inversion)")
+        if (s == "+") return("Present")
+    }
     if (context == "aberration") {
         if (s == "-") return("Loss")
         if (s == "++") return("Gain")
@@ -508,6 +554,8 @@ split_ish_blocks <- function(karyotype) {
         txt <- substr(karyotype, starts[i], ends[i])
         mode <- if (grepl("^nuc", txt)) "nuc ish" else if (grepl("^rev", txt)) "rev ish" else "ish"
         body <- sub("^(nuc|rev|con)?\\s*ish\\s*", "", txt)
+        # Stop at the next method in a mixed-methods result: ".arr[GRCh38] ...", ".rsa ...", ".sseq ..."
+        body <- sub("\\.\\s*(arr|rsa|sseq|seq|cgh|mlpa|ogm|ms)\\b.*$", "", body, perl = TRUE)
         body <- sub("[.,;\\s]+$", "", body, perl = TRUE)
         list(mode = mode, text = body)
     })
@@ -598,11 +646,21 @@ DecodeFISH <- function(karyotype, sample = "sample", build = "GRCh38",
                     warns <- c(warns, paste0("FISH segment has no probes: ", item))
                     next
                 }
+                item_start <- length(rows) + 1
                 for (g in probe_groups) {
                     parts <- split_top(g$content, ";")
                     for (pi in seq_along(parts)) {
                         for (tok in split_top(parts[pi], ",")) {
-                            for (sig in parse_token(tok, g$mult)) {
+                            for (sig0 in parse_token(tok, g$mult)) {
+                              # A contig written A/B/C is one signal when its probes sit together;
+                              # dual-colour names on different chromosomes (BCR/ABL) stay separate
+                              nms <- if (is.null(sig0$names)) sig0$probe else sig0$names
+                              res_list <- lapply(nms, function(nm) resolve_probe(nm, build, locus, cyto))
+                              chrs <- unique(sapply(res_list, function(r) r$chr))
+                              one <- length(nms) == 1 || (length(chrs) == 1 && !is.na(chrs[1]))
+                              sig_list <- if (one) list(sig0) else lapply(nms, function(nm) {
+                                  x <- sig0; x$probe <- nm; x$names <- nm; x })
+                              for (sig in sig_list) {
                                 hint <- locus
                                 if (is.null(hint) && length(chroms) >= pi &&
                                     grepl("^([0-9]{1,2}|X|Y)$", chroms[pi])) {
@@ -613,7 +671,9 @@ DecodeFISH <- function(karyotype, sample = "sample", build = "GRCh38",
                                         hint <- list(chr = chroms[pi], band = bands[pi], fallback = FALSE)
                                     }
                                 }
-                                res <- resolve_probe(sig$probe, build, hint, cyto)
+                                nms <- if (is.null(sig$names)) sig$probe else sig$names
+                                res <- if (length(nms) == 1) resolve_probe(nms, build, hint, cyto)
+                                       else merge_resolutions(lapply(nms, function(nm) resolve_probe(nm, build, hint, cyto)))
                                 if (res$by == "unresolved") {
                                     warns <- c(warns, paste0("Unresolved FISH probe ", sig$probe,
                                                              " in ", item))
@@ -632,7 +692,7 @@ DecodeFISH <- function(karyotype, sample = "sample", build = "GRCh38",
                                         else NA
                                 where <- if (context == "aberration" && length(parts) > 1 &&
                                              !is.na(host)) paste0(" on ", host) else ""
-                                call <- call_signal(sig, exp, context)
+                                call <- call_signal(sig, exp, context, keyword)
                                 if (context == "aberration" && call == "Present" && !is.na(host) &&
                                     !is.na(res$chr) && res$chr != paste0("chr", host) &&
                                     grepl("^(t|der|ins|dic|idic|add|rob)\\b|t\\(", aberration)) {
@@ -649,10 +709,12 @@ DecodeFISH <- function(karyotype, sample = "sample", build = "GRCh38",
                                     exp, call,
                                     sig$partner, item_cell_txt, item_pct, res$note
                                 )
+                              }
                             }
                         }
                     }
                 }
+                rows <- adjust_fusion_counts(rows, item_start, build, cyto)
             }
         }
     }
