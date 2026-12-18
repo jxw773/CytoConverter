@@ -49,8 +49,55 @@ option_list = list(
         c("-b", "--build"),
         type="character",
         default="GRCh38",
-        help="Genome build for coordinates: GRCh38 (default), hg19, hg18 or hg17.",
+        help="Genome build for coordinates: GRCh38 (default), hg19, hg18, hg17, a build added with --add-build, or the path of a cytoBand-format file (chrom, start, end, band, stain).",
         metavar="character"
+    ),
+    optparse::make_option(
+        c("--add-build"),
+        type="character",
+        dest="add_build",
+        default=NULL,
+        help="Add a build from a cytoBand-format file, saved as Builds/cytoBand_<name>.txt so --build <name> uses it from then on. Give it as name=file, e.g. --add-build T2T=chm13_cytoBand.txt. Shipped builds cannot be replaced.",
+        metavar="name=file"
+    ),
+    optparse::make_option(
+        c("--list-builds"),
+        action="store_true",
+        dest="list_builds",
+        default=FALSE,
+        help="List the builds that --build can name and stop."
+    ),
+    optparse::make_option(
+        c("--gene-list"),
+        type="character",
+        dest="gene_list",
+        default=NULL,
+        help="Your own gene coordinates for the FISH decoder (tab-separated: symbol, chrom, start, end; optional band). Appended to the decoder's gene list by default (your rows replace the same symbol); see --gene-list-mode.",
+        metavar="file"
+    ),
+    optparse::make_option(
+        c("--gene-list-mode"),
+        type="character",
+        dest="gene_list_mode",
+        default="append",
+        help="append (default): add your genes to the decoder's list; replace: use only your list.",
+        metavar="append|replace"
+    ),
+    optparse::make_option(
+        c("--probe-list"),
+        type="character",
+        dest="probe_list",
+        default=NULL,
+        help="Your own FISH probe names (tab-separated, as the decoder's curated probe list), appended by default; see --probe-list-mode.",
+        metavar="file"
+    ),
+    optparse::make_option(
+        c("--probe-list-mode"),
+        type="character",
+        dest="probe_list_mode",
+        default="append",
+        help="append (default) or replace, for --probe-list.",
+        metavar="append|replace"
     ),
     optparse::make_option(
         c("-f", "--fusions"),
@@ -219,6 +266,20 @@ if (opt$cohort_ideogram) opt$breakpoints <- TRUE
 if (opt$ideogram || opt$breakpoints || !is.null(opt$tag_rules) || !is.null(opt$tag_doc)) opt$fusions <- TRUE
 
 # Tag rule maintenance: reset, save, lookup document (on their own, these run and stop)
+# builds: add one, list them (on their own, these run and stop)
+if (!is.null(opt$add_build) || opt$list_builds) {
+    source("modules/builds.R")
+    if (!is.null(opt$add_build)) {
+        if (!grepl("=", opt$add_build, fixed = TRUE)) stop("--add-build takes name=file")
+        nm <- sub("=.*$", "", opt$add_build); fl <- sub("^[^=]*=", "", opt$add_build)
+        add_build(nm, fl)
+        message("Build ", nm, " added (Builds/cytoBand_", nm, ".txt); use it with --build ", nm, ".")
+    }
+    if (opt$list_builds) print(list_builds(), row.names = FALSE)
+    if (is.null(opt$input) && is.null(opt$output)) quit(save = "no")
+}
+if (!is.null(opt$build) && !file.exists(opt$build) && !file.exists(file.path("Builds", paste0("cytoBand_", opt$build, ".txt"))))
+    stop("unknown build ", opt$build, ": use GRCh38, hg19, hg18, hg17, a build added with --add-build (see --list-builds) or a cytoBand file")
 if (opt$reset_colors || !is.null(opt$save_colors) || !is.null(opt$colors)) {
     source("modules/fusion_colors.R")
     if (opt$reset_colors) {
@@ -289,7 +350,9 @@ input_m <- if (is.null(opt$input)) {
 result <- mod_cytoconverter$CytoConverter(
     input_m, build=opt$build, constitutional=F, guess=T, count_fusions=opt$fusions,
     mixed_methods=yes_no_auto(opt$mixed), segments=yes_no_auto(opt$segments),
-    band_range=opt$band_range, tag_rules=opt$tag_rules
+    band_range=opt$band_range, tag_rules=opt$tag_rules,
+    gene_list=opt[["gene_list", exact = TRUE]], gene_list_mode=opt$gene_list_mode,
+    probe_list=opt[["probe_list", exact = TRUE]], probe_list_mode=opt$probe_list_mode
 )
 
 # Write output files

@@ -35,7 +35,7 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
                                  title = "Gains, losses and fusion breakpoints", file = NULL,
                                  width = 2400, height = 1700) {
     if (!exists("create_fusion_color_mapping", mode = "function")) source("modules/fusion_colors.R")
-    bands <- utils::read.delim(file.path("Builds", paste0("cytoBand_", ref_list, ".txt")), header = FALSE,
+    bands <- utils::read.delim(if (file.exists(ref_list)) ref_list else file.path("Builds", paste0("cytoBand_", ref_list, ".txt")), header = FALSE,
                                stringsAsFactors = FALSE)
     chrs <- paste0("chr", c(1:22, "X", "Y"))
     bands <- bands[bands[, 1] %in% chrs, ]

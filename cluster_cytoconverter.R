@@ -130,7 +130,7 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
     build <- union(features, show)
 
     # ---- genome bins from the build's band table
-    bt <- utils::read.delim(file.path("Builds", paste0("cytoBand_", ref_list, ".txt")), header = FALSE,
+    bt <- utils::read.delim(if (file.exists(ref_list)) ref_list else file.path("Builds", paste0("cytoBand_", ref_list, ".txt")), header = FALSE,
                             stringsAsFactors = FALSE)
     chrs <- paste0("chr", c(1:22, "X", "Y"))
     clen <- vapply(chrs, function(c) max(bt[bt[, 1] == c, 3]), numeric(1))

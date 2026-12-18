@@ -289,6 +289,20 @@ fusion_table <- result$Results[grepl("#", result$Results$Type), ]
 plot_result <- cyto_graph_fusion(fusion_table, ref_list = "GRCh38")
 ```
 
+### Builds and FISH Gene Lists
+
+The build can be switched from the default (GRCh38) to hg19, hg18, hg17, a build you add, or any cytoBand-format file (UCSC format: chrom, start, end, band, stain):
+
+| Task | Command line | R |
+|---|---|---|
+| Use another build | `--build hg19` or `--build my_cytoBand.txt` | `CytoConverter(x, build = "my_cytoBand.txt")` |
+| Keep a build under a name | `--add-build T2T=chm13_cytoBand.txt`, then `--build T2T` | `add_build("T2T", "chm13_cytoBand.txt")` (modules/builds.R) |
+| See the builds | `--list-builds` | `list_builds()` |
+| Your own FISH gene coordinates | `--gene-list my_genes.txt` (appended: your rows replace the same symbol) or with `--gene-list-mode replace` | `CytoConverter(x, gene_list = "my_genes.txt", gene_list_mode = "append")` |
+| Your own FISH probe names | `--probe-list my_probes.txt` (`--probe-list-mode append` or `replace`) | `probe_list = , probe_list_mode = ` |
+
+Gene lists have the columns `symbol, chr, start, end` and optional `band, aliases` (aliases separated by `|`); probe lists have `probe, kind, target, note` (kind: gene, sts, band or centromere). They need the FISH decoder (modules/fishparser.R, or the file in `CYTOCONVERTER_FISH_DECODER`). With an added build, genes without coordinates for it are placed by their band. The web app takes a build file, a gene list and a probe list under the build choice, for that session only.
+
 ### Fusion Tags
 
 Every rebuilt chromosome gets a faceted tag in the `Tags` column of the derivative, breakpoint and fusion tables, `key=value` pairs that can be read in any order:

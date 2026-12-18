@@ -102,9 +102,8 @@ split_top <- function(s, sep = ",") {
 # cytoband helpers -----------------------------------------------------------
 
 band_table <- function(build = "GRCh38") {
-    files <- c(GRCh38 = "Builds/cytoBand_GRCh38.txt", hg19 = "Builds/cytoBand_hg19.txt",
-               hg18 = "Builds/cytoBand_hg18.txt", hg17 = "Builds/cytoBand_hg17.txt")
-    b <- utils::read.delim(files[[build]], header = FALSE, stringsAsFactors = FALSE)[, 1:4]
+    f <- if (is.null(build)) "Builds/cytoBand_GRCh38.txt" else if (file.exists(build)) build else file.path("Builds", paste0("cytoBand_", build, ".txt"))
+    b <- utils::read.delim(f, header = FALSE, stringsAsFactors = FALSE)[, 1:4]
     colnames(b) <- c("chr", "start", "end", "band")
     b$start <- as.numeric(b$start); b$end <- as.numeric(b$end)
     b

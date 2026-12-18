@@ -45,6 +45,16 @@ tabPanel("Main Page",
                      choices = list("GRCh38" = "GRCh38", "hg19" = "hg19", "hg18" = "hg18"), 
                      selected = "GRCh38"),
         
+        ##your own build, gene list and probe list (this session only)
+        fileInput("buildfile", "Or your own build (cytoBand file: chrom, start, end, band, stain)"),
+        fileInput("genelist", "FISH gene list (symbol, chr, start, end; optional band, aliases)"),
+        radioButtons("genelistmode", label = NULL, inline = TRUE,
+                     choices = list("append to the default list" = "append", "replace it" = "replace"), selected = "append"),
+        fileInput("probelist", "FISH probe list (probe, kind, target, note)"),
+        radioButtons("probelistmode", label = NULL, inline = TRUE,
+                     choices = list("append to the default list" = "append", "replace it" = "replace"), selected = "append"),
+        actionButton("resetlists", "Back to default build and lists"),
+        
         # Constitutional analysis mode toggle
         # Affects how chromosomal aberrations are interpreted
         radioButtons("radio2", label = h3("Include Constitutional Changes"),

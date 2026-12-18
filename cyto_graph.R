@@ -57,38 +57,14 @@ cyto_graph<-function(cyto_list,ref_list="GRCh38",include_normals_graph=F,list_of
   ##if it is string, set it equal to one of the stuff  
   if(length(ref_list)<=1)
   {
-    if(ref_list =="GRCh38")
-    {
-      ref_list <-
-        sapply(as.data.frame(
-          read.delim("Builds/cytoBand_GRCh38.txt", header = FALSE)
-        ), as.character)
-    }else if(ref_list =="hg19"){
-      ref_list <-
-        sapply(as.data.frame(
-          read.delim("Builds/cytoBand_hg19.txt", header = FALSE)
-        ), as.character)
-    }else if(ref_list =="hg18"){
-      ref_list <-
-        sapply(as.data.frame(
-          read.delim("Builds/cytoBand_hg18.txt", header = FALSE)
-        ), as.character)
-    }else if(ref_list=="hg17"){
-      ref_list <-
-        sapply(as.data.frame(
-          read.delim("Builds/cytoBand_hg17.txt", header = FALSE)
-        ), as.character)
-      
-    }else if(is.null(ref_list))
-    {
-      ##default is grch38
-      ref_list <-
-        sapply(as.data.frame(
-          read.delim("Builds/cytoBand_GRCh38.txt", header = FALSE)
-        ), as.character) 
-    }else{
-      return("ref_list incorrectly specified")
-    }
+    # shipped build, a build added with add_build(), or a cytoBand-format file
+    if (is.null(ref_list)) ref_list <- "GRCh38"
+    cb_file <- if (file.exists(ref_list)) ref_list else file.path("Builds", paste0("cytoBand_", ref_list, ".txt"))
+    if (!file.exists(cb_file)) return("ref_list incorrectly specified")
+    ref_list <-
+      sapply(as.data.frame(
+        read.delim(cb_file, header = FALSE)
+      ), as.character)
     
     
     ref_list <-as.data.frame(ref_list[sapply(unique(ref_list[,1]),function(x){grep(x,ref_list[,1])[length(grep(paste(x,"$",sep=""),ref_list[,1]))]}),][,c(1,3)])

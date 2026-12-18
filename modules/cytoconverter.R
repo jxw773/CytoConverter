@@ -113,50 +113,13 @@ CytoConverter_core <- function(
     
     # Load the cyto reference table, cyto_ref_table
 
-    if (build == "GRCh38") {
-        cyto_ref_table <- sapply(
-            as.data.frame(utils::read.delim(
-                "Builds/cytoBand_GRCh38.txt", header = FALSE
-            )),
-            as.character
-        )
-      
-    } else if (build == "hg19") {
-        cyto_ref_table <- sapply(
-            as.data.frame(utils::read.delim(
-                "Builds/cytoBand_hg19.txt", header = FALSE
-            )),
-            as.character
-        )
-      
-    } else if (build == "hg18") {
-        cyto_ref_table <- sapply(
-            as.data.frame(utils::read.delim(
-                "Builds/cytoBand_hg18.txt", header = FALSE
-            )),
-            as.character
-        )
-      
-    } else if (build == "hg17") {
-        cyto_ref_table <- sapply(
-            as.data.frame(utils::read.delim(
-                "Builds/cytoBand_hg17.txt", header = FALSE
-            )),
-            as.character
-        )
-      
-    } else if (is.null(build)) {
-        cyto_ref_table <- sapply(
-            as.data.frame(utils::read.delim(
-                "Builds/cytoBand_GRCh38.txt", header = FALSE
-            )),
-            as.character
-        )
-      
-    } else {
-        return("Error : build incorrectly specified")
-
-    }
+    # shipped build, a build added with add_build(), or a cytoBand-format file
+    cb_file <- if (is.null(build) || !nchar(build)) "Builds/cytoBand_GRCh38.txt" else if (file.exists(build)) build else file.path("Builds", paste0("cytoBand_", build, ".txt"))
+    if (!file.exists(cb_file)) return("Error : build incorrectly specified")
+    cyto_ref_table <- sapply(
+        as.data.frame(utils::read.delim(cb_file, header = FALSE)),
+        as.character
+    )
    
     # ref_table stores the end coordinate for each chromosome
     # This creates a lookup table with chromosome names and their maximum coordinates
@@ -1201,7 +1164,11 @@ CytoConverter <- function(
         mixed_methods = "auto",
         segments = "auto",
         band_range = "first",
-        tag_rules = NULL
+        tag_rules = NULL,
+        gene_list = NULL,
+        gene_list_mode = c("append", "replace"),
+        probe_list = NULL,
+        probe_list_mode = c("append", "replace")
 ) {
     band_range <- match.arg(tolower(band_range), c("first", "second"))
     # faceted tags of the rebuilt chromosomes: default rules plus the user's
@@ -1271,6 +1238,27 @@ CytoConverter <- function(
                 f
             }, error = function(e) NULL)
         }
+        # a user's gene and probe lists: appended to the decoder's (same symbol
+        # replaced) or used instead of them
+        if (!is.null(fish) && (!is.null(gene_list) || !is.null(probe_list))) {
+            gene_list_mode <- match.arg(gene_list_mode, c("append", "replace"))
+            probe_list_mode <- match.arg(probe_list_mode, c("append", "replace"))
+            if (!is.null(gene_list)) {
+                if (is.null(fish$set_gene_list)) stop("this FISH decoder cannot take a gene list (no set_gene_list)")
+                # coordinates of the run's build ("*" when the build is a file path)
+                fish$set_gene_list(gene_list, mode = gene_list_mode,
+                                   build = if (is.null(build) || file.exists(build)) "*" else build)
+            }
+            if (!is.null(probe_list)) {
+                if (is.null(fish$set_probe_list)) stop("this FISH decoder cannot take a probe list (no set_probe_list)")
+                fish$set_probe_list(probe_list, mode = probe_list_mode)
+            }
+        }
+        # a build that is not shipped: hand the decoder its cytobands (genes
+        # without coordinates in that build fall back to their band)
+        fish_cyto <- if (!is.null(build) && !build %in% c("GRCh38", "hg19", "hg18", "hg17"))
+            utils::read.delim(if (file.exists(build)) build else file.path("Builds", paste0("cytoBand_", build, ".txt")),
+                              header = FALSE, stringsAsFactors = FALSE, colClasses = "character") else NULL
         bt <- mod_methods$band_table(build)
         extra <- list(); seg_in <- list(); fish_tables <- list()
         for (i in seq_along(ids)) {
@@ -1289,7 +1277,8 @@ CytoConverter <- function(
                 body <- sub("^(nuc ish|ish|arr|sseq|rsa-ms|rsa|ogm|seq)(\\[[^]]+\\])?\\s*", "", txt)
                 if (meth %in% c("ish", "nuc ish")) {
                     if (!is.null(fish)) {
-                        fr <- tryCatch(fish$DecodeFISH(paste0("46,", sx, ".", txt), sample = sid, build = build),
+                        fr <- tryCatch(fish$DecodeFISH(paste0("46,", sx, ".", txt), sample = sid, build = build,
+                                                                cyto_ref_table = fish_cyto),
                                        error = function(e) list(Fish_table = NULL, Warnings = conditionMessage(e)))
                         ft <- fr$Fish_table
                         n <- 0

@@ -68,9 +68,8 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
 
     # ---- reference bands ------------------------------------------------------
     if (length(ref_list) <= 1) {
-        files <- c(GRCh38 = "Builds/cytoBand_GRCh38.txt", hg19 = "Builds/cytoBand_hg19.txt",
-                   hg18 = "Builds/cytoBand_hg18.txt", hg17 = "Builds/cytoBand_hg17.txt")
-        ref_list <- utils::read.delim(files[[if (is.null(ref_list)) "GRCh38" else ref_list]],
+        b <- if (is.null(ref_list)) "GRCh38" else ref_list
+        ref_list <- utils::read.delim(if (file.exists(b)) b else file.path("Builds", paste0("cytoBand_", b, ".txt")),
                                       header = FALSE, stringsAsFactors = FALSE)
     }
     bands <- as.data.frame(ref_list, stringsAsFactors = FALSE)[, 1:5]

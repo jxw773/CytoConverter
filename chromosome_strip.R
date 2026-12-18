@@ -5,7 +5,7 @@
 #' plot_cyto_graph_fusion (chromosome c spans start_cum_length[c] to the next
 #' start, scaled to xcoord_master..1). Centromeres are red.
 draw_chromosome_strip <- function(sorted_reflist, start_cum_length, xcoord_master, y0, y1, ref_list = "GRCh38") {
-  f <- file.path("Builds", paste0("cytoBand_", ref_list, ".txt"))
+  f <- if (file.exists(ref_list)) ref_list else file.path("Builds", paste0("cytoBand_", ref_list, ".txt"))
   if (!file.exists(f)) return(invisible(FALSE))
   b <- utils::read.delim(f, header = FALSE, stringsAsFactors = FALSE)
   stain <- c(gneg = "#ffffff", gpos25 = "#c8c8c8", gpos50 = "#999999", gpos75 = "#666666",

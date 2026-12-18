@@ -43,6 +43,26 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
     # Fusion tags: a user's rules apply to this session only (the shared
     # rule files on the server are never written from the app)
     tag_state <- reactiveValues(user = NULL, colors = NULL)
+
+    # Build and FISH gene/probe lists: a user's cytoBand file replaces the
+    # chosen build for this session; gene and probe lists are appended to the
+    # decoder's lists (or replace them), for this session only
+    source("modules/builds.R", local = TRUE)
+    lists_state <- reactiveValues(build = NULL, genes = NULL, gene_mode = "append", probes = NULL, probe_mode = "append")
+    observeEvent(input$buildfile, {
+      r <- tryCatch(validate_cytoband(input$buildfile$datapath), error = function(e) e)
+      if (inherits(r, "error")) showNotification(paste("Build not used:", conditionMessage(r)), type = "error", duration = NULL)
+      else { lists_state$build <- input$buildfile$datapath; showNotification("Your build is used for this session", type = "message") }
+    })
+    observeEvent(input$genelist, { lists_state$genes <- input$genelist$datapath })
+    observeEvent(input$probelist, { lists_state$probes <- input$probelist$datapath })
+    observeEvent(input$genelistmode, { lists_state$gene_mode <- input$genelistmode })
+    observeEvent(input$probelistmode, { lists_state$probe_mode <- input$probelistmode })
+    observeEvent(input$resetlists, {
+      lists_state$build <- NULL; lists_state$genes <- NULL; lists_state$probes <- NULL
+      showNotification("Back to the chosen build and the default gene and probe lists", type = "warning")
+    })
+    build_in_use <- function() if (!is.null(lists_state$build)) lists_state$build else input$radio
     observeEvent(input$tagcolors, {
       r <- tryCatch({ source("modules/fusion_colors.R", local = TRUE); .read_color_table(input$tagcolors$datapath) },
                     error = function(e) e)
@@ -101,7 +121,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         mode <- if (identical(input$cohortfusions, "segments") && NROW(ft) > 0) "segments" else "breakpoints"
         session_colors()
         key <- if (is.null(input$colorby) || !nzchar(input$colorby)) "detail" else input$colorby
-        plot_cohort_ideogram(gl, bp, ref_list = input$radio, color_key = key, file = file,
+        plot_cohort_ideogram(gl, bp, ref_list = build_in_use(), color_key = key, file = file,
                              fusions = mode, fusion_table = ft,
                              title = "CytoConverter cohort: gains, losses and fusion breakpoints")
       }
@@ -136,10 +156,10 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       }
       
       # Process with CytoConverter using selected parameters
-      # input$radio = build selection, input$radio2 = constitutional mode
+      # build_in_use() = build selection, input$radio2 = constitutional mode
       # input$radio3 = guess mode, input$radio4 = guess_q mode  
       # input$radio5 = include normals, input$radio6 = count fusions
-      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10,tag_rules=tag_state$user)
+      CytoConverter(cyto,build_in_use(),input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10,tag_rules=tag_state$user,gene_list=lists_state$genes,gene_list_mode=lists_state$gene_mode,probe_list=lists_state$probes,probe_list_mode=lists_state$probe_mode)
       })
     
     #' Process Uploaded File Karyotypes
@@ -164,7 +184,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       }
       
       # Apply same parameter configuration as text input processing
-      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10,tag_rules=tag_state$user)
+      CytoConverter(cyto,build_in_use(),input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10,tag_rules=tag_state$user,gene_list=lists_state$genes,gene_list_mode=lists_state$gene_mode,probe_list=lists_state$probes,probe_list_mode=lists_state$probe_mode)
     })
     
     ##return booleaen on length of error log
@@ -271,13 +291,13 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       
       ##function to plot stuff-strings
       make_plot_string<-reactive({ 
-        cyto_graph(CytotableString()[[1]],input$radio,input$radio5,CytotableString()[[4]])
+        cyto_graph(CytotableString()[[1]],build_in_use(),input$radio5,CytotableString()[[4]])
         
       })
       
       ##function to plot stuff-table
       make_plot_table<-reactive({ 
-        cyto_graph(CytotableFile()[[1]],input$radio,input$radio5,CytotableFile()[[4]])
+        cyto_graph(CytotableFile()[[1]],build_in_use(),input$radio5,CytotableFile()[[4]])
         
       })        
   
@@ -296,7 +316,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         if((!is.null(CytotableString()[[1]]) && (nrow(CytotableString()[[1]]) >= 1 | !is.null(CytotableString()[[4]]))))
         {
           
-          list_from_cyto<-cyto_graph(cyto_list=CytotableString()[[1]],input$radio,input$radio5,CytotableString()[[4]])
+          list_from_cyto<-cyto_graph(cyto_list=CytotableString()[[1]],build_in_use(),input$radio5,CytotableString()[[4]])
           rect_maker<-list_from_cyto[[1]]
           xbegin<-list_from_cyto[[2]]
           xcoord_master<-list_from_cyto[[3]]
@@ -359,7 +379,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         lines(x=c(xcoord_master,xcoord_master),y=c(y_above+0.02,y_above+0.08))
         sapply(cum_length_coords*(1-xcoord_master)+xcoord_master,function(x){lines(x=c(x,x),y=c(y_above+0.02,y_above+0.08));lines(x=c(x,x),y=c(y_above,y_below),col="white")})
         lines(x=c(xcoord_master,1),y=c(y_above+0.02,y_above+0.02))
-        if (isTRUE(input$chrompics == "TRUE")) draw_chromosome_strip(sorted_reflist, start_cum_length, xcoord_master, y_above + 0.003, y_above + 0.017, input$radio)
+        if (isTRUE(input$chrompics == "TRUE")) draw_chromosome_strip(sorted_reflist, start_cum_length, xcoord_master, y_above + 0.003, y_above + 0.017, build_in_use())
         text(x=c(start_cum_length*(1-xcoord_master)+xcoord_master+as.numeric(sorted_reflist[,2])/sum(as.numeric(sorted_reflist[,2]))/2*(1-xcoord_master)),y=(y_above*2+0.1)/2,labels=gsub("chr","",sorted_reflist[,1]),cex=1,offset=0)
         
         
@@ -382,7 +402,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         if(!is.null(CytotableFile()[[3]]) && (nrow(CytotableFile()[[1]]) >= 1 | !is.null(CytotableFile()[[4]])))
         {
            
-              list_from_cyto<-cyto_graph(cyto_list=CytotableFile()[[1]],input$radio,input$radio5,CytotableFile()[[4]])
+              list_from_cyto<-cyto_graph(cyto_list=CytotableFile()[[1]],build_in_use(),input$radio5,CytotableFile()[[4]])
             
               rect_maker<-list_from_cyto[[1]]
               xbegin<-list_from_cyto[[2]]
@@ -444,7 +464,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
           lines(x=c(xcoord_master,xcoord_master),y=c(y_above+0.02,y_above+0.08))
           sapply(cum_length_coords*(1-xcoord_master)+xcoord_master,function(x){lines(x=c(x,x),y=c(y_above+0.02,y_above+0.08));lines(x=c(x,x),y=c(y_above,y_below),col="white")})
           lines(x=c(xcoord_master,1),y=c(y_above+0.02,y_above+0.02))
-          if (isTRUE(input$chrompics == "TRUE")) draw_chromosome_strip(sorted_reflist, start_cum_length, xcoord_master, y_above + 0.003, y_above + 0.017, input$radio)
+          if (isTRUE(input$chrompics == "TRUE")) draw_chromosome_strip(sorted_reflist, start_cum_length, xcoord_master, y_above + 0.003, y_above + 0.017, build_in_use())
           text(x=c(start_cum_length*(1-xcoord_master)+xcoord_master+as.numeric(sorted_reflist[,2])/sum(as.numeric(sorted_reflist[,2]))/2*(1-xcoord_master)),y=(y_above*2+0.1)/2,labels=gsub("chr","",sorted_reflist[,1]),cex=1,offset=0)
           
           
@@ -467,7 +487,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
           # Use the new plot_cyto_graph_fusion function with automatic color assignment
           session_colors()
           plot_cyto_graph_fusion(cyto_list=colour_by(CytotableString()[[3]]),
-                                 ref_list=input$radio,
+                                 ref_list=build_in_use(),
                                  include_normals_graph=input$radio5,
                                  chromosome_pictures=isTRUE(input$chrompics == "TRUE"),
                                  list_of_samples=CytotableString()[[4]])
@@ -487,7 +507,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
           # Use the new plot_cyto_graph_fusion function with automatic color assignment
           session_colors()
           plot_cyto_graph_fusion(cyto_list=colour_by(CytotableFile()[[3]]),
-                                 ref_list=input$radio,
+                                 ref_list=build_in_use(),
                                  include_normals_graph=input$radio5,
                                  chromosome_pictures=isTRUE(input$chrompics == "TRUE"),
                                  list_of_samples=CytotableFile()[[4]])
@@ -532,7 +552,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         kary <- text_karyotypes()
         req(input$ideogram_clone_text %in% ideogram_clones(res, kary))
         session_colors()
-        plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = input$radio,
+        plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = build_in_use(),
                              samples = input$ideogram_clone_text,
                              karyotypes = kary, view = ideogram_view())
       }, height = 760, width = "auto")
@@ -542,7 +562,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         kary <- file_karyotypes()
         req(input$ideogram_clone_file %in% ideogram_clones(res, kary))
         session_colors()
-        plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = input$radio,
+        plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = build_in_use(),
                              samples = input$ideogram_clone_file,
                              karyotypes = kary, view = ideogram_view())
       }, height = 760, width = "auto")
@@ -559,7 +579,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
             res <- run[[1]]; kary <- run[[2]]
             if (length(ideogram_clones(res, kary)) > 0) {
               session_colors()
-              plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = input$radio,
+              plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = build_in_use(),
                                    karyotypes = kary, view = ideogram_view())
             }
           }
