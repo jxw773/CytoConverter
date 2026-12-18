@@ -328,6 +328,8 @@ Legends show the full name of each tag value (its vocabulary description). `--ch
 
 Without `--confirm` the reset options only print a warning and change nothing. Rule files have the columns `rule, match, key, value, description`; colour files have `key, value, color`. The web app has the same options under "Fusion tags": rules and colours uploaded there apply to that session only. `cluster_cytoconverter()` takes `category_key` (cluster on a tag key) and `color_key` (default `detail` when the fusion table has Tags).
 
+To cluster your own cohort in one step (CytoConverter, clustering, tables and figures), use `run_cluster_example()` in `cluster_example.R`, or `Rscript cluster_example.R -i karyotypes.tsv -a annotation.tsv -o out_dir` (see `tests/cluster_example/README.md`).
+
 ### Fusion Visualization
 
 CytoConverter provides specialized visualization capabilities for fusion data:

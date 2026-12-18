@@ -31,6 +31,46 @@ index of 0.31 using gains, losses, the whole fusion table and breakpoints,
 lymphoma) form their own clusters; myeloma and meningioma partly do; CLL and
 the cases with few changes share one large cluster.
 
+## Your own cohort: run_cluster_example()
+
+`cluster_example.R` (repository root) runs the whole example as one function
+with your own inputs: karyotypes (or a finished CytoConverter run) and an
+annotation in; clusters, tables and figures out.
+
+```r
+source("cluster_example.R")
+res <- run_cluster_example("my_karyotypes.tsv", annotation = "my_annotation.tsv",
+                           out_dir = "my_clusters", k = 6, algorithm = "kmeans")
+```
+
+```
+Rscript cluster_example.R -i my_karyotypes.tsv -a my_annotation.tsv -o my_clusters -k 6
+Rscript cluster_example.R -g run.tsv -f run_fusion_table.tsv -a my_annotation.tsv -o my_clusters
+Rscript cluster_example.R --example --compare     # this folder's 210-case cohort
+Rscript cluster_example.R --help
+```
+
+- `input`: a file (sample id, karyotype; no header), a data frame or a named
+  vector of karyotypes. Or skip CytoConverter with `gainloss` and
+  `fusion_table` from an earlier run (`main.R -o x.tsv -f`).
+- `annotation`: sample id first, then any variables (each a colour strip).
+  `label` picks the one the clusters are scored against (default the first
+  variable); `k` defaults to its number of values. With more than `top_n`
+  values a "Top n" strip is added.
+- `features`, `algorithm`, `clones` (merge, stemline or separate), `build`,
+  `cytoconverter_args` (e.g. `list(gene_list = ..., tag_rules = ...)`), and any
+  `cluster_cytoconverter()` argument (`bin_size`, `method`, `distance`,
+  `max_rows`, `color_key`, `category_key`, ...).
+- `compare = TRUE` also scores the algorithms, linkages and feature sets.
+
+Writes `<prefix>.tsv` and `_fusion_table.tsv` (the CytoConverter run),
+`_clusters.png` and `.tsv`, `_cluster_by_label.tsv`, `_cluster_labels.tsv`
+(three most common labels per cluster), `_cluster_frequencies.png`,
+`_clusters_all_samples.png` (when `max_rows` samples the heatmap) and
+`_methods.tsv`. It returns the same tables, the adjusted Rand index and the
+clustering result. On the example it gives the numbers above (Ward 0.31,
+k-means 0.40).
+
 ## Options
 
 - `features`: any of `gainloss`, `fusion_table`, `fusion` (breakpoints) to

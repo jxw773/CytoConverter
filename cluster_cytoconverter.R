@@ -305,7 +305,7 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
         # (at least one), and a row never mixes two clusters
         cl_ord <- clusters[s_ord]
         nper <- table(factor(cl_ord, levels = unique(cl_ord)))
-        rper <- pmax(1, round(as.numeric(nper) / length(s_ord) * n_rows))
+        rper <- pmin(as.numeric(nper), pmax(1, round(as.numeric(nper) / length(s_ord) * n_rows)))  # never more rows than samples
         row_group <- unlist(lapply(seq_along(nper), function(i)
             sum(rper[seq_len(i - 1)]) + ceiling(seq_len(nper[i]) * rper[i] / nper[i])))
     } else if (cluster_samples && is.null(given)) {
