@@ -1,0 +1,425 @@
+#' Cluster CytoConverter results across a cohort
+#'
+#' @description
+#' Stand-alone helper, not called by CytoConverter() itself. It takes the
+#' gain/loss table and the fusion table that CytoConverter writes, turns every
+#' sample into a profile over fixed-size genome bins, clusters the samples
+#' and/or the bins (hierarchical clustering), and draws a heatmap with a side
+#' colour key for one or more independent variables (for example cancer type).
+#'
+#' Profile of a sample, one value per bin:
+#'   - gain/loss block: net copies gained (+) or lost (-) over the bin, weighted
+#'     by how much of the bin each row covers, capped at +/- `cap`
+#'   - fusion block: 1 when a rebuilt chromosome has a breakpoint in the bin
+#'     (an inner segment end of the fusion table, i.e. a junction), else 0,
+#'     multiplied by `fusion_weight`
+#'
+#' Usage:
+#'   source("cluster_cytoconverter.R")
+#'   gl  <- read.delim("out.tsv", header = FALSE)              # main output
+#'   fus <- read.delim("out_fusion_table.tsv", check.names = FALSE)
+#'   ann <- read.delim("annotation.tsv", check.names = FALSE)  # Sample ID + variables
+#'   cl  <- cluster_cytoconverter(gl, fus, ann, k = 7, file = "cohort_clusters.png")
+#'
+#' @param gainloss CytoConverter result (data.frame or matrix: Sample ID, Chr,
+#'   Start, End, Type, Cells Present), with or without a header row
+#' @param fusion_table CytoConverter Fusion_table (Sample ID, Chr, Start, End,
+#'   Type); NULL to cluster on gains and losses only
+#' @param annotation data.frame whose first column is the sample id and whose
+#'   other columns are the variables to show as side colour keys (character
+#'   columns are drawn as categories, numeric columns as a ramp). Its samples
+#'   are the cohort: samples with no gain/loss or fusion rows (normal or
+#'   balanced results) still take part, with a flat profile. NULL uses the
+#'   samples present in the tables, and, with mitelman = TRUE, looks up the
+#'   cancer type of ids that carry a Mitelman RefNo and CaseNo (see
+#'   mitelman_annotation()).
+#' @param features "gainloss", "fusion" or both
+#' @param ref_list reference build of the run (GRCh38, hg19, hg18)
+#' @param bin_size bin width in bp
+#' @param cap absolute cap on the net copy change of a bin
+#' @param fusion_weight weight of a fusion breakpoint relative to one copy
+#' @param balance_blocks scale the gain/loss and fusion blocks to the same
+#'   total variance, so each counts equally in the distance
+#' @param cluster_samples,cluster_regions which dimensions to cluster; regions
+#'   that are flat across the cohort are dropped before clustering them
+#' @param method hclust linkage (default ward.D2)
+#' @param distance dist() method, or "cosine" (default), which compares the
+#'   pattern of a profile rather than its size, so a hyperdiploid karyotype
+#'   does not sit apart from everything only because it changes more
+#' @param k cut the sample tree into k clusters (drawn as a strip and returned)
+#' @param merge_clones TRUE sums the clones of a sample (id_1, id_2 ...) into
+#'   one profile matched to the annotation; FALSE keeps each clone as a row
+#' @param file PNG or PDF to draw into (NULL draws on the open device)
+#' @param title plot title
+#' @return invisibly, a list: matrix (samples x bins, in drawn order), samples
+#'   and regions (drawn order), sample_tree, region_tree, clusters (when k is
+#'   given), annotation (drawn order)
+cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NULL,
+                                  features = c("gainloss", "fusion"), ref_list = "GRCh38",
+                                  bin_size = 5e6, cap = 2, fusion_weight = 1,
+                                  balance_blocks = TRUE, cluster_samples = TRUE, cluster_regions = FALSE,
+                                  method = "ward.D2", distance = "cosine", k = NULL,
+                                  merge_clones = TRUE, mitelman = TRUE, mitelman_pattern = "^MIT([0-9]+)_(.+)$",
+                                  file = NULL, width = 2400, height = 1500,
+                                  title = "CytoConverter cohort clustering") {
+    features <- match.arg(features, c("gainloss", "fusion"), several.ok = TRUE)
+    if (is.null(fusion_table)) features <- setdiff(features, "fusion")
+    if (length(features) == 0) stop("no features to cluster on")
+
+    # ---- genome bins from the build's band table
+    bt <- utils::read.delim(file.path("Builds", paste0("cytoBand_", ref_list, ".txt")), header = FALSE,
+                            stringsAsFactors = FALSE)
+    chrs <- paste0("chr", c(1:22, "X", "Y"))
+    clen <- vapply(chrs, function(c) max(bt[bt[, 1] == c, 3]), numeric(1))
+    bins <- do.call(rbind, lapply(chrs, function(c) {
+        s <- seq(0, clen[c] - 1, by = bin_size)
+        data.frame(chr = c, start = s, end = pmin(s + bin_size, clen[c]), stringsAsFactors = FALSE)
+    }))
+    bins$id <- paste0(sub("^chr", "", bins$chr), ":", round(bins$start / 1e6))
+
+    # ---- tables
+    std <- function(x, n) {
+        if (is.null(x)) return(NULL)
+        x <- as.data.frame(x, stringsAsFactors = FALSE)
+        if (nrow(x) > 0 && identical(as.character(x[1, 2]), "Chr")) x <- x[-1, , drop = FALSE]
+        x <- x[, seq_len(n), drop = FALSE]
+        colnames(x) <- c("id", "chr", "start", "end", "type")[seq_len(n)]
+        x$start <- as.numeric(x$start); x$end <- as.numeric(x$end)
+        x$chr <- ifelse(grepl("^chr", x$chr), x$chr, paste0("chr", x$chr))
+        x[x$chr %in% chrs & x$end > x$start, , drop = FALSE]
+    }
+    gl <- std(gainloss, 5)
+    fu <- if ("fusion" %in% features) std(fusion_table, 5) else NULL
+    base_id <- function(x) if (merge_clones) sub("_[0-9]+$", "", x) else x
+    gl$sid <- base_id(gl$id)
+    if (!is.null(fu)) fu$sid <- base_id(fu$id)
+
+    if (is.null(annotation) && mitelman) {
+        # no annotation: take the cancer type of Mitelman cases from the database
+        ids <- unique(c(gl$sid, fu$sid))
+        annotation <- mitelman_annotation(ids, id_pattern = mitelman_pattern)[, c("Sample ID", "Cancer type")]
+        if (all(is.na(annotation[["Cancer type"]]))) annotation <- NULL
+    }
+    samples <- if (!is.null(annotation)) {
+        a <- as.character(annotation[[1]])
+        if (!merge_clones) {
+            # clone rows: keep every clone of the annotated samples
+            seen <- unique(c(gl$sid, fu$sid))
+            unique(c(seen[sub("_[0-9]+$", "", seen) %in% a | seen %in% a]))
+        } else a
+    } else unique(c(gl$sid, fu$sid))
+    samples <- unique(samples)
+    if (length(samples) < 2) stop("need at least two samples")
+
+    # ---- sample x bin matrices
+    overlap_fill <- function(rows, value) {
+        m <- matrix(0, nrow = length(samples), ncol = nrow(bins), dimnames = list(samples, bins$id))
+        if (is.null(rows) || nrow(rows) == 0) return(m)
+        for (c in unique(rows$chr)) {
+            bi <- which(bins$chr == c); r <- rows[rows$chr == c, , drop = FALSE]
+            for (j in seq_len(nrow(r))) {
+                si <- match(r$sid[j], samples); if (is.na(si)) next
+                ov <- pmin(bins$end[bi], r$end[j]) - pmax(bins$start[bi], r$start[j])
+                hit <- ov > 0
+                if (any(hit)) m[si, bi[hit]] <- m[si, bi[hit]] + value[j] * ov[hit] / (bins$end[bi[hit]] - bins$start[bi[hit]])
+            }
+        }
+        m
+    }
+    blocks <- list()
+    if ("gainloss" %in% features) {
+        v <- ifelse(gl$type == "Gain", 1, ifelse(gl$type == "Loss", -1, 0))
+        g <- overlap_fill(gl, v)
+        g[] <- pmax(-cap, pmin(cap, g)); blocks$gainloss <- g
+    }
+    if ("fusion" %in% features) {
+        f <- matrix(0, nrow = length(samples), ncol = nrow(bins), dimnames = list(samples, bins$id))
+        if (!is.null(fu) && nrow(fu) > 0) {
+            # breakpoints: segment ends of a rebuilt chromosome that are not
+            # telomeres (the reference coordinates joined at a junction)
+            ends <- rbind(data.frame(sid = fu$sid, chr = fu$chr, pos = fu$start),
+                          data.frame(sid = fu$sid, chr = fu$chr, pos = fu$end))
+            ends <- ends[ends$pos > 0 & ends$pos < clen[ends$chr], , drop = FALSE]
+            for (j in seq_len(nrow(ends))) {
+                si <- match(ends$sid[j], samples); if (is.na(si)) next
+                bj <- which(bins$chr == ends$chr[j] & bins$start <= ends$pos[j] & bins$end > ends$pos[j])
+                if (length(bj)) f[si, bj[1]] <- 1
+            }
+        }
+        blocks$fusion <- f * fusion_weight
+    }
+    # each block gets the same total weight, so the many bins of a whole
+    # chromosome gain do not drown the two breakpoints of a translocation
+    if (balance_blocks && length(blocks) > 1) {
+        tv <- vapply(blocks, function(b) sum(apply(b, 2, stats::var)), numeric(1))
+        for (b in names(blocks)) if (tv[[b]] > 0) blocks[[b]] <- blocks[[b]] / sqrt(tv[[b]]) * sqrt(mean(tv))
+    }
+    M <- do.call(cbind, blocks)
+    block_of <- rep(names(blocks), vapply(blocks, ncol, numeric(1)))
+    region_bin <- rep(seq_len(nrow(bins)), length(blocks))
+
+    # ---- clustering
+    s_tree <- NULL; r_tree <- NULL
+    s_ord <- seq_len(nrow(M)); r_ord <- seq_len(ncol(M))
+    if (cluster_samples) {
+        s_tree <- stats::hclust(.cluster_dist(M, distance), method = method)
+        s_ord <- s_tree$order
+    }
+    if (cluster_regions) {
+        # regions are clustered within each block (gain/loss bins, fusion
+        # bins), flat regions left out
+        r_tree <- list(); r_ord <- integer(0)
+        for (b in names(blocks)) {
+            keep <- which(block_of == b & apply(M, 2, function(x) any(x != 0)))
+            if (length(keep) < 2) { r_ord <- c(r_ord, keep); next }
+            r_tree[[b]] <- stats::hclust(.cluster_dist(t(M[, keep, drop = FALSE]), distance), method = method)
+            r_ord <- c(r_ord, keep[r_tree[[b]]$order])
+        }
+    }
+    clusters <- NULL
+    if (!is.null(k) && !is.null(s_tree)) clusters <- stats::cutree(s_tree, k = k)
+
+    ann <- NULL
+    if (!is.null(annotation)) {
+        ann <- as.data.frame(annotation, stringsAsFactors = FALSE, check.names = FALSE)
+        idx <- match(if (merge_clones) samples else sub("_[0-9]+$", "", samples), as.character(ann[[1]]))
+        ann <- ann[idx, -1, drop = FALSE]
+        # categories keep the order of the annotation input, so a colour follows
+        # its category whatever the clustering does
+        for (a in seq_along(ann)) if (!is.numeric(ann[[a]]) && !is.factor(ann[[a]]))
+            ann[[a]] <- factor(ann[[a]], levels = unique(as.character(annotation[[a + 1]])))
+        rownames(ann) <- samples
+    }
+
+    # ---- draw
+    if (!is.null(file)) {
+        if (grepl("\\.pdf$", file, ignore.case = TRUE)) grDevices::pdf(file, width = width / 150, height = height / 150)
+        else grDevices::png(file, width = width, height = height, res = 150)
+        on.exit(grDevices::dev.off(), add = TRUE)
+    }
+    draw_cluster_heatmap(M[s_ord, r_ord, drop = FALSE], bins[region_bin[r_ord], ], block_of[r_ord],
+                         s_tree, if (cluster_regions) r_tree else NULL, ann[s_ord, , drop = FALSE],
+                         if (is.null(clusters)) NULL else clusters[s_ord], cap, fusion_weight, title,
+                         cluster_regions)
+
+    invisible(list(matrix = M[s_ord, r_ord, drop = FALSE], samples = samples[s_ord],
+                   regions = colnames(M)[r_ord], blocks = block_of[r_ord],
+                   sample_tree = s_tree, region_tree = r_tree,
+                   clusters = if (is.null(clusters)) NULL else clusters[s_ord],
+                   annotation = if (is.null(ann)) NULL else ann[s_ord, , drop = FALSE]))
+}
+
+# categorical colours: the validated default palette in fixed order, then
+# its darker steps; values past that fold into grey
+.cluster_categorical <- c("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17",
+                          "#6a4ce2", "#ec4647", "#1757ac", "#a84a1a", "#00715b", "#8c6100")
+
+draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, cap, fusion_weight,
+                                 title, regions_clustered) {
+    ink <- "#191919"; ink2 <- "#666666"
+    op <- graphics::par(no.readonly = TRUE); on.exit(graphics::par(op))
+    graphics::par(mar = c(0, 0, 0, 0), oma = c(0, 0, 0, 0), family = "sans")
+    graphics::plot.new(); graphics::plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
+    n <- nrow(M); p <- ncol(M)
+    na <- if (is.null(ann)) 0 else ncol(ann)
+    # layout (fractions of the page)
+    x_tree <- c(0.01, 0.10)
+    strip_w <- 0.012
+    x_strips <- x_tree[2] + 0.005 + (seq_len(na + !is.null(clusters)) - 1) * (strip_w + 0.003)
+    x_heat0 <- (if (length(x_strips)) max(x_strips) + strip_w else x_tree[2]) + 0.01
+    x_heat1 <- 0.80
+    y_heat <- c(0.10, if (is.null(r_tree)) 0.86 else 0.76)
+    y_top <- y_heat[2] + 0.035
+    graphics::text(0.01, 0.975, title, adj = c(0, 0.5), cex = 1.25, col = ink)
+    graphics::text(0.01, 0.948, paste0(n, " samples, ", sum(block == block[1]), " regions per block",
+                                       if (regions_clustered) " (regions clustered, flat regions left out)" else ""),
+                   adj = c(0, 0.5), cex = 0.8, col = ink2)
+    xr <- function(j) x_heat0 + (j - 1) / p * (x_heat1 - x_heat0)
+    yr <- function(i) y_heat[2] - i / n * (y_heat[2] - y_heat[1])   # row i occupies yr(i)..yr(i-1)
+
+    # heatmap cells
+    div <- function(v) {
+        # diverging blue <- grey -> red, equal steps per arm
+        cols_neg <- grDevices::colorRampPalette(c("#efefef", "#84b9f3", "#257de0", "#0f4a96"))(51)
+        cols_pos <- grDevices::colorRampPalette(c("#efefef", "#f5a3a3", "#ec4647", "#9e1b1c"))(51)
+        t <- pmin(1, abs(v) / cap)
+        ifelse(v < 0, cols_neg[1 + round(t * 50)], cols_pos[1 + round(t * 50)])
+    }
+    fcol <- function(v) ifelse(v > 0, "#3d3d3d", "#ffffff")
+    img <- matrix(NA_character_, n, p)
+    for (j in seq_len(p)) img[, j] <- if (block[j] == "fusion") fcol(M[, j]) else div(M[, j])
+    graphics::rasterImage(as.raster(img), x_heat0, y_heat[1], x_heat1, y_heat[2], interpolate = FALSE)
+    graphics::rect(x_heat0, y_heat[1], x_heat1, y_heat[2], border = "#c2c2c2", lwd = 0.6)
+
+    # block and chromosome separators / labels
+    for (b in unique(block)) {
+        j <- range(which(block == b))
+        if (j[1] > 1) graphics::segments(xr(j[1]), y_heat[1], xr(j[1]), y_heat[2] + 0.03, col = ink, lwd = 1.6)
+        graphics::text((xr(j[1]) + xr(j[2] + 1)) / 2, y_top + 0.022,
+                       if (b == "fusion") "Fusion breakpoints" else "Gains and losses", cex = 0.9, col = ink, font = 2)
+        if (!regions_clustered) {
+            cc <- bins$chr[j[1]:j[2]]
+            starts <- j[1] - 1 + which(c(TRUE, cc[-1] != cc[-length(cc)]))
+            for (s in seq_along(starts)) {
+                a <- starts[s]; e <- if (s < length(starts)) starts[s + 1] - 1 else j[2]
+                if (a > j[1]) graphics::segments(xr(a), y_heat[1], xr(a), y_heat[2], col = "#ffffff", lwd = 0.7)
+                lab <- sub("^chr", "", bins$chr[a])
+                graphics::text((xr(a) + xr(e + 1)) / 2, y_heat[2] + 0.009, lab, cex = 0.5, col = ink2)
+            }
+        } else {
+            # chromosome of each clustered region as a thin strip
+            cc <- sub("^chr", "", bins$chr[j[1]:j[2]])
+            shade <- ifelse(match(cc, c(1:22, "X", "Y")) %% 2 == 0, "#9c9c9c", "#d6d6d6")
+            graphics::rasterImage(as.raster(matrix(shade, nrow = 1)), xr(j[1]), y_heat[2] + 0.004, xr(j[2] + 1), y_heat[2] + 0.012,
+                                  interpolate = FALSE)
+        }
+    }
+    # region dendrograms, one above each block
+    if (!is.null(r_tree)) {
+        for (b in names(r_tree)) {
+            j <- range(which(block == b))
+            dd <- stats::as.dendrogram(r_tree[[b]])
+            graphics::par(fig = c(xr(j[1]), xr(j[2] + 1), y_top + 0.04, 0.93), new = TRUE, mar = c(0, 0, 0, 0))
+            plot(dd, leaflab = "none", axes = FALSE, edgePar = list(col = "#666666", lwd = 0.5), xaxs = "i")
+        }
+        graphics::par(fig = c(0, 1, 0, 1), new = TRUE, mar = c(0, 0, 0, 0))
+        graphics::plot.new(); graphics::plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
+    }
+    # sample dendrogram
+    if (!is.null(s_tree)) {
+        dd <- stats::as.dendrogram(s_tree)
+        graphics::par(fig = c(x_tree[1], x_tree[2], y_heat[1], y_heat[2]), new = TRUE, mar = c(0, 0, 0, 0))
+        plot(dd, horiz = TRUE, leaflab = "none", axes = FALSE, yaxs = "i",
+             edgePar = list(col = "#666666", lwd = 0.5))
+        graphics::par(fig = c(0, 1, 0, 1), new = TRUE, mar = c(0, 0, 0, 0))
+        graphics::plot.new(); graphics::plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
+    }
+    # side colour keys: clusters, then each annotation column
+    legends <- list()
+    strip <- function(x0, vals, name) {
+        if (is.numeric(vals)) {
+            ramp <- grDevices::colorRampPalette(c("#cce3fd", "#257de0", "#0e3d7e"))(100)
+            r <- range(vals, na.rm = TRUE)
+            cols <- ifelse(is.na(vals), "#ffffff", ramp[1 + round(99 * (vals - r[1]) / max(diff(r), 1e-9))])
+            legends[[length(legends) + 1]] <<- list(name = name, numeric = r, ramp = ramp)
+        } else {
+            lv <- if (is.factor(vals)) levels(vals) else unique(stats::na.omit(as.character(vals)))
+            pal <- stats::setNames(c(.cluster_categorical, rep("#9c9c9c", max(0, length(lv) - 12)))[seq_along(lv)], lv)
+            cols <- ifelse(is.na(vals), "#ffffff", pal[as.character(vals)])
+            legends[[length(legends) + 1]] <<- list(name = name, pal = pal)
+        }
+        graphics::rasterImage(as.raster(matrix(cols, ncol = 1)), x0, y_heat[1], x0 + strip_w, y_heat[2], interpolate = FALSE)
+        graphics::rect(x0, y_heat[1], x0 + strip_w, y_heat[2], border = "#c2c2c2", lwd = 0.5)
+        graphics::text(x0 + strip_w / 2, y_heat[1] - 0.008, name, srt = 90, adj = c(1, 0.5), cex = 0.6, col = ink2)
+    }
+    si <- 0
+    if (!is.null(clusters)) {
+        # clusters in grey, numbered on the strip, so they never share a colour
+        # with an annotation category
+        si <- si + 1; x0 <- x_strips[si]
+        runs <- rle(as.integer(clusters))
+        e <- cumsum(runs$lengths); b <- e - runs$lengths + 1
+        for (r in seq_along(runs$values)) {
+            graphics::rect(x0, yr(e[r]), x0 + strip_w, yr(b[r] - 1), col = if (r %% 2) "#4d4d4d" else "#a6a6a6", border = "#ffffff", lwd = 0.8)
+            if (runs$lengths[r] >= 3) graphics::text(x0 + strip_w / 2, (yr(e[r]) + yr(b[r] - 1)) / 2, runs$values[r],
+                                                     col = if (r %% 2) "#ffffff" else "#191919", cex = 0.6, font = 2)
+        }
+        graphics::text(x0 + strip_w / 2, y_heat[1] - 0.008, "Cluster", srt = 90, adj = c(1, 0.5), cex = 0.6, col = ink2)
+    }
+    if (na > 0) for (a in seq_len(na)) { si <- si + 1; strip(x_strips[si], ann[[a]], colnames(ann)[a]) }
+
+    # legends (right column)
+    lx <- 0.82; ly <- y_heat[2]
+    sw <- function(y, col, lab) {
+        graphics::rect(lx, y - 0.009, lx + 0.014, y + 0.009, col = col, border = NA)
+        graphics::text(lx + 0.02, y, lab, adj = c(0, 0.5), cex = 0.68, col = ink)
+    }
+    if (any(block == "gainloss")) {
+        graphics::text(lx, ly, "Net copy change", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03
+        for (v in c(cap, 1, 0, -1, -cap)) { sw(ly, div(v), if (v == 0) "no change" else sprintf("%+d", v)); ly <- ly - 0.024 }
+        ly <- ly - 0.02
+    }
+    if (any(block == "fusion")) {
+        graphics::text(lx, ly, "Fusion breakpoint", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03
+        sw(ly, "#3d3d3d", "breakpoint in bin"); ly <- ly - 0.044
+    }
+    for (L in legends) {
+        graphics::text(lx, ly, L$name, adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03
+        if (!is.null(L$pal)) {
+            for (nm in names(L$pal)) { sw(ly, L$pal[[nm]], nm); ly <- ly - 0.024 }
+        } else {
+            graphics::rasterImage(as.raster(matrix(rev(L$ramp), ncol = 1)), lx, ly - 0.08, lx + 0.014, ly, interpolate = TRUE)
+            graphics::text(lx + 0.02, ly, format(L$numeric[2]), adj = c(0, 1), cex = 0.65, col = ink)
+            graphics::text(lx + 0.02, ly - 0.08, format(L$numeric[1]), adj = c(0, 0), cex = 0.65, col = ink)
+            ly <- ly - 0.1
+        }
+        ly <- ly - 0.02
+    }
+}
+
+# dist() methods plus "cosine" (1 - cosine similarity; profiles with no
+# change sit at distance 1 from everything but 0 from each other)
+.cluster_dist <- function(X, distance) {
+    if (distance != "cosine") return(stats::dist(X, method = distance))
+    nr <- sqrt(rowSums(X^2)); Z <- X / ifelse(nr > 0, nr, 1)
+    S <- Z %*% t(Z)
+    zero <- nr == 0
+    S[zero, zero] <- 1
+    D <- 1 - S; D[D < 0] <- 0
+    stats::as.dist(D)
+}
+
+#' Adjusted Rand index between two labelings (cluster vs a known grouping)
+adjusted_rand_index <- function(a, b) {
+    tab <- table(a, b); n <- sum(tab)
+    c2 <- function(x) x * (x - 1) / 2
+    s <- sum(c2(tab)); sa <- sum(c2(rowSums(tab))); sb <- sum(c2(colSums(tab)))
+    e <- sa * sb / c2(n)
+    (s - e) / ((sa + sb) / 2 - e)
+}
+
+#' Cancer type (and other case data) for Mitelman cases, from the database
+#'
+#' Used by cluster_cytoconverter() when no annotation is given and the sample
+#' ids carry a Mitelman RefNo and CaseNo. Downloads the public export
+#' (Mitelman F, Johansson B, Mertens F, eds. Mitelman Database of Chromosome
+#' Aberrations and Gene Fusions in Cancer, https://mitelmandatabase.isb-cgc.org)
+#' once into db_dir.
+#' @param ids sample ids
+#' @param id_pattern regular expression with two groups, RefNo and CaseNo
+#'   (default "MIT<RefNo>_<CaseNo>", as in tests/cluster_example). A data.frame
+#'   with columns id, RefNo, CaseNo can be passed as `cases` instead.
+#' @param cases optional data.frame(id, RefNo, CaseNo)
+#' @param db_dir where the export is (or is downloaded to)
+#' @return data.frame: Sample ID, Cancer type (morphology name), Morphology code,
+#'   Topography, Sex, Age; NA where a case is not found
+mitelman_annotation <- function(ids, id_pattern = "^MIT([0-9]+)_(.+)$", cases = NULL,
+                                db_dir = file.path(tempdir(), "mitelman_db")) {
+    if (is.null(cases)) {
+        m <- regmatches(ids, regexec(id_pattern, ids))
+        cases <- data.frame(id = ids,
+                            RefNo = vapply(m, function(x) if (length(x) == 3) x[2] else NA_character_, character(1)),
+                            CaseNo = vapply(m, function(x) if (length(x) == 3) x[3] else NA_character_, character(1)),
+                            stringsAsFactors = FALSE)
+    }
+    gen <- file.path(db_dir, "CYTOGEN.TXT.DATA"); kod <- file.path(db_dir, "KODER.TXT.DATA")
+    if (!file.exists(gen) || !file.exists(kod)) {
+        dir.create(db_dir, showWarnings = FALSE, recursive = TRUE)
+        zip <- file.path(db_dir, "mitelman_db.zip")
+        utils::download.file("https://storage.googleapis.com/mitelman-data-files/prod/mitelman_db.zip", zip, mode = "wb", quiet = TRUE)
+        utils::unzip(zip, files = c("CYTOGEN.TXT.DATA", "KODER.TXT.DATA"), exdir = db_dir)
+    }
+    rd <- function(f) utils::read.delim(f, quote = "", stringsAsFactors = FALSE, colClasses = "character",
+                                        encoding = "UTF-8", check.names = FALSE)
+    g <- rd(gen); k <- rd(kod)
+    morph <- k[k$KodTyp == "MORPH", ]; topo <- k[k$KodTyp == "TOP", ]
+    key <- paste(trimws(g$RefNo), trimws(g$CaseNo))
+    w <- match(paste(cases$RefNo, cases$CaseNo), key)
+    mc <- trimws(g$Morph[w]); tc <- trimws(g$Topo[w])
+    data.frame("Sample ID" = cases$id,
+               "Cancer type" = morph$Benamning[match(mc, morph$Kod)],
+               "Morphology code" = mc,
+               "Topography" = topo$Benamning[match(tc, topo$Kod)],
+               "Sex" = trimws(g$Sex[w]), "Age" = suppressWarnings(as.numeric(g$Age[w])),
+               check.names = FALSE, stringsAsFactors = FALSE)
+}
