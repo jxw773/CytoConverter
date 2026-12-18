@@ -45,3 +45,23 @@ the cases with few changes share one large cluster.
 index with cancer type): k-means 0.36, PAM 0.35, Ward 0.33, complete 0.23,
 average 0.00 (one giant cluster); breakpoints alone 0.31, fusion table alone
 0.27, gains and losses alone 0.11.
+
+## All Mitelman leukemias and lymphomas
+
+`mitelman_leukemia_lymphoma.R` takes every leukemia and lymphoma case from the
+Mitelman export (morphology groups 10, 11, 12, 16, 18, 19, 20; MDS, MPN and
+plasma cell neoplasms left out): 53,747 cases, first investigation of each.
+`run_leukemia_lymphoma.R` clusters their stemline clones by k-means
+(`max_rows` draws 3,000 rows sampled within clusters; k-means needs no
+sample distance matrix, so it fits in memory). The steps are listed at the top
+of the script. CytoConverter takes about 35 minutes for the whole set on 4
+cores, and the clustering about 12 minutes.
+
+With 12 clusters, cytogenetic subtypes come out as their own clusters: APL
+t(15;17) (cluster 7, 86% APL), AML with t(8;21) (cluster 6, 61% FAB M2),
+AML with inv(16) (cluster 12, 59% FAB M4), CML t(9;22) with Ph+ ALL
+(cluster 3), and lymphomas with t(14;18) and other 14q32 translocations
+(cluster 2). Cases with few or scattered changes share one large cluster
+(22,650 cases). Agreement with the broad cancer group is low (adjusted Rand
+index 0.04), because the same changes, such as t(9;22), +8 or -7, occur across
+groups.

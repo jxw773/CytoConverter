@@ -55,7 +55,12 @@
 #'   (file_<feature>.png), and returns a list of results
 #' @param show blocks to draw (default: the features clustered on), e.g.
 #'   cluster on gainloss but show = c("gainloss", "fusion_table")
-#' @param seed random seed for kmeans and pam
+#' @param seed random seed for kmeans and pam (and the max_rows sample)
+#' @param max_rows kmeans and pam: draw at most this many samples in the
+#'   heatmap, sampled within each cluster in proportion to its size (all samples
+#'   are still clustered; the result's all_clusters lists every one). For
+#'   large cohorts, with kmeans, which needs no sample distance matrix.
+#' @param nstart kmeans random starts (25; fewer for very large cohorts)
 #' @param method hclust linkage: ward.D2 (default), ward.D, complete, average,
 #'   single, mcquitty, median or centroid
 #' @param distance dist() method, or "cosine" (default), which compares the
@@ -76,7 +81,8 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
                                   algorithm = c("hierarchical", "kmeans", "pam"), combine = c("joint", "separate"),
                                   method = "ward.D2", distance = "cosine", k = NULL, show = NULL,
                                   merge_clones = TRUE, file = NULL, width = 2400, height = 1500,
-                                  title = "CytoConverter cohort clustering", seed = 1) {
+                                  title = "CytoConverter cohort clustering", seed = 1,
+                                  max_rows = NULL, nstart = 25) {
     algorithm <- match.arg(algorithm); combine <- match.arg(combine)
     mods <- c("gainloss", "fusion_table", "fusion")
     features <- match.arg(features, mods, several.ok = TRUE)
@@ -93,7 +99,8 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
                 cluster_samples = cluster_samples, cluster_regions = cluster_regions, algorithm = algorithm,
                 combine = "joint", method = method, distance = distance, k = k,
                 show = if (is.null(show)) f else show, merge_clones = merge_clones, file = ff, width = width,
-                height = height, title = paste0(title, " (", .modality_label[[f]], ")"), seed = seed)
+                height = height, title = paste0(title, " (", .modality_label[[f]], ")"), seed = seed,
+                max_rows = max_rows, nstart = nstart)
             if (is.null(file) && f != features[length(features)]) grDevices::dev.flush()
         }
         return(invisible(out))
@@ -172,7 +179,8 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
         for (ci in seq_along(.fusion_categories)) {
             r <- if (is.null(fu)) NULL else fu[cat_of == .fusion_categories[ci], , drop = FALSE]
             x <- overlap_fill(r, rep(1, if (is.null(r)) 0 else nrow(r))); x[] <- pmin(1, x)
-            cover[[ci]] <- x
+            # only the bins some sample has this type in (keeps large cohorts in memory)
+            cover[[ci]] <- x[, colSums(x) > 0, drop = FALSE]; rm(x)
         }
         # drawn by the full fusion type, coloured as in CytoConverter's fusion graph
         full <- if (is.null(fu)) character(0) else sub("\\|chrom_.*$", "", sub("^#", "", fu$type))
@@ -186,7 +194,7 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
         }
         attr(code, "fusion_types") <- fusion_types
         blocks$fusion_table <- code
-        present <- vapply(cover, function(x) any(x > 0), logical(1))
+        present <- vapply(cover, function(x) ncol(x) > 0, logical(1))
         dist_blocks$fusion_table <- do.call(cbind, cover[present])
         if (is.null(dist_blocks$fusion_table)) dist_blocks$fusion_table <- code
     }
@@ -215,6 +223,12 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
         for (b in names(dist_blocks)) if (tv[[b]] > 0) dist_blocks[[b]] <- dist_blocks[[b]] / sqrt(tv[[b]]) * sqrt(mean(tv))
     }
     X <- do.call(cbind, dist_blocks)   # what the distance is computed on
+    rm(dist_blocks); if (exists("cover", inherits = FALSE)) rm(cover)
+    # bins no sample has anything in add nothing to any distance; leaving them
+    # out keeps large cohorts in memory
+    used <- colSums(X != 0) > 0
+    X <- X[, if (any(used)) used else 1, drop = FALSE]
+    gc()
     ft_types <- if (is.null(blocks$fusion_table)) character(0) else attr(blocks$fusion_table, "fusion_types")
     M <- do.call(cbind, blocks)        # what is drawn
     block_of <- rep(names(blocks), vapply(blocks, ncol, numeric(1)))
@@ -224,8 +238,11 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
     s_tree <- NULL; r_tree <- NULL
     s_ord <- seq_len(nrow(M)); r_ord <- seq_len(ncol(M))
     clusters <- NULL
+    drawn <- seq_len(nrow(M))
     if (cluster_samples) {
-        D <- .cluster_dist(X, distance)
+        # k-means needs no sample distance matrix (it would not fit in memory
+        # for tens of thousands of samples); the drawn samples get one below
+        D <- if (algorithm == "kmeans") NULL else .cluster_dist(X, distance)
         if (algorithm == "hierarchical") {
             s_tree <- stats::hclust(D, method = method)
             s_ord <- s_tree$order
@@ -235,15 +252,26 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
             set.seed(seed)
             clusters <- if (algorithm == "kmeans") {
                 # k-means on the profiles (cosine: on unit-length profiles)
-                Y <- X
-                if (distance == "cosine") { nr <- sqrt(rowSums(Y^2)); Y <- Y / ifelse(nr > 0, nr, 1) }
-                stats::kmeans(Y, centers = k, nstart = 25, iter.max = 100)$cluster
+                # (cosine distances below are the same on the unit-length rows)
+                if (distance == "cosine") { nr <- sqrt(rowSums(X^2)); X <- X / ifelse(nr > 0, nr, 1); gc() }
+                stats::kmeans(X, centers = k, nstart = nstart, iter.max = 100)$cluster
             } else cluster::pam(D, k = k, diss = TRUE)$clustering
             # number clusters by size and draw them in that order; within a
             # cluster, samples follow a hierarchical order (no tree drawn)
             sz <- table(clusters); rel <- match(clusters, as.integer(names(sz)[order(-sz)]))
             clusters <- stats::setNames(rel, rownames(X))
-            h <- stats::hclust(D, method = method)$order
+            # max_rows: draw at most this many samples, sampled within each
+            # cluster in proportion to its size (every cluster keeps a row)
+            if (!is.null(max_rows) && nrow(M) > max_rows) {
+                set.seed(seed)
+                per <- round(table(clusters) / nrow(M) * max_rows); per[] <- pmax(1, per)
+                drawn <- sort(unlist(lapply(names(per), function(cl) {
+                    w <- which(clusters == as.integer(cl))
+                    if (length(w) <= per[[cl]]) w else sample(w, per[[cl]])
+                })))
+            }
+            Dd <- if (!is.null(D) && length(drawn) == nrow(M)) D else .cluster_dist(X[drawn, , drop = FALSE], distance)
+            h <- drawn[stats::hclust(Dd, method = method)$order]
             s_ord <- h[order(clusters[h])]
         }
     }
@@ -285,12 +313,14 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
                          cluster_regions,
                          info = paste0("; clustered on ", paste(unlist(.modality_label[features]), collapse = " + "),
                                        " by ", if (algorithm == "hierarchical") paste0("hierarchical (", method, ")") else algorithm,
-                                       ", ", distance, " distance"), ft_types = ft_types)
+                                       ", ", distance, " distance",
+                                       if (length(s_ord) < nrow(M)) paste0("; rows sampled within clusters from all ", nrow(M), " samples") else ""), ft_types = ft_types)
 
     invisible(list(matrix = M[s_ord, r_ord, drop = FALSE], samples = samples[s_ord],
                    regions = colnames(M)[r_ord], blocks = block_of[r_ord],
                    sample_tree = s_tree, region_tree = r_tree,
                    clusters = if (is.null(clusters)) NULL else clusters[s_ord],
+                   all_clusters = clusters,
                    annotation = if (is.null(ann)) NULL else ann[s_ord, , drop = FALSE]))
 }
 
@@ -441,42 +471,51 @@ draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, 
     if (na > 0) for (a in seq_len(na)) { si <- si + 1; strip(x_strips[si], ann[[a]], colnames(ann)[a]) }
 
     # legends (right column)
-    lx <- 0.82; ly <- y_heat[2]
+    lx <- 0.82
+    # the legends shrink their spacing to fit when there are many entries
+    draw_legends <- function(sc, draw) {
+    ly <- y_heat[2]
+    if (!draw) { rect <- function(...) NULL; text <- function(...) NULL; rasterImage <- function(...) NULL }
+    else { rect <- graphics::rect; text <- graphics::text; rasterImage <- graphics::rasterImage }
     sw <- function(y, col, lab) {
-        graphics::rect(lx, y - 0.009, lx + 0.014, y + 0.009, col = col, border = NA)
-        graphics::text(lx + 0.02, y, lab, adj = c(0, 0.5), cex = 0.68, col = ink)
+        rect(lx, y - 0.009 * sc, lx + 0.014, y + 0.009 * sc, col = col, border = NA)
+        text(lx + 0.02, y, lab, adj = c(0, 0.5), cex = 0.68 * max(0.75, sc), col = ink)
     }
     if (any(block == "gainloss")) {
-        graphics::text(lx, ly, "Gains and losses", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03
+        text(lx, ly, "Gains and losses", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03 * sc
         for (e in list(c(gl_gain, "Gain"), c(gl_loss, "Hemizygous loss"), c(gl_double, "Homozygous loss"), c(gl_none, "No change"))) {
-            sw(ly, e[1], e[2]); ly <- ly - 0.024 }
-        ly <- ly - 0.02
+            sw(ly, e[1], e[2]); ly <- ly - 0.024 * sc }
+        ly <- ly - 0.02 * sc
     }
     if (any(block == "fusion_table")) {
-        graphics::text(lx, ly, "Fusion types", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.028
+        text(lx, ly, "Fusion types", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.028 * sc
         used <- sort(unique(as.vector(M[, block == "fusion_table"])))
         for (ci in used[used > 0]) {
-            graphics::rect(lx, ly - 0.007, lx + 0.011, ly + 0.007, col = ft_pal[ci], border = NA)
-            graphics::text(lx + 0.016, ly, ft_types[ci], adj = c(0, 0.5), cex = 0.5, col = ink); ly <- ly - 0.017
+            rect(lx, ly - 0.007 * sc, lx + 0.011, ly + 0.007 * sc, col = ft_pal[ci], border = NA)
+            text(lx + 0.016, ly, ft_types[ci], adj = c(0, 0.5), cex = 0.5 * max(0.8, sc), col = ink); ly <- ly - 0.017 * sc
         }
-        ly <- ly - 0.02
+        ly <- ly - 0.02 * sc
     }
     if (any(block == "fusion")) {
-        graphics::text(lx, ly, "Fusion breakpoint", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03
-        sw(ly, "#3d3d3d", "breakpoint in bin"); ly <- ly - 0.044
+        text(lx, ly, "Fusion breakpoint", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03 * sc
+        sw(ly, "#3d3d3d", "breakpoint in bin"); ly <- ly - 0.044 * sc
     }
     for (L in legends) {
-        graphics::text(lx, ly, L$name, adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03
+        text(lx, ly, L$name, adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03 * sc
         if (!is.null(L$pal)) {
-            for (nm in names(L$pal)) { sw(ly, L$pal[[nm]], nm); ly <- ly - 0.024 }
+            for (nm in names(L$pal)) { sw(ly, L$pal[[nm]], nm); ly <- ly - 0.024 * sc }
         } else {
-            graphics::rasterImage(as.raster(matrix(rev(L$ramp), ncol = 1)), lx, ly - 0.08, lx + 0.014, ly, interpolate = TRUE)
-            graphics::text(lx + 0.02, ly, format(L$numeric[2]), adj = c(0, 1), cex = 0.65, col = ink)
-            graphics::text(lx + 0.02, ly - 0.08, format(L$numeric[1]), adj = c(0, 0), cex = 0.65, col = ink)
-            ly <- ly - 0.1
+            rasterImage(as.raster(matrix(rev(L$ramp), ncol = 1)), lx, ly - 0.08, lx + 0.014, ly, interpolate = TRUE)
+            text(lx + 0.02, ly, format(L$numeric[2]), adj = c(0, 1), cex = 0.65, col = ink)
+            text(lx + 0.02, ly - 0.08, format(L$numeric[1]), adj = c(0, 0), cex = 0.65, col = ink)
+            ly <- ly - 0.1 * sc
         }
-        ly <- ly - 0.02
+        ly <- ly - 0.02 * sc
     }
+    ly
+    }
+    need <- y_heat[2] - draw_legends(1, FALSE)
+    draw_legends(min(1, (y_heat[2] - 0.01) / need), TRUE)
 }
 
 # dist() methods plus "cosine" (1 - cosine similarity; profiles with no
