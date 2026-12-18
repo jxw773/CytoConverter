@@ -25,7 +25,7 @@ numbers), counted as examples that give gain/loss rows:
 | technology | converted | of |
 |---|---|---|
 | karyotype | 394 | 553 |
-| ish (FISH) | 115 | 180 |
+| ish (FISH) | 110 | 180 |
 | microarray | 108 | 156 |
 | ogm | 63 | 96 |
 | rsa | 33 | 83 |
@@ -36,7 +36,7 @@ rows with a warning (`?`, `~` and `or` uncertainty, markers, copy-neutral `hmz`,
 methylation). 19 fail: `rec(...)` recombinants, `t(1;1)` between homologues,
 breakpoint-less repeats such as `der(5)t(2;5)dmat`, and detailed-system `ogm`
 or `seq` strings, plus one notation the book abbreviates with "…". The `guess_mode_*` columns rerun everything with guess,
-guess_q, guess_by_first_val and allow_Shorthand on. That converts 15 more of the
+guess_q, guess_by_first_val and allow_Shorthand on. That converts 13 more of the
 `?` cases but turns 14 others into errors, so it isn't a better default.
 
 A microarray male result such as `arr (X,Y)x1` gives no rows: the sex is read
