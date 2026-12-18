@@ -50,12 +50,21 @@ For basic gain/loss analysis:
   --log log.txt
 ```
 
-For fusion analysis (requires R environment):
+For fusion analysis and graphs from the command line (run from the repository folder):
+```bash
+Rscript main.R -i cyto_fusion_examples.txt -o results.tsv -f -g -d
+```
+This writes `results.tsv` (gains and losses), the fusion tables next to it
+(`results_fusion_table.tsv`, `_derivatives.tsv`, `_junctions.tsv`, `_fusion_notes.tsv`), the gain/loss
+and fusion graphs (`results_gainloss.png`, `results_fusion.png`) and the ideograms (`results_ideograms.pdf`).
+
+The same in R:
 ```r
 source("modules/cytoconverter.R")
 data <- read.table("cyto_fusion_examples.txt", sep="\t", header=FALSE)
 result <- CytoConverter(data, count_fusions = TRUE)
-write.table(result$Results, "fusion_results.txt", sep="\t", quote=FALSE)
+write.table(result$Result, "results.tsv", sep="\t", quote=FALSE, row.names=FALSE)
+write.table(result$Fusion_table, "results_fusion_table.tsv", sep="\t", quote=FALSE, row.names=FALSE)
 ```
 
 ### Command Line Usage
@@ -76,6 +85,25 @@ Run CytoConverter with the wrapper script using the following command:
 - **threads**: Number of parallel threads to run. The input file will be split into pieces accordingly.
 - **output**: Output file containing genomic coordinates and indications of gain or loss for all samples.
 - **log**: Log file containing any warnings or errors encountered during processing.
+
+The wrapper splits the input and runs `main.R` on each piece for gains and losses only. For every other
+option, run `main.R` directly (`Rscript main.R --help` lists them all):
+
+| Option | What it does |
+|---|---|
+| `-i`, `-o`, `-l` | input (sample id and karyotype, tab-delimited; stdin when left out), output, error log |
+| `-b`, `--build` | GRCh38 (default), hg19, hg18, hg17, a build added with `--add-build`, or a cytoBand file (see [Builds and FISH Gene Lists](#builds-and-fish-gene-lists)) |
+| `-f`, `--fusions` | rebuild the abnormal chromosomes and write the fusion tables |
+| `-k`, `--breakpoints` | also write `<output>_breakpoints.tsv` (every new chromosome breakpoint) |
+| `-g`, `--graph` | gain/loss graph `<output>_gainloss.png`, plus `<output>_fusion.png` with `-f` |
+| `-d`, `--ideogram`, `-v`, `--view` | ideograms of each clone `<output>_ideograms.pdf` (views involved, derivatives, full) |
+| `--cohort-ideogram`, `--cohort-fusions`, `--chromosome-pictures` | cohort ideogram and chromosome pictures (see [Fusion Tags](#fusion-tags)) |
+| `-m`, `--mixed` | auto (default), yes or no: run each technique of a mixed result (karyotype, ish, arr, rsa, ogm, seq) with its own parser; writes `<output>_methods.tsv` and, for FISH, `<output>_fish.tsv` |
+| `-s`, `--segments` | auto (default), yes or no: run abnormalities written without a chromosome count, e.g. `del(5)(q13q33)`, on a nominal 46,XX/XY |
+| `-r`, `--band-range` | first (default) or second: which end of a band range written with a dash, e.g. `q21-32`, to use |
+| `-t`, `--tag-rules`, `--color-by`, `--colors` ... | fusion tag rules and graph colours (see [Fusion Tags](#fusion-tags)) |
+| `--gene-list`, `--probe-list` | your own FISH gene and probe lists (see [Builds and FISH Gene Lists](#builds-and-fish-gene-lists)) |
+| `-q`, `--quiet` | no per-chromosome debugging output (faster for large runs) |
 
 ### Example Files
 
@@ -136,73 +164,102 @@ If you encounter issues during installation or running CytoConverter:
 
 ## Code Structure
 
-The code has been split into multiple "modules" and structured as follows.
+The code is split into "modules" (loaded with `modules::use`) and stand-alone scripts:
 
-- **cytoconverter.R**: includes the main entrypoint for CytoConverter. 
-- **rowparser.R**: includes control flow for parsing rows of a karyotype table.
-- **colparser.R**: includes control flow for parsing each cell line or component of a karyotype. 
-- **merge.R**: includes helper functions for handling and merging intervals.
-- **mergefusions.R**: includes specialized merge functions for fusion data and structural rearrangements.
-- **gainlossfusion.R**: includes functions for detecting and classifying gains, losses, and fusion events.
-- **utils.R**: includes utility functions.  
-- **cytobands.R**: includes a function for getting cytobands for translocations and insertions.  
+**Entry points**
+- **main.R**: command line interface (all options, output files, graphs).
+- **cytoconverter**: shell wrapper that splits the input and runs main.R in parallel (gains and losses only).
+- **server.R**, **ui.R**: the Shiny web app.
+
+**Conversion (modules/)**
+- **cytoconverter.R**: `CytoConverter()`, the main function: loads the tag rules and user FISH lists, splits each
+  result into its techniques, prepares each karyotype part, runs `CytoConverter_core()` (the original parser) and
+  tags the rebuilt chromosomes.
+- **methods.R**: technique splitting (`split_methods()`), microarray-format results (`parse_array()`), karyotype
+  segments, band normalisation (`normalize_bands()`), detailed-system rewriting and plain error messages.
+- **rowparser.R**: control flow for each sample (row) of the input table.
+- **colparser.R**: control flow for each clone and abnormality of a karyotype (`miniverter()`, `colparse()`).
+- **gainlossfusion.R**: gains, losses and the legacy per-segment fusion table (`gainloss()`, `fusion()`).
+- **merge.R**: merging of intervals; **utils.R**: utility functions; **cytobands.R**: cytobands of translocations
+  and insertions.
+- **fusionpaths.R**: rebuilds every abnormal chromosome as an ordered path of reference segments
+  (`build_sample()`), from which come the Fusion_table, Derivative_table, Fusion_junctions and Breakpoint_table, and
+  gains and losses for fields the gain/loss engine cannot parse (`gainloss_from_derivatives()`).
+- **fusiontags.R**: the faceted fusion tags (rules, validation, `Tags` column, lookup document).
+- **fishparser.R**: the FISH (ish, nuc ish) decoder, `DecodeFISH()`, with user gene and probe lists.
+- **builds.R**: build lookup by name or file, `add_build()`, `list_builds()`.
+- **mergefusions.R**: merge functions for the legacy fusion table; not called by the current pipeline.
+
+**Graphs and cohort analysis**
+- **cyto_graph.R** + **plot_cyto_graph.R**: gain/loss graph; **cyto_graph_fusion.R** + **plot_cyto_graph_fusion.R**:
+  fusion graph; **modules/fusion_colors.R**: fusion colours and legends; **chromosome_strip.R**: chromosome pictures
+  along the graph axis.
+- **plot_ideogram_fusion.R**: ideograms of each clone with its rebuilt chromosomes.
+- **plot_cohort_ideogram.R**: cohort ideogram of gains, losses and fusions.
+- **cluster_cytoconverter.R**: cohort clustering; **cluster_example.R**: `run_cluster_example()`, the whole cohort
+  pipeline in one call.
 
 ### Additional Files
-- **cyto_graph_fusion.R**: specialized plotting functions for fusion visualization
-- **plot_cyto_graph.R**: standard plotting functions for gains and losses
 - **FUSION_TAGS.md**: lookup document of the fusion tags (every key, value, rule and graph colour); regenerate with `Rscript main.R --tag-doc FUSION_TAGS.md`
 - **modules/fusion_tag_rules.tsv**, **modules/fusion_tag_colors.tsv**: the active tag rules and graph colours (the originals are kept in `*_default.tsv`)
-- **Fusion_tags_WIP.txt**: earlier notes on the legacy fusion types (the `#...` part of Type)  
+- **Builds/**: cytoband files of each build; **Builds/genes/**: gene, alias and probe tables of the FISH decoder
+- **Fusion_tags_WIP.txt**: earlier notes on the legacy fusion types (the `#...` part of Type)
+- **cytoscript_orig.R**: the original single-file CytoConverter, kept for reference
 
+### Pipeline
 
 ```
-   ┌────────────────────┐      ┌───────────────────────────┐
-   │ cytoconverter.R    │      │ merge.R                   │
-   │                    │      │                           │
-   │    CytoConverter() │      │    insertSection()        │
-   └───┬────────────────┘      │    deleteIntersections()  │
-       │                       │    getContiguousSection() │
-       │                       │    mergeAdjacentSections()│
-       │                       │    mergeTable()           │
-       │                       │    mergeDel()             │
-   ┌───▼───────────┐           │    mergeDelmat()          │
-   │ rowparser.R   ├───────────►    bigDelMerge()          │
-   │               │           │    mergeDeletions()       │
-   │    rowparse() │           └───────────────────────────┘
-   └───┬────────┬──┘
-       │        │              ┌──────────────────────┐
-       │        └──────────────► utils.R              │
-       │                       │                      │
-       │                       │    positionSorter()  │
-   ┌───▼────────────┐          │    mergeIntOverlap() │
-   │ colparser.R    ├──────────►    detectAdd()       │
-   │                │          └──────────────────────┘
-   │     colparse() │
-   └────────────┬───┘          ┌───────────────────┐
-                │              │ cytobands.R       │
-                └──────────────►                   │
-                               │    getCytoBands() │
-                               └───────────────────┘
+  main.R (command line)      server.R + ui.R (web app)      cytoconverter (shell, parallel)
+            │                          │                                 │
+            └──────────────────────────┼─────────────────────────────────┘
+                                       ▼
+  ┌──────────────────────────────────────────────────────────────────────────────┐
+  │ modules/cytoconverter.R   CytoConverter()                                    │
+  │   tag rules: fusiontags.R load_tag_rules()   user FISH lists: fishparser.R   │
+  │   build lookup: builds.R                     split techniques: methods.R     │
+  └───┬──────────────────────────┬───────────────────────────┬───────────────────┘
+      │ banded karyotype         │ arr, sseq, rsa, ogm, seq  │ ish, nuc ish
+      ▼                          ▼                           ▼
+  ┌─────────────────────┐   ┌────────────────────────┐   ┌──────────────────────────┐
+  │ methods.R           │   │ methods.R              │   │ fishparser.R             │
+  │  prefix_detailed()  │   │  parse_array()         │   │  DecodeFISH()            │
+  │  normalize_bands()  │   │  rsa_structural_       │   │    -> Fish_table         │
+  │  segment_karyotype()│   │    segment()           │   │ methods.R ish_segments() │
+  └─────────┬───────────┘   └────────────────────────┘   └──────────────────────────┘
+            ▼                (rows added to Result under <id>_arr, <id>_ish ...)
+  ┌──────────────────────────────────────────────────────────────────────────────┐
+  │ CytoConverter_core()   (modules/cytoconverter.R)                             │
+  └───┬───────────────────────────────────────────────┬──────────────────────────┘
+      │ gains and losses                              │ count_fusions = TRUE
+      ▼                                               ▼
+  ┌──────────────────┐                        ┌───────────────────────────────────┐
+  │ rowparser.R      │                        │ fusionpaths.R                     │
+  │   rowparse()     │                        │   build_sample()      per clone   │
+  └───┬──────────────┘                        │   as_fusion_table()               │
+      ▼                                       │   breakpoint_table()              │
+  ┌──────────────────┐    ┌───────────────┐   │   gainloss_from_derivatives()     │
+  │ colparser.R      ├───►│ cytobands.R   │   │     (fields the gain/loss engine  │
+  │   miniverter()   │    │ getCytoBands()│   │      cannot parse)                │
+  │   colparse()     │    └───────────────┘   └───────────────┬───────────────────┘
+  └───┬──────────────┘                                        ▼
+      ▼                                       ┌───────────────────────────────────┐
+  ┌──────────────────┐    ┌───────────────┐   │ fusiontags.R                      │
+  │ gainlossfusion.R ├───►│ merge.R       │   │   tag_derivative_table()          │
+  │   gainloss()     │    │ mergeTable()  │   │   tags_for_fusion_table()         │
+  │   fusion()       │    │ mergeDel...() │   │     -> Tags column                │
+  └───┬──────────────┘    └───────────────┘   └───────────────────────────────────┘
+      ▼
+  utils.R  positionSorter()  mergeIntOverlap()  detectAdd()
 
-   ┌─────────────────────────────────────────────────────────┐
-   │ Fusion Detection & Analysis Modules                     │
-   ├─────────────────────────────────────────────────────────┤
-   │ gainlossfusion.R        │ mergefusions.R                │
-   │                         │                               │
-   │   gainloss()            │   insertSection_Fus()         │
-   │   fusion()              │   deleteIntersections_Fus()   │
-   │                         │   mergeAdjacentSections_Fus() │
-   │                         │   mergeTable_Fus()            │
-   └─────────────────────────────────────────────────────────┘
-
-   ┌─────────────────────────────────────────────────────────┐
-   │ Visualization Modules                                   │
-   ├─────────────────────────────────────────────────────────┤
-   │ cyto_graph_fusion.R     │ plot_cyto_graph.R             │
-   │                         │                               │
-   │   cyto_graph_fusion()   │   plot_cyto_graph()           │
-   │                         │                               │
-   └─────────────────────────────────────────────────────────┘
+  Result list: Result, Error_log, Fusion_table, Derivative_table, Fusion_junctions,
+               Fusion_notes, Breakpoint_table, Method_table, Fish_table, Tag_rules
+      │
+      ├──► cyto_graph.R + plot_cyto_graph.R                 gain/loss graph
+      ├──► cyto_graph_fusion.R + plot_cyto_graph_fusion.R   fusion graph
+      │      (fusion_colors.R colours, chromosome_strip.R chromosome pictures)
+      ├──► plot_ideogram_fusion.R                           ideograms of each clone
+      ├──► plot_cohort_ideogram.R                           cohort ideogram
+      └──► cluster_cytoconverter.R, cluster_example.R       cohort clustering
 ```
 
 ## Fusion Capabilities
@@ -267,26 +324,32 @@ Sample7    46,XY,ins(2;5)(p13;q14q33)
 
 ### Fusion Output Format
 
-When fusion analysis is enabled, CytoConverter outputs additional information about detected fusions:
+With `count_fusions = TRUE` (main.R `-f`) every abnormal chromosome is rebuilt segment by segment, and the result
+list gets:
 
-- **Fusion Type Classification** - Each fusion is tagged with its specific type (e.g., `#translocation_balanced`, `#derivative_chrom`, `#ring_chrom`)
-- **Chromosomal Breakpoints** - Precise genomic coordinates of fusion breakpoints
-- **Fusion Partners** - Identification of chromosomes involved in each fusion
-- **Fusion Orientation** - Direction and orientation of fused segments
+- **Fusion_table**: one row per reference segment of each rebuilt chromosome: Sample ID, Chr, Start, End, Type
+  (the legacy fusion type and chromosome, e.g. `#translocation_balanced|chrom_1`) and Tags (the faceted tag, see
+  [Fusion Tags](#fusion-tags)).
+- **Derivative_table**: the same segments in order along each rebuilt chromosome, with the abnormality,
+  copies, strand, start and end bands, the normal homologs it replaces and its ISCN long form (`Rebuilt`, e.g.
+  `9pter->9q34::22q11.2->22qter`).
+- **Fusion_junctions**: each junction between two segments, listed once (e.g. chr9 q34 :: chr22 q11.2).
+- **Fusion_notes**: abnormalities that could not be rebuilt, with the reason.
+- **Breakpoint_table**: every new chromosome breakpoint (both ends of each junction, and new ends that are breaks).
 
 ### Using Fusion Analysis
 
-To enable fusion detection and analysis:
-
 ```r
-# Enable fusion counting and analysis
 result <- CytoConverter(input_data, count_fusions = TRUE)
 
-# Access fusion-specific results
-fusion_table <- result$Results[grepl("#", result$Results$Type), ]
+# rebuilt chromosomes and their segments
+head(result$Derivative_table)
+head(result$Fusion_table)
 
-# Plot fusion data using fusion-specific plotting
-plot_result <- cyto_graph_fusion(fusion_table, ref_list = "GRCh38")
+# fusion graph and ideograms
+source("cyto_graph_fusion.R"); source("plot_cyto_graph_fusion.R"); source("plot_ideogram_fusion.R")
+plot_cyto_graph_fusion(result$Fusion_table, ref_list = "GRCh38")
+plot_ideogram_fusion(result$Derivative_table, result$Fusion_table, ref_list = "GRCh38")
 ```
 
 ### Builds and FISH Gene Lists
@@ -301,7 +364,7 @@ The build can be switched from the default (GRCh38) to hg19, hg18, hg17, a build
 | Your own FISH gene coordinates | `--gene-list my_genes.txt` (appended: your rows replace the same symbol) or with `--gene-list-mode replace` | `CytoConverter(x, gene_list = "my_genes.txt", gene_list_mode = "append")` |
 | Your own FISH probe names | `--probe-list my_probes.txt` (`--probe-list-mode append` or `replace`) | `probe_list = , probe_list_mode = ` |
 
-Gene lists have the columns `symbol, chr, start, end` and optional `band, aliases` (aliases separated by `|`); probe lists have `probe, kind, target, note` (kind: gene, sts, band or centromere). They need the FISH decoder (modules/fishparser.R, or the file in `CYTOCONVERTER_FISH_DECODER`). With an added build, genes without coordinates for it are placed by their band. The web app takes a build file, a gene list and a probe list under the build choice, for that session only.
+Gene lists have the columns `symbol, chr, start, end` and optional `strand, band, aliases` (aliases separated by `|`); probe lists have `probe, kind, target, note` (kind: gene, sts, band or centromere). They need the FISH decoder (modules/fishparser.R, or the file in `CYTOCONVERTER_FISH_DECODER`). With an added build, genes without coordinates for it are placed by their band. The web app takes a build file, a gene list and a probe list under the build choice, for that session only.
 
 ### Fusion Tags
 
@@ -332,11 +395,11 @@ To cluster your own cohort in one step (CytoConverter, clustering, tables and fi
 
 ### Fusion Visualization
 
-CytoConverter provides specialized visualization capabilities for fusion data:
-
-- **cyto_graph_fusion()** - Creates fusion-specific plots highlighting structural rearrangements
-- **Fusion-specific color coding** - Different colors for different types of fusions
-- **Breakpoint visualization** - Precise marking of fusion breakpoints on chromosome plots
+- **plot_cyto_graph_fusion()**: one row per sample, each rebuilt chromosome's segments coloured by its tag (default
+  `detail`) or legacy fusion type.
+- **plot_ideogram_fusion()**: banded ideograms of each clone with its rebuilt chromosomes drawn segment by segment,
+  each piece in the colour of the chromosome it came from and junctions marked.
+- **plot_cohort_ideogram()**: the share of samples with a gain, a loss and a fusion on every chromosome.
 
 ## FISH (ish) Decoding
 
@@ -393,50 +456,46 @@ Builds are at 850 resolution and provided for human genome builds GRCh38, hg19, 
 If desired, the user can supply their own list of cytobands to process as CytoConverter uses the 
 bands at 850 resolution for build GRCh38 as default.
 
-The function CytoConverter will output a list with the first element being the results table and 
-the second element being the error and warning table. 
+The function CytoConverter returns a list: `Result` (gains and losses), `Error_log` (errors and warnings), and,
+depending on the options, the fusion tables above, `Method_table` and `Fish_table` (mixed-method results) and
+`Tag_rules`. The main parameters are below; the roxygen block of `CytoConverter()` in `modules/cytoconverter.R`
+documents them all.
 
-CytoConverter has multiple parameters:
+- **in_data** - input karyotype or karyotype table (sample id, karyotype)
+- **build** - GRCh38 (default), hg19, hg18, hg17, a build added with `add_build()`, or a cytoBand-format file
+- **count_fusions** - rebuild the abnormal chromosomes and return the fusion tables (default: FALSE)
+- **constitutional** - constitutional analysis (default: TRUE; main.R uses FALSE for cancer karyotypes)
+- **guess** - guess ambiguous regions (default: FALSE; main.R uses TRUE)
+- **mixed_methods**, **segments** - "auto" (default), TRUE or FALSE; see the main.R `--mixed` and `--segments` options
+- **band_range** - "first" (default) or "second"
+- **tag_rules**, **gene_list**, **probe_list** - your own fusion tag rules and FISH lists
 
-- **in_data** - input karyotype or karyotype table
-- **build** - a string of the build used for reference containing chromosome, chromosome position,
-corresponding cytoband, and staining pattern (GRCh38, hg19, hg18, hg17). This parameter is set to
-GRCh38 by default.
-- **count_fusions** - boolean flag to enable fusion detection and analysis (default: FALSE)
-- **constitutional** - boolean flag for constitutional analysis (default: TRUE)
-- **guess** - boolean flag to enable guessing of ambiguous regions (default: FALSE)
-
-To access each of the elements, place the result into an R variable like so:
-
+```r
+result <- CytoConverter(in_data)
+result$Result      # gains and losses
+result$Error_log   # errors and warnings
 ```
-Variable_name <- CytoConverter(in_data);
-```
 
-To get the results table use ```Variable_name$Results```
-To get the error log use ```Variable_name$Error_log```
-
-The results table consists of the sample name followed by the clone line number, the start genomic
-coordinate of a gain or loss, the end coordinate of a gain or loss, an indicator if the sample is a
-gain, loss, or fusion type, and the number of cells in a clone out of the total cells in a sample.
+The Result table has the sample id with its clone number (`Sample1_1`, `Sample1_2` ...), the chromosome, the start
+and end coordinate of a gain or loss, Gain or Loss, and the cells of the clone out of the cells of the sample
+("unknown" when the karyotype gives no cell counts). The first two rows below are from
+`47,XY,+8[12]/46,XY,del(7)(q22)[5]/46,XY[3]`.
 
 ### Example Output Format
 
-**Standard Gains/Losses Output:**
+**Gains and losses (Result, main.R output):**
 ```
-Sample1	1	156040896	156598415	Gain	1/10
-Sample1	2	chr7	38245000	95496748	Loss	1/10  
-Sample2	1	chr12	57900000	133275309	Gain	3/15
-```
-
-**Fusion Analysis Output (when count_fusions=TRUE):**
-```
-Sample1	1	chr9	130854089	130920000	#translocation_balanced|fus_1	1/10
-Sample1	1	chr22	23500000	23632600	#translocation_balanced|fus_2	1/10
-Sample2	1	chr10	42300000	42400000	#derivative_chrom|fus_1	2/15
+Sample1_1	chr8	0	145138636	Gain	12 of 20
+Sample1_2	chr7	98400000	159345973	Loss	5 of 20
+DEF_1	chr10	17300000	133797422	Gain	unknown
 ```
 
-For fusion analysis, additional columns may include fusion type classifications (marked with # symbols)
-and breakpoint information for structural rearrangements.
+**Fusion table (Fusion_table, `<output>_fusion_table.tsv` with `-f`):**
+```
+Sample ID	Chr	Start	End	Type	Tags
+Sample1_1	chr9	0	127500000	#translocation_balanced|chrom_1	event=t;product=derivative;role=partner;...;group=exchange
+Sample1_1	chr22	17400000	50818468	#translocation_balanced|chrom_1	event=t;product=derivative;role=partner;...;group=exchange
+```
 
 ### Visualization Functions
 
@@ -456,6 +515,7 @@ Built-in functions are provided to create graphs displaying samples with gains, 
 - **ref_list** - sets reference to use for plotting coordinates, default is GRCh38
 - **ylabel** - option to enable or disable printing sample names on the graph
 - **include_normals_graph** - option to include normal samples in fusion graphs (fusion plotting only)
+- **chromosome_pictures** - draw banded chromosome pictures along the x axis
 
 ## Documentation
 
@@ -473,11 +533,17 @@ Comprehensive reference for fusion tag classification system used to identify an
 ### 📁 **Module Documentation**
 Individual R module files contain detailed roxygen documentation:
 - `modules/cytoconverter.R` - Main function documentation
+- `modules/methods.R` - Mixed-method results, segments and band normalisation
 - `modules/rowparser.R` - Row parsing logic
-- `modules/colparser.R` - Column parsing functions  
+- `modules/colparser.R` - Column parsing functions
 - `modules/utils.R` - Utility functions
 - `modules/merge.R` - Interval merging functions
-- `modules/gainlossfusion.R` - Fusion detection functions
+- `modules/gainlossfusion.R` - Gain/loss and legacy fusion functions
+- `modules/fusionpaths.R` - Rebuilt chromosomes, junctions and breakpoints
+- `modules/fusiontags.R`, `modules/fusion_colors.R` - Fusion tags and graph colours
+- `modules/fishparser.R` - FISH decoder
+- `modules/builds.R` - Builds
+- `cluster_cytoconverter.R`, `cluster_example.R`, `plot_*.R` - Clustering and graphs
 
 ### 🔧 **Installation & Troubleshooting**
 See the [Installation Troubleshooting](#installation-troubleshooting) section above for common installation issues and solutions.

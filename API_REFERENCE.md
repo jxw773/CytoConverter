@@ -95,7 +95,7 @@ plot_cyto_graph(cyto_list = NULL, list_from_cyto = NULL, ref_list = "GRCh38",
 **Example:**
 ```r
 result <- CytoConverter(data)
-plot_cyto_graph(result$Results)
+plot_cyto_graph(result$Result)
 ```
 
 ### cyto_graph_fusion()
@@ -306,7 +306,7 @@ CytoConverter provides comprehensive error logging:
 ```r
 result <- CytoConverter(data)
 errors <- result$Error_log  # Check for parsing issues
-results <- result$Results   # Main results table
+results <- result$Result    # Main results table
 ```
 
 Common error types:

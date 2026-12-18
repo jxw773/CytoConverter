@@ -128,7 +128,7 @@ Controls inclusion of normal samples in fusion-specific plots:
 ```r
 # Fusion analysis with normal sample comparison
 result <- CytoConverter(data, count_fusions = TRUE, include_normals_graph = TRUE)
-plot_data <- cyto_graph_fusion(result$Results, include_normals_graph = TRUE, 
+plot_data <- cyto_graph_fusion(result$Fusion_table, include_normals_graph = TRUE, 
                               list_of_samples = c("Normal1", "Normal2"))
 ```
 
