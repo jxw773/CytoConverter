@@ -44,6 +44,17 @@ CYTOBAND_FILES <- c(
 # Cache so the gene tables are read once per R session
 fish_cache <- new.env()
 
+#' Point the decoder at another copy of the data (default: Builds/genes and Builds/ in the
+#' working directory). Clears the cache.
+set_fish_data_dir <- function(gene_dir = "Builds/genes", cytoband_dir = "Builds") {
+    assign("FISH_DATA_DIR", gene_dir, envir = parent.env(environment()))
+    assign("CYTOBAND_FILES", stats::setNames(
+        file.path(cytoband_dir, paste0("cytoBand_", c("GRCh38", "hg19", "hg18", "hg17"), ".txt")),
+        c("GRCh38", "hg19", "hg18", "hg17")), envir = parent.env(environment()))
+    rm(list = ls(fish_cache), envir = fish_cache)
+    invisible(TRUE)
+}
+
 FISH_COLUMNS <- c(
     "Sample ID", "Population", "Mode", "Aberration", "Probe", "Gene", "Chr",
     "Start", "End", "Resolved By", "Signal", "Copies", "Expected", "Call",
