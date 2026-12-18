@@ -48,7 +48,7 @@ ISCN0046	4	4.4.1	a	v	ogm	ogm (X)×1[0.6]	ogm (X)x1[0.6]	converted	1	ogm:1	0		con
 ISCN0047	4	4.4.1	a	vi	ogm	ogm[GRCh38] 22q11.2(18,730,698_21,689,521)×1	ogm[GRCh38] 22q11.2(18,730,698_21,689,521)x1	converted	1	ogm:1	0		converted	1
 ISCN0048	4	4.4.1	b	i	ish	nuc ish (KAL1,D21S65)×2	nuc ish (KAL1,D21S65)x2	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
 ISCN0049	4	4.4.1	b	ii	karyotype	47,XY,+mar dn[14]/46,XY[16]	47,XY,+mar dn[14]/46,XY[16]	no rows, warning	0		0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected	no rows, warning	0
-ISCN0050	4	4.4.1	b	iii	karyotype	45,XY,psu dic(14;21)(q31;q22.1)	45,XY,psu dic(14;21)(q31;q22.1)	converted	2	karyotype:2	0		converted	2
+ISCN0050	4	4.4.1	b	iii	karyotype	45,XY,psu dic(14;21)(q31;q22.1)	45,XY,psu dic(14;21)(q31;q22.1)	converted	2	karyotype:2	1	Note in psudic(14;21)(q31;q22.1): recombinant/dicentric form, gain/loss taken from the rebuilt derivative	converted	2
 ISCN0051	4	4.4.1	c	i	ish	nuc ish (MYH11,CBFB)×3(MYH11 con CBFB)×2[100/200]	nuc ish (MYH11,CBFB)x3(MYH11 con CBFB)x2[100/200]	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
 ISCN0052	4	4.4.1	c	ii	karyotype	46,XY,add(1)(q42) or dup(1)(q42q44)	46,XY,add(1)(q42) or dup(1)(q42q44)	converted with warning	1	karyotype:1	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected	converted with warning	1
 ISCN0053	4	4.4.2	a	i	karyotype	46,XY,t(5;8)(q23;q24),t(5;11)(p12;p11.1)	46,XY,t(5;8)(q23;q24),t(5;11)(p12;p11.1)	no rows (normal or balanced)	0		4		no rows (normal or balanced)	0
@@ -85,7 +85,7 @@ ISCN0083	4	4.6	d	iii	ish	47,XX,inv(6)(p21q25),+12[17]/47,XX,inv(6),+mar[11]/46,X
 ISCN0084	4	4.6	e	i	ish	46,XY,t(1;18)(p31;q22)pat.ish t(1;18)(wcp18+,wcp1+;wcp18+,wcp1+)	46,XY,t(1;18)(p31;q22)pat.ish t(1;18)(wcp18+,wcp1+;wcp18+,wcp1+)	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
 ISCN0085	4	4.6	e	ii	ish	46,XY.ish del(22)(q11.2q11.2)(TBX1–)mat	46,XY.ish del(22)(q11.2q11.2)(TBX1-)mat	converted	1	ish:1	0		converted	1
 ISCN0086	4	4.6	e	iii	microarray	arr[GRCh38] 7q35(145,733,219_146,772,842)×1mat.ish del(7)(q35q35)(RP11–79M8–)	arr[GRCh38] 7q35(145,733,219_146,772,842)x1mat.ish del(7)(q35q35)(RP11-79M8-)	converted with warning	1	arr:1	0	Warning in fish decoder: Unresolved FISH probe RP11-79M8 in del(7)(q35q35)(RP11-79M8-)	converted with warning	1
-ISCN0087	4	4.6	e	iv	ish	46,XX,der(13)t(13;20)(q34;p13)dmat.ish der(13)(163C9–,dj1061L1+)	46,XX,der(13)t(13;20)(q34;p13)dmat.ish der(13)(163C9-,dj1061L1+)	converted with warning	2	karyotype:2	0	Warning in fish decoder: Unresolved FISH probe 163C9 in der(13)(163C9-,dj1061L1+); Warning in fish decoder: Unresolved FISH probe dj1061L1 in der(13)(163C9-,dj1061L1+)	converted with warning	2
+ISCN0087	4	4.6	e	iv	ish	46,XX,der(13)t(13;20)(q34;p13)dmat.ish der(13)(163C9–,dj1061L1+)	46,XX,der(13)t(13;20)(q34;p13)dmat.ish der(13)(163C9-,dj1061L1+)	converted with warning	2	karyotype:2	1	Warning in fish decoder: Unresolved FISH probe 163C9 in der(13)(163C9-,dj1061L1+); Warning in fish decoder: Unresolved FISH probe dj1061L1 in der(13)(163C9-,dj1061L1+)	converted with warning	2
 ISCN0088	5	5.2		i	karyotype	46,XX	46,XX	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
 ISCN0089	5	5.2		ii	karyotype	46,XY	46,XY	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
 ISCN0090	5	5.2		iii	karyotype	46,U	46,U	converted	2	karyotype:2	0		converted	2
@@ -144,7 +144,7 @@ ISCN0142	5	5.5.3	d	i	karyotype	46,Y,der(X)t(X;8)(p22.3;q24.1)	46,Y,der(X)t(X;8)(
 ISCN0143	5	5.5.3	d	ii	karyotype	46,XX,der(1)t(1;3)(p22;q13.1)	46,XX,der(1)t(1;3)(p22;q13.1)	converted	2	karyotype:2	1		converted	2
 ISCN0144	5	5.5.3	d	iii	karyotype	45,XY,der(1)t(1;3)(p22;q13.1),–3	45,XY,der(1)t(1;3)(p22;q13.1),-3	converted	2	karyotype:2	1		converted	2
 ISCN0145	5	5.5.3	d	iv	karyotype	47,XY,+der(4)t(4;11)(q21;q23),t(4;11)[10]	47,XY,+der(4)t(4;11)(q21;q23),t(4;11)[10]	converted	2	karyotype:2	3		converted	2
-ISCN0146	5	5.5.3	d	v	karyotype	46,XY,der(3)ins(16;3)(p12;p21p13)dmat	46,XY,der(3)ins(16;3)(p12;p21p13)dmat	converted	1	karyotype:1	0		converted	1
+ISCN0146	5	5.5.3	d	v	karyotype	46,XY,der(3)ins(16;3)(p12;p21p13)dmat	46,XY,der(3)ins(16;3)(p12;p21p13)dmat	converted	1	karyotype:1	1		converted	1
 ISCN0147	5	5.5.3	f	i	karyotype	46,XX,der(1)t(1;3)(p32;q21)t(1;11)(q25;q13)	46,XX,der(1)t(1;3)(p32;q21)t(1;11)(q25;q13)	converted	4	karyotype:4	1		converted	4
 ISCN0148	5	5.5.3	f	ii	karyotype	46,XY,der(1)t(1;3)(p32;q21)t(3;7)(q28;q11.2)	46,XY,der(1)t(1;3)(p32;q21)t(3;7)(q28;q11.2)	converted	3	karyotype:3	1		converted	3
 ISCN0149	5	5.5.3	f	iii	karyotype	46,XY,der(1)t(1;3)(p32;q21)dup(1)(q25q42)	46,XY,der(1)t(1;3)(p32;q21)dup(1)(q25q42)	converted	3	karyotype:3	1		converted	3
@@ -184,8 +184,8 @@ ISCN0182	5	5.5.4	f	vi	karyotype	46,X,idic(Y)(q12)	46,X,idic(Y)(q12)	converted	2	
 ISCN0183	5	5.5.4	f	vii	karyotype	46,XX,idic(21)(q22.3)	46,XX,idic(21)(q22.3)	converted	2	karyotype:2	1		converted	2
 ISCN0184	5	5.5.4	f	viii	karyotype	47,XX,+idic(13)(q22)	47,XX,+idic(13)(q22)	converted	2	karyotype:2	1		converted	2
 ISCN0185	5	5.5.4	f	ix	karyotype	47,XY,+dic(15;15)(q12;q12)	47,XY,+dic(15;15)(q12;q12)	converted	2	karyotype:2	1	Note in +dic(15;15)(q12;q12): same-chromosome rearrangement, gain/loss taken from the rebuilt derivative	converted	2
-ISCN0186	5	5.5.4	h	i	karyotype	45,XX,psu dic(15;13)(q12;q12)	45,XX,psu dic(15;13)(q12;q12)	converted	2	karyotype:2	0		converted	2
-ISCN0187	5	5.5.4	h	ii	karyotype	46,XX,psu idic(20)(q11.2)	46,XX,psu idic(20)(q11.2)	converted	2	karyotype:2	0		converted	2
+ISCN0186	5	5.5.4	h	i	karyotype	45,XX,psu dic(15;13)(q12;q12)	45,XX,psu dic(15;13)(q12;q12)	converted	2	karyotype:2	1	Note in psudic(15;13)(q12;q12): recombinant/dicentric form, gain/loss taken from the rebuilt derivative	converted	2
+ISCN0187	5	5.5.4	h	ii	karyotype	46,XX,psu idic(20)(q11.2)	46,XX,psu idic(20)(q11.2)	converted	2	karyotype:2	1	Note in psuidic(20)(q11.2): recombinant/dicentric form, gain/loss taken from the rebuilt derivative	converted	2
 ISCN0188	5	5.5.5	a	i	karyotype	46,XX,dup(1)(p34p31)	46,XX,dup(1)(p34p31)	converted	1	karyotype:1	1		converted	1
 ISCN0189	5	5.5.5	a	ii	karyotype	46,XX,dup(1)(p31p34)	46,XX,dup(1)(p31p34)	converted	1	karyotype:1	1		converted	1
 ISCN0190	5	5.5.5	a	iii	karyotype	46,XX,dup(1)(q22q25)	46,XX,dup(1)(q22q25)	converted	1	karyotype:1	1		converted	1
@@ -210,7 +210,7 @@ ISCN0208	5	5.5.9.2	b	ii	karyotype	46,XX,ins(5;2)(p14;q32q22)	46,XX,ins(5;2)(p14;
 ISCN0209	5	5.5.9.2	b	iii	karyotype	46,XY,ins(5;2)(p14;q22q32)	46,XY,ins(5;2)(p14;q22q32)	no rows (normal or balanced)	0		2		no rows (normal or balanced)	0
 ISCN0210	5	5.5.9.2	b	iv	karyotype	46,XX,ins(5;2)(q31;p13p23)	46,XX,ins(5;2)(q31;p13p23)	no rows (normal or balanced)	0		2		no rows (normal or balanced)	0
 ISCN0211	5	5.5.9.2	b	v	karyotype	46,XX,ins(5;2)(q31;p23p13)	46,XX,ins(5;2)(q31;p23p13)	no rows (normal or balanced)	0		2		no rows (normal or balanced)	0
-ISCN0212	5	5.5.9.2	b	vi	karyotype	46,XY,der(5)ins(5;2)(q31;p23p13)dmat	46,XY,der(5)ins(5;2)(q31;p23p13)dmat	converted	1	karyotype:1	0		converted	1
+ISCN0212	5	5.5.9.2	b	vi	karyotype	46,XY,der(5)ins(5;2)(q31;p23p13)dmat	46,XY,der(5)ins(5;2)(q31;p23p13)dmat	converted	1	karyotype:1	1		converted	1
 ISCN0213	5	5.5.9.2	b	vii	karyotype	46,X,der(X)ins(X;7)(p21;q22q21)	46,X,der(X)ins(X;7)(p21;q22q21)	converted	1	karyotype:1	1		converted	1
 ISCN0214	5	5.5.9.3	a	i	karyotype	46,XY,ins(5;6)(q13q23;q15q23)	46,XY,ins(5;6)(q13q23;q15q23)	no rows (normal or balanced)	0		2		no rows (normal or balanced)	0
 ISCN0215	5	5.5.9.3	a	ii	karyotype	46,XX,ins(5;14;9)(q13q23;q24q21;p12p23)	46,XX,ins(5;14;9)(q13q23;q24q21;p12p23)	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
@@ -237,12 +237,12 @@ ISCN0235	5	5.5.12	i	ii	karyotype	49,XY,+3mar,∼14dmin[15]	49,XY,+3mar,~14dmin[1
 ISCN0236	5	5.5.12	i	iii	karyotype	49,XX,+3mar,>50dmin[8]	49,XX,+3mar,>50dmin[8]	no rows, warning	0		0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected	no rows, warning	0
 ISCN0237	5	5.5.12	i	iv	karyotype	49,XX,+3mar,9∼>50dmin[8]	49,XX,+3mar,9~>50dmin[8]	no rows, warning	0		0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected	no rows, warning	0
 ISCN0238	5	5.5.13	b	i	karyotype	47,XX,+der(3)(:q28→qter)	47,XX,+der(3)(:q28->qter)	converted	1	karyotype:1	1	Note in +der(3)(3q28->3qter): detailed-system chromosome, gain/loss taken from the rebuilt derivative	converted	1
-ISCN0239	5	5.5.13	b	ii	karyotype	47,XX,der(3)(:p11→q11:),+neo(3)(pter→p11::q11→q26→neo→q26→qter)	47,XX,der(3)(:p11->q11:),+neo(3)(pter->p11::q11->q26->neo->q26->qter)	no rows, warning	0		2	Note in der(3)(3p11->3q11): detailed-system chromosome, gain/loss taken from the rebuilt derivative; Note in +neo(3)(3pter->3p11::3q11->3q26->3q26->3qter): detailed-system chromosome, gain/loss taken from the rebuilt derivative	no rows, warning	0
+ISCN0239	5	5.5.13	b	ii	karyotype	47,XX,der(3)(:p11→q11:),+neo(3)(pter→p11::q11→q26→neo→q26→qter)	47,XX,der(3)(:p11->q11:),+neo(3)(pter->p11::q11->q26->neo->q26->qter)	no rows, warning	0		2	Note in der(3)(3p11->3q11): detailed-system chromosome, gain/loss taken from the rebuilt derivative; Note in +neo(3)(3pter->3p11::3q11->3q26->neo->3q26->3qter): detailed-system chromosome, gain/loss taken from the rebuilt derivative	no rows, warning	0
 ISCN0240	5	5.5.13	b	iii	karyotype	47,XX,+neo(10)(qter→q25::q25→qter)	47,XX,+neo(10)(qter->q25::q25->qter)	converted	2	karyotype:2	1	Note in +neo(10)(10qter->10q25::10q25->10qter): detailed-system chromosome, gain/loss taken from the rebuilt derivative	converted	2
 ISCN0241	5	5.5.14	a	i	karyotype	46,XX,qdp(1)(q23q32)	46,XX,qdp(1)(q23q32)	converted	3	karyotype:3	1		converted	3
 ISCN0242	5	5.5.15	d	i	karyotype	46,XX,rec(6)dup(6p)inv(6)(p22.2q25.2)dmat	46,XX,rec(6)dup(6p)inv(6)(p22.2q25.2)dmat	converted	2	karyotype:2	1	Note in der(6)(6pter->6q25.2::6p22.2->6pter): detailed-system chromosome, gain/loss taken from the rebuilt derivative	converted	2
-ISCN0243	5	5.5.15	d	ii	karyotype	46,XX,rec(21)del(21)ins(21)(p13q22.2q22.3)dpat	46,XX,rec(21)del(21)ins(21)(p13q22.2q22.3)dpat	error	0		0	Error: no breakpoints given for del(21) (Error in temp[[(lengthcount * 2):length(temp)]]: no such index at level 1)	error	0
-ISCN0244	5	5.5.15	d	iii	karyotype	46,XY,rec(1)dup(5q)ins(1;5)(q32;q11.2q22)dinh,der(5)ins(1;5)dinh 46,XY,rec(1)(1pter→1q32::5q11.2→5q22::5q22→5qter)dinh,der(5)(5pter→5q11.2::5q22→qter) dinh	46,XY,rec(1)dup(5q)ins(1;5)(q32;q11.2q22)dinh,der(5)ins(1;5)dinh 46,XY,rec(1)(1pter->1q32::5q11.2->5q22::5q22->5qter)dinh,der(5)(5pter->5q11.2::5q22->qter) dinh	converted with warning	3	karyotype:3	1	Note in rec(1)(1pter->1q32::5q11->5q22::5q22->5qter): detailed-system chromosome, gain/loss taken from the rebuilt derivative; Warning in der(5)(5pter->5q11.2::5q22->5qter)dinh: detailed-system chromosome could not be rebuilt; the gain/loss engine can report its retained segments as losses; Error: no breakpoints given for dup(5q) (Error in temp[[(lengthcount * 2):length(temp)]]: subscript out of b	converted with warning	3
+ISCN0243	5	5.5.15	d	ii	karyotype	46,XX,rec(21)del(21)ins(21)(p13q22.2q22.3)dpat	46,XX,rec(21)del(21)ins(21)(p13q22.2q22.3)dpat	converted	1	karyotype:1	1	Note in rec(21)del(21)ins(21)(p13q22.2q22.3): recombinant/dicentric form, gain/loss taken from the rebuilt derivative	converted	1
+ISCN0244	5	5.5.15	d	iii	karyotype	46,XY,rec(1)dup(5q)ins(1;5)(q32;q11.2q22)dinh,der(5)ins(1;5)dinh 46,XY,rec(1)(1pter→1q32::5q11.2→5q22::5q22→5qter)dinh,der(5)(5pter→5q11.2::5q22→qter) dinh	46,XY,rec(1)dup(5q)ins(1;5)(q32;q11.2q22)dinh,der(5)ins(1;5)dinh 46,XY,rec(1)(1pter->1q32::5q11.2->5q22::5q22->5qter)dinh,der(5)(5pter->5q11.2::5q22->qter) dinh	converted with warning	6	karyotype:6	2	Note in rec(1)dup(5q)ins(1;5)(q32;q11.2q22): recombinant/dicentric form, gain/loss taken from the rebuilt derivative; Note in rec(1)(1pter->1q32::5q11->5q22::5q22->5qter): detailed-system chromosome, gain/loss taken from the rebuilt derivative; Warning in der(5)(5pter->5q11.2::5q22->5qter)dinh: detailed-system chromosome could not be rebuilt; the gain/loss engine can report its retained segments a	converted with warning	6
 ISCN0245	5	5.5.16.1	a	i	karyotype	46,XX,r(7)(p15q31)	46,XX,r(7)(p15q31)	converted	2	karyotype:2	1		converted	2
 ISCN0246	5	5.5.16.1	a	ii	karyotype	46,XX,r(20)(p13q13.3)	46,XX,r(20)(p13q13.3)	no rows (normal or balanced)	0		1		no rows (normal or balanced)	0
 ISCN0247	5	5.5.16.2	b	i	karyotype	46,XX,der(1)r(1;3)(p36.1q23;q21q27)	46,XX,der(1)r(1;3)(p36.1q23;q21q27)	converted	3	karyotype:3	0		converted	3
@@ -250,8 +250,8 @@ ISCN0248	5	5.5.16.2	b	ii	karyotype	46,XX,der(1)r(1;3)(p36.1q23;q27q21)	46,XX,der
 ISCN0249	5	5.5.16.2	b	iii	karyotype	46,XY,der(8)r(8;2)(p21.3q24.1;q23q33)	46,XY,der(8)r(8;2)(p21.3q24.1;q23q33)	converted	3	karyotype:3	0		converted	3
 ISCN0250	5	5.5.16.2	b	iv	karyotype	46,XX,der(1)r(1;?)(p36.1q23;?)	46,XX,der(1)r(1;?)(p36.1q23;?)	no rows, warning	0		0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected	no rows, warning	0
 ISCN0251	5	5.5.16.2	b	i	karyotype	47,XX,+der(?)r(?;3;5)(?;q21q26.2;q13q33)	47,XX,+der(?)r(?;3;5)(?;q21q26.2;q13q33)	no rows, warning	0		0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected	error	0
-ISCN0252	5	5.5.16.2	b	i	karyotype	47,XX,+dic r(1;3)(p36.1q32;p24q26.2)	47,XX,+dic r(1;3)(p36.1q32;p24q26.2)	converted	2	karyotype:2	0		converted	2
-ISCN0253	5	5.5.16.2	f	i	karyotype	47,XX,+trc r(1;3;12)(p36.1q32;q26.3p24;p12q23)	47,XX,+trc r(1;3;12)(p36.1q32;q26.3p24;p12q23)	converted	3	karyotype:3	0		converted	3
+ISCN0252	5	5.5.16.2	b	i	karyotype	47,XX,+dic r(1;3)(p36.1q32;p24q26.2)	47,XX,+dic r(1;3)(p36.1q32;p24q26.2)	converted	2	karyotype:2	1	Note in +dicr(1;3)(p36.1q32;p24q26.2): recombinant/dicentric form, gain/loss taken from the rebuilt derivative	converted	2
+ISCN0253	5	5.5.16.2	f	i	karyotype	47,XX,+trc r(1;3;12)(p36.1q32;q26.3p24;p12q23)	47,XX,+trc r(1;3;12)(p36.1q32;q26.3p24;p12q23)	converted	3	karyotype:3	1	Note in +trcr(1;3;12)(p36.1q32;q26.3p24;p12q23): recombinant/dicentric form, gain/loss taken from the rebuilt derivative	converted	3
 ISCN0254	5	5.5.16.2	i	i	karyotype	48,XX,+r1,+r2[10]	48,XX,+r1,+r2[10]	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
 ISCN0255	5	5.5.16.2	i	ii	karyotype	51,XY,+5r[10]	51,XY,+5r[10]	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
 ISCN0256	5	5.5.17	e	i	karyotype	46,XX,tas(12;13)(q24.3;q34)	46,XX,tas(12;13)(q24.3;q34)	no rows (normal or balanced)	0		1		no rows (normal or balanced)	0
@@ -930,8 +930,8 @@ ISCN0928	4	4.2.1		inline	karyotype	47,XXX,t(11;22)(q23;q11.2)[10]/46,XX,t(11;22)
 ISCN0929	4	4.2.1		inline	karyotype	46,XX,t(9;22)(q34;q11.2)[10]/47,XX,t(9;22),+der(22)[10]	46,XX,t(9;22)(q34;q11.2)[10]/47,XX,t(9;22),+der(22)[10]	no rows (normal or balanced)	0		4		no rows (normal or balanced)	0
 ISCN0930	4	4.2.1		inline	karyotype	46,XX,t(5;6)(q34;q23)inh	46,XX,t(5;6)(q34;q23)inh	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
 ISCN0931	4	4.2.1		inline	karyotype	46,XX,t(5;6)(q34;q23)mat,inv(14)(q12q31)pat	46,XX,t(5;6)(q34;q23)mat,inv(14)(q12q31)pat	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
-ISCN0932	4	4.2.1		inline	karyotype	46,XX,der(5)t(5;6)(q34;q23)dmat,inv(14)(q12q31)pat	46,XX,der(5)t(5;6)(q34;q23)dmat,inv(14)(q12q31)pat	converted	2	karyotype:2	0		converted	2
-ISCN0933	4	4.2.1		inline	karyotype	46,XY,t(5;6)(q34;q23)mat,inv(14)(q12q31)dn	46,XY,t(5;6)(q34;q23)mat,inv(14)(q12q31)dn	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
+ISCN0932	4	4.2.1		inline	karyotype	46,XX,der(5)t(5;6)(q34;q23)dmat,inv(14)(q12q31)pat	46,XX,der(5)t(5;6)(q34;q23)dmat,inv(14)(q12q31)pat	converted	2	karyotype:2	1		converted	2
+ISCN0933	4	4.2.1		inline	karyotype	46,XY,t(5;6)(q34;q23)mat,inv(14)(q12q31)dn	46,XY,t(5;6)(q34;q23)mat,inv(14)(q12q31)dn	no rows (normal or balanced)	0		1		no rows (normal or balanced)	0
 ISCN0934	4	4.3		inline	karyotype	47,X,inv(X)(p21q26),+inv(3)(q21q26.2),–7,+10,–20,del(20)(q11.2q13.1),+21[10]	47,X,inv(X)(p21q26),+inv(3)(q21q26.2),-7,+10,-20,del(20)(q11.2q13.1),+21[10]	converted	6	karyotype:6	3		converted	6
 ISCN0935	4	4.3		inline	karyotype	46,XX,der(8)(8pter→8p23::?::8p23→8q22:)	46,XX,der(8)(8pter->8p23::?::8p23->8q22:)	converted with warning	1	karyotype:1	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected; Note in der(8)(8pter->8p23::?::8p23->8q22): detailed-system chromosome, gain/loss taken from the rebuilt derivative	converted with warning	1
 ISCN0936	4	4.5.3		inline	karyotype	mos 45,X[10]/46,XX[10]	mos 45,X[10]/46,XX[10]	converted	1	karyotype:1	0		converted	1
@@ -982,24 +982,24 @@ ISCN0980	5	5.3.1.1		inline	karyotype	47,XXX	47,XXX	converted	1	karyotype:1	0		co
 ISCN0981	5	5.4.1		inline	karyotype	46,XX,–3,+inv(3)(q21q26.2)[15]	46,XX,-3,+inv(3)(q21q26.2)[15]	no rows (normal or balanced)	0		1		no rows (normal or balanced)	0
 ISCN0982	5	5.4.3.1		inline	karyotype	46,XX,t(2;5)(q21;q31)	46,XX,t(2;5)(q21;q31)	no rows (normal or balanced)	0		2		no rows (normal or balanced)	0
 ISCN0983	5	5.4.3.1		inline	karyotype	46,XX,der(5)t(2;5)dmat	46,XX,der(5)t(2;5)dmat	error	0		0	Error: no breakpoints given for t(2;5) and none written earlier in the karyotype (Error in .subset2(x, i, exact = exact): subscript out of bounds)	error	0
-ISCN0984	5	5.4.3.1		inline	karyotype	46,XX,der(5)t(2;5)(q21;q31)dmat	46,XX,der(5)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	0		converted	2
-ISCN0985	5	5.4.3.1		inline	karyotype	46,XX,der(2)t(2;5)(q21;q31)dmat	46,XX,der(2)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	0		converted	2
-ISCN0986	5	5.4.3.1		inline	karyotype	46,XX,+der(2)t(2;5)(q21;q31)dmat,–5	46,XX,+der(2)t(2;5)(q21;q31)dmat,-5	converted	2	karyotype:2	0		converted	2
-ISCN0987	5	5.4.3.1		inline	karyotype	46,XX,–2,+der(5)t(2;5)(q21;q31)dmat	46,XX,-2,+der(5)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	0		converted	2
+ISCN0984	5	5.4.3.1		inline	karyotype	46,XX,der(5)t(2;5)(q21;q31)dmat	46,XX,der(5)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	1		converted	2
+ISCN0985	5	5.4.3.1		inline	karyotype	46,XX,der(2)t(2;5)(q21;q31)dmat	46,XX,der(2)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	1		converted	2
+ISCN0986	5	5.4.3.1		inline	karyotype	46,XX,+der(2)t(2;5)(q21;q31)dmat,–5	46,XX,+der(2)t(2;5)(q21;q31)dmat,-5	converted	2	karyotype:2	1		converted	2
+ISCN0987	5	5.4.3.1		inline	karyotype	46,XX,–2,+der(5)t(2;5)(q21;q31)dmat	46,XX,-2,+der(5)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	1		converted	2
 ISCN0988	5	5.4.3.1		inline	karyotype	46,XX,+2,–5	46,XX,+2,-5	converted	2	karyotype:2	0		converted	2
-ISCN0989	5	5.4.3.1		inline	karyotype	46,XX,der(2)t(2;5)(q21;q31)dmat,+der(2)t(2;5),–5	46,XX,der(2)t(2;5)(q21;q31)dmat,+der(2)t(2;5),-5	converted	4	karyotype:4	1		converted	4
-ISCN0990	5	5.4.3.1		inline	karyotype	46,XX,–2,der(5)t(2;5)(q21;q31)dmat,+der(5)t(2;5)	46,XX,-2,der(5)t(2;5)(q21;q31)dmat,+der(5)t(2;5)	converted	4	karyotype:4	1		converted	4
+ISCN0989	5	5.4.3.1		inline	karyotype	46,XX,der(2)t(2;5)(q21;q31)dmat,+der(2)t(2;5),–5	46,XX,der(2)t(2;5)(q21;q31)dmat,+der(2)t(2;5),-5	converted	4	karyotype:4	2		converted	4
+ISCN0990	5	5.4.3.1		inline	karyotype	46,XX,–2,der(5)t(2;5)(q21;q31)dmat,+der(5)t(2;5)	46,XX,-2,der(5)t(2;5)(q21;q31)dmat,+der(5)t(2;5)	converted	4	karyotype:4	2		converted	4
 ISCN0991	5	5.4.3.1		inline	karyotype	46,XX,–2,+5	46,XX,-2,+5	converted	2	karyotype:2	0		converted	2
-ISCN0992	5	5.4.3.1		inline	karyotype	47,XX,+der(5)t(2;5)(q21;q31)dmat	47,XX,+der(5)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	0		converted	2
-ISCN0993	5	5.4.3.1		inline	karyotype	45,XX,der(2)t(2;5)(q21;q31)dmat,–5	45,XX,der(2)t(2;5)(q21;q31)dmat,-5	converted	2	karyotype:2	0		converted	2
+ISCN0992	5	5.4.3.1		inline	karyotype	47,XX,+der(5)t(2;5)(q21;q31)dmat	47,XX,+der(5)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	1		converted	2
+ISCN0993	5	5.4.3.1		inline	karyotype	45,XX,der(2)t(2;5)(q21;q31)dmat,–5	45,XX,der(2)t(2;5)(q21;q31)dmat,-5	converted	2	karyotype:2	1		converted	2
 ISCN0994	5	5.4.3.1		inline	karyotype	47,XX,t(2;5)(q21;q31)mat,+5	47,XX,t(2;5)(q21;q31)mat,+5	converted	1	karyotype:1	0		converted	1
 ISCN0995	5	5.4.3.1		inline	karyotype	45,XX,–5	45,XX,-5	converted	1	karyotype:1	0		converted	1
-ISCN0996	5	5.4.3.1		inline	karyotype	47,XX,+der(2)t(2;5)(q21;q31)dmat	47,XX,+der(2)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	0		converted	2
-ISCN0997	5	5.4.3.1		inline	karyotype	45,XX,–2,der(5)t(2;5)(q21;q31)dmat	45,XX,-2,der(5)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	0		converted	2
+ISCN0996	5	5.4.3.1		inline	karyotype	47,XX,+der(2)t(2;5)(q21;q31)dmat	47,XX,+der(2)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	1		converted	2
+ISCN0997	5	5.4.3.1		inline	karyotype	45,XX,–2,der(5)t(2;5)(q21;q31)dmat	45,XX,-2,der(5)t(2;5)(q21;q31)dmat	converted	2	karyotype:2	1		converted	2
 ISCN0998	5	5.4.3.1		inline	karyotype	47,XX,+2,t(2;5)(q21;q31)mat	47,XX,+2,t(2;5)(q21;q31)mat	converted	1	karyotype:1	0		converted	1
 ISCN0999	5	5.4.3.1		inline	karyotype	45,XX,–2	45,XX,-2	converted	1	karyotype:1	0		converted	1
 ISCN1000	5	5.4.3.2		inline	karyotype	46,XX,inv(2)(p21q31)	46,XX,inv(2)(p21q31)	no rows (normal or balanced)	0		1		no rows (normal or balanced)	0
-ISCN1001	5	5.5.3		inline	karyotype	46,XY,del(3)(p21p13)dmat	46,XY,del(3)(p21p13)dmat	converted	1	karyotype:1	0		converted	1
+ISCN1001	5	5.5.3		inline	karyotype	46,XY,del(3)(p21p13)dmat	46,XY,del(3)(p21p13)dmat	converted	1	karyotype:1	1		converted	1
 ISCN1002	5	5.5.3		inline	karyotype	50,XX,+X,+der(?)t(?;9)(?;q22),+r,+mar,>20dmin[20]	50,XX,+X,+der(?)t(?;9)(?;q22),+r,+mar,>20dmin[20]	converted with warning	1	karyotype:1	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected	converted with warning	1
 ISCN1003	5	5.5.4		inline	karyotype	47,XY,+idic(15)(q12)	47,XY,+idic(15)(q12)	converted	2	karyotype:2	1		converted	2
 ISCN1004	5	5.5.4		inline	karyotype	47,XY,+idic(15)(pter→q12::q12→pter)	47,XY,+idic(15)(pter->q12::q12->pter)	converted	2	karyotype:2	1	Note in +idic(15)(15pter->15q12::15q12->15pter): detailed-system chromosome, gain/loss taken from the rebuilt derivative	converted	2
@@ -1117,7 +1117,7 @@ ISCN1115	8	8.2.2		inline	karyotype	69,XXY	69,XXY	converted	23	karyotype:23	0		co
 ISCN1116	8	8.2.2		inline	karyotype	69,XXX	69,XXX	converted	23	karyotype:23	0		converted	23
 ISCN1117	8	8.2.4		inline	karyotype	47,XX,del(6)(q14q16),+21c[20].arr[GRCh38]	47,XX,del(6)(q14q16),+21c[20].arr[GRCh38]	converted	2	karyotype:2	1		converted	2
 ISCN1118	8	8.2.4		inline	karyotype	47,XY,+r.arr[GRCh38]	47,XY,+r.arr[GRCh38]	no rows (normal or balanced)	0		0		no rows (normal or balanced)	0
-ISCN1119	8	8.2.4		inline	karyotype	46,XY,der(15)t(8;15)(q23.1;q26.2)dmat.arr[GRCh38]	46,XY,der(15)t(8;15)(q23.1;q26.2)dmat.arr[GRCh38]	converted	2	karyotype:2	0		converted	2
+ISCN1119	8	8.2.4		inline	karyotype	46,XY,der(15)t(8;15)(q23.1;q26.2)dmat.arr[GRCh38]	46,XY,der(15)t(8;15)(q23.1;q26.2)dmat.arr[GRCh38]	converted	2	karyotype:2	1		converted	2
 ISCN1120	8	8.2.5		inline	karyotype	45,X/46,XX	45,X/46,XX	converted	1	karyotype:1	0		converted	1
 ISCN1121	8	8.2.5		inline	karyotype	45,X/47,XXX	45,X/47,XXX	converted	2	karyotype:2	0		converted	2
 ISCN1122	8	8.2.5		inline	karyotype	45,X/46,XY	45,X/46,XY	converted	1	karyotype:1	0		converted	1

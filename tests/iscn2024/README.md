@@ -24,7 +24,7 @@ numbers), counted as examples that give gain/loss rows:
 
 | technology | converted | of |
 |---|---|---|
-| karyotype | 401 | 553 |
+| karyotype | 402 | 553 |
 | ish (FISH) | 111 | 180 |
 | microarray | 108 | 156 |
 | ogm | 68 | 96 |
@@ -33,8 +33,10 @@ numbers), counted as examples that give gain/loss rows:
 
 Most of the rest are normal or balanced results, which give no rows. 167 give no
 rows with a warning (`?`, `~` and `or` uncertainty, markers, copy-neutral `hmz`,
-methylation). 4 fail: one notation the book abbreviates with "…", two breakpoint-less
-items (`der(5)t(2;5)dmat`, `rec(21)del(21)ins(21)`) and an `rsa` D4Z4 repeat.
+methylation). 3 fail: one notation the book abbreviates with "…", a breakpoint-less
+`der(5)t(2;5)dmat` and an `rsa` D4Z4 repeat. Dicentric and tricentric rings,
+pseudodicentrics, `rec()` recombinants named by an insertion and `neo`
+neocentromeres are rebuilt as derivatives.
 `rec(...)dup(...)inv(...)` recombinants, same-chromosome rearrangements
 (`t(1;1)`, `dic(13;13)`, `der(21;21)`) and detailed-system/`ogm` "_" strings,
 including single-colon breaks (`:3q28->3qter`), `neo` segments and `seq`
