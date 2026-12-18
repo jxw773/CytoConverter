@@ -74,6 +74,17 @@ tabPanel("Main Page",
                      choices = list("yes" = T, "no" = F), 
                      selected = F),
         
+        ##what each ideogram page shows; the whole set needs a chromosome
+        ##count, so a segment such as del(5)(q13q33) falls back to involved
+        conditionalPanel(
+          condition = "input.radio7 == 'TRUE'",
+          radioButtons("radio9", label = h4("Ideogram view"),
+                       choices = list("involved chromosomes and derivatives" = "involved",
+                                      "derivative chromosomes only" = "derivatives",
+                                      "whole chromosome set per clone (not for segments)" = "full"),
+                       selected = "involved")
+        ),
+        
         ##mixed methods (karyotype.ish.arr) and microarray-format input
         radioButtons("radio8", label = h3("Mixed Methods: karyotype, FISH, microarray (BETA)"),
                      choices = list("auto (when detected)" = "auto", "yes" = "yes", "no" = "no"), 

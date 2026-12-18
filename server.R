@@ -392,48 +392,68 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       
       ##ideograms of the derivative chromosomes, one clone at a time
       ##colours follow the fusion graph (same fusion table, same palette)
-      ideogram_clones <- function(res) {
+      ##input$radio9: involved chromosomes, derivatives only, or the whole
+      ##chromosome set of each clone (needs the clone karyotypes)
+      ideogram_view <- reactive({ if (is.null(input$radio9)) "involved" else input$radio9 })
+      text_karyotypes <- reactive({
+        if (is.null(input$text) || input$text == "") character(0) else clone_karyotypes("sample", input$text)
+      })
+      file_karyotypes <- reactive({
+        if (is.null(input$file)) return(character(0))
+        f <- as.matrix(sapply(as.data.frame(read.delim(input$file$datapath, header = FALSE, sep = "\t")), as.character))
+        if (ncol(f) < 2) f <- t(f)
+        clone_karyotypes(f[, 1], f[, 2])
+      })
+      ideogram_clones <- function(res, kary = character(0)) {
         d <- res$Derivative_table
-        if (is.null(d) || nrow(d) == 0) character(0) else unique(as.character(d[["Sample ID"]]))
+        ids <- if (is.null(d) || nrow(d) == 0) character(0) else unique(as.character(d[["Sample ID"]]))
+        if (ideogram_view() == "full") ids <- union(ids, names(kary))
+        ids
       }
       
       output$ideogram_pick_text <- renderUI({
-        clones <- ideogram_clones(CytotableString())
+        clones <- ideogram_clones(CytotableString(), text_karyotypes())
         if (length(clones) == 0) return(p("No structural changes to draw"))
         selectInput("ideogram_clone_text", "Clone:", choices = clones)
       })
       
       output$ideogram_pick_file <- renderUI({
-        clones <- ideogram_clones(CytotableFile())
+        clones <- ideogram_clones(CytotableFile(), file_karyotypes())
         if (length(clones) == 0) return(p("No structural changes to draw"))
         selectInput("ideogram_clone_file", "Clone:", choices = clones)
       })
       
       output$ideogram_text <- renderPlot({
         res <- CytotableString()
-        req(input$ideogram_clone_text %in% ideogram_clones(res))
+        kary <- text_karyotypes()
+        req(input$ideogram_clone_text %in% ideogram_clones(res, kary))
         plot_ideogram_fusion(res$Derivative_table, res[[3]], ref_list = input$radio,
                              samples = input$ideogram_clone_text,
-                             karyotypes = stats::setNames(input$text, input$ideogram_clone_text))
+                             karyotypes = kary, view = ideogram_view())
       }, height = 760, width = "auto")
       
       output$ideogram_file <- renderPlot({
         res <- CytotableFile()
-        req(input$ideogram_clone_file %in% ideogram_clones(res))
+        kary <- file_karyotypes()
+        req(input$ideogram_clone_file %in% ideogram_clones(res, kary))
         plot_ideogram_fusion(res$Derivative_table, res[[3]], ref_list = input$radio,
-                             samples = input$ideogram_clone_file)
+                             samples = input$ideogram_clone_file,
+                             karyotypes = kary, view = ideogram_view())
       }, height = 760, width = "auto")
       
       output$downloadIdeograms <- downloadHandler(
         filename = function() { "CytoConverter_Ideograms.pdf" },
         content = function(file) {
           grDevices::pdf(file, width = 11, height = 8.5)
-          for (res in switch(input$dataset,
-                             "Both" = list(CytotableString(), CytotableFile()),
-                             "Text" = list(CytotableString()),
-                             "File" = list(CytotableFile()))) {
-            if (length(ideogram_clones(res)) > 0) {
-              plot_ideogram_fusion(res$Derivative_table, res[[3]], ref_list = input$radio)
+          runs <- switch(input$dataset,
+                         "Both" = list(list(CytotableString(), text_karyotypes()), list(CytotableFile(), file_karyotypes())),
+                         "Text" = list(list(CytotableString(), text_karyotypes())),
+                         "File" = list(list(CytotableFile(), file_karyotypes())))
+          for (run in runs) {
+            res <- run[[1]]; kary <- run[[2]]
+            if (length(ideogram_clones(res, kary)) > 0) {
+              plot_ideogram_fusion(res$Derivative_table, res[[3]], ref_list = input$radio,
+                                   karyotypes = kary, view = ideogram_view())
             }
           }
           grDevices::dev.off()

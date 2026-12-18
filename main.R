@@ -71,6 +71,13 @@ option_list = list(
         help="Also draw banded ideograms of each clone's normal and derivative chromosomes, coloured by fusion type as in the fusion graph (<output>_ideograms.pdf, one page per clone). Turns on --fusions."
     ),
     optparse::make_option(
+        c("-v", "--view"),
+        type="character",
+        default="involved",
+        help="Ideogram view for --ideogram: involved (default: the normal homologs of the chromosomes in the clone's structural changes, then its derivatives), derivatives (derivative chromosomes only) or full (the clone's whole chromosome set, with extra copies for + chromosomes, empty outlines for - chromosomes, derivatives in place of the homologs they replace, and markers). full needs a chromosome count, so a segment such as del(5)(q13q33) falls back to involved. Setting it turns on --ideogram.",
+        metavar="involved|derivatives|full"
+    ),
+    optparse::make_option(
         c("-m", "--mixed"),
         type="character",
         default="auto",
@@ -95,6 +102,8 @@ option_list = list(
 
 opt_parser = optparse::OptionParser(option_list=option_list)
 opt = optparse::parse_args(opt_parser)
+opt$view <- match.arg(tolower(opt$view), c("involved", "derivatives", "full"))
+if (opt$view != "involved") opt$ideogram <- TRUE
 if (opt$ideogram) opt$fusions <- TRUE
 
 # Validate required arguments
@@ -181,13 +190,11 @@ if (opt$graph) {
 
 if (opt$ideogram) {
     source("plot_ideogram_fusion.R")
-    # clone id -> karyotype of that clone, for the page titles
-    kary <- c()
-    for (r in seq_len(nrow(input_m))) {
-        clones <- strsplit(as.character(input_m[r, 2]), "/")[[1]]
-        kary[paste0(input_m[r, 1], "_", seq_along(clones))] <- clones
-    }
+    # clone id -> karyotype of that clone (idem/sl expanded), for the page
+    # titles and the whole-set view
+    kary <- clone_karyotypes(input_m[, 1], input_m[, 2])
     grDevices::pdf(paste0(stem, "_ideograms.pdf"), width=11, height=8.5)
-    plot_ideogram_fusion(result$Derivative_table, result$Fusion_table, ref_list=opt$build, karyotypes=kary)
+    plot_ideogram_fusion(result$Derivative_table, result$Fusion_table, ref_list=opt$build,
+                         karyotypes=kary, view=opt$view)
     grDevices::dev.off()
 }

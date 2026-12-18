@@ -1,8 +1,22 @@
 #' Karyotype ideograms with derivative chromosomes
 #'
 #' @description
-#' Draws, for each clone, a banded ideogram of the normal chromosomes involved
-#' in its structural changes, followed by the rebuilt derivative chromosomes.
+#' Draws banded ideograms for each clone, one page per clone, in one of three
+#' views:
+#' \itemize{
+#'   \item "involved" (default): the normal homologs of the chromosomes
+#'     involved in the clone's structural changes, then the rebuilt
+#'     derivative chromosomes. This is the view for a segment, and the only
+#'     one available for input with no chromosome count.
+#'   \item "derivatives": the rebuilt derivative chromosomes only.
+#'   \item "full": the whole chromosome set of the clone, karyogram style:
+#'     every chromosome 1-22, X, Y with its normal copies, extra copies for
+#'     whole-chromosome gains (+8, marked "+"), an empty dashed outline for
+#'     each whole-chromosome loss (-7, marked "-"), each derivative next to
+#'     the chromosome it replaces, and markers as "?" boxes. It needs the
+#'     clone's karyotype with its chromosome count; a segment such as
+#'     del(5)(q13q33) has none, so that clone falls back to "involved".
+#' }
 #' Each derivative is drawn segment by segment from the Derivative_table that
 #' CytoConverter returns with count_fusions = TRUE: bands come from the same
 #' cytoband file as the run, segments in reverse orientation are drawn upside
@@ -16,28 +30,41 @@
 #' @param fusion_table result$Fusion_table; used so colours match the fusion
 #'   graph (defaults to the types found in derivative_table)
 #' @param ref_list build name ("GRCh38", "hg19", "hg18", "hg17") or a cytoband table
-#' @param samples clone ids to draw (default: all clones in derivative_table)
-#' @param karyotypes optional named character vector clone id -> karyotype,
-#'   printed under the title
+#' @param samples clone ids to draw (default: all clones in derivative_table,
+#'   plus, in the "full" view, every clone named in karyotypes)
+#' @param karyotypes optional named character vector clone id -> karyotype of
+#'   that clone, printed under the title; needed for the "full" view (see
+#'   clone_karyotypes() to build it from sample-level karyotypes)
+#' @param view "involved", "derivatives" or "full"
 #'
 #' @examples
 #' \dontrun{
 #' r <- CytoConverter(data, count_fusions = TRUE)
 #' pdf("ideograms.pdf", width = 11, height = 8.5)
-#' plot_ideogram_fusion(r$Derivative_table, r$Fusion_table)
+#' plot_ideogram_fusion(r$Derivative_table, r$Fusion_table,
+#'                      karyotypes = clone_karyotypes(data[, 1], data[, 2]), view = "full")
 #' dev.off()
 #' }
 plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list = "GRCh38",
-                                 samples = NULL, karyotypes = NULL) {
+                                 samples = NULL, karyotypes = NULL,
+                                 view = c("involved", "derivatives", "full")) {
     source("modules/fusion_colors.R", local = TRUE)
+    view <- match.arg(view)
 
-    if (is.null(derivative_table) || nrow(derivative_table) == 0) {
+    no_der <- is.null(derivative_table) || nrow(derivative_table) == 0
+    if (no_der && !(view == "full" && length(karyotypes) > 0)) {
         plot.new(); text(0.5, 0.5, "No structural changes to draw")
         return(invisible(NULL))
     }
-    der <- as.data.frame(derivative_table, stringsAsFactors = FALSE, check.names = FALSE)
+    dcols <- c("Sample ID", "Fusion_ID", "Abnormality", "Copies", "Added", "Segment", "Chr",
+               "Start", "End", "Strand", "Type", "Replaces", "Rebuilt")
+    der <- if (no_der) {
+        m <- as.data.frame(matrix(character(0), nrow = 0, ncol = length(dcols)), stringsAsFactors = FALSE)
+        colnames(m) <- dcols; m
+    } else as.data.frame(derivative_table, stringsAsFactors = FALSE, check.names = FALSE)
     der$Start <- as.numeric(der$Start); der$End <- as.numeric(der$End)
     der$Copies <- as.numeric(der$Copies)
+    if (!"Replaces" %in% colnames(der)) der$Replaces <- rep("", nrow(der))
 
     # ---- reference bands ------------------------------------------------------
     if (length(ref_list) <= 1) {
@@ -58,7 +85,7 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
     # ---- colours shared with the fusion graph -------------------------------
     ft <- if (!is.null(fusion_table) && nrow(fusion_table) > 0) as.data.frame(fusion_table) else
         der[, c("Sample ID", "Chr", "Start", "End", "Type")]
-    color_mapping <- create_fusion_color_mapping(extract_fusion_types(ft))
+    color_mapping <- if (nrow(ft) > 0) create_fusion_color_mapping(extract_fusion_types(ft)) else list()
     type_of <- function(t) gsub("\\|chrom_.*$", "", gsub("^#", "", t))
     color_of <- function(t) {
         k <- type_of(t)
@@ -77,7 +104,8 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
     draw_segment <- function(x, w, y_top, chr, s, e, strand, scale) {
         if (chr == "?") {
             h <- 6e6 * scale
-            rect(x, y_top - h, x + w, y_top, col = "white", density = 20, angle = 45)
+            rect(x, y_top - h, x + w, y_top, col = "white", border = "grey30")
+            rect(x, y_top - h, x + w, y_top, col = "grey55", density = 20, angle = 45, border = NA)
             text(x + w / 2, y_top - h / 2, "?", cex = 0.7)
             return(h)
         }
@@ -98,87 +126,303 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
         (e - s) * scale
     }
 
-    ids <- if (is.null(samples)) unique(der[["Sample ID"]]) else samples
-    for (id in ids) {
-        d <- der[der[["Sample ID"]] == id, , drop = FALSE]
-        if (nrow(d) == 0) next
+    # draw one derivative (rows of the Derivative_table) with its top at y_top;
+    # returns the y of its bottom end
+    draw_derivative <- function(x, cx, w, y_top, scale, seg_labels = TRUE, lwd = 3) {
+        x <- x[order(as.numeric(x$Segment)), , drop = FALSE]
+        col <- color_of(x$Type[1])
+        y <- y_top
+        for (s in seq_len(nrow(x))) {
+            h <- draw_segment(cx, w, y, x$Chr[s], x$Start[s], x$End[s], x$Strand[s], scale)
+            if (seg_labels) {
+                lab <- gsub("^chr", "", x$Chr[s])
+                text(cx + w + 0.03, y - h / 2, paste0(lab, if (x$Strand[s] == "-") " rev" else ""),
+                     cex = 0.65, adj = 0, font = 2, col = chromosome_label_color(x$Chr[s], chr_col))
+            }
+            if (s > 1) segments(cx - w * 0.19, y, cx + w * 1.19, y, lwd = 1.5, col = "black")
+            y <- y - h
+        }
+        pad <- w * 0.06
+        rect(cx - pad, y - 0.004, cx + w + pad, y_top + 0.004, border = col, lwd = lwd)
+        rect(cx - w * 0.28, y, cx - w * 0.16, y_top, col = col, border = NA)
+        if (grepl("ring", x$Rebuilt[1])) {
+            arrows(cx + w + w * 0.37, y, cx + w + w * 0.37, y_top, code = 3, length = 0.04, col = col, lwd = 1.2)
+        }
+        y
+    }
+    der_name <- function(x) {
+        copies <- if (x$Copies[1] > 1) paste0(" x", x$Copies[1]) else ""
+        plus <- if (isTRUE(as.logical(x$Added[1]))) "+" else ""
+        paste0(plus, sub("fus_", "d", x$Fusion_ID[1]), copies)
+    }
+    draw_key <- function(d, fids, x0 = 0.05, yk = -0.08, ymin = -0.4) {
+        for (f in fids) {
+            x <- d[d$Fusion_ID == f, , drop = FALSE]
+            rect(x0, yk - 0.012, x0 + 0.15, yk + 0.012, col = color_of(x$Type[1]), border = NA)
+            text(x0 + 0.2, yk, paste0(der_name(x), "  ", x$Abnormality[1], "   ", x$Rebuilt[1]),
+                 adj = 0, cex = 0.62, family = "mono")
+            yk <- yk - 0.035
+            if (yk < ymin) { text(x0 + 0.2, yk, "...", adj = 0, cex = 0.62); break }
+        }
+        types <- unique(sapply(unique(d$Type), type_of))
+        if (length(types) > 0) {
+            lg <- generate_fusion_legend_data(color_mapping[names(color_mapping) %in% types])
+            if (nrow(lg) > 0) {
+                legend("bottomright", legend = lg$display_name, fill = lg$color, cex = 0.65,
+                       title = "Fusion types", bty = "o", inset = 0.005)
+            }
+        }
+    }
+    page_title <- function(id, note = "") {
+        kt <- if (!is.null(karyotypes) && id %in% names(karyotypes)) karyotypes[[id]] else NA
+        title(main = paste0(id, if (!is.na(kt)) paste0("    ", kt) else ""),
+              cex.main = 0.9, font.main = 1, adj = 0)
+        if (nchar(note) > 0) mtext(note, side = 3, line = 0.1, adj = 0, cex = 0.7, col = "grey30")
+    }
+
+    # ---- involved chromosomes / derivatives only ------------------------------
+    draw_involved <- function(id, d, show_normals = TRUE, note = "") {
         fids <- unique(d$Fusion_ID)
-        normals <- chr_order(unique(d$Chr[d$Chr != "?"]))
-        der_len <- sapply(fids, function(f) {
+        normals <- if (show_normals) chr_order(unique(d$Chr[d$Chr != "?"])) else character(0)
+        der_len <- vapply(fids, function(f) {
             x <- d[d$Fusion_ID == f, ]
             sum(ifelse(x$Chr == "?", 6e6, x$End - x$Start))
-        })
+        }, numeric(1))
         maxlen <- max(c(chr_len[normals], der_len))
-        n_slots <- length(normals) + length(fids) + 1
+        n_slots <- length(normals) + length(fids) + (if (show_normals) 1 else 0)
+        n_slots <- max(n_slots, 4)
         plot.new()
         par(mar = c(0.5, 0.5, 2.5, 0.5))
         plot.window(xlim = c(0, n_slots), ylim = c(-0.42, 1.02))
-        title(main = paste0(id, if (!is.null(karyotypes) && !is.na(karyotypes[id])) paste0("    ", karyotypes[id]) else ""),
-              cex.main = 0.9, font.main = 1, adj = 0)
+        page_title(id, note)
         scale <- 0.9 / maxlen
         w <- 0.32
         y_top <- 0.95
 
-        # normal homologs
         for (k in seq_along(normals)) {
             cx <- k - 0.5 - w / 2
             draw_segment(cx, w, y_top, normals[k], 0, chr_len[[normals[k]]], "+", scale)
             text(k - 0.5, y_top + 0.03, gsub("^chr", "", normals[k]), cex = 0.85, font = 2,
                  col = chromosome_label_color(normals[k], chr_col))
         }
-        text(length(normals) / 2, -0.02, "normal homologs", cex = 0.75, col = "grey30")
-        abline(v = length(normals) + 0.5, col = "grey80", lty = 3)
-
-        # derivatives
-        legend_rows <- character(0)
+        off <- 0
+        if (show_normals) {
+            text(length(normals) / 2, -0.02, "normal homologs", cex = 0.75, col = "grey30")
+            abline(v = length(normals) + 0.5, col = "grey80", lty = 3)
+            off <- length(normals) + 1
+        }
         for (k in seq_along(fids)) {
             x <- d[d$Fusion_ID == fids[k], , drop = FALSE]
-            x <- x[order(as.numeric(x$Segment)), ]
-            col <- color_of(x$Type[1])
-            slot <- length(normals) + 1 + k - 0.5
-            cx <- slot - w / 2
-            y <- y_top
-            seg_mid <- c()
-            for (s in seq_len(nrow(x))) {
-                h <- draw_segment(cx, w, y, sub("^chr", "chr", x$Chr[s]), x$Start[s], x$End[s], x$Strand[s], scale)
-                seg_mid <- c(seg_mid, y - h / 2)
-                lab <- gsub("^chr", "", x$Chr[s])
-                text(cx + w + 0.03, y - h / 2, paste0(lab, if (x$Strand[s] == "-") " rev" else ""),
-                     cex = 0.65, adj = 0, font = 2, col = chromosome_label_color(x$Chr[s], chr_col))
-                if (s > 1) segments(cx - 0.06, y, cx + w + 0.06, y, lwd = 1.5, col = "black")
-                y <- y - h
-            }
-            # outline and side strip in the fusion colour
-            rect(cx - 0.02, y - 0.004, cx + w + 0.02, y_top + 0.004, border = col, lwd = 3)
-            rect(cx - 0.09, y, cx - 0.05, y_top, col = col, border = NA)
-            if (grepl("ring", x$Rebuilt[1])) {
-                arrows(cx + w + 0.12, y, cx + w + 0.12, y_top, code = 3, length = 0.04, col = col, lwd = 1.2)
-            }
-            copies <- if (x$Copies[1] > 1) paste0(" x", x$Copies[1]) else ""
-            plus <- if (isTRUE(as.logical(x$Added[1]))) "+" else ""
-            text(slot, y_top + 0.03, paste0(plus, sub("fus_", "d", fids[k]), copies), cex = 0.75, col = col, font = 2)
-            legend_rows <- c(legend_rows, paste0(plus, sub("fus_", "d", fids[k]), copies, "  ",
-                                                 x$Abnormality[1], "   ", x$Rebuilt[1]))
-            legend_cols <- if (k == 1) col else c(legend_cols, col)
+            slot <- off + k - 0.5
+            draw_derivative(x, slot - w / 2, w, y_top, scale)
+            text(slot, y_top + 0.03, der_name(x), cex = 0.75, col = color_of(x$Type[1]), font = 2)
         }
-        text(length(normals) + 1 + length(fids) / 2, -0.02, "derivative chromosomes", cex = 0.75, col = "grey30")
+        text(off + length(fids) / 2, -0.02, "derivative chromosomes", cex = 0.75, col = "grey30")
+        draw_key(d, fids)
+    }
 
-        # key: derivative names, long form, fusion type colours
-        yk <- -0.08
-        for (k in seq_along(legend_rows)) {
-            rect(0.05, yk - 0.012, 0.2, yk + 0.012, col = legend_cols[k], border = NA)
-            text(0.25, yk, legend_rows[k], adj = 0, cex = 0.62, family = "mono")
-            yk <- yk - 0.035
-            if (yk < -0.4) { text(0.25, yk, "...", adj = 0, cex = 0.62); break }
+    # ---- whole chromosome set of a clone -------------------------------------
+    draw_full <- function(id, d, cs) {
+        chrs <- paste0("chr", c(1:22, "X", "Y"))
+        fids <- unique(d$Fusion_ID)
+        # each derivative sits with the chromosome it replaces (or, for an
+        # added one, the chromosome named in it / its first segment)
+        home <- vapply(fids, function(f) {
+            x <- d[d$Fusion_ID == f, , drop = FALSE]
+            r <- strsplit(as.character(x$Replaces[1]), ";")[[1]]
+            r <- r[r != "" & !is.na(r)]
+            if (length(r) > 0) return(paste0("chr", r[1]))
+            m <- regmatches(x$Abnormality[1], regexec("^\\+?[a-z]+\\(([0-9XY]+)", x$Abnormality[1]))[[1]]
+            if (length(m) > 1) return(paste0("chr", m[2]))
+            as.character(x$Chr[x$Chr != "?"][1])
+        }, character(1))
+        items <- lapply(chrs, function(ch) {
+            it <- list()
+            n <- cs$copies[[ch]]; g <- cs$gained[[ch]]
+            for (k in seq_len(n)) it[[length(it) + 1]] <- list(kind = "normal", gain = k > n - g)
+            for (k in seq_len(cs$lost[[ch]])) it[[length(it) + 1]] <- list(kind = "missing")
+            for (f in fids[home == ch]) {
+                x <- d[d$Fusion_ID == f, , drop = FALSE]
+                for (k in seq_len(max(1, x$Copies[1]))) it[[length(it) + 1]] <- list(kind = "der", fid = f)
+            }
+            it
+        })
+        names(items) <- chrs
+        if (cs$markers > 0) items[["mar"]] <- rep(list(list(kind = "marker")), cs$markers)
+        rows <- list(chrs[1:12], c(chrs[13:24], if (cs$markers > 0) "mar"))
+        gap <- 0.7
+        row_slots <- sapply(rows, function(r) sum(sapply(items[r], function(i) max(length(i), 1))) + gap * length(r))
+        der_len <- vapply(fids, function(f) {
+            x <- d[d$Fusion_ID == f, ]
+            sum(ifelse(x$Chr == "?", 6e6, x$End - x$Start))
+        }, numeric(1))
+        maxlen <- max(c(chr_len[["chr1"]], der_len))
+        plot.new()
+        par(mar = c(0.5, 0.5, 2.5, 0.5))
+        plot.window(xlim = c(0, max(row_slots)), ylim = c(-0.3, 1.02))
+        drawn <- sum(vapply(items, function(i) sum(vapply(i, function(e) e$kind != "missing", logical(1))), numeric(1)))
+        page_title(id, paste0("Whole chromosome set: ", drawn, " chromosomes drawn",
+                              if (!is.na(cs$count)) paste0(", karyotype count ", cs$count_text) else "",
+                              if (cs$ploidy != 2) paste0(", ", cs$ploidy, "n baseline") else ""))
+        row_h <- 0.36
+        scale <- row_h / maxlen
+        w <- 0.55
+        tops <- c(0.95, 0.47)
+        for (ri in seq_along(rows)) {
+            xpos <- 0
+            y_top <- tops[ri]
+            for (ch in rows[[ri]]) {
+                it <- items[[ch]]
+                n_it <- max(length(it), 1)
+                for (k in seq_along(it)) {
+                    e <- it[[k]]
+                    cx <- xpos + k - 1 + (1 - w) / 2
+                    if (e$kind == "normal") {
+                        draw_segment(cx, w, y_top, ch, 0, chr_len[[ch]], "+", scale)
+                        if (isTRUE(e$gain)) text(cx + w / 2, y_top + 0.022, "+", col = "#1A7F37", font = 2, cex = 0.9)
+                    } else if (e$kind == "missing") {
+                        rect(cx, y_top - chr_len[[ch]] * scale, cx + w, y_top, border = "#C0392B", lty = 2, lwd = 0.8)
+                        text(cx + w / 2, y_top + 0.022, "\u2212", col = "#C0392B", font = 2, cex = 0.9)
+                    } else if (e$kind == "marker") {
+                        h <- 0.25 * row_h
+                        rect(cx, y_top - h, cx + w, y_top, col = "white", border = "grey30")
+                        rect(cx, y_top - h, cx + w, y_top, col = "grey55", density = 20, angle = 45, border = NA)
+                        text(cx + w / 2, y_top - h / 2, "?", cex = 0.8, font = 2)
+                    } else {
+                        x <- d[d$Fusion_ID == e$fid, , drop = FALSE]
+                        draw_derivative(x, cx, w, y_top, scale, seg_labels = FALSE, lwd = 1.8)
+                        text(cx + w / 2, y_top + 0.022, der_name(x), cex = 0.5, col = color_of(x$Type[1]), font = 2)
+                    }
+                }
+                lab <- if (ch == "mar") "mar" else gsub("^chr", "", ch)
+                text(xpos + n_it / 2, y_top - row_h - 0.035, lab, cex = 0.75, font = 2,
+                     col = if (ch == "mar") "grey20" else chromosome_label_color(ch, chr_col))
+                xpos <- xpos + n_it + gap
+            }
         }
-        types <- unique(sapply(unique(d$Type), type_of))
-        lg <- generate_fusion_legend_data(color_mapping[names(color_mapping) %in% types])
-        if (nrow(lg) > 0) {
-            legend("bottomright", legend = lg$display_name, fill = lg$color, cex = 0.65,
-                   title = "Fusion types", bty = "o", inset = 0.005)
+        if (length(fids) > 0) draw_key(d, fids, yk = -0.06, ymin = -0.28)
+    }
+
+    ids <- if (!is.null(samples)) samples else {
+        u <- unique(der[["Sample ID"]])
+        if (view == "full" && length(karyotypes) > 0) union(u, names(karyotypes)) else u
+    }
+    for (id in ids) {
+        d <- der[der[["Sample ID"]] == id, , drop = FALSE]
+        kt <- if (!is.null(karyotypes) && id %in% names(karyotypes)) karyotypes[[id]] else NA
+        if (view == "full") {
+            cs <- clone_chromosome_set(kt, d)
+            if (!is.null(cs)) { draw_full(id, d, cs); next }
+            note <- "Whole chromosome set not available (no chromosome count, e.g. a segment): showing the involved chromosomes"
+            if (nrow(d) == 0) {
+                plot.new(); page_title(id, note); text(0.5, 0.5, "No structural changes to draw")
+                next
+            }
+            draw_involved(id, d, TRUE, note)
+        } else {
+            if (nrow(d) == 0) next
+            draw_involved(id, d, show_normals = view == "involved")
         }
     }
     invisible(NULL)
+}
+
+#' Per-clone karyotypes from sample-level karyotypes
+#'
+#' @description
+#' Splits each sample's karyotype into its cell lines ("/"), drops the
+#' non-karyotype method parts (.ish, .arr ...) and cell counts, expands idem,
+#' sl and sdl from the stemline / previous clone, and names each clone the way
+#' CytoConverter numbers them (<sample>_1, <sample>_2 ...).
+#' @param ids sample ids
+#' @param karyotypes karyotypes, same length as ids
+#' @return named character vector clone id -> clone karyotype
+clone_karyotypes <- function(ids, karyotypes) {
+    out <- c()
+    for (i in seq_along(ids)) {
+        k <- as.character(karyotypes[i])
+        k <- gsub("\u2192", "->", gsub("\u00d7", "x", k))
+        k <- sub("\\.(nuc ish|ish|arr|rsa|ogm|seq|sseq|rsa-ms)\\b.*$", "", k, perl = TRUE)
+        k <- sub("^(mos|chi)\\s+", "", k)
+        clones <- trimws(strsplit(k, "/")[[1]])
+        clones <- clones[clones != ""]
+        prev <- NULL; stem <- NULL; res <- character(0)
+        for (cl in clones) {
+            cl <- trimws(gsub("\\[[^]]*\\]", "", cl))
+            parts <- trimws(strsplit(cl, ",")[[1]])
+            ref <- if (any(parts %in% c("idem", "sl"))) stem else if (any(parts == "sdl" | grepl("^sdl[0-9]*$", parts))) prev else NULL
+            if (!is.null(ref)) {
+                rp <- trimws(strsplit(ref, ",")[[1]])
+                parts <- c(parts[1], rp[-1][!grepl("^[0-9]", rp[-1])],
+                           parts[-1][!(parts[-1] %in% c("idem", "sl") | grepl("^sdl[0-9]*$", parts[-1]))])
+                cl <- paste(parts, collapse = ",")
+            }
+            if (is.null(stem)) stem <- cl
+            prev <- cl
+            res <- c(res, cl)
+        }
+        if (length(res) > 0) out[paste0(ids[i], "_", seq_along(res))] <- res
+    }
+    out
+}
+
+#' Normal copies of each chromosome in one clone
+#'
+#' @description
+#' From a clone karyotype and its rows of the Derivative_table: autosomes start
+#' at the ploidy (from <3n> or the chromosome count), plus whole-chromosome
+#' gains, minus losses, minus the homologs each structural derivative stands
+#' in for (its Replaces column; added +der copies replace nothing). Sex
+#' chromosomes are counted from the sex field (which lists the normal ones),
+#' plus +X/+Y and minus -X/-Y. Returns NULL when the karyotype has no
+#' chromosome count (a segment), so the whole set cannot be drawn.
+clone_chromosome_set <- function(karyotype, derivatives = NULL) {
+    if (is.null(karyotype) || is.na(karyotype)) return(NULL)
+    parts <- trimws(strsplit(gsub("\\[[^]]*\\]", "", karyotype), ",")[[1]])
+    m <- regmatches(parts[1], regexec("^([0-9]+)(?:[~-]([0-9]+))?(?:<([0-9])n>)?", parts[1], perl = TRUE))[[1]]
+    if (length(m) == 0) return(NULL)
+    count <- as.numeric(m[2])
+    ploidy <- if (m[4] != "") as.numeric(m[4]) else max(1, round(count / 23))
+    chrs <- paste0("chr", c(1:22, "X", "Y"))
+    copies <- stats::setNames(rep(ploidy, 24), chrs)
+    sexf <- if (length(parts) > 1 && grepl("^[XY]+$", parts[2])) parts[2] else ""
+    if (sexf != "" || (length(parts) > 1 && grepl("^[XY?]+$", parts[2]))) {
+        copies["chrX"] <- lengths(regmatches(sexf, gregexpr("X", sexf)))
+        copies["chrY"] <- lengths(regmatches(sexf, gregexpr("Y", sexf)))
+    } else {
+        copies["chrX"] <- 2; copies["chrY"] <- 0
+    }
+    gained <- stats::setNames(rep(0, 24), chrs); lost <- gained
+    markers <- 0
+    for (p in parts[-1]) {
+        p <- sub("c$", "", p)
+        w <- regmatches(p, regexec("^([+-])([0-9]+|X|Y)(?:x([0-9]+))?$", p, perl = TRUE))[[1]]
+        if (length(w) > 0) {
+            ch <- paste0("chr", w[3]); n <- if (w[4] != "") as.numeric(w[4]) else 1
+            if (w[2] == "+") gained[ch] <- gained[ch] + n else lost[ch] <- lost[ch] + n
+            next
+        }
+        mk <- regmatches(p, regexec("^\\+([0-9]*)(?:~[0-9]+)?(mar[0-9]*|r)$", p, perl = TRUE))[[1]]
+        if (length(mk) > 0) markers <- markers + if (mk[2] != "") as.numeric(mk[2]) else 1
+    }
+    copies <- copies + gained
+    # sex chromosome losses: the sex field already lists what is present when
+    # the -X/-Y would take it below zero (45,X,-Y)
+    copies <- copies - lost
+    lost[copies < 0] <- pmax(0, lost[copies < 0] + copies[copies < 0])
+    copies[copies < 0] <- 0
+    if (!is.null(derivatives) && nrow(derivatives) > 0) {
+        u <- derivatives[!duplicated(derivatives$Fusion_ID), , drop = FALSE]
+        for (j in seq_len(nrow(u))) {
+            if (isTRUE(as.logical(u$Added[j]))) next
+            r <- strsplit(as.character(u$Replaces[j]), ";")[[1]]
+            r <- unique(r[r != "" & !is.na(r) & !(r %in% c("X", "Y"))])
+            for (ch in paste0("chr", r)) if (ch %in% chrs) copies[ch] <- max(0, copies[ch] - max(1, as.numeric(u$Copies[j])))
+        }
+    }
+    gained <- pmin(gained, copies)
+    list(copies = copies, gained = gained, lost = lost, markers = markers,
+         count = count, count_text = sub("<.*$", "", parts[1]), ploidy = ploidy)
 }
 
 #' One distinct colour per chromosome
