@@ -58,10 +58,18 @@ of the script. CytoConverter takes about 35 minutes for the whole set on 4
 cores, and the clustering about 12 minutes.
 
 With 12 clusters, cytogenetic subtypes come out as their own clusters: APL
-t(15;17) (cluster 7, 86% APL), AML with t(8;21) (cluster 6, 61% FAB M2),
-AML with inv(16) (cluster 12, 59% FAB M4), CML t(9;22) with Ph+ ALL
-(cluster 3), and lymphomas with t(14;18) and other 14q32 translocations
-(cluster 2). Cases with few or scattered changes share one large cluster
-(22,650 cases). Agreement with the broad cancer group is low (adjusted Rand
-index 0.04), because the same changes, such as t(9;22), +8 or -7, occur across
-groups.
+t(15;17) (cluster 9, 86% APL), AML with t(8;21), often with loss of a sex
+chromosome (cluster 7, 61% FAB M2), AML with inv(16) (cluster 11, 59% FAB M4),
+CML and Ph+ ALL with t(9;22) (cluster 2), lymphomas with t(14;18) and other
+14q32 translocations (cluster 3), high hyperdiploid ALL with gains across
+the genome (cluster 4), trisomy 8 (cluster 8), 6q deletions (cluster 10),
+9p loss with loss of Y (cluster 12) and 11q23 rearrangements (cluster 5).
+Cases with few or scattered changes share one large cluster (20,409 cases).
+Agreement with the broad cancer group is low (adjusted Rand index 0.085; 0.068
+with the cancer type), because the same changes, such as t(9;22), +8 or -7,
+occur across groups.
+
+`leukemia_lymphoma_clusters_all_samples.png` draws all 53,747 cases: samples
+are ordered within each cluster and each pixel row averages about 36 of them.
+`leukemia_lymphoma_cluster_frequencies.png` shows, per cluster, the share of
+samples with a gain, a loss or a fusion breakpoint along the genome.
