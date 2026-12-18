@@ -107,6 +107,15 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
     })
     
     
+    ##select FISH data to download
+    fishDatasetInput <- reactive({
+      switch(input$dataset,"Both"=rbind(CytotableString()$Fish_table,CytotableFile()$Fish_table),
+             "Text"= CytotableString()$Fish_table,
+             "File"= CytotableFile()$Fish_table)
+    })
+    output$fishtable<-renderTable({CytotableString()$Fish_table})
+    output$fishfiletable<-renderTable({CytotableFile()$Fish_table})
+
     output$tableresult<-reactive({table_Result()})
     ##download data   table
       output$downloadData <- downloadHandler(
@@ -139,6 +148,15 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         
       )
       
+      output$downloadFishData <- downloadHandler(
+        filename = function() {
+          paste('CytoConverter_FISH_Results', '.txt', sep='')
+        },
+        content = function(file) {
+          write.table(fishDatasetInput(), file,quote=F,sep='\t',row.names = F)
+        }
+      )
+
       output$downloadFusionErrorLog <- downloadHandler(
         filename = function() {
           paste('CytoConverter_Fusion_Error_Log' ,'.txt', sep='')

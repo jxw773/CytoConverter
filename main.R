@@ -46,6 +46,20 @@ option_list = list(
         metavar="character"
     ),
     optparse::make_option(
+        c("-f", "--fish"),
+        type="character",
+        default=NULL,
+        help="Output file for decoded FISH (ish / nuc ish) results (optional). One row per probe signal with gene coordinates.",
+        metavar="character"
+    ),
+    optparse::make_option(
+        c("-b", "--build"),
+        type="character",
+        default="GRCh38",
+        help="Reference build: GRCh38 (default), hg19, hg18 or hg17. Used for cytobands and FISH gene coordinates.",
+        metavar="character"
+    ),
+    optparse::make_option(
         c("-l", "--log"),
         type="character",
         default=NULL,
@@ -81,7 +95,7 @@ input_m <- if (is.null(opt$input)) {
 # constitutional=F: Optimized for somatic (cancer) karyotypes rather than germline
 # guess=T: Enable guessing for ambiguous cytogenetic regions (improves parsing success)
 # These defaults work well for most cancer cytogenetics datasets
-result <- mod_cytoconverter$CytoConverter(input_m, constitutional=F, guess=T)
+result <- mod_cytoconverter$CytoConverter(input_m, build=opt$build, constitutional=F, guess=T)
 
 # Write output files
 # Results are structured as: [[1]] = main results table, [[2]] = error/warning log
@@ -96,3 +110,8 @@ if (!is.null(opt$log)) {
     write.table(result[[2]], file=opt$log, quote=FALSE, sep='\t', col.names=F, row.names=F)
 }
 
+
+# Decoded FISH results (optional): probe, gene, coordinates in the selected build, signal and call
+if (!is.null(opt$fish)) {
+    write.table(result$Fish_table, file=opt$fish, quote=FALSE, sep='\t', col.names=T, row.names=F, na="")
+}

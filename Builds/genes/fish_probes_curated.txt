@@ -1,0 +1,61 @@
+probe	kind	target	note
+TEL	gene	ETV6	old name used on ETV6 (12p13) probes, e.g. TEL/AML1
+AML1	gene	RUNX1	old name, 21q22
+ETO	gene	RUNX1T1	8q21.3
+CBFA2T1	gene	RUNX1T1	8q21.3
+MLL	gene	KMT2A	11q23.3
+EVI1	gene	MECOM	3q26.2
+MDS1	gene	MECOM	3q26.2
+TUPLE1	gene	HIRA	DiGeorge region probe, 22q11.21
+TUPLE	gene	HIRA	DiGeorge region probe, 22q11.21
+N25	sts	22q11.21	DiGeorge region STS probe, 22q11.21
+P16	gene	CDKN2A	9p21.3
+P15	gene	CDKN2B	9p21.3
+P53	gene	TP53	17p13.1
+HER2	gene	ERBB2	17q12
+NEU	gene	ERBB2	17q12
+NMYC	gene	MYCN	2p24.3
+CMYC	gene	MYC	8q24.21
+C-MYC	gene	MYC	8q24.21
+BCL1	gene	CCND1	11q13.3
+PRAD1	gene	CCND1	11q13.3
+API2	gene	BIRC3	11q22.2
+E2A	gene	TCF3	19p13.3
+HOX11	gene	TLX1	10q24.31
+HOX11L2	gene	TLX3	5q35.1
+SCL	gene	TAL1	1p33
+TTG2	gene	LMO2	11p13
+KAL	gene	ANOS1	Kallmann, Xp22.31
+LIS1	gene	PAFAH1B1	Miller-Dieker, 17p13.3
+MMSET	gene	NSD2	4p16.3
+WHSC1	gene	NSD2	4p16.3
+ABL	gene	ABL1	9q34.12
+CEBPE	gene	CEBPE	14q11.2
+PDGFRB	gene	PDGFRB	5q32
+FIP1L1	gene	FIP1L1	4q12
+CHIC2	gene	CHIC2	4q12, used to detect FIP1L1::PDGFRA deletion
+D22S75	sts	22q11.21	N25 probe
+D5S23	sts	5p15.2	control probe for 5p
+D5S721	sts	5p15.2	control probe for 5p
+D7S486	sts	7q31.2	7q deletion probe
+D7S522	sts	7q31.2	7q deletion probe
+D20S108	sts	20q12	20q deletion probe
+D13S319	sts	13q14.3	13q deletion probe (CLL)
+D13S25	sts	13q14.3	13q deletion probe (CLL)
+D21S259	sts	21q22.13	Down syndrome critical region
+D21S341	sts	21q22.13	Down syndrome critical region
+D21S342	sts	21q22.13	Down syndrome critical region
+D1Z1	band	1q12	satellite II/III heterochromatin, not the centromere
+D9Z3	band	9q12	satellite III heterochromatin
+D15Z1	band	15p11.2	satellite III on the short arm
+D16Z3	band	16q11.2	satellite II heterochromatin, next to the centromere
+DYZ1	band	Yq12	Yq12 heterochromatin, not the centromere
+DYZ3	centromere	Y	Y centromere
+DXZ1	centromere	X	X centromere
+D13Z1	centromere	13	cross-hybridizes with 21
+D21Z1	centromere	21	cross-hybridizes with 13
+D14Z1	centromere	14	cross-hybridizes with 22
+D22Z1	centromere	22	cross-hybridizes with 14
+D13Z1/D21Z1	centromere	13	cross-hybridizes with 21
+D14Z1/D22Z1	centromere	14	cross-hybridizes with 22
+SRY	gene	SRY	Yp11.2

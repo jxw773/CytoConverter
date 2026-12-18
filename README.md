@@ -295,6 +295,38 @@ CytoConverter provides specialized visualization capabilities for fusion data:
 - **Fusion-specific color coding** - Different colors for different types of fusions
 - **Breakpoint visualization** - Precise marking of fusion breakpoints on chromosome plots
 
+## FISH (ish) Decoding
+
+CytoConverter decodes the FISH part of a karyotype (everything from `ish` or `nuc ish` onward) into
+`result$Fish_table`, one row per probe signal, and still processes the conventional karyotype as before.
+Turn it off with `decode_fish = FALSE`.
+
+```r
+res <- CytoConverter("46,XY,t(9;22)(q34;q11.2)[20].nuc ish(ABL1,BCR)x3(ABL1 con BCRx2)[150/200]", build = "GRCh38")
+res$Fish_table
+```
+
+From the command line: `./main.R -i cyto_fish_examples.txt -o out.txt -f fish.txt --build hg19`.
+
+Columns: Sample ID, Population, Mode (`nuc ish` or `ish`), Aberration, Probe (as written), Gene, Chr, Start, End,
+Resolved By, Signal, Copies, Expected, Call (Gain, Loss, Normal, Fusion, Split (rearranged), Amplification,
+Present, Translocated ...), Partner, Cells, Percent, Note.
+
+Probe names are resolved for the build selected in options:
+
+| Source | File | Example |
+|---|---|---|
+| Curated FISH probe names | `Builds/genes/fish_probes_curated.txt` | TEL -> ETV6, D7S486 -> 7q31.2, DYZ1 -> Yq12 |
+| Centromere, paint and subtelomere patterns | built in | D7Z1, CEP17, CEPX, wcp7, pcp7q, 7qter |
+| HGNC approved, previous and alias symbols | `Builds/genes/gene_aliases.txt.gz` | MLL -> KMT2A, EVI1 -> MECOM |
+| Gene coordinates per build (UCSC refGene) | `Builds/genes/genes_<build>.txt.gz` | GRCh38, hg19, hg18 |
+| IG and TR loci (not in refGene) | `Builds/genes/fish_loci_coordinates.txt` | IGH, IGK, IGL, TRA, TRB, TRG, TRD |
+| Cytoband fallback | `Builds/cytoBand_<build>.txt` | gene's HGNC band, or the band written before the probe |
+
+hg17 has no gene coordinate table yet, so genes are placed at their HGNC cytoband on the hg17 band table.
+Rebuild the gene tables with `python3 tools/build_gene_tables.py <download_dir>` (sources are listed in the script).
+Probes that cannot be resolved are reported in the error log.
+
 ## Additional Information
 
 Builds are at 850 resolution and provided for human genome builds GRCh38, hg19, hg18, and hg17.
