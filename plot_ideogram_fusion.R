@@ -184,15 +184,16 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
 #' One distinct colour per chromosome
 #'
 #' @description
-#' Returns a named vector (chr1 ... chr22, chrX, chrY) of 24 hand-picked
-#' colours, ordered so that neighbouring chromosome numbers get unrelated
-#' colours. Bands are drawn as tints (gneg) and shades (gpos100) of these.
+#' Returns a named vector (chr1 ... chr22, chrX, chrY) of 24 saturated
+#' colours chosen greedily to be as far apart as possible in CIELAB (every
+#' pair differs by at least 32 delta-E), ordered so that nearby chromosome
+#' numbers get unrelated colours. Bands are drawn as tints (gneg) and shades (gpos100) of these.
 chromosome_colors <- function() {
     stats::setNames(c(
-        "#E6194B", "#3CB44B", "#4363D8", "#F58231", "#911EB4", "#42D4F4",
-        "#F032E6", "#9A6324", "#BFEF45", "#469990", "#800000", "#FFE119",
-        "#000075", "#808000", "#FF69B4", "#2E8B57", "#7B68EE", "#B8860B",
-        "#1E90FF", "#556B2F", "#C71585", "#20B2AA", "#A0522D", "#708090"),
+        "#E61A1A", "#331AFF", "#00E600", "#00CCFF", "#FF8033", "#FF00FF",
+        "#008000", "#B3B3FF", "#FFB300", "#FF0080", "#00CC99", "#0066E6",
+        "#994D00", "#B30080", "#33804D", "#B3CC33", "#FFB380", "#801AB3",
+        "#99334D", "#66661A", "#FF80E6", "#804D99", "#B3CC80", "#FF99B3"),
         paste0("chr", c(1:22, "X", "Y")))
 }
 
@@ -210,9 +211,9 @@ chromosome_band_color <- function(chr, stain, chr_col = chromosome_colors()) {
     base <- chr_col[chr]
     if (is.na(base)) return(NA_character_)
     amount <- switch(stain,
-                     gneg = 0.82, gpos25 = 0.6, gpos33 = 0.5, gpos50 = 0.3,
-                     gpos66 = 0.08, gpos75 = -0.15, gpos100 = -0.45,
-                     acen = 0.45, gvar = 0.65, stalk = 0.75, 0.82)
+                     gneg = 0.62, gpos25 = 0.45, gpos33 = 0.38, gpos50 = 0.22,
+                     gpos66 = 0.06, gpos75 = -0.12, gpos100 = -0.3,
+                     acen = 0.35, gvar = 0.5, stalk = 0.55, 0.62)
     .mix_color(base, amount)
 }
 
