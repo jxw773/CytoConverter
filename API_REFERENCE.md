@@ -242,6 +242,11 @@ falls at the band's end and in a q band at its start (the named band goes with
 the distal piece); intervals (del, dup, inserted pieces, rings) include both
 named bands; p10/q10 are the centromere and keep the named arm.
 
+Ideograms: `plot_ideogram_fusion(result$Derivative_table, result$Fusion_table)`
+(file `plot_ideogram_fusion.R`) draws one page per clone with the banded normal
+homologs and the derivative chromosomes, outlined in the fusion graph's colours.
+From the command line: `Rscript main.R -i in.txt -o out.tsv --ideogram --graph`.
+
 Validation against Mitelman examples: `tests/fusion_validation/README.md`.
 
 ## Reference Genome Builds

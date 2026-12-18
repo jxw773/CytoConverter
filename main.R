@@ -65,6 +65,12 @@ option_list = list(
         help="Also draw the gain/loss table with the graph generator (<output>_gainloss.png) and, with --fusions, the fusion table (<output>_fusion.png)."
     ),
     optparse::make_option(
+        c("-d", "--ideogram"),
+        action="store_true",
+        default=FALSE,
+        help="Also draw banded ideograms of each clone's normal and derivative chromosomes, coloured by fusion type as in the fusion graph (<output>_ideograms.pdf, one page per clone). Turns on --fusions."
+    ),
+    optparse::make_option(
         c("-l", "--log"),
         type="character",
         default=NULL,
@@ -75,6 +81,7 @@ option_list = list(
 
 opt_parser = optparse::OptionParser(option_list=option_list)
 opt = optparse::parse_args(opt_parser)
+if (opt$ideogram) opt$fusions <- TRUE
 
 # Validate required arguments
 if (is.null(opt$output)) {
@@ -150,4 +157,17 @@ if (opt$graph) {
         plot_cyto_graph_fusion(result$Fusion_table, ref_list=opt$build)
         grDevices::dev.off()
     }
+}
+
+if (opt$ideogram) {
+    source("plot_ideogram_fusion.R")
+    # clone id -> karyotype of that clone, for the page titles
+    kary <- c()
+    for (r in seq_len(nrow(input_m))) {
+        clones <- strsplit(as.character(input_m[r, 2]), "/")[[1]]
+        kary[paste0(input_m[r, 1], "_", seq_along(clones))] <- clones
+    }
+    grDevices::pdf(paste0(stem, "_ideograms.pdf"), width=11, height=8.5)
+    plot_ideogram_fusion(result$Derivative_table, result$Fusion_table, ref_list=opt$build, karyotypes=kary)
+    grDevices::dev.off()
 }
