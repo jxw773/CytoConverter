@@ -24,18 +24,19 @@ numbers), counted as examples that give gain/loss rows:
 
 | technology | converted | of |
 |---|---|---|
-| karyotype | 394 | 553 |
-| ish (FISH) | 110 | 180 |
+| karyotype | 401 | 553 |
+| ish (FISH) | 111 | 180 |
 | microarray | 108 | 156 |
-| ogm | 63 | 96 |
+| ogm | 68 | 96 |
 | rsa | 33 | 83 |
-| sequencing | 48 | 71 |
+| sequencing | 49 | 71 |
 
-Most of the rest are normal or balanced results, which give no rows. 162 give no
+Most of the rest are normal or balanced results, which give no rows. 167 give no
 rows with a warning (`?`, `~` and `or` uncertainty, markers, copy-neutral `hmz`,
-methylation). 19 fail: `rec(...)` recombinants, `t(1;1)` between homologues,
-breakpoint-less repeats such as `der(5)t(2;5)dmat`, and detailed-system `ogm`
-or `seq` strings, plus one notation the book abbreviates with "…". The `guess_mode_*` columns rerun everything with guess,
+methylation). 5 fail: one notation the book abbreviates with "…", two breakpoint-less
+items (`der(5)t(2;5)dmat`, `rec(21)del(21)ins(21)`), an `rsa` D4Z4 repeat and
+a garbled `seq` HGVS string. `rec(...)dup(...)inv(...)` recombinants, `t(1;1)`
+between homologues and detailed-system/`ogm` "_" strings now convert. The `guess_mode_*` columns rerun everything with guess,
 guess_q, guess_by_first_val and allow_Shorthand on. That converts 13 more of the
 `?` cases but turns 14 others into errors, so it isn't a better default.
 

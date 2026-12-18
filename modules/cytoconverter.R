@@ -194,6 +194,9 @@ CytoConverter_core <- function(
     Junction_table <- NULL
     Fusion_notes <- NULL
     fp_bidx <- mod_fusionpaths$make_band_index(cyto_ref_table)
+    bt_diag <- tryCatch({ x <- as.data.frame(cyto_ref_table, stringsAsFactors = FALSE)[, c(1, 2, 3, 4)];
+        colnames(x) <- c("chr", "start", "end", "band"); x$chr <- ifelse(grepl("^chr", x$chr), x$chr, paste0("chr", x$chr)); x },
+        error = function(e) NULL)
     fp_translocs <- list()
     fp_prev_base <- NULL
     
@@ -541,6 +544,7 @@ CytoConverter_core <- function(
             )
             && grepl("[[:digit:]]", cyto_sample[1])
         ) {
+            fp_res <- NULL
             if (count_fusions == T) {
                 # shorthand t(9;22) in a later clone of the same sample refers back
                 # to the breakpoints given earlier, so keep the lookup per sample
@@ -570,11 +574,50 @@ CytoConverter_core <- function(
             }
 
             # print(Con_data[i, ])
+            # detailed-system chromosomes (der(6)(6pter->6q25::6q21->6qter)):
+            # the gain/loss engine misreads retained segments, so take their
+            # gains and losses from the rebuilt derivative and leave them out
+            # of the engine's pass (a derivative keeps the chromosome count)
+            detailed_rows <- list()
+            rp_sample <- cyto_sample
+            det_idx <- grep("->", cyto_sample, fixed = TRUE)
+            if (length(det_idx) > 0) {
+                if (is.null(fp_res)) {
+                    fp_res <- tryCatch(mod_fusionpaths$build_sample(cyto_ref_table, cyto_sample,
+                                                                    as.character(Con_data[i, 1]),
+                                                                    fp_translocs, bidx = fp_bidx),
+                                       error = function(e) NULL)
+                }
+                drop <- integer(0)
+                for (di in det_idx) {
+                    gl <- if (is.null(fp_res)) NULL else tryCatch(
+                        mod_fusionpaths$gainloss_from_derivatives(fp_res$derivatives, cyto_sample[di], fp_bidx),
+                        error = function(e) NULL)
+                    if (is.null(gl)) {
+                        Dump_table <- rbind(Dump_table, c(Con_data[i, ], paste0(
+                            "Warning in ", cyto_sample[di], ": detailed-system chromosome could not be rebuilt; ",
+                            "the gain/loss engine can report its retained segments as losses")))
+                        next
+                    }
+                    drop <- c(drop, di)
+                    Dump_table <- rbind(Dump_table, c(Con_data[i, ], paste0(
+                        "Note in ", cyto_sample[di], ": detailed-system chromosome, gain/loss taken from the rebuilt derivative")))
+                }
+                if (length(drop) > 0) {
+                    rp_sample <- cyto_sample[-drop]
+                    # net the rebuilt chromosomes together, so an exchange written
+                    # as two detailed der()s comes out balanced
+                    gl <- tryCatch(mod_fusionpaths$gainloss_from_derivatives(fp_res$derivatives, cyto_sample[drop], fp_bidx),
+                                   error = function(e) NULL)
+                    if (!is.null(gl)) detailed_rows[[1]] <- gl
+                }
+            }
+            n_dump_before <- nrow(Dump_table)
             tottable <- tryCatch({
                 mod_rowparser$rowparse(
                     cyto_ref_table,
                     ref_table,
-                    cyto_sample,
+                    rp_sample,
                     Con_data[i, ],
                     transloctable,
                     Dump_table,
@@ -604,6 +647,72 @@ CytoConverter_core <- function(
             } else {
                 sorted_sample_table <- tottable[[1]]
                 Dump_table <- tottable[[2]]
+
+                # Fields the gain/loss engine could not parse but the
+                # fusion-path model rebuilt (t(1;1), der(21;21), rings ...):
+                # take their gains and losses from the rebuilt derivative.
+                new_rows <- if (nrow(Dump_table) > n_dump_before) (n_dump_before + 1):nrow(Dump_table) else integer(0)
+                for (dr in new_rows) {
+                    msg <- as.character(Dump_table[dr, ncol(Dump_table)])
+                    fj <- regmatches(msg, regexec("^Error in .* in ([0-9]+) field\\s*$", msg))[[1]]
+                    if (length(fj) < 2) {
+                        # errors raised outside a field (e.g. "more than one band ..."):
+                        # name the first field with an input problem
+                        if (grepl("^Error in ", msg) && !is.null(bt_diag)) {
+                            for (it in rp_sample) {
+                                why <- tryCatch(mod_methods$diagnose_item(it, bt_diag), error = function(e) NA)
+                                if (!is.na(why)) {
+                                    Dump_table[dr, ncol(Dump_table)] <- paste0("Error: ", why, " (", msg, ")")
+                                    break
+                                }
+                            }
+                        }
+                        next
+                    }
+                    item <- rp_sample[as.numeric(fj[2])]
+                    if (is.na(item)) next
+                    why <- if (!is.null(bt_diag)) tryCatch(mod_methods$diagnose_item(item, bt_diag), error = function(e) NA) else NA
+                    if (!is.na(why) || !mod_fusionpaths$item_bands_valid(item, fp_bidx)) {
+                        if (!is.na(why)) Dump_table[dr, ncol(Dump_table)] <- paste0(
+                            "Error: ", why, " (", sub("\\s+in [0-9]+ field\\s*$", "", msg), ")")
+                        next
+                    }
+                    if (is.null(fp_res)) {
+                        fp_res <- tryCatch(mod_fusionpaths$build_sample(cyto_ref_table, cyto_sample,
+                                                                        as.character(Con_data[i, 1]),
+                                                                        fp_translocs, bidx = fp_bidx),
+                                           error = function(e) NULL)
+                    }
+                    if (is.null(fp_res)) next
+                    gl <- tryCatch(mod_fusionpaths$gainloss_from_derivatives(fp_res$derivatives, item, fp_bidx),
+                                   error = function(e) NULL)
+                    if (is.null(gl)) next
+                    if (nrow(gl) > 0) {
+                        ss <- as.data.frame(sorted_sample_table, stringsAsFactors = FALSE)
+                        gl_df <- data.frame(gl[, 1], as.integer(gl[, 2]), as.integer(gl[, 3]), gl[, 4],
+                                            stringsAsFactors = FALSE)
+                        if (NROW(ss) == 0 || ncol(ss) < 4) {
+                            colnames(gl_df) <- c("Chr", "Start", "End", "Type")
+                            sorted_sample_table <- gl_df
+                        } else {
+                            colnames(gl_df) <- colnames(ss)[1:4]
+                            sorted_sample_table <- rbind(ss[, 1:4], gl_df)
+                        }
+                    }
+                    Dump_table[dr, ncol(Dump_table)] <- paste0(
+                        "Warning in ", item, ": gain/loss taken from the rebuilt derivative chromosome (",
+                        sub("\\s+in [0-9]+ field\\s*$", "", msg), ")")
+                }
+                for (gl in detailed_rows) {
+                    if (nrow(gl) == 0) next
+                    ss <- as.data.frame(sorted_sample_table, stringsAsFactors = FALSE)
+                    gl_df <- data.frame(gl[, 1], as.integer(gl[, 2]), as.integer(gl[, 3]), gl[, 4], stringsAsFactors = FALSE)
+                    if (NROW(ss) == 0 || ncol(ss) < 4) {
+                        colnames(gl_df) <- c("Chr", "Start", "End", "Type"); sorted_sample_table <- gl_df
+                    } else {
+                        colnames(gl_df) <- colnames(ss)[1:4]; sorted_sample_table <- rbind(ss[, 1:4], gl_df)
+                    }
+                }
                 
                 if(count_fusions==T){
                   sorted_sample_fusion_table <- tottable[[4]]
@@ -1047,7 +1156,18 @@ CytoConverter <- function(
     note <- function(id, k, msg) notes[[length(notes) + 1]] <<- c(id, k, msg)
     sex_of <- vapply(new_k, function(k) { s <- mod_methods$karyotype_sex(k); if (is.na(s)) "" else s }, character(1))
     if (seg_on) {
+        # band ranges (q21-32) and sub-bands finer than the band table (17p11.3)
+    bt_norm <- tryCatch(mod_methods$band_table(build), error = function(e) NULL)
+    if (!is.null(bt_norm)) {
         for (i in seq_along(new_k)) {
+            new_k[i] <- mod_methods$prefix_detailed(new_k[i])
+            nb <- mod_methods$normalize_bands(new_k[i], bt_norm)
+            for (msg in nb$notes) note(ids[i], new_k[i], msg)
+            new_k[i] <- nb$k
+        }
+    }
+
+    for (i in seq_along(new_k)) {
             if (mod_methods$is_segment(new_k[i])) {
                 note(ids[i], new_k[i], "Note: abnormality-only segment, run as the changes of a 46,XX complement")
                 new_k[i] <- mod_methods$segment_karyotype(new_k[i], "XX")
@@ -1055,11 +1175,6 @@ CytoConverter <- function(
         }
     }
 
-    for (i in seq_along(new_k)) {
-        if (grepl("->", new_k[i])) note(ids[i], new_k[i], paste(
-            "Warning: detailed-system (->) description; the gain/loss engine can report the retained",
-            "segments of such chromosomes as losses, so check against Derivative_table (count_fusions = TRUE)"))
-    }
     keep <- nchar(new_k) > 0
     if (any(keep)) {
         res <- core(cbind(ids[keep], new_k[keep]))
@@ -1129,9 +1244,15 @@ CytoConverter <- function(
                     }
                 } else if (meth %in% c("ogm", "seq") && grepl("^[+-]?(add|del|der|dic|dup|ins|inv|i|idic|r|t|trp)\\(", body)) {
                     # karyotype-format ogm/seq: drop nucleotide groups and HGVS strings, run the banded part
-                    kb <- gsub("\\((?=[^()]*(?:\\d{4}|_))(?:[0-9,_~:;?]|pter|qter)+\\)", "", body, perl = TRUE)
+                    kb <- gsub("\\((?=[^()]*(?:\\d{4}|_))(?:[0-9,_~:;? ]|pter|qter)+\\)", "", body, perl = TRUE)
                     kb <- gsub("\\s+NC_\\S+", "", kb)
+                    # ogm detailed form: "_" joins the ends of a segment, as "->" does in
+                    # the karyotype detailed system; (9pter_9q34.3)::(5q34_5q35.1) is one
+                    # chromosome written group by group
+                    kb <- gsub("\\)::\\(", "::", kb)
+                    kb <- gsub("((?:[0-9XY]{0,2})(?:pter|qter|cen|[pq][0-9.]+))_((?:[0-9XY]{0,2})(?:pter|qter|cen|[pq][0-9.]+))", "\\1->\\2", kb, perl = TRUE)
                     kb <- trimws(sub("\\[[^]]*\\]$", "", kb))
+                    kb <- mod_methods$prefix_detailed(kb)
                     seg_in[[length(seg_in) + 1]] <- c(sid, mod_methods$segment_karyotype(kb, sx))
                     method_rows[[length(method_rows) + 1]] <- c(sid, meth, txt, NA)
                 } else if (meth == "rsa" && !is.na(mod_methods$rsa_structural_segment(txt))) {

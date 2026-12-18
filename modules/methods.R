@@ -334,3 +334,115 @@ rsa_structural_segment <- function(s) {
     }
     paste(seg, collapse = ",")
 }
+
+# band groups the gain/loss engine cannot place -------------------------------
+#
+# Rewrites, inside each op(chromosomes)(bands) group of a karyotype:
+#  - a band range written with "-" (q21-32, p23-21, q13-q21) as its first
+#    band, which is how the engine already reads it in add() and t() (it
+#    failed on the field elsewhere);
+#  - a sub-band finer than the band table, or one the table does not have at
+#    that level (17p11.3 when the table has p11.1/p11.2), as its main band
+#    (17p11), when the main band exists.
+# Returns list(k = new karyotype, notes = character vector of what changed).
+normalize_bands <- function(k, bt) {
+    notes <- character(0)
+    m <- gregexpr("[a-z]+\\(([0-9XY]+(;[0-9XY]+)*)\\)\\([^()]*\\)", k, perl = TRUE)
+    pieces <- regmatches(k, m)[[1]]
+    if (length(pieces) == 0) return(list(k = k, notes = notes))
+    has_band <- function(ch, b) {
+        names <- bt$band[bt$chr == paste0("chr", ch)]
+        any(names == b | (startsWith(names, b) & substr(names, nchar(b) + 1, nchar(b) + 1) %in% c(".", as.character(0:9))))
+    }
+    fixed <- vapply(pieces, function(pc) {
+        g <- regmatches(pc, regexec("^([a-z]+)\\(([^()]*)\\)\\(([^()]*)\\)$", pc))[[1]]
+        chrs <- strsplit(g[3], ";")[[1]]
+        parts <- strsplit(g[4], ";", fixed = TRUE)[[1]]
+        if (length(parts) == 0) return(pc)
+        for (i in seq_along(parts)) {
+            ch <- if (length(chrs) == length(parts)) chrs[i] else chrs[1]
+            p0 <- parts[i]
+            # the engine places a range at its first band where it copes with
+            # it at all (add(3)(q27-29) -> 3q27), so use that everywhere
+            p1 <- gsub("([pq][0-9]+(?:\\.[0-9]+)?)-[pq]?[0-9]+(?:\\.[0-9]+)?", "\\1", p0, perl = TRUE)
+            if (p1 != p0) notes <<- c(notes, paste0("Note in ", pc, ": band range ", ch, p0, " read as ", ch, p1, " (first band of the range)"))
+            toks <- regmatches(p1, gregexpr("[pq][0-9]+\\.[0-9]+", p1))[[1]]
+            for (t in unique(toks)) {
+                if (has_band(ch, t)) next
+                main <- sub("\\..*$", "", t)
+                if (has_band(ch, main)) {
+                    p1 <- gsub(t, main, p1, fixed = TRUE)
+                    notes <<- c(notes, paste0("Note in ", pc, ": band ", ch, t, " is not in the band table, used ", ch, main))
+                }
+            }
+            parts[i] <- p1
+        }
+        paste0(g[2], "(", g[3], ")(", paste(parts, collapse = ";"), ")")
+    }, character(1))
+    regmatches(k, m) <- list(unname(fixed))
+    list(k = k, notes = notes)
+}
+
+# why a karyotype field cannot be converted, in plain words (NA if no
+# obvious input problem). Used to replace the engine's internal R error.
+diagnose_item <- function(item, bt) {
+    item <- sub("\\[.*$", "", gsub("\\s", "", item))
+    ops <- regmatches(item, gregexpr("[a-z]+\\([^()]*\\)(\\([^()]*\\))?", item))[[1]]
+    has_band <- function(ch, b) {
+        if (b %in% c("pter", "qter", "cen", "p10", "q10")) return(TRUE)
+        names <- bt$band[bt$chr == paste0("chr", ch)]
+        hit <- function(b) any(names == b | (startsWith(names, b) & substr(names, nchar(b) + 1, nchar(b) + 1) %in% c(".", as.character(0:9))))
+        hit(b) || (grepl("\\.", b) && hit(sub("\\..*$", "", b)))
+    }
+    for (o in ops) {
+        g <- regmatches(o, regexec("^([a-z]+)\\(([^()]*)\\)(?:\\(([^()]*)\\))?$", o, perl = TRUE))[[1]]
+        op <- g[2]; chrs <- strsplit(g[3], ";")[[1]]; bands <- if (length(g) > 3) g[4] else ""
+        if (op %in% c("der", "ider", "rec") && bands == "") next
+        if (any(chrs %in% c("?", ""))) return(paste0("unknown chromosome in ", o))
+        if (bands == "") {
+            if (length(chrs) > 1 && op %in% c("t", "ins", "dic", "idic", "der"))
+                return(paste0("no breakpoints given for ", o, " and none written earlier in the karyotype"))
+            if (op == "r") return(paste0("ring ", o, " has no breakpoints"))
+            if (op %in% c("inv", "del", "dup", "add", "ins")) return(paste0("no breakpoints given for ", o))
+            next
+        }
+        if (grepl("[?~]", bands)) next
+        parts <- strsplit(bands, ";", fixed = TRUE)[[1]]
+        if (length(chrs) > 1 && length(parts) != length(chrs))
+            return(paste0(o, " has ", length(parts), " breakpoint groups for ", length(chrs), " chromosomes"))
+        for (k in seq_along(parts)) {
+            ch <- if (length(chrs) == length(parts)) chrs[k] else chrs[1]
+            if (grepl("(^|[^pq0-9.])[0-9]", parts[k])) return(paste0("band without p/q arm in ", o))
+            toks <- regmatches(parts[k], gregexpr("pter|qter|cen|[pq][0-9]+(\\.[0-9]+)?", parts[k]))[[1]]
+            for (t in toks) if (!has_band(ch, t)) return(paste0("band ", ch, t, " in ", o, " is not in the band table"))
+            if (op == "t" && length(chrs) > 1 && length(toks) > 1)
+                return(paste0(o, " gives ", length(toks), " bands for chromosome ", ch, " (a translocation takes one breakpoint per chromosome)"))
+        }
+    }
+    NA_character_
+}
+
+# detailed-system groups of a single-chromosome rearrangement written without
+# chromosome numbers, der(6)(pter->q25.1::q21->qter), get them added
+# (6pter->6q25.1::6q21->6qter) so the derivative can be rebuilt
+prefix_detailed <- function(k) {
+    # recombinant of a pericentric inversion: rec(8)dup(8p)inv(8)(p23q22) is
+    # 8pter->8q22::8p23->8pter; rec(2)dup(2q)inv(2)(p21q31) is 2qter->2q31::2p21->2qter
+    k <- gsub("rec\\(([0-9XY]+)\\)dup\\(\\1p\\)inv\\(\\1\\)\\(p([0-9.]+)q([0-9.]+)\\)",
+              "der(\\1)(\\1pter->\\1q\\3::\\1p\\2->\\1pter)", k)
+    k <- gsub("rec\\(([0-9XY]+)\\)dup\\(\\1q\\)inv\\(\\1\\)\\(p([0-9.]+)q([0-9.]+)\\)",
+              "der(\\1)(\\1qter->\\1q\\3::\\1p\\2->\\1qter)", k)
+    # parental origin after a detailed-system chromosome (dmat, pat ...) is not
+    # needed for gain/loss and stops the rebuild
+    k <- gsub("(\\([^()]*->[^()]*\\))d?(mat|pat|dn)\\b", "\\1", k, perl = TRUE)
+    m <- gregexpr("[a-z]+\\([0-9XY]+\\)\\([^()]*->[^()]*\\)", k, perl = TRUE)
+    pcs <- regmatches(k, m)[[1]]
+    if (length(pcs) == 0) return(k)
+    new <- vapply(pcs, function(pc) {
+        g <- regmatches(pc, regexec("^([a-z]+\\(([0-9XY]+)\\)\\()(.*)\\)$", pc))[[1]]
+        body <- gsub("(?<![0-9XY])(pter|qter|cen|[pq][0-9]+(?:\\.[0-9]+)?)", paste0(g[3], "\\1"), g[4], perl = TRUE)
+        paste0(g[2], body, ")")
+    }, character(1))
+    regmatches(k, m) <- list(unname(new))
+    k
+}

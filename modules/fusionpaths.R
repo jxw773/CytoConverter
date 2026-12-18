@@ -1024,3 +1024,102 @@ as_fusion_table <- function(derivatives) {
     )
     out
 }
+
+#' Gain/loss rows for one abnormality from its rebuilt derivative(s)
+#'
+#' Used when the gain/loss engine cannot parse a field that the fusion-path
+#' model did rebuild (same-chromosome translocations such as t(1;1),
+#' der(21;21), rings ...). Each derivative adds one copy of every segment it
+#' carries (times its copy number); each homolog it stands in for (Replaces,
+#' not for added +der copies) removes one whole chromosome. The net copy
+#' change along each chromosome becomes Gain/Loss rows, one row per copy,
+#' in the Final_table layout (Chr, Start, End, Type).
+#' @param derivatives rows of build_sample()$derivatives for one sample
+#' @param item the karyotype field, e.g. "der(1)t(1;1)(p31;q32)"
+#' @param bidx band index (make_band_index)
+#' @return matrix with columns Chr, Start, End, Type, or NULL if the item was
+#'   not rebuilt
+gainloss_from_derivatives <- function(derivatives, item, bidx) {
+    if (is.null(derivatives) || nrow(derivatives) == 0) return(NULL)
+    key <- function(x) sub("[xX][0-9]+$", "", sub("^[+]+", "", gsub("\\s", "", x)))
+    # item may be several fields: their changes are netted together (a
+    # translocation written as two detailed-system der()s is balanced)
+    same <- rep(FALSE, nrow(derivatives))
+    for (it in item) {
+        s1 <- gsub("\\s", "", derivatives$Abnormality) == gsub("\\s", "", it)
+        if (!any(s1)) s1 <- key(derivatives$Abnormality) == key(it) &
+            startsWith(gsub("\\s", "", derivatives$Abnormality), "+") == startsWith(gsub("\\s", "", it), "+")
+        if (!any(s1)) return(NULL)
+        same <- same | s1
+    }
+    d <- derivatives[same, , drop = FALSE]
+    if (nrow(d) == 0 || any(d$Chr == "?")) return(NULL)
+    ev <- list()   # per chromosome: data.frame(pos, delta)
+    add_ev <- function(chr, s, e, delta) {
+        ev[[chr]] <<- rbind(ev[[chr]], data.frame(pos = c(s, e), delta = c(delta, -delta)))
+    }
+    for (f in unique(d$Fusion_ID)) {
+        x <- d[d$Fusion_ID == f, , drop = FALSE]
+        cp <- max(1, as.numeric(x$Copies[1]))
+        for (k in seq_len(nrow(x))) add_ev(sub("^chr", "", x$Chr[k]), as.numeric(x$Start[k]), as.numeric(x$End[k]), cp)
+        if (!isTRUE(as.logical(x$Added[1]))) {
+            r <- strsplit(as.character(x$Replaces[1]), ";")[[1]]
+            for (ch in unique(r[r != "" & !is.na(r)])) if (!is.null(bidx[[ch]])) add_ev(ch, 0, chr_length(bidx, ch), -cp)
+        }
+    }
+    out <- list()
+    for (ch in names(ev)) {
+        e <- ev[[ch]]
+        e <- stats::aggregate(delta ~ pos, data = e, FUN = sum)
+        e <- e[order(e$pos), ]
+        level <- cumsum(e$delta)
+        for (k in seq_len(nrow(e) - 1)) {
+            if (level[k] == 0 || e$pos[k + 1] <= e$pos[k]) next
+            out[[length(out) + 1]] <- data.frame(Chr = paste0("chr", ch), Start = e$pos[k], End = e$pos[k + 1],
+                                                 Type = if (level[k] > 0) "Gain" else "Loss", n = abs(level[k]),
+                                                 stringsAsFactors = FALSE)
+        }
+    }
+    if (length(out) == 0) return(matrix(character(0), ncol = 4, dimnames = list(NULL, c("Chr", "Start", "End", "Type"))))
+    o <- do.call(rbind, out)
+    # merge touching intervals with the same change
+    m <- o[1, , drop = FALSE]
+    for (k in seq_len(nrow(o))[-1]) {
+        last <- nrow(m)
+        if (o$Chr[k] == m$Chr[last] && o$Type[k] == m$Type[last] && o$n[k] == m$n[last] && o$Start[k] == m$End[last]) {
+            m$End[last] <- o$End[k]
+        } else m <- rbind(m, o[k, ])
+    }
+    m <- m[rep(seq_len(nrow(m)), m$n), c("Chr", "Start", "End", "Type")]
+    as.matrix(data.frame(Chr = m$Chr, Start = as.character(as.integer(m$Start)), End = as.character(as.integer(m$End)),
+                         Type = m$Type, stringsAsFactors = FALSE))
+}
+
+#' TRUE when every band named in a karyotype field exists on its chromosome
+#' (a band finer than the table, e.g. q11.221, counts when its main band
+#' exists). Used to keep the derivative fallback away from fields whose
+#' bands the band table does not have (e.g. 6p13), where any position would
+#' be a guess.
+item_bands_valid <- function(item, bidx) {
+    ops <- regmatches(item, gregexpr("[a-z]+\\([^()]*\\)(\\([^()]*\\))?", item))[[1]]
+    ok_band <- function(ch, b) {
+        if (b %in% c("pter", "qter", "cen", "p10", "q10")) return(TRUE)
+        names <- bidx[[ch]]$band
+        if (is.null(names)) return(FALSE)
+        hit <- function(b) any(names == b | (startsWith(names, b) &
+                               substr(names, nchar(b) + 1, nchar(b) + 1) %in% c(".", as.character(0:9))))
+        hit(b) || (grepl("\\.", b) && hit(sub("\\..*$", "", b)))
+    }
+    for (o in ops) {
+        m <- regmatches(o, regexec("^[a-z]+\\(([^()]*)\\)(?:\\(([^()]*)\\))?$", o, perl = TRUE))[[1]]
+        chrs <- strsplit(m[2], ";")[[1]]
+        if (length(m) < 3 || m[3] == "") next
+        parts <- strsplit(m[3], ";")[[1]]
+        for (k in seq_along(parts)) {
+            ch <- if (length(chrs) == length(parts)) chrs[k] else chrs[1]
+            toks <- regmatches(parts[k], gregexpr("pter|qter|cen|[pq][0-9]+(\\.[0-9]+)?", parts[k]))[[1]]
+            for (t in toks) if (!ok_band(ch, t)) return(FALSE)
+        }
+    }
+    TRUE
+}
