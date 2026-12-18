@@ -46,6 +46,25 @@ option_list = list(
         metavar="character"
     ),
     optparse::make_option(
+        c("-b", "--build"),
+        type="character",
+        default="GRCh38",
+        help="Genome build for coordinates: GRCh38 (default), hg19, hg18 or hg17.",
+        metavar="character"
+    ),
+    optparse::make_option(
+        c("-f", "--fusions"),
+        action="store_true",
+        default=FALSE,
+        help="Also rebuild abnormal chromosomes and write the fusion tables next to the output: <output>_fusion_table.tsv, _derivatives.tsv, _junctions.tsv and _fusion_notes.tsv."
+    ),
+    optparse::make_option(
+        c("-g", "--graph"),
+        action="store_true",
+        default=FALSE,
+        help="Also draw the gain/loss table with the graph generator (<output>_gainloss.png) and, with --fusions, the fusion table (<output>_fusion.png)."
+    ),
+    optparse::make_option(
         c("-l", "--log"),
         type="character",
         default=NULL,
@@ -81,7 +100,9 @@ input_m <- if (is.null(opt$input)) {
 # constitutional=F: Optimized for somatic (cancer) karyotypes rather than germline
 # guess=T: Enable guessing for ambiguous cytogenetic regions (improves parsing success)
 # These defaults work well for most cancer cytogenetics datasets
-result <- mod_cytoconverter$CytoConverter(input_m, constitutional=F, guess=T)
+result <- mod_cytoconverter$CytoConverter(
+    input_m, build=opt$build, constitutional=F, guess=T, count_fusions=opt$fusions
+)
 
 # Write output files
 # Results are structured as: [[1]] = main results table, [[2]] = error/warning log
@@ -96,3 +117,37 @@ if (!is.null(opt$log)) {
     write.table(result[[2]], file=opt$log, quote=FALSE, sep='\t', col.names=F, row.names=F)
 }
 
+# Fusion tables and graphs (optional)
+stem <- sub("\\.[^./]*$", "", opt$output)
+
+write_tsv <- function(x, suffix) {
+    if (is.null(x)) x <- data.frame()
+    write.table(x, file=paste0(stem, suffix), quote=FALSE, sep='\t', row.names=FALSE)
+}
+
+if (opt$fusions) {
+    write_tsv(result$Fusion_table, "_fusion_table.tsv")
+    write_tsv(result$Derivative_table, "_derivatives.tsv")
+    write_tsv(result$Fusion_junctions, "_junctions.tsv")
+    write_tsv(result$Fusion_notes, "_fusion_notes.tsv")
+}
+
+if (opt$graph) {
+    `%overlaps%` <- DescTools::`%overlaps%`  # used by the graph generators
+    source("cyto_graph.R"); source("plot_cyto_graph.R")
+    source("cyto_graph_fusion.R"); source("plot_cyto_graph_fusion.R")
+    graph_height <- function(tab) {
+        n <- if (is.null(tab) || nrow(as.data.frame(tab)) == 0) 1 else length(unique(as.data.frame(tab)[, 1]))
+        max(700, 200 + 28 * n)
+    }
+    if (nrow(as.data.frame(result$Result)) > 0) {
+        grDevices::png(paste0(stem, "_gainloss.png"), width=1800, height=graph_height(result$Result), res=110)
+        plot_cyto_graph(result$Result, ref_list=opt$build)
+        grDevices::dev.off()
+    }
+    if (opt$fusions && !is.null(result$Fusion_table) && nrow(result$Fusion_table) > 0) {
+        grDevices::png(paste0(stem, "_fusion.png"), width=1800, height=graph_height(result$Fusion_table), res=110)
+        plot_cyto_graph_fusion(result$Fusion_table, ref_list=opt$build)
+        grDevices::dev.off()
+    }
+}

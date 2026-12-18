@@ -1,0 +1,11 @@
+CPX001_1	46,XY,der(3)del(3)(q21q24)t(3;3)(q21;q26)del(3)(q24q26)	Error in transtemp[[2]]: subscript out of bounds  in 3 field
+CPX002_1	46,XX,del(1)(p36p33),der(7)del(7)del(7)(p12)del(7)(q21)	Error in positions_table[1, 2]: subscript out of bounds  in 4 field
+CPX003_1	47,XY,+der(3)del(3)(p26p12)del(3)(q12q26)t(3;3)(q12;q27)	Error in transtemp[[2]]: subscript out of bounds  in 3 field
+CPX005_1	46,XX,der(4)t(4;7)(p13;p14)t(4;7)(q23;q21),del(5)(q14q34),der(7)t(4;7)(q23;q21)t(4;4)(q35;p15)del(7)(p13)	Error in transtemp[[2]]: subscript out of bounds  in 5 field
+CPX006_1	46,XY,dic(9;20)(p11;q11),+20,der(20;20)t(20;20)(p11;p11)del(20)(q11q13)del(20)(q11q13)	Error in fusion paths: arguments imply differing number of rows: 1, 0
+CPX007_1	46,XX,der(21;21;21;21;21)t(21;21)(q22;q22)t(21;21)(p11;p11)t(21;21)(q22;q22)t(21;21)(p11;p11)t(21;21)(q22;q22)	Error in temp[[(lengthcount * 2):length(temp)]]: recursive indexing failed at level 2   in 3 field
+CPX008_1	42,XY,der(3;17)t(3;13)(q11;q11)t(13;17)(q14;p13)t(3;17)(q21;q21),del(5)(q23q34),dic(12;15)(p11;p11),-13,der(16;18;18)t(16;18)(q12;q22)t(18;18)(p11;p11),+18	Error in transtemp[[2]]: subscript out of bounds  in 3 field
+CPX008_1	42,XY,der(3;17)t(3;13)(q11;q11)t(13;17)(q14;p13)t(3;17)(q21;q21),del(5)(q23q34),dic(12;15)(p11;p11),-13,der(16;18;18)t(16;18)(q12;q22)t(18;18)(p11;p11),+18	Error in positions_table[1, 2]: subscript out of bounds  in 7 field
+CPX009_1	46,XX,del(9)(q13),der(22)t(9;22)(q34;q11)t(9;9)(q13;q34)t(9;22)(q34;q11)	Error in transtemp[[2]]: subscript out of bounds  in 4 field
+CPX029_1	Warning in some chromosomes unaccounted for	CPX029_1
+CPX040_1	47,XX,+5	Error in as.data.frame.vector(x, ..., nm = nm): 'row.names' is not a character or integer vector of length 4  in 52 sample

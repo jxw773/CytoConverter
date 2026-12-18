@@ -1,0 +1,18 @@
+Sample ID	Fusion_ID	Abnormality	Copies	Added	Segment	Chr	Start	End	Strand	Start_band	End_band	Type	Replaces	Rebuilt
+FISH001_1	fus_1	der(9)t(9;22)(q34;q11.2)	1	FALSE	1	chr9	0	127500000	+	p24.3	q33.3	#translocation_balanced|chrom_1	9	9pter->9q34::22q11.2->22qter
+FISH001_1	fus_1	der(9)t(9;22)(q34;q11.2)	1	FALSE	2	chr22	17400000	50818468	+	q11.21	q13.33	#translocation_balanced|chrom_1	9	9pter->9q34::22q11.2->22qter
+FISH001_1	fus_2	der(22)t(9;22)(q34;q11.2)	1	FALSE	1	chr22	0	17400000	+	p13	q11.1	#translocation_balanced|chrom_2	22	22pter->22q11.2::9q34->9qter
+FISH001_1	fus_2	der(22)t(9;22)(q34;q11.2)	1	FALSE	2	chr9	127500000	138394717	+	q34.11	q34.3	#translocation_balanced|chrom_2	22	22pter->22q11.2::9q34->9qter
+FISH002_1	fus_1	der(15)t(15;17)(q24;q21)	1	FALSE	1	chr15	0	72400000	+	p13	q23	#translocation_balanced|chrom_1	15	15pter->15q24::17q21->17qter
+FISH002_1	fus_1	der(15)t(15;17)(q24;q21)	1	FALSE	2	chr17	39800000	83257441	+	q21.1	q25.3	#translocation_balanced|chrom_1	15	15pter->15q24::17q21->17qter
+FISH002_1	fus_2	der(17)t(15;17)(q24;q21)	1	FALSE	1	chr17	0	39800000	+	p13.3	q12	#translocation_balanced|chrom_2	17	17pter->17q21::15q24->15qter
+FISH002_1	fus_2	der(17)t(15;17)(q24;q21)	1	FALSE	2	chr15	72400000	101991189	+	q24.1	q26.3	#translocation_balanced|chrom_2	17	17pter->17q21::15q24->15qter
+FISH003_1	fus_1	inv(16)(p13.1q22)	1	FALSE	1	chr16	0	16700000	+	p13.3	p13.11	#inversion|chrom_1	16	16pter->16p13.1::16q22->16p13.1::16q22->16qter
+FISH003_1	fus_1	inv(16)(p13.1q22)	1	FALSE	2	chr16	16700000	66600000	-	q21	p12.3	#inversion|chrom_1	16	16pter->16p13.1::16q22->16p13.1::16q22->16qter
+FISH003_1	fus_1	inv(16)(p13.1q22)	1	FALSE	3	chr16	66600000	90338345	+	q22.1	q24.3	#inversion|chrom_1	16	16pter->16p13.1::16q22->16p13.1::16q22->16qter
+FISH004_1	fus_1	der(11)t(11;19)(q23;p13.3)	1	FALSE	1	chr11	0	110600000	+	p15.5	q22.3	#translocation_balanced|chrom_1	11	11pter->11q23::19p13.3->19pter
+FISH004_1	fus_1	der(11)t(11;19)(q23;p13.3)	1	FALSE	2	chr19	0	6900000	-	p13.3	p13.3	#translocation_balanced|chrom_1	11	11pter->11q23::19p13.3->19pter
+FISH004_1	fus_2	der(19)t(11;19)(q23;p13.3)	1	FALSE	1	chr11	110600000	135086622	-	q25	q23.1	#translocation_balanced|chrom_2	19	11qter->11q23::19p13.3->19qter
+FISH004_1	fus_2	der(19)t(11;19)(q23;p13.3)	1	FALSE	2	chr19	6900000	58617616	+	p13.2	q13.43	#translocation_balanced|chrom_2	19	11qter->11q23::19p13.3->19qter
+FISH005_1	fus_1	add(19)(p13.3)	1	FALSE	1	?	0	0	-	?	?	#additional_material|chrom_1	19	?::19p13.3->19qter
+FISH005_1	fus_1	add(19)(p13.3)	1	FALSE	2	chr19	6900000	58617616	+	p13.2	q13.43	#additional_material|chrom_1	19	?::19p13.3->19qter

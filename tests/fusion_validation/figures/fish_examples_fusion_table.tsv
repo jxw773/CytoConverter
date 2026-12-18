@@ -1,0 +1,17 @@
+Sample ID	Chr	Start	End	Type
+FISH001_1	chr9	0	127500000	#translocation_balanced|chrom_1
+FISH001_1	chr22	17400000	50818468	#translocation_balanced|chrom_1
+FISH001_1	chr22	0	17400000	#translocation_balanced|chrom_2
+FISH001_1	chr9	127500000	138394717	#translocation_balanced|chrom_2
+FISH002_1	chr15	0	72400000	#translocation_balanced|chrom_1
+FISH002_1	chr17	39800000	83257441	#translocation_balanced|chrom_1
+FISH002_1	chr17	0	39800000	#translocation_balanced|chrom_2
+FISH002_1	chr15	72400000	101991189	#translocation_balanced|chrom_2
+FISH003_1	chr16	0	16700000	#inversion|chrom_1
+FISH003_1	chr16	16700000	66600000	#inversion|chrom_1
+FISH003_1	chr16	66600000	90338345	#inversion|chrom_1
+FISH004_1	chr11	0	110600000	#translocation_balanced|chrom_1
+FISH004_1	chr19	0	6900000	#translocation_balanced|chrom_1
+FISH004_1	chr11	110600000	135086622	#translocation_balanced|chrom_2
+FISH004_1	chr19	6900000	58617616	#translocation_balanced|chrom_2
+FISH005_1	chr19	6900000	58617616	#additional_material|chrom_1

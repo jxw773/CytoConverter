@@ -90,13 +90,6 @@
 #' @export
 plot_cyto_graph<-function(cyto_list=NULL,list_from_cyto=NULL,ref_list="GRCh38",ylabel=NULL,include_normals_graph=F,list_of_samples=NULL){
   
-  if(is.null(ylabel)){
-    if(length(uniq_coord_name) < 50){
-      ylabel=T
-    }else{
-      ylabel=F
-    }
-  }
    if(!is.null(cyto_list))
   {
     list_from_cyto<-cyto_graph(cyto_list,ref_list,include_normals_graph,list_of_samples)
@@ -121,6 +114,14 @@ plot_cyto_graph<-function(cyto_list=NULL,list_from_cyto=NULL,ref_list="GRCh38",y
     uniq_coord_name<-list_from_cyto[[9]]  
   }
   
+  # Decide on sample labels only once the sample names are known
+  if(is.null(ylabel)){
+    if(length(uniq_coord_name) < 50){
+      ylabel=T
+    }else{
+      ylabel=F
+    }
+  }
   
   plot.new()
   

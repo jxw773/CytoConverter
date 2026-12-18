@@ -1,0 +1,315 @@
+Sample ID	Abnormality	Note
+SIG016_1	t(6;8)	t(6;8) has no breakpoints
+SIG017_1	t(1;1)	t(1;1) has no breakpoints
+SIG026_1	der(X)	derivative without rearrangements: der(X)
+SIG027_1	der(1)	derivative without rearrangements: der(1)
+SIG028_1	der(X)t(X;1)	t(X;1) has no breakpoints
+SIG029_1	der(2)t(1;2)	t(1;2) has no breakpoints
+SIG036_1	t(9;22)	t(9;22) has no breakpoints
+SIG036_1	+der(22)t(9;22)	t(9;22) has no breakpoints
+SIG037_1	r(X)	r(X) has no breakpoints
+SIG038_1	r(7)	r(7) has no breakpoints
+SIG041_1	+der(1)	derivative without rearrangements: +der(1)
+SIG042_1	+der(3)	derivative without rearrangements: +der(3)
+SIG043_1	inv(Y)	inv(Y) has no breakpoints
+SIG044_1	inv(5)	inv(5) has no breakpoints
+SIG049_1	der(9)(p21)	derivative with a band but no rearrangement: der(9)(p21)
+SIG050_1	der(22)(q11)	derivative with a band but no rearrangement: der(22)(q11)
+SIG064_1	der(17)t(5;17)(q14;p11)inv(5)(p11q14)	inversion not on this derivative
+SIG075_1	+r(1)	+r(1) has no breakpoints
+SIG083_1	t(6;8;6)	t(6;8;6) has no breakpoints
+SIG090_1	t(9;12)(q13-q21;q22)	translocation with more than one band on a chromosome
+SIG096_1	der(6)t(1;6)(p12;p22)dup(6)(p22p22)	duplicated segment not on this derivative
+SIG098_1	der(1;17)	der of two chromosomes without a join is not supported: der(1;17)
+SIG100_1	t(8;14)(q24;32)	translocation with more than one band on a chromosome
+SIG101_1	der(15)t(15;17)	t(15;17) has no breakpoints
+SIG101_1	ider(17)(q10)t(15;17)	t(15;17) has no breakpoints
+SIG104_1	dup(1)	dup(1) has no breakpoints
+SIG108_1	der(3)del(3)(p21p12)inv(3)(p25p21)	argument is of length zero
+SIG109_1	dic(1;20)	dic(1;20) has no breakpoints
+SIG113_1	der(5)(q14q33)	derivative with a band but no rearrangement: der(5)(q14q33)
+SIG118_1	der(8)t(8;21)	t(8;21) has no breakpoints
+SIG118_1	der(14;21)(q10;q10)t(8;21)	t(8;21) has no breakpoints
+SIG122_1	der(9)add(9p24)hsr(9)(p24)	unknown chromosome in add
+SIG123_1	ider(17)t(15;17)(q24;q21)	ider(17)t(15;17)(q24;q21) has no breakpoints
+SIG124_1	der(2	could not tokenise der(2
+SIG126_1	t(6;6;9)(p23;q23q25;q34)	translocation with more than one band on a chromosome
+SIG127_1	t(2;6;9;22)	t(2;6;9;22) has no breakpoints
+SIG135_1	ins(3;3)	ins(3;3) has no breakpoints
+SIG138_1	der(12)dup(12)(p13p12)dup(p13p12)	unknown chromosome in dup
+SIG143_1	der(21)r(21)dup(21)(q22)	r(21) has no breakpoints
+SIG144_1	+der(1)(p13)	derivative with a band but no rearrangement: +der(1)(p13)
+SIG147_1	der(14)t(6;14)(q26;q22)t(6;6)(p21;q23)del(6)(p21p11)	translocation breakpoint not on this derivative
+SIG148_1	der(7;11)ins(7;11)(p14;p11q25)t(7;11)(p22;p11)	der of two chromosomes without a join is not supported: der(7;11)ins(7;11)(p14;p11q25)t(7;11)(p22;p11)
+SIG153_1	der(1)inv(1)(q21q32)dup(1)(q42q21)r(1)(p36q44)	duplicated segment not on this derivative
+SIG156_1	t(2;7)(q24q33;q33q36)	translocation with more than one band on a chromosome
+SIG157_1	+der(1;19)	der of two chromosomes without a join is not supported: +der(1;19)
+SIG160_1	der(11)r(6;11)(p25p22;p15q25)	operation r inside a derivative is not supported
+SIG161_1	+der(12)(q14q22)X3	derivative with a band but no rearrangement: +der(12)(q14q22)X3
+SIG162_1	der(1)ins(9;1)(q34;q25q32)t(9;22)(q34;q11)	translocation breakpoint not on this derivative
+SIG163_1	i(17)	i(17) has no breakpoints
+SIG164_1	der(5)t(5;17)(q13;21)	translocation with more than one band on a chromosome
+SIG165_1	der(X)t(X;21;17;11)(q11;q22;q21;q13)t(15;17)(q24;q24)	translocation breakpoint not on this derivative
+SIG165_1	der(21)t(X;21;17;11)t(15;17)	translocation breakpoint not on this derivative
+SIG169_1	+t(4;15)	+t(4;15) has no breakpoints
+SIG171_1	r(1;9)(p12q44;p11q24)	ring of several chromosomes
+SIG175_1	der(22)idic(22)(p11)t(9;22)(q34;q11)	operation idic inside a derivative is not supported
+SIG178_1	r(9)	r(9) has no breakpoints
+SIG180_1	i(18	could not tokenise i(18
+SIG181_1	+der(13)r(11;13)X2-4	could not tokenise +der(13)r(11;13)X2-4
+SIG182_1	der(16)del(16)(q22)t(16;	could not tokenise der(16)del(16)(q22)t(16;
+SIG184_1	der(12)t(11;12;12)(p12;q15;p13)inv(12)(p13q22)	argument is of length zero
+SIG186_1	der(3;4;11)t(3;11)(q29;q11)t(4;11)(q21;q23)	der(3;4;11)t(3;11)(q29;q11)t(4;11)(q21;q23)
+SIG189_1	+der(22)t(9;22)(34;q11)	translocation with more than one band on a chromosome
+SIG192_1	der(21)add(21)(p11)add(21)(q22)dup(21)(q22)	duplicated segment not on this derivative
+SIG194_1	der(17)r(17)(p13q24)hsr(17)(p13)	operation r inside a derivative is not supported
+SIG195_1	+der(8)r(8)(q11q24)hsr(8)(q24)	operation r inside a derivative is not supported
+SIG195_1	+der(8)r(8)(q11q21)hsr(8)(q24)	operation r inside a derivative is not supported
+SIG197_1	+der(11;13)t(11;13)(p13;q14)t(11;15)(p15;q12)X2	translocation breakpoint not on this derivative
+SIG203_1	der(9;16)(p10;q10)del(10)(q25)	deletion breakpoint not on this derivative
+SIG206_1	der(12)(q13q15)inv(12)(q15q24)t(4;12)(q27;q24)	derivative with a band but no rearrangement: der(12)(q13q15)inv(12)(q15q24)t(4;12)(q27;q24)
+SIG207_1	+i(12)(p	could not tokenise +i(12)(p
+SIG209_1	der(16)inv(16)t(16;18)	inv(16) has no breakpoints
+SIG212_1	der(4)t(X;4)(q13;p16)add(4)	add(4) has no breakpoints
+SIG213_1	del(11)(p13p1	could not tokenise del(11)(p13p1
+SIG214_1	tas(4;22;10)(p16;q13p13;p15)	tas of more than two chromosomes
+SIG215_1	der(15)t(11;15)(q11;q15)t(11;15)(q11;q15)(q13;q22)	could not tokenise der(15)t(11;15)(q11;q15)t(11;15)(q11;q15)(q13;q22)
+SIG219_1	+der(	could not tokenise +der(
+SIG220_1	idic(21)	idic(21) has no breakpoints
+SIG225_1	der(Y)t(Y;12)del(Y)	t(Y;12) has no breakpoints
+SIG225_1	der(5;15)t(5;7)(q11;q33)t(7;15)(q33;q13)	der of two chromosomes without a join is not supported: der(5;15)t(5;7)(q11;q33)t(7;15)(q33;q13)
+SIG225_1	inv(7)X2	inv(7)X2 has no breakpoints
+SIG225_1	der(8)trp(8)ins(8;11)dup(11)	trp(8) has no breakpoints
+SIG225_1	+dup(8)	+dup(8) has no breakpoints
+SIG225_1	der(11)dup(11)t(8;11)trp(8)	dup(11) has no breakpoints
+SIG225_1	der(11)t(11;17)	t(11;17) has no breakpoints
+SIG229_1	+r(1)	+r(1) has no breakpoints
+SIG229_1	+der(8)r(8;11)(p23q22;q13q25)	operation r inside a derivative is not supported
+SIG229_1	der(11)t(8;11)(q24;q13)del(8)(q22)	deletion breakpoint not on this derivative
+SIG230_1	add(8)	add(8) has no breakpoints
+SIG230_1	der(9)inv(9)t(9;14)(q22;q13)	inv(9) has no breakpoints
+SIG231_1	der(20)t(5;20)(q10;p10)dup(5)	dup(5) has no breakpoints
+SIG232_1	der(22)t(9;22)add(22)(q11)	t(9;22) has no breakpoints
+SIG233_1	der(8)idic(8)(q12-13)hsr(8)(q12-13)X2	operation idic inside a derivative is not supported
+SIG234_1	der(Y)	derivative without rearrangements: der(Y)
+SIG234_1	dic(21)(q22)	dic of one chromosome needs two bands
+SIG236_1	der(3)ins(3)(q29p21)	ins(A) needs three bands
+SIG237_1	+idic(22)	+idic(22) has no breakpoints
+SIG238_1	der(2)(p23p11q35q37)	derivative with a band but no rearrangement: der(2)(p23p11q35q37)
+SIG239_1	+der(21)ins(21;3)	ins(21;3) has no breakpoints
+SIG243_1	add(14)(q2	could not tokenise add(14)(q2
+SIG245_1	der(8)t(2;8)(p23;q13)del(2)(p14)	deletion breakpoint not on this derivative
+SIG246_1	+der(21;21)t(19;21)(q13;p11)X2	der of two chromosomes without a join is not supported: +der(21;21)t(19;21)(q13;p11)X2
+SIG249_1	der(12)(q12q24q15)	derivative with a band but no rearrangement: der(12)(q12q24q15)
+SIG251_1	der(X)del(X)t(X;11)t(9;11)t(9;22)(q34;q11)	del(X) has no breakpoints
+SIG251_1	der(9)t(9;9)t(9;22)(q34;q11)	t(9;9) has no breakpoints
+SIG253_1	der(21)t(21;21)(p11;q22)del(	could not tokenise der(21)t(21;21)(p11;q22)del(
+SIG254_1	der(21)t(19;21)(q12;q22)t(19;21)(q13;q11)t(19;21)(q12;q22)	translocation breakpoint not on this derivative
+SIG256_1	der(9)del(9)(p22p13)t(4;9;11)	translocation breakpoint not on this derivative
+SIG258_1	der(21)r(21)add(21)(q22)	r(21) has no breakpoints
+SIG260_1	der(21)r(21)(q11q22)qdp(21)(q11q22)	operation r inside a derivative is not supported
+SIG261_1	r(12;16)	r(12;16) has no breakpoints
+SIG267_1	der(2;4)t(4;21)(q11;q22)t(2;4)(p24;p11)t(2;3)(q35;q24)t(3;4)(q27;p15)	der of two chromosomes without a join is not supported: der(2;4)t(4;21)(q11;q22)t(2;4)(p24;p11)t(2;3)(q35;q24)t(3;4)(q27;p15)
+SIG267_1	der(22)t(11;11)(q23;q25)t(11;22)(q23;p11)t(1	could not tokenise der(22)t(11;11)(q23;q25)t(11;22)(q23;p11)t(1
+SIG269_1	der(15)t(15;17)(p11q12q24q26;p13p12q11q22)	translocation with more than one band on a chromosome
+SIG269_1	der(17)t(15;17)(p11q12q24q26;p13p12q11q22)	translocation with more than one band on a chromosome
+SIG271_1	+der(5)t(5;9;11;12)(p11q13;p11q13;q12q23;q13)X2	translocation with more than one band on a chromosome
+SIG271_1	der(14)t(7;12;14)(q22;q11q24;q11)	translocation with more than one band on a chromosome
+SIG272_1	+t(5;7;12)(q31;q22;q13q24)	translocation with more than one band on a chromosome
+SIG273_1	t(9;22)	t(9;22) has no breakpoints
+SIG273_1	+ider(22)(q10)t(9;22)	t(9;22) has no breakpoints
+SIG274_1	dup(12)(q13q21)+add(18)(q23)	could not tokenise dup(12)(q13q21)+add(18)(q23)
+SIG275_1	+t(8;14;19)	+t(8;14;19) has no breakpoints
+SIG276_1	+der(3)t(3;15)(p11;q	could not tokenise +der(3)t(3;15)(p11;q
+SIG279_1	hsr(11)	hsr(11) has no breakpoints
+SIG280_1	der(1;12)ins(1;12)(q21;p13q24)	der of two chromosomes without a join is not supported: der(1;12)ins(1;12)(q21;p13q24)
+SIG281_1	inv(11)(q13)	inversion needs two bands
+SIG282_1	der(15;21)r(15)	der of two chromosomes without a join is not supported: der(15;21)r(15)
+SIG285_1	+der(22)del(22)(q12)t(1;22)(q23;p1	could not tokenise +der(22)del(22)(q12)t(1;22)(q23;p1
+SIG287_1	der(Y;1)dic(Y;1)(q21;q10)	unknown band Yq21
+SIG289_1	+del(4)	+del(4) has no breakpoints
+SIG289_1	+der(6)t(6;15)	t(6;15) has no breakpoints
+SIG289_1	+der(7;15)t(7;15)t(15;18)	der of two chromosomes without a join is not supported: +der(7;15)t(7;15)t(15;18)
+SIG289_1	+del(10)	+del(10) has no breakpoints
+SIG289_1	+del(11)	+del(11) has no breakpoints
+SIG289_1	trp(11)X2	trp(11)X2 has no breakpoints
+SIG289_1	+der(12)t(7;12)	t(7;12) has no breakpoints
+SIG289_1	+dic(14;21)	+dic(14;21) has no breakpoints
+SIG291_1	dup(14)(q11q32	could not tokenise dup(14)(q11q32
+SIG293_1	der(14)del(14)(q21q32)t(1;14)(p13;q32)inv(1)(p35p31)	translocation breakpoint not on this derivative
+SIG294_1	der(1)r(1)add(1)	r(1) has no breakpoints
+SIG295_1	+der(5;21;21)t(5;21;21)(q12;q11;q11)	+der(5;21;21)t(5;21;21)(q12;q11;q11)
+SIG296_1	der(9)r(9;13)(q31;q14)	operation r inside a derivative is not supported
+SIG296_1	der(13)t(9;13)	t(9;13) has no breakpoints
+SIG297_1	der(3)dic(3;10)(p11;q25)del(3)(q13)	operation dic inside a derivative is not supported
+SIG298_1	der(3)add(3)(q27)t(3;19)(p25;p13)t(19;22)(q13;q11)	translocation breakpoint not on this derivative
+SIG300_1	t(	could not tokenise t(
+SIG303_1	t(5;13;15)(q13q35;q34;q15q26)	translocation with more than one band on a chromosome
+SIG304_1	der(5)dic(5;12)(p15;p13)hsr(5)(p15)	operation dic inside a derivative is not supported
+SIG305_1	+der(6)qdp(6)(q21q23)trp(6)(q23q27)	duplicated segment not on this derivative
+SIG308_1	der(10)t(1;10)(p11;p31)	unknown band 10p31
+SIG308_1	+inv(13)(q12q32	could not tokenise +inv(13)(q12q32
+SIG310_1	der(17)del(17)(q	could not tokenise der(17)del(17)(q
+SIG311_1	ins(1	could not tokenise ins(1
+SIG317_1	der(1)t(1;1)(q11;p31)der(1;9)(q10;q10)X2	operation der inside a derivative is not supported
+SIG317_1	der(11)t(9;11)(q13	could not tokenise der(11)t(9;11)(q13
+SIG318_1	der(4)t(4;14)add(4)	t(4;14) has no breakpoints
+SIG318_1	+der(7)t(4;7)t(7;7)t(4;7)	t(4;7) has no breakpoints
+SIG318_1	der(13)t(3;13)	t(3;13) has no breakpoints
+SIG318_1	der(14)t(3;14)	t(3;14) has no breakpoints
+SIG319_1	+ider(10)i(10)(q10)del(10)(q11q11)	+ider(10)i(10)(q10)del(10)(q11q11) has no breakpoints
+SIG321_1	+t(1;18)(p34p32;p11q21)	translocation with more than one band on a chromosome
+SIG322_1	r(4)(p16q12q31q35)	ring needs two bands
+SIG324_1	der(8;17)t(8;16;17)(p21;p12;q11)	der of two chromosomes without a join is not supported: der(8;17)t(8;16;17)(p21;p12;q11)
+SIG327_1	ider(2)(q10)inv(2)	inv(2) has no breakpoints
+SIG329_1	der(7)dup(7)(q11q32)trp(7)(q32q34)	duplicated segment not on this derivative
+SIG330_1	der(19)add(19)(p13)add(19)(q	could not tokenise der(19)add(19)(p13)add(19)(q
+SIG332_1	add(15	could not tokenise add(15
+SIG334_1	der(6)t(1;6)trp(1)(q22q31)	t(1;6) has no breakpoints
+SIG335_1	der(17)t(13;	could not tokenise der(17)t(13;
+SIG336_1	der(6)del(6)(q23)t(6;15)	t(6;15) has no breakpoints
+SIG338_1	der(8)t(1;8)(q11;p12)inv(1)(p34q44)	inversion not on this derivative
+SIG338_1	+der(12)del(12)t(9;12)(p11;p13)dic(9;22)(p22	could not tokenise +der(12)del(12)t(9;12)(p11;p13)dic(9;22)(p22
+SIG339_1	+der(12)del(12)(q23q24)ins(12;8)(q23;q12q24)t(1	could not tokenise +der(12)del(12)(q23q24)ins(12;8)(q23;q12q24)t(1
+SIG340_1	del(6)	del(6) has no breakpoints
+SIG340_1	der(12)del(12)(p12)t(7;	could not tokenise der(12)del(12)(p12)t(7;
+SIG341_1	der(5)ins(5)del(5)(q34)	ins(5) has no breakpoints
+SIG345_1	der(6;15)i(6)(p10)t(6;15)(p22;p13)	der of two chromosomes without a join is not supported: der(6;15)i(6)(p10)t(6;15)(p22;p13)
+SIG345_1	+der(7)t(6;7)(q13;q	could not tokenise +der(7)t(6;7)(q13;q
+SIG348_1	der(6)	derivative without rearrangements: der(6)
+SIG349_1	t(3;8;12;21)(q13;q12q22;q12;q11q22)	translocation with more than one band on a chromosome
+SIG350_1	der(11)r(11)(p15q25)del(11)(q22q23)	operation r inside a derivative is not supported
+SIG351_1	t(2;6;9;11)(p15q21q31q37;p11;p22;p15)	translocation with more than one band on a chromosome
+SIG351_1	t(7;20;17)(p11;q13p11;q23)	translocation with more than one band on a chromosome
+SIG352_1	t(6;19)(p23p21;q13q13)	translocation with more than one band on a chromosome
+SIG352_1	+der(9)dup(9)(p24p13)t	could not tokenise +der(9)dup(9)(p24p13)t
+SIG355_1	add(6)X2	add(6)X2 has no breakpoints
+SIG355_1	der(17)t	could not tokenise der(17)t
+SIG358_1	der(7;20)ins(7;20)(q11;p13q13)del(7)(q21)	der of two chromosomes without a join is not supported: der(7;20)ins(7;20)(q11;p13q13)del(7)(q21)
+SIG358_1	der(13;19)ins(13;19)(q21;p11q11)t(13;19)(p11;q11)	der of two chromosomes without a join is not supported: der(13;19)ins(13;19)(q21;p11q11)t(13;19)(p11;q11)
+SIG360_1	der(1)dup(1)(q11q12)del(1)(q21q25)inv(1)(q25q44)t(1;10)(q42;q24)	inversion not on this derivative
+SIG362_1	inv(9)(p12q12-q13)c	inversion needs two bands
+SIG364_1	tas(3;17;22)	tas(3;17;22) has no breakpoints
+SIG365_1	der(10)t(10;11)(p12;q23)inv(11)(q13q23)t(1;11)(p32;q24)	inversion not on this derivative
+SIG365_1	der(11)t(11;16)(q11;p11)del(11)(p15)t(10;15)(p12;q15)	translocation breakpoint not on this derivative
+SIG366_1	der(10)r(10)(p15q22)ins(10;11)(p12;q25q23)	operation r inside a derivative is not supported
+SIG368_1	+der(9)t(9;12)(p24;q12)del	could not tokenise +der(9)t(9;12)(p24;q12)del
+SIG369_1	der(9)del(9)(p22p12)dic(9;16)t(9;14;16)(q33;q12;q21)	dic(9;16) has no breakpoints
+SIG371_1	der(12)ins(12;9)inv(12)(p13q11)t(9;12)(q34;q11)	ins(12;9) has no breakpoints
+SIG374_1	der(3)t(3;6)	t(3;6) has no breakpoints
+SIG374_1	del(6)	del(6) has no breakpoints
+SIG374_1	der(9)t(9;17;15)	t(9;17;15) has no breakpoints
+SIG374_1	der(10)t(3;10)	t(3;10) has no breakpoints
+SIG374_1	del(17)	del(17) has no breakpoints
+SIG374_1	der(18)t(8;18)(q24;p11)t(5;18)(q14;q21)t(2;5)(q32;q11)t(2;20)(q12;q1	could not tokenise der(18)t(8;18)(q24;p11)t(5;18)(q14;q21)t(2;5)(q32;q11)t(2;20)(q12;q1
+SIG375_1	+der(11)r(11)(p11q14)del(11)(q13q14)	operation r inside a derivative is not supported
+SIG377_1	der(11)add(11)(p11)hsr(11)	hsr(11) has no breakpoints
+SIG378_1	der(4)t(1;4)	t(1;4) has no breakpoints
+SIG378_1	der(8)t(8;11)t(8;11)	t(8;11) has no breakpoints
+SIG378_1	der(10)ins(10;3)(p14;p2	could not tokenise der(10)ins(10;3)(p14;p2
+SIG379_1	der(6)(p21p11)add(6)(q21)	derivative with a band but no rearrangement: der(6)(p21p11)add(6)(q21)
+SIG380_1	der(22)ins(22;18)hsr(22;18)	ins(22;18) has no breakpoints
+SIG382_1	der(1;15)	der of two chromosomes without a join is not supported: der(1;15)
+SIG382_1	der(2;22;6)	der(2;22;6)
+SIG382_1	der(11;19)	der of two chromosomes without a join is not supported: der(11;19)
+SIG382_1	t(11;20;14)	t(11;20;14) has no breakpoints
+SIG382_1	der(12;16)	der of two chromosomes without a join is not supported: der(12;16)
+SIG382_1	der(14;22)	der of two chromosomes without a join is not supported: der(14;22)
+SIG382_1	der(19;20)	der of two chromosomes without a join is not supported: der(19;20)
+SIG385_1	i(	could not tokenise i(
+SIG387_1	der(1)t(1;6;7)	t(1;6;7) has no breakpoints
+SIG387_1	del(6)	del(6) has no breakpoints
+SIG387_1	der(6)t(1;6)	t(1;6) has no breakpoints
+SIG387_1	ins(6;12)	ins(6;12) has no breakpoints
+SIG387_1	del(7)	del(7) has no breakpoints
+SIG387_1	der(12)del(12)t(3;12)	del(12) has no breakpoints
+SIG387_1	der(20)t(14;20)	t(14;20) has no breakpoints
+SIG390_1	+r(11)X3	+r(11)X3 has no breakpoints
+SIG392_1	der(3)inv(3)(p21q12)add(3)(p21)add(3)(q23)del(3)(q12q23)	add breakpoint not on this derivative
+SIG393_1	der(22;22)idic(22)t(9;22)(q34;q11)t(9;9)(q34;q34)	der of two chromosomes without a join is not supported: der(22;22)idic(22)t(9;22)(q34;q11)t(9;9)(q34;q34)
+SIG394_1	der(21;21;21;21)t(21;21)(q22;p11)t(21;21)(q22;p11)t(21;21)(q22;p11)	der(21;21;21;21)t(21;21)(q22;p11)t(21;21)(q22;p11)t(21;21)(q22;p11)
+SIG395_1	der(21;21;21;21;21)t(21;21)(q22;q22)t(21;21)(p11;p11)t(21;21)(q22;q22)t(21;21)(p11;p11)t(21;21)(q22;q22)	der(21;21;21;21;21)t(21;21)(q22;q22)t(21;21)(p11;p11)t(21;21)(q22;q22)t(21;21)(p11;p11)t(21;21)(q22;q22)
+SIG396_1	der(6)del(6)(q21q25)ins(5;6)	ins(5;6) has no breakpoints
+SIG398_1	der(22)t(9;22)(	could not tokenise der(22)t(9;22)(
+SIG399_1	der(9)t(9;22)(q34;q11)inv(9)c	inv(9) has no breakpoints
+SIG401_1	der(8)t(3;8)(q27;q24)trp(8)(q24)trp(3)(q27)	duplicated segment not on this derivative
+SIG402_1	+hsr(5;8)	+hsr(5;8) has no breakpoints
+SIG403_1	+i(18)(q10)+add(22)(p11)	could not tokenise +i(18)(q10)+add(22)(p11)
+SIG404_1	tas(22;22	could not tokenise tas(22;22
+SIG405_1	der(18;21)(q10;p10)der(18)t(14;18)(q32;q21)	der(18) has no breakpoints
+SIG406_1	+der(12)t(8;12)(q22;q12)t(8;8)(p11;q12)t(8;12)(p22;q21)t(8;12)(q22;q22)	translocation breakpoint not on this derivative
+SIG408_1	idic(9;9)(p21;p21)	idic of two chromosomes
+SIG410_1	idic(17)t(15;17)(q22;q11)	idic(17)t(15;17)(q22;q11) has no breakpoints
+SIG411_1	der(8)t(2;12;18)(q21;p12;q13)ins(8;21)(q22;q22q22)	translocation breakpoint not on this derivative
+SIG414_1	t(9;22;12;17;17;22)(q34;q11;q15;q11;q23)	band count does not match chromosomes
+SIG418_1	+r(9;22)(q34;q11)	ring of several chromosomes
+SIG419_1	der(11)(q23q25)hsr(11)(q23)X1-3	could not tokenise der(11)(q23q25)hsr(11)(q23)X1-3
+SIG424_1	+der(21)r(21)dup(21)(q22)	r(21) has no breakpoints
+SIG425_1	ider(21)(q10)dic(21;21)(q22;q22)hsr(21)(q22)	operation dic inside a derivative is not supported
+SIG426_1	der(21)r(21)(p11q22)dup(21)(q22)	operation r inside a derivative is not supported
+SIG428_1	der(21)dup(21)r(21)(p11q11q22)	dup(21) has no breakpoints
+SIG429_1	der(21)r(21)dup(21)	r(21) has no breakpoints
+SIG430_1	der(15;21)t(15;21)(p11q11q22q26;p11q11q22)	dicentric/whole-arm join needs one band per chromosome
+SIG431_1	t(2;17)	t(2;17) has no breakpoints
+SIG431_1	der(8)t(8;16)	t(8;16) has no breakpoints
+SIG431_1	der(12)t(12;21)dup(21)(q22)	t(12;21) has no breakpoints
+SIG433_1	dic(11;22)(q25;p13)dup(11)(q25q13)	duplicated segment not on this derivative
+SIG435_1	der(11)t(2;3)(p23;p21)t(3;11)(p14;p14)t(3;11)(p14;q13)	translocation breakpoint not on this derivative
+SIG438_1	der(X)(p10q21q25)	derivative with a band but no rearrangement: der(X)(p10q21q25)
+SIG438_1	der(3)(p14p12q11q24q25q27)	derivative with a band but no rearrangement: der(3)(p14p12q11q24q25q27)
+SIG440_1	der(1)t(1;19)	t(1;19) has no breakpoints
+SIG440_1	der(3)t(3;9)	t(3;9) has no breakpoints
+SIG440_1	der(9)t(9;11)	t(9;11) has no breakpoints
+SIG440_1	der(11)t(3;11)	t(3;11) has no breakpoints
+SIG440_1	der(12)t(9;12)	t(9;12) has no breakpoints
+SIG440_1	r(13;15)	r(13;15) has no breakpoints
+SIG440_1	+r(13;15)X2	+r(13;15)X2 has no breakpoints
+SIG440_1	der(15)t(15;1;9)	t(15;1;9) has no breakpoints
+SIG440_1	der(17)t(5;17)	t(5;17) has no breakpoints
+SIG440_1	der(18)t(1;18)	t(1;18) has no breakpoints
+SIG440_1	der(19)t(12;19;9;15)	t(12;19;9;15) has no breakpoints
+SIG444_1	ider(8)i(8)(q10)t(8;22)(q24;q11)	ider(8)i(8)(q10)t(8;22)(q24;q11) has no breakpoints
+SIG445_1	der(3)t(3;11;9)(p21q29;q13q23;p22)	translocation with more than one band on a chromosome
+SIG445_1	der(11)t(2;11;3)(p23;p14q13;p21)	translocation with more than one band on a chromosome
+SIG446_1	der(4)del(4)(p12p11)inv(4)(p12q13)inv(4)(p11q21)	inversion not on this derivative
+SIG448_1	t(12;21)(p13;q22)+del(21)(q22)	could not tokenise t(12;21)(p13;q22)+del(21)(q22)
+SIG450_1	der(10)add(10)(q26)inv(10)(p21q26)t(10;11)(p13;q26)	unknown band 10p21
+SIG451_1	dic(12)t(12;21)(p11;p11)	dic(12)t(12;21)(p11;p11) has no breakpoints
+SIG452_1	+r(11)hsr(11)(q23)X2	+r(11)hsr(11)(q23)X2 has no breakpoints
+SIG454_1	der(22)idic(22)(p11)t(9;22)	operation idic inside a derivative is not supported
+SIG456_1	der(14)t(2;14)(q37;q24)t(2;21)(q33;q22)	translocation breakpoint not on this derivative
+SIG457_1	der(6)inv(6)	inv(6) has no breakpoints
+SIG461_1	del(X)t(X;11)(q10;q10)	del(X)t(X;11)(q10;q10) has no breakpoints
+SIG462_1	dic(8;11)(q24;q13q25)	dicentric/whole-arm join needs one band per chromosome
+SIG464_1	der(11)qdp(11)(q21q23)r(11)(p15q25)	operation r inside a derivative is not supported
+SIG465_1	der(10;11)del(11)(q11q23)t(10;11)(p12;q23)t(10;10)(p12;q11)	der of two chromosomes without a join is not supported: der(10;11)del(11)(q11q23)t(10;11)(p12;q23)t(10;10)(p12;q11)
+SIG467_1	der(22;22)t(21;22)(q11;p11)t(21;22)(q21;p11)	der of two chromosomes without a join is not supported: der(22;22)t(21;22)(q11;p11)t(21;22)(q21;p11)
+SIG471_1	der(15)del(15)(p11)del(15)(q12q21)del(15)	del(15) has no breakpoints
+SIG477_1	der(12;14;19)t(14;19)(p11;p11)t(12;19)(p11;q11)	der(12;14;19)t(14;19)(p11;p11)t(12;19)(p11;q11)
+SIG478_1	der(5;20)del(17)(p13p12)t(17;20)(q22;q12)t(5;17)(p15;q24)del(5)(q14q34)	der of two chromosomes without a join is not supported: der(5;20)del(17)(p13p12)t(17;20)(q22;q12)t(5;17)(p15;q24)del(5)(q14q34)
+SIG478_1	+der(22;22)del(22)(q11q13)t(22;22)(p11;p11)	der of two chromosomes without a join is not supported: +der(22;22)del(22)(q11q13)t(22;22)(p11;p11)
+SIG480_1	der(17)t(17;22)(p13;q22)t(17;21)(p11;q22)t(17;19)(q11;q11)t(17;19)(q11;q13)t(Y;17)(q11;q22)	unknown band 22q22
+SIG481_1	der(11;20)t(11;11)(q11;q24)hsr(11)(q23)t(11;11)(q11;q23)t(11;20)(q24;p13)	der of two chromosomes without a join is not supported: der(11;20)t(11;11)(q11;q24)hsr(11)(q23)t(11;11)(q11;q23)t(11;20)(q24;p13)
+SIG482_1	der(18)t(4;	could not tokenise der(18)t(4;
+SIG484_1	+der(11;21)del(21)(p11)t(11;21)(p11;q22)del(11)(q12q23)hsr(11)(q23)del(11)(q24)X2-6	could not tokenise +der(11;21)del(21)(p11)t(11;21)(p11;q22)del(11)(q12q23)hsr(11)(q23)del(11)(q24)X2-6
+SIG484_1	+der(11;21)del(21)(p11)t(11;21)(p11;q22)del(11)(q12)X3-6	could not tokenise +der(11;21)del(21)(p11)t(11;21)(p11;q22)del(11)(q12)X3-6
+SIG484_1	der(14)t(11;14)(	could not tokenise der(14)t(11;14)(
+SIG485_1	der(1;7)del(7)(q22q35)t(1;7)(p36;p14)del(1)(q21)	der of two chromosomes without a join is not supported: der(1;7)del(7)(q22q35)t(1;7)(p36;p14)del(1)(q21)
+SIG486_1	der(13;13)del(13)(q13q33)t(11;13)(q23;p11)hsr(11)(q23)t(11;13)(q23;p11)	der of two chromosomes without a join is not supported: der(13;13)del(13)(q13q33)t(11;13)(q23;p11)hsr(11)(q23)t(11;13)(q23;p11)
+SIG488_1	der(17)t(11;22)(q23;q12)hsr(11)(q23)t(11;17)(q23;p11)	translocation breakpoint not on this derivative
+SIG489_1	+der(8)idic(8)(q11)t(8;21)(q22;q11)	operation idic inside a derivative is not supported
+SIG491_1	+dic(1)(p13)	dic of one chromosome needs two bands
+SIG493_1	del(13)(q14q31)t(4;13)(q21;q21)(q22;q34)t(13;13)(q22;q31)	could not tokenise del(13)(q14q31)t(4;13)(q21;q21)(q22;q34)t(13;13)(q22;q31)
+SIG498_1	der(7)r(7)(p14q32)ins(7;4)	operation r inside a derivative is not supported
+SIG499_1	r(11)	r(11) has no breakpoints
+SIG500_1	der(7)del(7)del(7)(p12)del(7)(q21)	del(7) has no breakpoints
+SIG501_1	der(9;19)dic(9;19)(p24;q13)trp(9)(p24p12)	duplicated segment not on this derivative
+SIG501_1	+der(12)del(12)(p12)del(12)(q12)X1-2	could not tokenise +der(12)del(12)(p12)del(12)(q12)X1-2
+SIG502_1	t(2;3;9;22;12)(p13q31;p21;q34;q11;q13)	translocation with more than one band on a chromosome
+SIG503_1	+der(4)t(4;11)(q23;q23)inv(11)(q13q23)t(4;11)(p15;q25)	inversion not on this derivative
+SIG505_1	der(7)t(3;7)(q26;q21)add(7)(p12)add(7)(q22)	add breakpoint not on this derivative
+SIG506_1	t(9	could not tokenise t(9
+SIG506_1	22)(q34;q11)	could not tokenise 22)(q34;q11)
+SIG507_1	t(3;9;22)(q25;q34;11)	translocation with more than one band on a chromosome
+SIG507_1	+der(22)idic(22)t(9;22)	idic(22) has no breakpoints
+SIG508_1	t(3;9;17;19;20)	t(3;9;17;19;20) has no breakpoints

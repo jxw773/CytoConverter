@@ -1,0 +1,7 @@
+Sample ID	Abnormality	Note
+CPX002_1	der(7)del(7)del(7)(p12)del(7)(q21)	del(7) has no breakpoints
+CPX007_1	der(21;21;21;21;21)t(21;21)(q22;q22)t(21;21)(p11;p11)t(21;21)(q22;q22)t(21;21)(p11;p11)t(21;21)(q22;q22)	der(21;21;21;21;21)t(21;21)(q22;q22)t(21;21)(p11;p11)t(21;21)(q22;q22)t(21;21)(p11;p11)t(21;21)(q22;q22)
+CPX008_1	der(3;17)t(3;13)(q11;q11)t(13;17)(q14;p13)t(3;17)(q21;q21)	der of two chromosomes without a join is not supported: der(3;17)t(3;13)(q11;q11)t(13;17)(q14;p13)t(3;17)(q21;q21)
+CPX008_1	der(16;18;18)t(16;18)(q12;q22)t(18;18)(p11;p11)	der(16;18;18)t(16;18)(q12;q22)t(18;18)(p11;p11)
+CPX054_1	der(17)ins(17;15)(q25;q14q33)	unknown band 15q33
+CPX058_1	der(3)ins(3)(q29p21)	ins(A) needs three bands

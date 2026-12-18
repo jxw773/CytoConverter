@@ -1,0 +1,395 @@
+Sample ID	Fusion_ID	Abnormality	Copies	Added	Segment	Chr	Start	End	Strand	Start_band	End_band	Type	Replaces	Rebuilt
+CPX001_1	fus_1	der(3)del(3)(q21q24)t(3;3)(q21;q26)del(3)(q24q26)	1	FALSE	1	chr3	0	122200000	+	p26.3	q13.33	#derivative_chrom::translocation|chrom_1	3	3pter->3q21::3q26->3qter
+CPX001_1	fus_1	der(3)del(3)(q21q24)t(3;3)(q21;q26)del(3)(q24q26)	1	FALSE	2	chr3	183000000	198295559	+	q27.1	q29	#derivative_chrom::translocation|chrom_1	3	3pter->3q21::3q26->3qter
+CPX002_1	fus_1	del(1)(p36p33)	1	FALSE	1	chr1	50200000	248956422	+	p32.3	q44	#deletion|chrom_1	1	1p33->1qter
+CPX003_1	fus_1	+der(3)del(3)(p26p12)del(3)(q12q26)t(3;3)(q12;q27)	1	TRUE	1	chr3	87100000	98600000	+	p11.2	q11.2	#derivative_chrom::translocation|chrom_1		3p12->3q12::3q26->3qter
+CPX003_1	fus_1	+der(3)del(3)(p26p12)del(3)(q12q26)t(3;3)(q12;q27)	1	TRUE	2	chr3	183000000	198295559	+	q27.1	q29	#derivative_chrom::translocation|chrom_1		3p12->3q12::3q26->3qter
+CPX004_1	fus_1	der(12)dup(12)(q13q24)inv(12)(q14q15)dup(12)(q15q15)	1	FALSE	1	chr12	0	46000000	+	p13.33	q12	#derivative_chrom|chrom_1	12	12pter->12q13::12q13->12q15::12q15->12q15::12q15->12q15::12q15->12q24::12q13->12q13::12q15->12q13::12q15->12q24
+CPX004_1	fus_1	der(12)dup(12)(q13q24)inv(12)(q14q15)dup(12)(q15q15)	1	FALSE	2	chr12	46000000	67300000	+	q13.11	q14.3	#derivative_chrom|chrom_1	12	12pter->12q13::12q13->12q15::12q15->12q15::12q15->12q15::12q15->12q24::12q13->12q13::12q15->12q13::12q15->12q24
+CPX004_1	fus_1	der(12)dup(12)(q13q24)inv(12)(q14q15)dup(12)(q15q15)	1	FALSE	3	chr12	67300000	71100000	+	q15	q15	#derivative_chrom|chrom_1	12	12pter->12q13::12q13->12q15::12q15->12q15::12q15->12q15::12q15->12q24::12q13->12q13::12q15->12q13::12q15->12q24
+CPX004_1	fus_1	der(12)dup(12)(q13q24)inv(12)(q14q15)dup(12)(q15q15)	1	FALSE	4	chr12	67300000	71100000	+	q15	q15	#derivative_chrom|chrom_1	12	12pter->12q13::12q13->12q15::12q15->12q15::12q15->12q15::12q15->12q24::12q13->12q13::12q15->12q13::12q15->12q24
+CPX004_1	fus_1	der(12)dup(12)(q13q24)inv(12)(q14q15)dup(12)(q15q15)	1	FALSE	5	chr12	71100000	133275309	+	q21.1	q24.33	#derivative_chrom|chrom_1	12	12pter->12q13::12q13->12q15::12q15->12q15::12q15->12q15::12q15->12q24::12q13->12q13::12q15->12q13::12q15->12q24
+CPX004_1	fus_1	der(12)dup(12)(q13q24)inv(12)(q14q15)dup(12)(q15q15)	1	FALSE	6	chr12	46000000	57700000	+	q13.11	q13.3	#derivative_chrom|chrom_1	12	12pter->12q13::12q13->12q15::12q15->12q15::12q15->12q15::12q15->12q24::12q13->12q13::12q15->12q13::12q15->12q24
+CPX004_1	fus_1	der(12)dup(12)(q13q24)inv(12)(q14q15)dup(12)(q15q15)	1	FALSE	7	chr12	57700000	67300000	-	q14.3	q14.1	#derivative_chrom|chrom_1	12	12pter->12q13::12q13->12q15::12q15->12q15::12q15->12q15::12q15->12q24::12q13->12q13::12q15->12q13::12q15->12q24
+CPX004_1	fus_1	der(12)dup(12)(q13q24)inv(12)(q14q15)dup(12)(q15q15)	1	FALSE	8	chr12	67300000	133275309	+	q15	q24.33	#derivative_chrom|chrom_1	12	12pter->12q13::12q13->12q15::12q15->12q15::12q15->12q15::12q15->12q24::12q13->12q13::12q15->12q13::12q15->12q24
+CPX005_1	fus_1	der(4)t(4;7)(p13;p14)t(4;7)(q23;q21)	1	FALSE	1	chr7	0	43300000	+	p22.3	p14.1	#derivative_chrom::translocation|chrom_1	4	7pter->7p14::4p13->4q23::7q21->7qter
+CPX005_1	fus_1	der(4)t(4;7)(p13;p14)t(4;7)(q23;q21)	1	FALSE	2	chr4	44600000	97900000	+	p12	q22.3	#derivative_chrom::translocation|chrom_1	4	7pter->7p14::4p13->4q23::7q21->7qter
+CPX005_1	fus_1	der(4)t(4;7)(p13;p14)t(4;7)(q23;q21)	1	FALSE	3	chr7	77900000	159345973	+	q21.11	q36.3	#derivative_chrom::translocation|chrom_1	4	7pter->7p14::4p13->4q23::7q21->7qter
+CPX005_1	fus_2	del(5)(q14q34)	1	FALSE	1	chr5	0	77600000	+	p15.33	q13.3	#deletion|chrom_2	5	5pter->5q14::5q34->5qter
+CPX005_1	fus_2	del(5)(q14q34)	1	FALSE	2	chr5	169000000	181538259	+	q35.1	q35.3	#deletion|chrom_2	5	5pter->5q14::5q34->5qter
+CPX005_1	fus_3	der(7)t(4;7)(q23;q21)t(4;4)(q35;p15)del(7)(p13)	1	FALSE	1	chr7	45400000	77900000	+	p12.3	q11.23	#derivative_chrom::translocation|chrom_3	7	7p13->7q21::4q23->4q35::4p15->4pter
+CPX005_1	fus_3	der(7)t(4;7)(q23;q21)t(4;4)(q35;p15)del(7)(p13)	1	FALSE	2	chr4	97900000	182300000	+	q23	q34.3	#derivative_chrom::translocation|chrom_3	7	7p13->7q21::4q23->4q35::4p15->4pter
+CPX005_1	fus_3	der(7)t(4;7)(q23;q21)t(4;4)(q35;p15)del(7)(p13)	1	FALSE	3	chr4	0	35800000	-	p15.1	p16.3	#derivative_chrom::translocation|chrom_3	7	7p13->7q21::4q23->4q35::4p15->4pter
+CPX008_1	fus_1	del(5)(q23q34)	1	FALSE	1	chr5	0	115900000	+	p15.33	q22.3	#deletion|chrom_1	5	5pter->5q23::5q34->5qter
+CPX008_1	fus_1	del(5)(q23q34)	1	FALSE	2	chr5	169000000	181538259	+	q35.1	q35.3	#deletion|chrom_1	5	5pter->5q23::5q34->5qter
+CPX008_1	fus_2	dic(12;15)(p11;p11)	1	FALSE	1	chr12	35500000	133275309	-	q24.33	q11	#centric_chrom::dicentric_chrom|chrom_2	12;15	12qter->12p11::15p11->15qter
+CPX008_1	fus_2	dic(12;15)(p11;p11)	1	FALSE	2	chr15	19000000	101991189	+	q11.1	q26.3	#centric_chrom::dicentric_chrom|chrom_2	12;15	12qter->12p11::15p11->15qter
+CPX009_1	fus_1	del(9)(q13)	1	FALSE	1	chr9	0	61500000	+	p24.3	q12	#deletion|chrom_1	9	9pter->9q13
+CPX009_1	fus_2	der(22)t(9;22)(q34;q11)t(9;9)(q13;q34)t(9;22)(q34;q11)	1	FALSE	1	chr22	0	15000000	+	p13	p11.1	#derivative_chrom::translocation|chrom_2	22	22pter->22q11::9q34->9qter
+CPX009_1	fus_2	der(22)t(9;22)(q34;q11)t(9;9)(q13;q34)t(9;22)(q34;q11)	1	FALSE	2	chr9	127500000	138394717	+	q34.11	q34.3	#derivative_chrom::translocation|chrom_2	22	22pter->22q11::9q34->9qter
+CPX010_1	fus_1	der(1)t(1;8)(q32;q23)	1	FALSE	1	chr1	0	198700000	+	p36.33	q31.3	#derivative_chrom::translocation|chrom_1	1	1pter->1q32::8q23->8qter
+CPX010_1	fus_1	der(1)t(1;8)(q32;q23)	1	FALSE	2	chr8	105100000	145138636	+	q23.1	q24.3	#derivative_chrom::translocation|chrom_1	1	1pter->1q32::8q23->8qter
+CPX010_1	fus_2	der(8)t(1;8)(q32;p11)t(1;8)(q32;q22-23)t(1;8)(q32;p11)	1	FALSE	1	chr1	198700000	248956422	-	q44	q32.1	#derivative_chrom::translocation|chrom_2	8	1qter->1q32::8p11->8q22::1q32->1qter
+CPX010_1	fus_2	der(8)t(1;8)(q32;p11)t(1;8)(q32;q22-23)t(1;8)(q32;p11)	1	FALSE	2	chr8	45200000	92300000	+	q11.1	q21.3	#derivative_chrom::translocation|chrom_2	8	1qter->1q32::8p11->8q22::1q32->1qter
+CPX010_1	fus_2	der(8)t(1;8)(q32;p11)t(1;8)(q32;q22-23)t(1;8)(q32;p11)	1	FALSE	3	chr1	198700000	248956422	+	q32.1	q44	#derivative_chrom::translocation|chrom_2	8	1qter->1q32::8p11->8q22::1q32->1qter
+CPX011_1	fus_1	der(1)t(1;4;8)(p32;q35;q12)	1	FALSE	1	chr8	54600000	145138636	-	q24.3	q12.1	#translocation_balanced|chrom_1	1	8qter->8q12::1p32->1qter
+CPX011_1	fus_1	der(1)t(1;4;8)(p32;q35;q12)	1	FALSE	2	chr1	60800000	248956422	+	p31.3	q44	#translocation_balanced|chrom_1	1	8qter->8q12::1p32->1qter
+CPX011_1	fus_2	der(4)t(1;4;8)(p32;q35;q12)	1	FALSE	1	chr4	0	182300000	+	p16.3	q34.3	#translocation_balanced|chrom_2	4	4pter->4q35::1p32->1pter
+CPX011_1	fus_2	der(4)t(1;4;8)(p32;q35;q12)	1	FALSE	2	chr1	0	60800000	-	p32.1	p36.33	#translocation_balanced|chrom_2	4	4pter->4q35::1p32->1pter
+CPX011_1	fus_3	der(8)t(1;4;8)(p32;q35;q12)	1	FALSE	1	chr8	0	54600000	+	p23.3	q11.23	#translocation_balanced|chrom_3	8	8pter->8q12::4q35->4qter
+CPX011_1	fus_3	der(8)t(1;4;8)(p32;q35;q12)	1	FALSE	2	chr4	182300000	190214555	+	q35.1	q35.2	#translocation_balanced|chrom_3	8	8pter->8q12::4q35->4qter
+CPX012_1	fus_1	der(2)t(2;21;8)(q13;q22;q22)	1	FALSE	1	chr2	0	108700000	+	p25.3	q12.3	#translocation_balanced|chrom_1	2	2pter->2q13::8q22->8qter
+CPX012_1	fus_1	der(2)t(2;21;8)(q13;q22;q22)	1	FALSE	2	chr8	92300000	145138636	+	q22.1	q24.3	#translocation_balanced|chrom_1	2	2pter->2q13::8q22->8qter
+CPX012_1	fus_2	der(21)t(2;21;8)(q13;q22;q22)	1	FALSE	1	chr21	0	30200000	+	p13	q21.3	#translocation_balanced|chrom_2	21	21pter->21q22::2q13->2qter
+CPX012_1	fus_2	der(21)t(2;21;8)(q13;q22;q22)	1	FALSE	2	chr2	108700000	242193529	+	q13	q37.3	#translocation_balanced|chrom_2	21	21pter->21q22::2q13->2qter
+CPX012_1	fus_3	der(8)t(2;21;8)(q13;q22;q22)	1	FALSE	1	chr8	0	92300000	+	p23.3	q21.3	#translocation_balanced|chrom_3	8	8pter->8q22::21q22->21qter
+CPX012_1	fus_3	der(8)t(2;21;8)(q13;q22;q22)	1	FALSE	2	chr21	30200000	46709983	+	q22.11	q22.3	#translocation_balanced|chrom_3	8	8pter->8q22::21q22->21qter
+CPX013_1	fus_1	der(6)t(6;8;21)(q21;q22;q22)	1	FALSE	1	chr6	0	105000000	+	p25.3	q16.3	#translocation_balanced|chrom_1	6	6pter->6q21::21q22->21qter
+CPX013_1	fus_1	der(6)t(6;8;21)(q21;q22;q22)	1	FALSE	2	chr21	30200000	46709983	+	q22.11	q22.3	#translocation_balanced|chrom_1	6	6pter->6q21::21q22->21qter
+CPX013_1	fus_2	der(8)t(6;8;21)(q21;q22;q22)	1	FALSE	1	chr8	0	92300000	+	p23.3	q21.3	#translocation_balanced|chrom_2	8	8pter->8q22::6q21->6qter
+CPX013_1	fus_2	der(8)t(6;8;21)(q21;q22;q22)	1	FALSE	2	chr6	105000000	170805979	+	q21	q27	#translocation_balanced|chrom_2	8	8pter->8q22::6q21->6qter
+CPX013_1	fus_3	der(21)t(6;8;21)(q21;q22;q22)	1	FALSE	1	chr21	0	30200000	+	p13	q21.3	#translocation_balanced|chrom_3	21	21pter->21q22::8q22->8qter
+CPX013_1	fus_3	der(21)t(6;8;21)(q21;q22;q22)	1	FALSE	2	chr8	92300000	145138636	+	q22.1	q24.3	#translocation_balanced|chrom_3	21	21pter->21q22::8q22->8qter
+CPX014_1	fus_1	der(2)t(2;21;8)(q36;q22;q22)	1	FALSE	1	chr2	0	220700000	+	p25.3	q35	#translocation_balanced|chrom_1	2	2pter->2q36::8q22->8qter
+CPX014_1	fus_1	der(2)t(2;21;8)(q36;q22;q22)	1	FALSE	2	chr8	92300000	145138636	+	q22.1	q24.3	#translocation_balanced|chrom_1	2	2pter->2q36::8q22->8qter
+CPX014_1	fus_2	der(21)t(2;21;8)(q36;q22;q22)	1	FALSE	1	chr21	0	30200000	+	p13	q21.3	#translocation_balanced|chrom_2	21	21pter->21q22::2q36->2qter
+CPX014_1	fus_2	der(21)t(2;21;8)(q36;q22;q22)	1	FALSE	2	chr2	220700000	242193529	+	q36.1	q37.3	#translocation_balanced|chrom_2	21	21pter->21q22::2q36->2qter
+CPX014_1	fus_3	der(8)t(2;21;8)(q36;q22;q22)	1	FALSE	1	chr8	0	92300000	+	p23.3	q21.3	#translocation_balanced|chrom_3	8	8pter->8q22::21q22->21qter
+CPX014_1	fus_3	der(8)t(2;21;8)(q36;q22;q22)	1	FALSE	2	chr21	30200000	46709983	+	q22.11	q22.3	#translocation_balanced|chrom_3	8	8pter->8q22::21q22->21qter
+CPX015_1	fus_1	der(1)t(1;17;11)(q21;p13;q21)	1	FALSE	1	chr1	0	143200000	+	p36.33	q12	#translocation_balanced|chrom_1	1	1pter->1q21::11q21->11qter
+CPX015_1	fus_1	der(1)t(1;17;11)(q21;p13;q21)	1	FALSE	2	chr11	93000000	135086622	+	q21	q25	#translocation_balanced|chrom_1	1	1pter->1q21::11q21->11qter
+CPX015_1	fus_2	der(17)t(1;17;11)(q21;p13;q21)	1	FALSE	1	chr1	143200000	248956422	-	q44	q21.1	#translocation_balanced|chrom_2	17	1qter->1q21::17p13->17qter
+CPX015_1	fus_2	der(17)t(1;17;11)(q21;p13;q21)	1	FALSE	2	chr17	10800000	83257441	+	p12	q25.3	#translocation_balanced|chrom_2	17	1qter->1q21::17p13->17qter
+CPX015_1	fus_3	der(11)t(1;17;11)(q21;p13;q21)	1	FALSE	1	chr11	0	93000000	+	p15.5	q14.3	#translocation_balanced|chrom_3	11	11pter->11q21::17p13->17pter
+CPX015_1	fus_3	der(11)t(1;17;11)(q21;p13;q21)	1	FALSE	2	chr17	0	10800000	-	p13.1	p13.3	#translocation_balanced|chrom_3	11	11pter->11q21::17p13->17pter
+CPX015_1	fus_4	der(3)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr3	0	122200000	+	p26.3	q13.33	#translocation_balanced|chrom_4	3	3pter->3q21::18q23->18qter
+CPX015_1	fus_4	der(3)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr18	75400000	80373285	+	q23	q23	#translocation_balanced|chrom_4	3	3pter->3q21::18q23->18qter
+CPX015_1	fus_5	der(6)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr3	122200000	198295559	-	q29	q21.1	#translocation_balanced|chrom_5	6	3qter->3q21::6p21->6qter
+CPX015_1	fus_5	der(6)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr6	46200000	170805979	+	p12.3	q27	#translocation_balanced|chrom_5	6	3qter->3q21::6p21->6qter
+CPX015_1	fus_6	der(8)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr6	0	46200000	+	p25.3	p21.1	#translocation_balanced|chrom_6	8	6pter->6p21::8p21->8qter
+CPX015_1	fus_6	der(8)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr8	29000000	145138636	+	p12	q24.3	#translocation_balanced|chrom_6	8	6pter->6p21::8p21->8qter
+CPX015_1	fus_7	der(4)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr8	0	29000000	+	p23.3	p21.1	#translocation_balanced|chrom_7	4	8pter->8p21::4p12->4qter
+CPX015_1	fus_7	der(4)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr4	48200000	190214555	+	p11	q35.2	#translocation_balanced|chrom_7	4	8pter->8p21::4p12->4qter
+CPX015_1	fus_8	der(2)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr2	0	108700000	+	p25.3	q12.3	#translocation_balanced|chrom_8	2	2pter->2q13::4p12->4pter
+CPX015_1	fus_8	der(2)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr4	0	48200000	-	p12	p16.3	#translocation_balanced|chrom_8	2	2pter->2q13::4p12->4pter
+CPX015_1	fus_9	der(18)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr18	0	75400000	+	p11.32	q22.3	#translocation_balanced|chrom_9	18	18pter->18q23::2q13->2qter
+CPX015_1	fus_9	der(18)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr2	108700000	242193529	+	q13	q37.3	#translocation_balanced|chrom_9	18	18pter->18q23::2q13->2qter
+CPX015_1	fus_10	del(6)(q15)	1	FALSE	1	chr6	0	87300000	+	p25.3	q14.3	#deletion|chrom_10	6	6pter->6q15
+CPX015_2	fus_1	der(1)t(1;17;11)(q21;p13;q21)	1	FALSE	1	chr1	0	143200000	+	p36.33	q12	#translocation_balanced|chrom_1	1	1pter->1q21::11q21->11qter
+CPX015_2	fus_1	der(1)t(1;17;11)(q21;p13;q21)	1	FALSE	2	chr11	93000000	135086622	+	q21	q25	#translocation_balanced|chrom_1	1	1pter->1q21::11q21->11qter
+CPX015_2	fus_2	der(17)t(1;17;11)(q21;p13;q21)	1	FALSE	1	chr1	143200000	248956422	-	q44	q21.1	#translocation_balanced|chrom_2	17	1qter->1q21::17p13->17qter
+CPX015_2	fus_2	der(17)t(1;17;11)(q21;p13;q21)	1	FALSE	2	chr17	10800000	83257441	+	p12	q25.3	#translocation_balanced|chrom_2	17	1qter->1q21::17p13->17qter
+CPX015_2	fus_3	der(11)t(1;17;11)(q21;p13;q21)	1	FALSE	1	chr11	0	93000000	+	p15.5	q14.3	#translocation_balanced|chrom_3	11	11pter->11q21::17p13->17pter
+CPX015_2	fus_3	der(11)t(1;17;11)(q21;p13;q21)	1	FALSE	2	chr17	0	10800000	-	p13.1	p13.3	#translocation_balanced|chrom_3	11	11pter->11q21::17p13->17pter
+CPX015_2	fus_4	der(3)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr3	0	122200000	+	p26.3	q13.33	#translocation_balanced|chrom_4	3	3pter->3q21::18q23->18qter
+CPX015_2	fus_4	der(3)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr18	75400000	80373285	+	q23	q23	#translocation_balanced|chrom_4	3	3pter->3q21::18q23->18qter
+CPX015_2	fus_5	der(6)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr3	122200000	198295559	-	q29	q21.1	#translocation_balanced|chrom_5	6	3qter->3q21::6p21->6qter
+CPX015_2	fus_5	der(6)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr6	46200000	170805979	+	p12.3	q27	#translocation_balanced|chrom_5	6	3qter->3q21::6p21->6qter
+CPX015_2	fus_6	der(8)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr6	0	46200000	+	p25.3	p21.1	#translocation_balanced|chrom_6	8	6pter->6p21::8p21->8qter
+CPX015_2	fus_6	der(8)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr8	29000000	145138636	+	p12	q24.3	#translocation_balanced|chrom_6	8	6pter->6p21::8p21->8qter
+CPX015_2	fus_7	der(4)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr8	0	29000000	+	p23.3	p21.1	#translocation_balanced|chrom_7	4	8pter->8p21::4p12->4qter
+CPX015_2	fus_7	der(4)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr4	48200000	190214555	+	p11	q35.2	#translocation_balanced|chrom_7	4	8pter->8p21::4p12->4qter
+CPX015_2	fus_8	der(2)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr2	0	108700000	+	p25.3	q12.3	#translocation_balanced|chrom_8	2	2pter->2q13::4p12->4pter
+CPX015_2	fus_8	der(2)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr4	0	48200000	-	p12	p16.3	#translocation_balanced|chrom_8	2	2pter->2q13::4p12->4pter
+CPX015_2	fus_9	der(18)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	1	chr18	0	75400000	+	p11.32	q22.3	#translocation_balanced|chrom_9	18	18pter->18q23::2q13->2qter
+CPX015_2	fus_9	der(18)t(3;6;8;4;2;18)(q21;p21;p21;p12;q13;q23)	1	FALSE	2	chr2	108700000	242193529	+	q13	q37.3	#translocation_balanced|chrom_9	18	18pter->18q23::2q13->2qter
+CPX015_2	fus_10	del(6)(q15)	1	FALSE	1	chr6	0	87300000	+	p25.3	q14.3	#deletion|chrom_10	6	6pter->6q15
+CPX015_2	fus_11	++der(11)t(11;17)(q21;p13)	2	TRUE	1	chr11	0	93000000	+	p15.5	q14.3	#derivative_chrom::translocation|chrom_11		11pter->11q21::17p13->17pter
+CPX015_2	fus_11	++der(11)t(11;17)(q21;p13)	2	TRUE	2	chr17	0	10800000	-	p13.1	p13.3	#derivative_chrom::translocation|chrom_11		11pter->11q21::17p13->17pter
+CPX016_1	fus_1	der(8)t(8;14;15;21)(q22;q22;q15;q22)	1	FALSE	1	chr8	0	92300000	+	p23.3	q21.3	#translocation_balanced|chrom_1	8	8pter->8q22::21q22->21qter
+CPX016_1	fus_1	der(8)t(8;14;15;21)(q22;q22;q15;q22)	1	FALSE	2	chr21	30200000	46709983	+	q22.11	q22.3	#translocation_balanced|chrom_1	8	8pter->8q22::21q22->21qter
+CPX016_1	fus_2	der(14)t(8;14;15;21)(q22;q22;q15;q22)	1	FALSE	1	chr14	0	50400000	+	p13	q21.3	#translocation_balanced|chrom_2	14	14pter->14q22::8q22->8qter
+CPX016_1	fus_2	der(14)t(8;14;15;21)(q22;q22;q15;q22)	1	FALSE	2	chr8	92300000	145138636	+	q22.1	q24.3	#translocation_balanced|chrom_2	14	14pter->14q22::8q22->8qter
+CPX016_1	fus_3	der(15)t(8;14;15;21)(q22;q22;q15;q22)	1	FALSE	1	chr15	0	39800000	+	p13	q14	#translocation_balanced|chrom_3	15	15pter->15q15::14q22->14qter
+CPX016_1	fus_3	der(15)t(8;14;15;21)(q22;q22;q15;q22)	1	FALSE	2	chr14	50400000	107043718	+	q22.1	q32.33	#translocation_balanced|chrom_3	15	15pter->15q15::14q22->14qter
+CPX016_1	fus_4	der(21)t(8;14;15;21)(q22;q22;q15;q22)	1	FALSE	1	chr21	0	30200000	+	p13	q21.3	#translocation_balanced|chrom_4	21	21pter->21q22::15q15->15qter
+CPX016_1	fus_4	der(21)t(8;14;15;21)(q22;q22;q15;q22)	1	FALSE	2	chr15	39800000	101991189	+	q15.1	q26.3	#translocation_balanced|chrom_4	21	21pter->21q22::15q15->15qter
+CPX017_1	fus_1	del(12)(p13p13)	1	FALSE	1	chr12	14600000	133275309	+	p12.3	q24.33	#deletion|chrom_1	12	12p13->12qter
+CPX017_1	fus_2	der(12)t(12;21;13)(p13;q22;q14)	1	FALSE	1	chr13	39500000	114364328	-	q34	q14.11	#translocation_balanced|chrom_2	12	13qter->13q14::12p13->12qter
+CPX017_1	fus_2	der(12)t(12;21;13)(p13;q22;q14)	1	FALSE	2	chr12	14600000	133275309	+	p12.3	q24.33	#translocation_balanced|chrom_2	12	13qter->13q14::12p13->12qter
+CPX017_1	fus_3	der(21)t(12;21;13)(p13;q22;q14)	1	FALSE	1	chr21	0	30200000	+	p13	q21.3	#translocation_balanced|chrom_3	21	21pter->21q22::12p13->12p13
+CPX017_1	fus_3	der(21)t(12;21;13)(p13;q22;q14)	1	FALSE	2	chr12	0	14600000	-	p13.1	p13.33	#translocation_balanced|chrom_3	21	21pter->21q22::12p13->12p13
+CPX017_1	fus_4	der(13)t(12;21;13)(p13;q22;q14)	1	FALSE	1	chr13	0	39500000	+	p13	q13.3	#translocation_balanced|chrom_4	13	13pter->13q14::21q22->21qter
+CPX017_1	fus_4	der(13)t(12;21;13)(p13;q22;q14)	1	FALSE	2	chr21	30200000	46709983	+	q22.11	q22.3	#translocation_balanced|chrom_4	13	13pter->13q14::21q22->21qter
+CPX017_1	fus_5	i(21)(q10)	1	FALSE	1	chr21	12000000	46709983	-	q22.3	q11.1	#isometric_chrom|chrom_5	21	21qter->21q10::21q10->21qter
+CPX017_1	fus_5	i(21)(q10)	1	FALSE	2	chr21	12000000	46709983	+	q11.1	q22.3	#isometric_chrom|chrom_5	21	21qter->21q10::21q10->21qter
+CPX018_1	fus_1	der(4)t(4;17;15)(q31;q21;q24)	1	FALSE	1	chr4	0	138500000	+	p16.3	q28.3	#translocation_balanced|chrom_1	4	4pter->4q31::15q24->15qter
+CPX018_1	fus_1	der(4)t(4;17;15)(q31;q21;q24)	1	FALSE	2	chr15	72400000	101991189	+	q24.1	q26.3	#translocation_balanced|chrom_1	4	4pter->4q31::15q24->15qter
+CPX018_1	fus_2	der(17)t(4;17;15)(q31;q21;q24)	1	FALSE	1	chr17	0	39800000	+	p13.3	q12	#translocation_balanced|chrom_2	17	17pter->17q21::4q31->4qter
+CPX018_1	fus_2	der(17)t(4;17;15)(q31;q21;q24)	1	FALSE	2	chr4	138500000	190214555	+	q31.1	q35.2	#translocation_balanced|chrom_2	17	17pter->17q21::4q31->4qter
+CPX018_1	fus_3	der(15)t(4;17;15)(q31;q21;q24)	1	FALSE	1	chr15	0	72400000	+	p13	q23	#translocation_balanced|chrom_3	15	15pter->15q24::17q21->17qter
+CPX018_1	fus_3	der(15)t(4;17;15)(q31;q21;q24)	1	FALSE	2	chr17	39800000	83257441	+	q21.1	q25.3	#translocation_balanced|chrom_3	15	15pter->15q24::17q21->17qter
+CPX019_1	fus_1	inv(1)(p22q25)	1	FALSE	1	chr1	0	94300000	+	p36.33	p22.1	#inversion|chrom_1	1	1pter->1p22::1q25->1p22::1q25->1qter
+CPX019_1	fus_1	inv(1)(p22q25)	1	FALSE	2	chr1	94300000	173000000	-	q24.3	p21.3	#inversion|chrom_1	1	1pter->1p22::1q25->1p22::1q25->1qter
+CPX019_1	fus_1	inv(1)(p22q25)	1	FALSE	3	chr1	173000000	248956422	+	q25.1	q44	#inversion|chrom_1	1	1pter->1p22::1q25->1p22::1q25->1qter
+CPX019_1	fus_2	del(7)(q11q22)	1	FALSE	1	chr7	0	60100000	+	p22.3	p11.1	#deletion|chrom_2	7	7pter->7q11::7q22->7qter
+CPX019_1	fus_2	del(7)(q11q22)	1	FALSE	2	chr7	107800000	159345973	+	q31.1	q36.3	#deletion|chrom_2	7	7pter->7q11::7q22->7qter
+CPX019_1	fus_3	der(12)t(12;13;14)(q15;q31;q22)	1	FALSE	1	chr12	0	67300000	+	p13.33	q14.3	#translocation_balanced|chrom_3	12	12pter->12q15::14q22->14qter
+CPX019_1	fus_3	der(12)t(12;13;14)(q15;q31;q22)	1	FALSE	2	chr14	50400000	107043718	+	q22.1	q32.33	#translocation_balanced|chrom_3	12	12pter->12q15::14q22->14qter
+CPX019_1	fus_4	der(13)t(12;13;14)(q15;q31;q22)	1	FALSE	1	chr13	0	78500000	+	p13	q22.3	#translocation_balanced|chrom_4	13	13pter->13q31::12q15->12qter
+CPX019_1	fus_4	der(13)t(12;13;14)(q15;q31;q22)	1	FALSE	2	chr12	67300000	133275309	+	q15	q24.33	#translocation_balanced|chrom_4	13	13pter->13q31::12q15->12qter
+CPX019_1	fus_5	der(14)t(12;13;14)(q15;q31;q22)	1	FALSE	1	chr14	0	50400000	+	p13	q21.3	#translocation_balanced|chrom_5	14	14pter->14q22::13q31->13qter
+CPX019_1	fus_5	der(14)t(12;13;14)(q15;q31;q22)	1	FALSE	2	chr13	78500000	114364328	+	q31.1	q34	#translocation_balanced|chrom_5	14	14pter->14q22::13q31->13qter
+CPX019_2	fus_1	inv(1)(p22q25)	1	FALSE	1	chr1	0	94300000	+	p36.33	p22.1	#inversion|chrom_1	1	1pter->1p22::1q25->1p22::1q25->1qter
+CPX019_2	fus_1	inv(1)(p22q25)	1	FALSE	2	chr1	94300000	173000000	-	q24.3	p21.3	#inversion|chrom_1	1	1pter->1p22::1q25->1p22::1q25->1qter
+CPX019_2	fus_1	inv(1)(p22q25)	1	FALSE	3	chr1	173000000	248956422	+	q25.1	q44	#inversion|chrom_1	1	1pter->1p22::1q25->1p22::1q25->1qter
+CPX019_2	fus_2	del(7)(q11q22)	1	FALSE	1	chr7	0	60100000	+	p22.3	p11.1	#deletion|chrom_2	7	7pter->7q11::7q22->7qter
+CPX019_2	fus_2	del(7)(q11q22)	1	FALSE	2	chr7	107800000	159345973	+	q31.1	q36.3	#deletion|chrom_2	7	7pter->7q11::7q22->7qter
+CPX019_2	fus_3	der(12)t(12;13;14)(q15;q31;q22)	1	FALSE	1	chr12	0	67300000	+	p13.33	q14.3	#translocation_balanced|chrom_3	12	12pter->12q15::14q22->14qter
+CPX019_2	fus_3	der(12)t(12;13;14)(q15;q31;q22)	1	FALSE	2	chr14	50400000	107043718	+	q22.1	q32.33	#translocation_balanced|chrom_3	12	12pter->12q15::14q22->14qter
+CPX019_2	fus_4	der(13)t(12;13;14)(q15;q31;q22)	1	FALSE	1	chr13	0	78500000	+	p13	q22.3	#translocation_balanced|chrom_4	13	13pter->13q31::12q15->12qter
+CPX019_2	fus_4	der(13)t(12;13;14)(q15;q31;q22)	1	FALSE	2	chr12	67300000	133275309	+	q15	q24.33	#translocation_balanced|chrom_4	13	13pter->13q31::12q15->12qter
+CPX019_2	fus_5	der(14)t(12;13;14)(q15;q31;q22)	1	FALSE	1	chr14	0	50400000	+	p13	q21.3	#translocation_balanced|chrom_5	14	14pter->14q22::13q31->13qter
+CPX019_2	fus_5	der(14)t(12;13;14)(q15;q31;q22)	1	FALSE	2	chr13	78500000	114364328	+	q31.1	q34	#translocation_balanced|chrom_5	14	14pter->14q22::13q31->13qter
+CPX019_3	fus_1	inv(1)(p22q25)	1	FALSE	1	chr1	0	94300000	+	p36.33	p22.1	#inversion|chrom_1	1	1pter->1p22::1q25->1p22::1q25->1qter
+CPX019_3	fus_1	inv(1)(p22q25)	1	FALSE	2	chr1	94300000	173000000	-	q24.3	p21.3	#inversion|chrom_1	1	1pter->1p22::1q25->1p22::1q25->1qter
+CPX019_3	fus_1	inv(1)(p22q25)	1	FALSE	3	chr1	173000000	248956422	+	q25.1	q44	#inversion|chrom_1	1	1pter->1p22::1q25->1p22::1q25->1qter
+CPX019_3	fus_2	del(7)(q11q22)	1	FALSE	1	chr7	0	60100000	+	p22.3	p11.1	#deletion|chrom_2	7	7pter->7q11::7q22->7qter
+CPX019_3	fus_2	del(7)(q11q22)	1	FALSE	2	chr7	107800000	159345973	+	q31.1	q36.3	#deletion|chrom_2	7	7pter->7q11::7q22->7qter
+CPX019_3	fus_3	der(12)t(12;13;14)(q15;q31;q22)	1	FALSE	1	chr12	0	67300000	+	p13.33	q14.3	#translocation_balanced|chrom_3	12	12pter->12q15::14q22->14qter
+CPX019_3	fus_3	der(12)t(12;13;14)(q15;q31;q22)	1	FALSE	2	chr14	50400000	107043718	+	q22.1	q32.33	#translocation_balanced|chrom_3	12	12pter->12q15::14q22->14qter
+CPX019_3	fus_4	der(13)t(12;13;14)(q15;q31;q22)	1	FALSE	1	chr13	0	78500000	+	p13	q22.3	#translocation_balanced|chrom_4	13	13pter->13q31::12q15->12qter
+CPX019_3	fus_4	der(13)t(12;13;14)(q15;q31;q22)	1	FALSE	2	chr12	67300000	133275309	+	q15	q24.33	#translocation_balanced|chrom_4	13	13pter->13q31::12q15->12qter
+CPX019_3	fus_5	der(14)t(12;13;14)(q15;q31;q22)	1	FALSE	1	chr14	0	50400000	+	p13	q21.3	#translocation_balanced|chrom_5	14	14pter->14q22::13q31->13qter
+CPX019_3	fus_5	der(14)t(12;13;14)(q15;q31;q22)	1	FALSE	2	chr13	78500000	114364328	+	q31.1	q34	#translocation_balanced|chrom_5	14	14pter->14q22::13q31->13qter
+CPX020_1	fus_1	der(1)t(1;6;11)(p32;q21;q23)	1	FALSE	1	chr11	110600000	135086622	-	q25	q23.1	#translocation_balanced|chrom_1	1	11qter->11q23::1p32->1qter
+CPX020_1	fus_1	der(1)t(1;6;11)(p32;q21;q23)	1	FALSE	2	chr1	60800000	248956422	+	p31.3	q44	#translocation_balanced|chrom_1	1	11qter->11q23::1p32->1qter
+CPX020_1	fus_2	der(6)t(1;6;11)(p32;q21;q23)	1	FALSE	1	chr6	0	105000000	+	p25.3	q16.3	#translocation_balanced|chrom_2	6	6pter->6q21::1p32->1pter
+CPX020_1	fus_2	der(6)t(1;6;11)(p32;q21;q23)	1	FALSE	2	chr1	0	60800000	-	p32.1	p36.33	#translocation_balanced|chrom_2	6	6pter->6q21::1p32->1pter
+CPX020_1	fus_3	der(11)t(1;6;11)(p32;q21;q23)	1	FALSE	1	chr11	0	110600000	+	p15.5	q22.3	#translocation_balanced|chrom_3	11	11pter->11q23::6q21->6qter
+CPX020_1	fus_3	der(11)t(1;6;11)(p32;q21;q23)	1	FALSE	2	chr6	105000000	170805979	+	q21	q27	#translocation_balanced|chrom_3	11	11pter->11q23::6q21->6qter
+CPX020_1	fus_4	del(6)(p22)X2	2	FALSE	1	chr6	30500000	170805979	+	p21.33	q27	#deletion|chrom_4	6	6p22->6qter
+CPX021_1	fus_1	der(1;21)(q10;q10)X2	2	FALSE	1	chr1	123400000	248956422	-	q44	q11	#derivative_chrom::whole_arm_translocation|chrom_1	1;21	1qter->1q10::21q10->21qter
+CPX021_1	fus_1	der(1;21)(q10;q10)X2	2	FALSE	2	chr21	12000000	46709983	+	q11.1	q22.3	#derivative_chrom::whole_arm_translocation|chrom_1	1;21	1qter->1q10::21q10->21qter
+CPX022_1	fus_1	der(4)t(1;4)(q25;q35)X2	2	FALSE	1	chr4	0	182300000	+	p16.3	q34.3	#derivative_chrom::translocation|chrom_1	4	4pter->4q35::1q25->1qter
+CPX022_1	fus_1	der(4)t(1;4)(q25;q35)X2	2	FALSE	2	chr1	173000000	248956422	+	q25.1	q44	#derivative_chrom::translocation|chrom_1	4	4pter->4q35::1q25->1qter
+CPX023_1	fus_1	der(2)t(2;4)(q32;q31)X2	2	FALSE	1	chr2	0	182100000	+	p25.3	q31.3	#derivative_chrom::translocation|chrom_1	2	2pter->2q32::4q31->4qter
+CPX023_1	fus_1	der(2)t(2;4)(q32;q31)X2	2	FALSE	2	chr4	138500000	190214555	+	q31.1	q35.2	#derivative_chrom::translocation|chrom_1	2	2pter->2q32::4q31->4qter
+CPX024_1	fus_1	+der(18)t(8;18)(p11;q11)X2	2	TRUE	1	chr18	0	18500000	+	p11.32	p11.1	#derivative_chrom::translocation|chrom_1		18pter->18q11::8p11->8pter
+CPX024_1	fus_1	+der(18)t(8;18)(p11;q11)X2	2	TRUE	2	chr8	0	45200000	-	p11.1	p23.3	#derivative_chrom::translocation|chrom_1		18pter->18q11::8p11->8pter
+CPX025_1	fus_1	der(1;16)(q10;p10)X2	2	FALSE	1	chr1	123400000	248956422	-	q44	q11	#derivative_chrom::whole_arm_translocation|chrom_1	1;16	1qter->1q10::16p10->16pter
+CPX025_1	fus_1	der(1;16)(q10;p10)X2	2	FALSE	2	chr16	0	36800000	-	p11.1	p13.3	#derivative_chrom::whole_arm_translocation|chrom_1	1;16	1qter->1q10::16p10->16pter
+CPX026_1	fus_1	+der(7)t(7;10)(q22;q22)X3	3	TRUE	1	chr7	0	98400000	+	p22.3	q21.3	#derivative_chrom::translocation|chrom_1		7pter->7q22::10q22->10qter
+CPX026_1	fus_1	+der(7)t(7;10)(q22;q22)X3	3	TRUE	2	chr10	68800000	133797422	+	q22.1	q26.3	#derivative_chrom::translocation|chrom_1		7pter->7q22::10q22->10qter
+CPX026_1	fus_2	i(8)(q10)	1	FALSE	1	chr8	45200000	145138636	-	q24.3	q11.1	#isometric_chrom|chrom_2	8	8qter->8q10::8q10->8qter
+CPX026_1	fus_2	i(8)(q10)	1	FALSE	2	chr8	45200000	145138636	+	q11.1	q24.3	#isometric_chrom|chrom_2	8	8qter->8q10::8q10->8qter
+CPX027_1	fus_1	del(1)(p21)X2	2	FALSE	1	chr1	106700000	248956422	+	p13.3	q44	#deletion|chrom_1	1	1p21->1qter
+CPX027_1	fus_2	+del(1)(q23)X2	2	TRUE	1	chr1	0	156600000	+	p36.33	q22	#deletion|chrom_2		1pter->1q23
+CPX027_1	fus_3	der(14)t(14;17)(q32;q21)X2	2	FALSE	1	chr14	0	89300000	+	p13	q31.3	#derivative_chrom::translocation|chrom_3	14	14pter->14q32::17q21->17qter
+CPX027_1	fus_3	der(14)t(14;17)(q32;q21)X2	2	FALSE	2	chr17	39800000	83257441	+	q21.1	q25.3	#derivative_chrom::translocation|chrom_3	14	14pter->14q32::17q21->17qter
+CPX028_1	fus_1	der(9)t(8;9)(q12;p13)t(9;22)(q34;q11)X2	2	FALSE	1	chr8	54600000	145138636	-	q24.3	q12.1	#derivative_chrom::translocation|chrom_1	9	8qter->8q12::9p13->9q34::22q11->22qter
+CPX028_1	fus_1	der(9)t(8;9)(q12;p13)t(9;22)(q34;q11)X2	2	FALSE	2	chr9	39000000	127500000	+	p12	q33.3	#derivative_chrom::translocation|chrom_1	9	8qter->8q12::9p13->9q34::22q11->22qter
+CPX028_1	fus_1	der(9)t(8;9)(q12;p13)t(9;22)(q34;q11)X2	2	FALSE	3	chr22	15000000	50818468	+	q11.1	q13.33	#derivative_chrom::translocation|chrom_1	9	8qter->8q12::9p13->9q34::22q11->22qter
+CPX028_1	fus_2	der(22)t(9;22)(q34;q11)	1	FALSE	1	chr22	0	15000000	+	p13	p11.1	#derivative_chrom::translocation|chrom_2	22	22pter->22q11::9q34->9qter
+CPX028_1	fus_2	der(22)t(9;22)(q34;q11)	1	FALSE	2	chr9	127500000	138394717	+	q34.11	q34.3	#derivative_chrom::translocation|chrom_2	22	22pter->22q11::9q34->9qter
+CPX029_1	fus_1	del(X)(q26)X2	2	FALSE	1	chrX	0	129500000	+	p22.33	q25	#deletion|chrom_1	X	Xpter->Xq26
+CPX029_1	fus_2	der(13)t(1;13)(q12;q11)X2	2	FALSE	1	chr13	0	17700000	+	p13	p11.1	#derivative_chrom::translocation|chrom_2	13	13pter->13q11::1q12->1qter
+CPX029_1	fus_2	der(13)t(1;13)(q12;q11)X2	2	FALSE	2	chr1	125100000	248956422	+	q12	q44	#derivative_chrom::translocation|chrom_2	13	13pter->13q11::1q12->1qter
+CPX030_1	fus_1	der(6)t(6;14)(p11;q32)X2	2	FALSE	1	chr14	89300000	107043718	-	q32.33	q32.11	#derivative_chrom::translocation|chrom_1	6	14qter->14q32::6p11->6qter
+CPX030_1	fus_1	der(6)t(6;14)(p11;q32)X2	2	FALSE	2	chr6	59800000	170805979	+	q11.1	q27	#derivative_chrom::translocation|chrom_1	6	14qter->14q32::6p11->6qter
+CPX030_1	fus_2	der(20;21)(p10;q10)	1	FALSE	1	chr20	0	28100000	+	p13	p11.1	#derivative_chrom::whole_arm_translocation|chrom_2	20;21	20pter->20p10::21q10->21qter
+CPX030_1	fus_2	der(20;21)(p10;q10)	1	FALSE	2	chr21	12000000	46709983	+	q11.1	q22.3	#derivative_chrom::whole_arm_translocation|chrom_2	20;21	20pter->20p10::21q10->21qter
+CPX031_2	fus_1	++der(1;7)(q10;p10)	2	TRUE	1	chr1	123400000	248956422	-	q44	q11	#derivative_chrom::whole_arm_translocation|chrom_1		1qter->1q10::7p10->7pter
+CPX031_2	fus_1	++der(1;7)(q10;p10)	2	TRUE	2	chr7	0	60100000	-	p11.1	p22.3	#derivative_chrom::whole_arm_translocation|chrom_1		1qter->1q10::7p10->7pter
+CPX032_1	fus_1	der(7;9)(q10;q10)	1	FALSE	1	chr7	60100000	159345973	-	q36.3	q11.1	#derivative_chrom::whole_arm_translocation|chrom_1	7;9	7qter->7q10::9q10->9qter
+CPX032_1	fus_1	der(7;9)(q10;q10)	1	FALSE	2	chr9	43000000	138394717	+	q11	q34.3	#derivative_chrom::whole_arm_translocation|chrom_1	7;9	7qter->7q10::9q10->9qter
+CPX032_2	fus_1	der(7;9)(q10;q10)	1	FALSE	1	chr7	60100000	159345973	-	q36.3	q11.1	#derivative_chrom::whole_arm_translocation|chrom_1	7;9	7qter->7q10::9q10->9qter
+CPX032_2	fus_1	der(7;9)(q10;q10)	1	FALSE	2	chr9	43000000	138394717	+	q11	q34.3	#derivative_chrom::whole_arm_translocation|chrom_1	7;9	7qter->7q10::9q10->9qter
+CPX033_1	fus_1	+der(1;9)(q10;p10)	1	TRUE	1	chr1	123400000	248956422	-	q44	q11	#derivative_chrom::whole_arm_translocation|chrom_1		1qter->1q10::9p10->9pter
+CPX033_1	fus_1	+der(1;9)(q10;p10)	1	TRUE	2	chr9	0	43000000	-	p11.1	p24.3	#derivative_chrom::whole_arm_translocation|chrom_1		1qter->1q10::9p10->9pter
+CPX033_2	fus_1	++der(1;9)(q10;p10)	2	TRUE	1	chr1	123400000	248956422	-	q44	q11	#derivative_chrom::whole_arm_translocation|chrom_1		1qter->1q10::9p10->9pter
+CPX033_2	fus_1	++der(1;9)(q10;p10)	2	TRUE	2	chr9	0	43000000	-	p11.1	p24.3	#derivative_chrom::whole_arm_translocation|chrom_1		1qter->1q10::9p10->9pter
+CPX033_2	fus_2	++der(1;9)(q10;p10)	2	TRUE	1	chr1	123400000	248956422	-	q44	q11	#derivative_chrom::whole_arm_translocation|chrom_2		1qter->1q10::9p10->9pter
+CPX033_2	fus_2	++der(1;9)(q10;p10)	2	TRUE	2	chr9	0	43000000	-	p11.1	p24.3	#derivative_chrom::whole_arm_translocation|chrom_2		1qter->1q10::9p10->9pter
+CPX034_1	fus_1	der(5;17)(p10;q10)	1	FALSE	1	chr5	0	48800000	+	p15.33	p11	#derivative_chrom::whole_arm_translocation|chrom_1	5;17	5pter->5p10::17q10->17qter
+CPX034_1	fus_1	der(5;17)(p10;q10)	1	FALSE	2	chr17	25100000	83257441	+	q11.1	q25.3	#derivative_chrom::whole_arm_translocation|chrom_1	5;17	5pter->5p10::17q10->17qter
+CPX034_2	fus_1	der(5;17)(p10;q10)	1	FALSE	1	chr5	0	48800000	+	p15.33	p11	#derivative_chrom::whole_arm_translocation|chrom_1	5;17	5pter->5p10::17q10->17qter
+CPX034_2	fus_1	der(5;17)(p10;q10)	1	FALSE	2	chr17	25100000	83257441	+	q11.1	q25.3	#derivative_chrom::whole_arm_translocation|chrom_1	5;17	5pter->5p10::17q10->17qter
+CPX035_1	fus_1	der(3)t(3;5)(p21;q22)	1	FALSE	1	chr5	110200000	181538259	-	q35.3	q22.1	#derivative_chrom::translocation|chrom_1	3	5qter->5q22::3p21->3qter
+CPX035_1	fus_1	der(3)t(3;5)(p21;q22)	1	FALSE	2	chr3	54400000	198295559	+	p14.3	q29	#derivative_chrom::translocation|chrom_1	3	5qter->5q22::3p21->3qter
+CPX035_2	fus_1	der(3)t(3;5)(p21;q22)	1	FALSE	1	chr5	110200000	181538259	-	q35.3	q22.1	#derivative_chrom::translocation|chrom_1	3	5qter->5q22::3p21->3qter
+CPX035_2	fus_1	der(3)t(3;5)(p21;q22)	1	FALSE	2	chr3	54400000	198295559	+	p14.3	q29	#derivative_chrom::translocation|chrom_1	3	5qter->5q22::3p21->3qter
+CPX035_2	fus_2	del(14)(q24)	1	FALSE	1	chr14	0	67400000	+	p13	q23.3	#deletion|chrom_2	14	14pter->14q24
+CPX036_1	fus_1	der(3)t(3;13)(q21;q32)	1	FALSE	1	chr3	0	122200000	+	p26.3	q13.33	#translocation_balanced|chrom_1	3	3pter->3q21::13q32->13qter
+CPX036_1	fus_1	der(3)t(3;13)(q21;q32)	1	FALSE	2	chr13	94400000	114364328	+	q32.1	q34	#translocation_balanced|chrom_1	3	3pter->3q21::13q32->13qter
+CPX036_1	fus_2	der(13)t(3;13)(q21;q32)	1	FALSE	1	chr13	0	94400000	+	p13	q31.3	#translocation_balanced|chrom_2	13	13pter->13q32::3q21->3qter
+CPX036_1	fus_2	der(13)t(3;13)(q21;q32)	1	FALSE	2	chr3	122200000	198295559	+	q21.1	q29	#translocation_balanced|chrom_2	13	13pter->13q32::3q21->3qter
+CPX036_1	fus_3	der(3)t(3;17;15)(q23;q21;q24)	1	FALSE	1	chr3	0	139000000	+	p26.3	q22.3	#translocation_balanced|chrom_3	3	3pter->3q23::15q24->15qter
+CPX036_1	fus_3	der(3)t(3;17;15)(q23;q21;q24)	1	FALSE	2	chr15	72400000	101991189	+	q24.1	q26.3	#translocation_balanced|chrom_3	3	3pter->3q23::15q24->15qter
+CPX036_1	fus_4	der(17)t(3;17;15)(q23;q21;q24)	1	FALSE	1	chr17	0	39800000	+	p13.3	q12	#translocation_balanced|chrom_4	17	17pter->17q21::3q23->3qter
+CPX036_1	fus_4	der(17)t(3;17;15)(q23;q21;q24)	1	FALSE	2	chr3	139000000	198295559	+	q23	q29	#translocation_balanced|chrom_4	17	17pter->17q21::3q23->3qter
+CPX036_1	fus_5	der(15)t(3;17;15)(q23;q21;q24)	1	FALSE	1	chr15	0	72400000	+	p13	q23	#translocation_balanced|chrom_5	15	15pter->15q24::17q21->17qter
+CPX036_1	fus_5	der(15)t(3;17;15)(q23;q21;q24)	1	FALSE	2	chr17	39800000	83257441	+	q21.1	q25.3	#translocation_balanced|chrom_5	15	15pter->15q24::17q21->17qter
+CPX036_2	fus_1	der(3)t(3;13)(q21;q32)	1	FALSE	1	chr3	0	122200000	+	p26.3	q13.33	#translocation_balanced|chrom_1	3	3pter->3q21::13q32->13qter
+CPX036_2	fus_1	der(3)t(3;13)(q21;q32)	1	FALSE	2	chr13	94400000	114364328	+	q32.1	q34	#translocation_balanced|chrom_1	3	3pter->3q21::13q32->13qter
+CPX036_2	fus_2	der(13)t(3;13)(q21;q32)	1	FALSE	1	chr13	0	94400000	+	p13	q31.3	#translocation_balanced|chrom_2	13	13pter->13q32::3q21->3qter
+CPX036_2	fus_2	der(13)t(3;13)(q21;q32)	1	FALSE	2	chr3	122200000	198295559	+	q21.1	q29	#translocation_balanced|chrom_2	13	13pter->13q32::3q21->3qter
+CPX036_2	fus_3	der(3)t(3;17;15)(q23;q21;q24)	1	FALSE	1	chr3	0	139000000	+	p26.3	q22.3	#translocation_balanced|chrom_3	3	3pter->3q23::15q24->15qter
+CPX036_2	fus_3	der(3)t(3;17;15)(q23;q21;q24)	1	FALSE	2	chr15	72400000	101991189	+	q24.1	q26.3	#translocation_balanced|chrom_3	3	3pter->3q23::15q24->15qter
+CPX036_2	fus_4	der(17)t(3;17;15)(q23;q21;q24)	1	FALSE	1	chr17	0	39800000	+	p13.3	q12	#translocation_balanced|chrom_4	17	17pter->17q21::3q23->3qter
+CPX036_2	fus_4	der(17)t(3;17;15)(q23;q21;q24)	1	FALSE	2	chr3	139000000	198295559	+	q23	q29	#translocation_balanced|chrom_4	17	17pter->17q21::3q23->3qter
+CPX036_2	fus_5	der(15)t(3;17;15)(q23;q21;q24)	1	FALSE	1	chr15	0	72400000	+	p13	q23	#translocation_balanced|chrom_5	15	15pter->15q24::17q21->17qter
+CPX036_2	fus_5	der(15)t(3;17;15)(q23;q21;q24)	1	FALSE	2	chr17	39800000	83257441	+	q21.1	q25.3	#translocation_balanced|chrom_5	15	15pter->15q24::17q21->17qter
+CPX036_2	fus_6	der(8;18)(q10;q10)	1	FALSE	1	chr8	45200000	145138636	-	q24.3	q11.1	#derivative_chrom::whole_arm_translocation|chrom_6	8;18	8qter->8q10::18q10->18qter
+CPX036_2	fus_6	der(8;18)(q10;q10)	1	FALSE	2	chr18	18500000	80373285	+	q11.1	q23	#derivative_chrom::whole_arm_translocation|chrom_6	8;18	8qter->8q10::18q10->18qter
+CPX037_1	fus_1	del(3)(q21)	1	FALSE	1	chr3	0	122200000	+	p26.3	q13.33	#deletion|chrom_1	3	3pter->3q21
+CPX037_1	fus_2	der(11)t(11;15)(q23;q15)	1	FALSE	1	chr11	0	110600000	+	p15.5	q22.3	#translocation_balanced|chrom_2	11	11pter->11q23::15q15->15qter
+CPX037_1	fus_2	der(11)t(11;15)(q23;q15)	1	FALSE	2	chr15	39800000	101991189	+	q15.1	q26.3	#translocation_balanced|chrom_2	11	11pter->11q23::15q15->15qter
+CPX037_1	fus_3	der(15)t(11;15)(q23;q15)	1	FALSE	1	chr15	0	39800000	+	p13	q14	#translocation_balanced|chrom_3	15	15pter->15q15::11q23->11qter
+CPX037_1	fus_3	der(15)t(11;15)(q23;q15)	1	FALSE	2	chr11	110600000	135086622	+	q23.1	q25	#translocation_balanced|chrom_3	15	15pter->15q15::11q23->11qter
+CPX037_2	fus_1	del(3)(q21)	1	FALSE	1	chr3	0	122200000	+	p26.3	q13.33	#deletion|chrom_1	3	3pter->3q21
+CPX037_2	fus_2	der(11)t(11;15)(q23;q15)	1	FALSE	1	chr11	0	110600000	+	p15.5	q22.3	#translocation_balanced|chrom_2	11	11pter->11q23::15q15->15qter
+CPX037_2	fus_2	der(11)t(11;15)(q23;q15)	1	FALSE	2	chr15	39800000	101991189	+	q15.1	q26.3	#translocation_balanced|chrom_2	11	11pter->11q23::15q15->15qter
+CPX037_2	fus_3	der(15)t(11;15)(q23;q15)	1	FALSE	1	chr15	0	39800000	+	p13	q14	#translocation_balanced|chrom_3	15	15pter->15q15::11q23->11qter
+CPX037_2	fus_3	der(15)t(11;15)(q23;q15)	1	FALSE	2	chr11	110600000	135086622	+	q23.1	q25	#translocation_balanced|chrom_3	15	15pter->15q15::11q23->11qter
+CPX037_2	fus_4	++der(15)t(11;15)(q23;q15)	2	TRUE	1	chr15	0	39800000	+	p13	q14	#derivative_chrom::translocation|chrom_4		15pter->15q15::11q23->11qter
+CPX037_2	fus_4	++der(15)t(11;15)(q23;q15)	2	TRUE	2	chr11	110600000	135086622	+	q23.1	q25	#derivative_chrom::translocation|chrom_4		15pter->15q15::11q23->11qter
+CPX038_1	fus_1	i(6)(p10)	1	FALSE	1	chr6	0	59800000	+	p25.3	p11.1	#isometric_chrom|chrom_1	6	6pter->6p10::6p10->6pter
+CPX038_1	fus_1	i(6)(p10)	1	FALSE	2	chr6	0	59800000	-	p11.1	p25.3	#isometric_chrom|chrom_1	6	6pter->6p10::6p10->6pter
+CPX038_2	fus_1	i(6)(p10)	1	FALSE	1	chr6	0	59800000	+	p25.3	p11.1	#isometric_chrom|chrom_1	6	6pter->6p10::6p10->6pter
+CPX038_2	fus_1	i(6)(p10)	1	FALSE	2	chr6	0	59800000	-	p11.1	p25.3	#isometric_chrom|chrom_1	6	6pter->6p10::6p10->6pter
+CPX038_2	fus_2	der(8)t(3;8)(q12;p23)	1	FALSE	1	chr3	98600000	198295559	-	q29	q12.1	#derivative_chrom::translocation|chrom_2	8	3qter->3q12::8p23->8qter
+CPX038_2	fus_2	der(8)t(3;8)(q12;p23)	1	FALSE	2	chr8	12800000	145138636	+	p22	q24.3	#derivative_chrom::translocation|chrom_2	8	3qter->3q12::8p23->8qter
+CPX039_1	fus_1	del(10)(q22q24)	1	FALSE	1	chr10	0	68800000	+	p15.3	q21.3	#deletion|chrom_1	10	10pter->10q22::10q24->10qter
+CPX039_1	fus_1	del(10)(q22q24)	1	FALSE	2	chr10	104000000	133797422	+	q25.1	q26.3	#deletion|chrom_1	10	10pter->10q22::10q24->10qter
+CPX039_1	fus_2	der(18)t(1;18)(q11;q23)	1	FALSE	1	chr18	0	75400000	+	p11.32	q22.3	#derivative_chrom::translocation|chrom_2	18	18pter->18q23::1q11->1qter
+CPX039_1	fus_2	der(18)t(1;18)(q11;q23)	1	FALSE	2	chr1	123400000	248956422	+	q11	q44	#derivative_chrom::translocation|chrom_2	18	18pter->18q23::1q11->1qter
+CPX039_2	fus_1	del(10)(q22q24)	1	FALSE	1	chr10	0	68800000	+	p15.3	q21.3	#deletion|chrom_1	10	10pter->10q22::10q24->10qter
+CPX039_2	fus_1	del(10)(q22q24)	1	FALSE	2	chr10	104000000	133797422	+	q25.1	q26.3	#deletion|chrom_1	10	10pter->10q22::10q24->10qter
+CPX039_2	fus_2	der(18)t(1;18)(q11;q23)	1	FALSE	1	chr18	0	75400000	+	p11.32	q22.3	#derivative_chrom::translocation|chrom_2	18	18pter->18q23::1q11->1qter
+CPX039_2	fus_2	der(18)t(1;18)(q11;q23)	1	FALSE	2	chr1	123400000	248956422	+	q11	q44	#derivative_chrom::translocation|chrom_2	18	18pter->18q23::1q11->1qter
+CPX039_2	fus_3	der(8)t(8;14)(q24;q32)	1	FALSE	1	chr8	0	116700000	+	p23.3	q23.3	#translocation_balanced|chrom_3	8	8pter->8q24::14q32->14qter
+CPX039_2	fus_3	der(8)t(8;14)(q24;q32)	1	FALSE	2	chr14	89300000	107043718	+	q32.11	q32.33	#translocation_balanced|chrom_3	8	8pter->8q24::14q32->14qter
+CPX039_2	fus_4	der(14)t(8;14)(q24;q32)	1	FALSE	1	chr14	0	89300000	+	p13	q31.3	#translocation_balanced|chrom_4	14	14pter->14q32::8q24->8qter
+CPX039_2	fus_4	der(14)t(8;14)(q24;q32)	1	FALSE	2	chr8	116700000	145138636	+	q24.11	q24.3	#translocation_balanced|chrom_4	14	14pter->14q32::8q24->8qter
+CPX039_2	fus_5	del(11)(p15p13)	1	FALSE	1	chr11	36400000	135086622	+	p12	q25	#deletion|chrom_5	11	11p13->11qter
+CPX039_2	fus_6	dup(12)(q15q21)	1	FALSE	1	chr12	0	67300000	+	p13.33	q14.3	#duplication|chrom_6	12	12pter->12q15::12q15->12q21::12q15->12q21::12q21->12qter
+CPX039_2	fus_6	dup(12)(q15q21)	1	FALSE	2	chr12	67300000	92200000	+	q15	q21.33	#duplication|chrom_6	12	12pter->12q15::12q15->12q21::12q15->12q21::12q21->12qter
+CPX039_2	fus_6	dup(12)(q15q21)	1	FALSE	3	chr12	67300000	92200000	+	q15	q21.33	#duplication|chrom_6	12	12pter->12q15::12q15->12q21::12q15->12q21::12q21->12qter
+CPX039_2	fus_6	dup(12)(q15q21)	1	FALSE	4	chr12	92200000	133275309	+	q22	q24.33	#duplication|chrom_6	12	12pter->12q15::12q15->12q21::12q15->12q21::12q21->12qter
+CPX040_3	fus_1	+der(17)t(12;17)(q13;p13)	1	TRUE	1	chr12	46000000	133275309	-	q24.33	q13.11	#derivative_chrom::translocation|chrom_1		12qter->12q13::17p13->17qter
+CPX040_3	fus_1	+der(17)t(12;17)(q13;p13)	1	TRUE	2	chr17	10800000	83257441	+	p12	q25.3	#derivative_chrom::translocation|chrom_1		12qter->12q13::17p13->17qter
+CPX040_3	fus_2	+der(22)t(17;22)(q11;p11)	1	TRUE	1	chr17	25100000	83257441	-	q25.3	q11.1	#derivative_chrom::translocation|chrom_2		17qter->17q11::22p11->22qter
+CPX040_3	fus_2	+der(22)t(17;22)(q11;p11)	1	TRUE	2	chr22	15000000	50818468	+	q11.1	q13.33	#derivative_chrom::translocation|chrom_2		17qter->17q11::22p11->22qter
+CPX041_1	fus_1	i(9)(p10)	1	FALSE	1	chr9	0	43000000	+	p24.3	p11.1	#isometric_chrom|chrom_1	9	9pter->9p10::9p10->9pter
+CPX041_1	fus_1	i(9)(p10)	1	FALSE	2	chr9	0	43000000	-	p11.1	p24.3	#isometric_chrom|chrom_1	9	9pter->9p10::9p10->9pter
+CPX041_1	fus_2	i(9)(q10)	1	FALSE	1	chr9	43000000	138394717	-	q34.3	q11	#isometric_chrom|chrom_2	9	9qter->9p10::9p10->9qter
+CPX041_1	fus_2	i(9)(q10)	1	FALSE	2	chr9	43000000	138394717	+	q11	q34.3	#isometric_chrom|chrom_2	9	9qter->9p10::9p10->9qter
+CPX042_1	fus_1	i(X)(p10)	1	FALSE	1	chrX	0	61000000	+	p22.33	p11.1	#isometric_chrom|chrom_1	X	Xpter->Xp10::Xp10->Xpter
+CPX042_1	fus_1	i(X)(p10)	1	FALSE	2	chrX	0	61000000	-	p11.1	p22.33	#isometric_chrom|chrom_1	X	Xpter->Xp10::Xp10->Xpter
+CPX042_1	fus_2	+i(X)(p10)	1	TRUE	1	chrX	0	61000000	+	p22.33	p11.1	#isometric_chrom|chrom_2		Xpter->Xp10::Xp10->Xpter
+CPX042_1	fus_2	+i(X)(p10)	1	TRUE	2	chrX	0	61000000	-	p11.1	p22.33	#isometric_chrom|chrom_2		Xpter->Xp10::Xp10->Xpter
+CPX043_1	fus_1	i(8)(q10)	1	FALSE	1	chr8	45200000	145138636	-	q24.3	q11.1	#isometric_chrom|chrom_1	8	8qter->8q10::8q10->8qter
+CPX043_1	fus_1	i(8)(q10)	1	FALSE	2	chr8	45200000	145138636	+	q11.1	q24.3	#isometric_chrom|chrom_1	8	8qter->8q10::8q10->8qter
+CPX043_1	fus_2	+i(8)(q10)	1	TRUE	1	chr8	45200000	145138636	-	q24.3	q11.1	#isometric_chrom|chrom_2		8qter->8q10::8q10->8qter
+CPX043_1	fus_2	+i(8)(q10)	1	TRUE	2	chr8	45200000	145138636	+	q11.1	q24.3	#isometric_chrom|chrom_2		8qter->8q10::8q10->8qter
+CPX044_1	fus_1	i(7)(q10)	1	FALSE	1	chr7	60100000	159345973	-	q36.3	q11.1	#isometric_chrom|chrom_1	7	7qter->7q10::7q10->7qter
+CPX044_1	fus_1	i(7)(q10)	1	FALSE	2	chr7	60100000	159345973	+	q11.1	q36.3	#isometric_chrom|chrom_1	7	7qter->7q10::7q10->7qter
+CPX044_1	fus_2	i(14)(q10)	1	FALSE	1	chr14	17200000	107043718	-	q32.33	q11.1	#isometric_chrom|chrom_2	14	14qter->14q10::14q10->14qter
+CPX044_1	fus_2	i(14)(q10)	1	FALSE	2	chr14	17200000	107043718	+	q11.1	q32.33	#isometric_chrom|chrom_2	14	14qter->14q10::14q10->14qter
+CPX045_1	fus_1	dic(1;10)(p36;p15)	1	FALSE	1	chr1	27600000	248956422	-	q44	p35.3	#centric_chrom::dicentric_chrom|chrom_1	1;10	1qter->1p36::10p15->10qter
+CPX045_1	fus_1	dic(1;10)(p36;p15)	1	FALSE	2	chr10	6600000	133797422	+	p14	q26.3	#centric_chrom::dicentric_chrom|chrom_1	1;10	1qter->1p36::10p15->10qter
+CPX045_1	fus_2	i(17)(q10)	1	FALSE	1	chr17	25100000	83257441	-	q25.3	q11.1	#isometric_chrom|chrom_2	17	17qter->17q10::17q10->17qter
+CPX045_1	fus_2	i(17)(q10)	1	FALSE	2	chr17	25100000	83257441	+	q11.1	q25.3	#isometric_chrom|chrom_2	17	17qter->17q10::17q10->17qter
+CPX046_1	fus_1	dic(8;21)(q21;q22)	1	FALSE	1	chr8	0	72000000	+	p23.3	q13.3	#centric_chrom::dicentric_chrom|chrom_1	8;21	8pter->8q21::21q22->21pter
+CPX046_1	fus_1	dic(8;21)(q21;q22)	1	FALSE	2	chr21	0	30200000	-	q21.3	p13	#centric_chrom::dicentric_chrom|chrom_1	8;21	8pter->8q21::21q22->21pter
+CPX046_1	fus_2	+dic(8;21)(p21;q22)X2	2	TRUE	1	chr8	29000000	145138636	-	q24.3	p12	#centric_chrom::dicentric_chrom|chrom_2		8qter->8p21::21q22->21pter
+CPX046_1	fus_2	+dic(8;21)(p21;q22)X2	2	TRUE	2	chr21	0	30200000	-	q21.3	p13	#centric_chrom::dicentric_chrom|chrom_2		8qter->8p21::21q22->21pter
+CPX047_1	fus_1	del(5)(q11)	1	FALSE	1	chr5	0	48800000	+	p15.33	p11	#deletion|chrom_1	5	5pter->5q11
+CPX047_1	fus_2	dic(7;18)(q11;q11)	1	FALSE	1	chr7	0	60100000	+	p22.3	p11.1	#centric_chrom::dicentric_chrom|chrom_2	7;18	7pter->7q11::18q11->18pter
+CPX047_1	fus_2	dic(7;18)(q11;q11)	1	FALSE	2	chr18	0	18500000	-	p11.1	p11.32	#centric_chrom::dicentric_chrom|chrom_2	7;18	7pter->7q11::18q11->18pter
+CPX047_1	fus_3	i(8)(q10)X2	2	FALSE	1	chr8	45200000	145138636	-	q24.3	q11.1	#isometric_chrom|chrom_3	8	8qter->8q10::8q10->8qter
+CPX047_1	fus_3	i(8)(q10)X2	2	FALSE	2	chr8	45200000	145138636	+	q11.1	q24.3	#isometric_chrom|chrom_3	8	8qter->8q10::8q10->8qter
+CPX047_1	fus_4	der(16)t(16;22)(q11;q11)	1	FALSE	1	chr16	0	36800000	+	p13.3	p11.1	#derivative_chrom::translocation|chrom_4	16	16pter->16q11::22q11->22qter
+CPX047_1	fus_4	der(16)t(16;22)(q11;q11)	1	FALSE	2	chr22	15000000	50818468	+	q11.1	q13.33	#derivative_chrom::translocation|chrom_4	16	16pter->16q11::22q11->22qter
+CPX047_1	fus_5	der(17)t(5;17)(p11;p11)	1	FALSE	1	chr5	0	48800000	+	p15.33	p11	#derivative_chrom::translocation|chrom_5	17	5pter->5q11::17p11->17qter
+CPX047_1	fus_5	der(17)t(5;17)(p11;p11)	1	FALSE	2	chr17	25100000	83257441	+	q11.1	q25.3	#derivative_chrom::translocation|chrom_5	17	5pter->5q11::17p11->17qter
+CPX047_1	fus_6	trp(21)(q21q22)	1	FALSE	1	chr21	0	15000000	+	p13	q11.2	#triplication|chrom_6	21	21pter->21q21::21q21->21q22::21q21->21q22::21q21->21q22
+CPX047_1	fus_6	trp(21)(q21q22)	1	FALSE	2	chr21	15000000	46709983	+	q21.1	q22.3	#triplication|chrom_6	21	21pter->21q21::21q21->21q22::21q21->21q22::21q21->21q22
+CPX047_1	fus_6	trp(21)(q21q22)	1	FALSE	3	chr21	15000000	46709983	+	q21.1	q22.3	#triplication|chrom_6	21	21pter->21q21::21q21->21q22::21q21->21q22::21q21->21q22
+CPX047_1	fus_6	trp(21)(q21q22)	1	FALSE	4	chr21	15000000	46709983	+	q21.1	q22.3	#triplication|chrom_6	21	21pter->21q21::21q21->21q22::21q21->21q22::21q21->21q22
+CPX048_1	fus_1	+i(6)(q10)	1	TRUE	1	chr6	59800000	170805979	-	q27	q11.1	#isometric_chrom|chrom_1		6qter->6q10::6q10->6qter
+CPX048_1	fus_1	+i(6)(q10)	1	TRUE	2	chr6	59800000	170805979	+	q11.1	q27	#isometric_chrom|chrom_1		6qter->6q10::6q10->6qter
+CPX048_1	fus_2	der(9)t(9;22)(q34;q11)X2	2	FALSE	1	chr9	0	127500000	+	p24.3	q33.3	#translocation_balanced|chrom_2	9	9pter->9q34::22q11->22qter
+CPX048_1	fus_2	der(9)t(9;22)(q34;q11)X2	2	FALSE	2	chr22	15000000	50818468	+	q11.1	q13.33	#translocation_balanced|chrom_2	9	9pter->9q34::22q11->22qter
+CPX048_1	fus_3	der(22)t(9;22)(q34;q11)X2	2	FALSE	1	chr22	0	15000000	+	p13	p11.1	#translocation_balanced|chrom_3	22	22pter->22q11::9q34->9qter
+CPX048_1	fus_3	der(22)t(9;22)(q34;q11)X2	2	FALSE	2	chr9	127500000	138394717	+	q34.11	q34.3	#translocation_balanced|chrom_3	22	22pter->22q11::9q34->9qter
+CPX048_1	fus_4	+i(11)(q10)	1	TRUE	1	chr11	53400000	135086622	-	q25	q11	#isometric_chrom|chrom_4		11qter->11q10::11q10->11qter
+CPX048_1	fus_4	+i(11)(q10)	1	TRUE	2	chr11	53400000	135086622	+	q11	q25	#isometric_chrom|chrom_4		11qter->11q10::11q10->11qter
+CPX048_1	fus_5	+i(12)(q10)	1	TRUE	1	chr12	35500000	133275309	-	q24.33	q11	#isometric_chrom|chrom_5		12qter->12q10::12q10->12qter
+CPX048_1	fus_5	+i(12)(q10)	1	TRUE	2	chr12	35500000	133275309	+	q11	q24.33	#isometric_chrom|chrom_5		12qter->12q10::12q10->12qter
+CPX048_1	fus_6	+i(19)(q10)	1	TRUE	1	chr19	26200000	58617616	-	q13.43	q11	#isometric_chrom|chrom_6		19qter->19q10::19q10->19qter
+CPX048_1	fus_6	+i(19)(q10)	1	TRUE	2	chr19	26200000	58617616	+	q11	q13.43	#isometric_chrom|chrom_6		19qter->19q10::19q10->19qter
+CPX048_1	fus_7	+i(21)(q10)	1	TRUE	1	chr21	12000000	46709983	-	q22.3	q11.1	#isometric_chrom|chrom_7		21qter->21q10::21q10->21qter
+CPX048_1	fus_7	+i(21)(q10)	1	TRUE	2	chr21	12000000	46709983	+	q11.1	q22.3	#isometric_chrom|chrom_7		21qter->21q10::21q10->21qter
+CPX048_1	fus_8	+der(22)t(9;22)(q34;q11)	1	TRUE	1	chr22	0	15000000	+	p13	p11.1	#derivative_chrom::translocation|chrom_8		22pter->22q11::9q34->9qter
+CPX048_1	fus_8	+der(22)t(9;22)(q34;q11)	1	TRUE	2	chr9	127500000	138394717	+	q34.11	q34.3	#derivative_chrom::translocation|chrom_8		22pter->22q11::9q34->9qter
+CPX049_1	fus_1	+i(5)(p10)	1	TRUE	1	chr5	0	48800000	+	p15.33	p11	#isometric_chrom|chrom_1		5pter->5p10::5p10->5pter
+CPX049_1	fus_1	+i(5)(p10)	1	TRUE	2	chr5	0	48800000	-	p11	p15.33	#isometric_chrom|chrom_1		5pter->5p10::5p10->5pter
+CPX049_1	fus_2	i(8)(q10)X2	2	FALSE	1	chr8	45200000	145138636	-	q24.3	q11.1	#isometric_chrom|chrom_2	8	8qter->8q10::8q10->8qter
+CPX049_1	fus_2	i(8)(q10)X2	2	FALSE	2	chr8	45200000	145138636	+	q11.1	q24.3	#isometric_chrom|chrom_2	8	8qter->8q10::8q10->8qter
+CPX050_1	fus_1	+i(3)(q10)	1	TRUE	1	chr3	90900000	198295559	-	q29	q11.1	#isometric_chrom|chrom_1		3qter->3q10::3q10->3qter
+CPX050_1	fus_1	+i(3)(q10)	1	TRUE	2	chr3	90900000	198295559	+	q11.1	q29	#isometric_chrom|chrom_1		3qter->3q10::3q10->3qter
+CPX050_1	fus_2	del(6)(q21)	1	FALSE	1	chr6	0	105000000	+	p25.3	q16.3	#deletion|chrom_2	6	6pter->6q21
+CPX050_1	fus_3	der(6)t(6;11)(p22;p15)	1	FALSE	1	chr11	0	22000000	+	p15.5	p15.1	#translocation_balanced|chrom_3	6	11pter->11p15::6p22->6qter
+CPX050_1	fus_3	der(6)t(6;11)(p22;p15)	1	FALSE	2	chr6	30500000	170805979	+	p21.33	q27	#translocation_balanced|chrom_3	6	11pter->11p15::6p22->6qter
+CPX050_1	fus_4	der(11)t(6;11)(p22;p15)	1	FALSE	1	chr6	0	30500000	+	p25.3	p22.1	#translocation_balanced|chrom_4	11	6pter->6p22::11p15->11qter
+CPX050_1	fus_4	der(11)t(6;11)(p22;p15)	1	FALSE	2	chr11	22000000	135086622	+	p14.3	q25	#translocation_balanced|chrom_4	11	6pter->6p22::11p15->11qter
+CPX050_1	fus_5	der(9)t(3;9)(p21;p13)	1	FALSE	1	chr3	0	54400000	+	p26.3	p21.1	#derivative_chrom::translocation|chrom_5	9	3pter->3p21::9p13->9qter
+CPX050_1	fus_5	der(9)t(3;9)(p21;p13)	1	FALSE	2	chr9	39000000	138394717	+	p12	q34.3	#derivative_chrom::translocation|chrom_5	9	3pter->3p21::9p13->9qter
+CPX050_1	fus_6	i(17)(q10)	1	FALSE	1	chr17	25100000	83257441	-	q25.3	q11.1	#isometric_chrom|chrom_6	17	17qter->17q10::17q10->17qter
+CPX050_1	fus_6	i(17)(q10)	1	FALSE	2	chr17	25100000	83257441	+	q11.1	q25.3	#isometric_chrom|chrom_6	17	17qter->17q10::17q10->17qter
+CPX050_1	fus_7	+der(18)t(1;18)(q25;q23)	1	TRUE	1	chr18	0	75400000	+	p11.32	q22.3	#derivative_chrom::translocation|chrom_7		18pter->18q23::1q25->1qter
+CPX050_1	fus_7	+der(18)t(1;18)(q25;q23)	1	TRUE	2	chr1	173000000	248956422	+	q25.1	q44	#derivative_chrom::translocation|chrom_7		18pter->18q23::1q25->1qter
+CPX051_1	fus_1	der(1)ins(1;4)(q21;q12q32)	1	FALSE	1	chr1	0	143200000	+	p36.33	q12	#derivative_chrom::insertion_recipiant_chrom|chrom_1	1	1pter->1q21::4q12->4q32::1q21->1qter
+CPX051_1	fus_1	der(1)ins(1;4)(q21;q12q32)	1	FALSE	2	chr4	51800000	169200000	+	q12	q32.3	#derivative_chrom::insertion_recipiant_chrom|chrom_1	1	1pter->1q21::4q12->4q32::1q21->1qter
+CPX051_1	fus_1	der(1)ins(1;4)(q21;q12q32)	1	FALSE	3	chr1	143200000	248956422	+	q21.1	q44	#derivative_chrom::insertion_recipiant_chrom|chrom_1	1	1pter->1q21::4q12->4q32::1q21->1qter
+CPX052_1	fus_1	der(6)ins(6;11)(q27;q23q23)	1	FALSE	1	chr6	0	164100000	+	p25.3	q26	#derivative_chrom::insertion_recipiant_chrom|chrom_1	6	6pter->6q27::11q23->11q23::6q27->6qter
+CPX052_1	fus_1	der(6)ins(6;11)(q27;q23q23)	1	FALSE	2	chr11	110600000	121300000	+	q23.1	q23.3	#derivative_chrom::insertion_recipiant_chrom|chrom_1	6	6pter->6q27::11q23->11q23::6q27->6qter
+CPX052_1	fus_1	der(6)ins(6;11)(q27;q23q23)	1	FALSE	3	chr6	164100000	170805979	+	q27	q27	#derivative_chrom::insertion_recipiant_chrom|chrom_1	6	6pter->6q27::11q23->11q23::6q27->6qter
+CPX053_1	fus_1	der(10)ins(10;11)(p13;q23q23)	1	FALSE	1	chr10	0	17300000	+	p15.3	p13	#derivative_chrom::insertion_recipiant_chrom|chrom_1	10	10pter->10p13::11q23->11q23::10p13->10qter
+CPX053_1	fus_1	der(10)ins(10;11)(p13;q23q23)	1	FALSE	2	chr11	110600000	121300000	+	q23.1	q23.3	#derivative_chrom::insertion_recipiant_chrom|chrom_1	10	10pter->10p13::11q23->11q23::10p13->10qter
+CPX053_1	fus_1	der(10)ins(10;11)(p13;q23q23)	1	FALSE	3	chr10	17300000	133797422	+	p12.33	q26.3	#derivative_chrom::insertion_recipiant_chrom|chrom_1	10	10pter->10p13::11q23->11q23::10p13->10qter
+CPX055_1	fus_1	der(5)t(5;14)(q23;q32)	1	FALSE	1	chr5	0	115900000	+	p15.33	q22.3	#derivative_chrom::translocation|chrom_1	5	5pter->5q23::14q32->14qter
+CPX055_1	fus_1	der(5)t(5;14)(q23;q32)	1	FALSE	2	chr14	89300000	107043718	+	q32.11	q32.33	#derivative_chrom::translocation|chrom_1	5	5pter->5q23::14q32->14qter
+CPX055_1	fus_2	der(14)ins(14;5)(p12;q23q31)t(5;14)(q31;q32)	1	FALSE	1	chr14	0	8000000	+	p13	p12	#derivative_chrom::translocation|chrom_2	14	14pter->14p12::5q23->5q31::14p12->14q32::5q23->5qter
+CPX055_1	fus_2	der(14)ins(14;5)(p12;q23q31)t(5;14)(q31;q32)	1	FALSE	2	chr5	115900000	145100000	+	q23.1	q31.3	#derivative_chrom::translocation|chrom_2	14	14pter->14p12::5q23->5q31::14p12->14q32::5q23->5qter
+CPX055_1	fus_2	der(14)ins(14;5)(p12;q23q31)t(5;14)(q31;q32)	1	FALSE	3	chr14	8000000	89300000	+	p11.2	q31.3	#derivative_chrom::translocation|chrom_2	14	14pter->14p12::5q23->5q31::14p12->14q32::5q23->5qter
+CPX055_1	fus_2	der(14)ins(14;5)(p12;q23q31)t(5;14)(q31;q32)	1	FALSE	4	chr5	131200000	181538259	+	q31.1	q35.3	#derivative_chrom::translocation|chrom_2	14	14pter->14p12::5q23->5q31::14p12->14q32::5q23->5qter
+CPX055_1	fus_3	der(21;22)(q10;q10)	1	FALSE	1	chr21	12000000	46709983	-	q22.3	q11.1	#derivative_chrom::whole_arm_translocation|chrom_3	21;22	21qter->21q10::22q10->22qter
+CPX055_1	fus_3	der(21;22)(q10;q10)	1	FALSE	2	chr22	15000000	50818468	+	q11.1	q13.33	#derivative_chrom::whole_arm_translocation|chrom_3	21;22	21qter->21q10::22q10->22qter
+CPX056_1	fus_1	der(7)del(7)(q32q36)ins(7;1)(q32;p36p22)	1	FALSE	1	chr7	0	127500000	+	p22.3	q31.33	#derivative_chrom::insertion_recipiant_chrom|chrom_1	7	7pter->7q32::1p36->1p22
+CPX056_1	fus_1	der(7)del(7)(q32q36)ins(7;1)(q32;p36p22)	1	FALSE	2	chr1	0	94300000	+	p36.33	p22.1	#derivative_chrom::insertion_recipiant_chrom|chrom_1	7	7pter->7q32::1p36->1p22
+CPX057_1	fus_1	der(3)t(3;22;5)(q21;q13;q31)	1	FALSE	1	chr3	0	122200000	+	p26.3	q13.33	#translocation_balanced|chrom_1	3	3pter->3q21::5q31->5qter
+CPX057_1	fus_1	der(3)t(3;22;5)(q21;q13;q31)	1	FALSE	2	chr5	131200000	181538259	+	q31.1	q35.3	#translocation_balanced|chrom_1	3	3pter->3q21::5q31->5qter
+CPX057_1	fus_2	der(22)t(3;22;5)(q21;q13;q31)	1	FALSE	1	chr22	0	37200000	+	p13	q12.3	#translocation_balanced|chrom_2	22	22pter->22q13::3q21->3qter
+CPX057_1	fus_2	der(22)t(3;22;5)(q21;q13;q31)	1	FALSE	2	chr3	122200000	198295559	+	q21.1	q29	#translocation_balanced|chrom_2	22	22pter->22q13::3q21->3qter
+CPX057_1	fus_3	der(5)t(3;22;5)(q21;q13;q31)	1	FALSE	1	chr5	0	131200000	+	p15.33	q23.3	#translocation_balanced|chrom_3	5	5pter->5q31::22q13->22qter
+CPX057_1	fus_3	der(5)t(3;22;5)(q21;q13;q31)	1	FALSE	2	chr22	37200000	50818468	+	q13.1	q13.33	#translocation_balanced|chrom_3	5	5pter->5q31::22q13->22qter
+CPX057_1	fus_4	der(22)t(3;22)(q21;q13)ins(22;11)(q13;q13q23)	1	FALSE	1	chr22	0	37200000	+	p13	q12.3	#derivative_chrom::translocation|chrom_4	22	22pter->22q13::11q13->11q23::3q21->3qter
+CPX057_1	fus_4	der(22)t(3;22)(q21;q13)ins(22;11)(q13;q13q23)	1	FALSE	2	chr11	63600000	121300000	+	q13.1	q23.3	#derivative_chrom::translocation|chrom_4	22	22pter->22q13::11q13->11q23::3q21->3qter
+CPX057_1	fus_4	der(22)t(3;22)(q21;q13)ins(22;11)(q13;q13q23)	1	FALSE	3	chr3	122200000	198295559	+	q21.1	q29	#derivative_chrom::translocation|chrom_4	22	22pter->22q13::11q13->11q23::3q21->3qter
+CPX058_1	fus_1	der(3)t(3;9;22)(p21;q34;q11)	1	FALSE	1	chr22	15000000	50818468	-	q13.33	q11.1	#translocation_balanced|chrom_1	3	22qter->22q11::3p21->3qter
+CPX058_1	fus_1	der(3)t(3;9;22)(p21;q34;q11)	1	FALSE	2	chr3	54400000	198295559	+	p14.3	q29	#translocation_balanced|chrom_1	3	22qter->22q11::3p21->3qter
+CPX058_1	fus_2	der(9)t(3;9;22)(p21;q34;q11)	1	FALSE	1	chr9	0	127500000	+	p24.3	q33.3	#translocation_balanced|chrom_2	9	9pter->9q34::3p21->3pter
+CPX058_1	fus_2	der(9)t(3;9;22)(p21;q34;q11)	1	FALSE	2	chr3	0	54400000	-	p21.1	p26.3	#translocation_balanced|chrom_2	9	9pter->9q34::3p21->3pter
+CPX058_1	fus_3	der(22)t(3;9;22)(p21;q34;q11)	1	FALSE	1	chr22	0	15000000	+	p13	p11.1	#translocation_balanced|chrom_3	22	22pter->22q11::9q34->9qter
+CPX058_1	fus_3	der(22)t(3;9;22)(p21;q34;q11)	1	FALSE	2	chr9	127500000	138394717	+	q34.11	q34.3	#translocation_balanced|chrom_3	22	22pter->22q11::9q34->9qter
+CPX059_1	fus_1	der(5)t(5;13)(q15;q14)	1	FALSE	1	chr5	0	93000000	+	p15.33	q14.3	#derivative_chrom::translocation|chrom_1	5	5pter->5q15::13q14->13qter
+CPX059_1	fus_1	der(5)t(5;13)(q15;q14)	1	FALSE	2	chr13	39500000	114364328	+	q14.11	q34	#derivative_chrom::translocation|chrom_1	5	5pter->5q15::13q14->13qter
+CPX059_1	fus_2	del(8)(q13q22)	1	FALSE	1	chr8	0	65100000	+	p23.3	q12.3	#deletion|chrom_2	8	8pter->8q13::8q22->8qter
+CPX059_1	fus_2	del(8)(q13q22)	1	FALSE	2	chr8	105100000	145138636	+	q23.1	q24.3	#deletion|chrom_2	8	8pter->8q13::8q22->8qter
+CPX059_1	fus_3	der(13)t(8;13)(q13;q11)del(8)(q22)	1	FALSE	1	chr13	0	17700000	+	p13	p11.1	#derivative_chrom::translocation|chrom_3	13	13pter->13q11::8q13->8q22
+CPX059_1	fus_3	der(13)t(8;13)(q13;q11)del(8)(q22)	1	FALSE	2	chr8	65100000	92300000	+	q13.1	q21.3	#derivative_chrom::translocation|chrom_3	13	13pter->13q11::8q13->8q22
+CPX059_1	fus_4	der(14)t(14;19)(q22;q13)	1	FALSE	1	chr14	0	50400000	+	p13	q21.3	#derivative_chrom::translocation|chrom_4	14	14pter->14q22::19q13->19qter
+CPX059_1	fus_4	der(14)t(14;19)(q22;q13)	1	FALSE	2	chr19	31900000	58617616	+	q13.11	q13.43	#derivative_chrom::translocation|chrom_4	14	14pter->14q22::19q13->19qter
+CPX059_1	fus_5	der(17)t(8;17)(q12;p13)	1	FALSE	1	chr8	54600000	145138636	-	q24.3	q12.1	#derivative_chrom::translocation|chrom_5	17	8qter->8q12::17p13->17qter
+CPX059_1	fus_5	der(17)t(8;17)(q12;p13)	1	FALSE	2	chr17	10800000	83257441	+	p12	q25.3	#derivative_chrom::translocation|chrom_5	17	8qter->8q12::17p13->17qter
+CPX059_1	fus_6	der(19)ins(19;14)(q13;q32q24)t(5;14)(q33;q24)	1	FALSE	1	chr19	0	31900000	+	p13.3	q12	#derivative_chrom::translocation|chrom_6	19	19pter->19q13::14q32->14q24::5q33->5qter
+CPX059_1	fus_6	der(19)ins(19;14)(q13;q32q24)t(5;14)(q33;q24)	1	FALSE	2	chr14	67400000	107043718	-	q32.33	q24.1	#derivative_chrom::translocation|chrom_6	19	19pter->19q13::14q32->14q24::5q33->5qter
+CPX059_1	fus_6	der(19)ins(19;14)(q13;q32q24)t(5;14)(q33;q24)	1	FALSE	3	chr5	150400000	181538259	+	q33.1	q35.3	#derivative_chrom::translocation|chrom_6	19	19pter->19q13::14q32->14q24::5q33->5qter
+CPX060_1	fus_1	del(9)(q34q34)	1	FALSE	1	chr9	0	127500000	+	p24.3	q33.3	#deletion|chrom_1	9	9pter->9q34
+CPX060_1	fus_2	der(11)ins(11;9)(q23;q34q34)inv(11)(q13q23)	1	FALSE	1	chr11	0	63600000	+	p15.5	q12.3	#derivative_chrom::insertion_recipiant_chrom|chrom_2	11	11pter->11q13::11q23->11q13::9q34->9q34::11q23->11qter
+CPX060_1	fus_2	der(11)ins(11;9)(q23;q34q34)inv(11)(q13q23)	1	FALSE	2	chr11	63600000	110600000	-	q22.3	q13.1	#derivative_chrom::insertion_recipiant_chrom|chrom_2	11	11pter->11q13::11q23->11q13::9q34->9q34::11q23->11qter
+CPX060_1	fus_2	der(11)ins(11;9)(q23;q34q34)inv(11)(q13q23)	1	FALSE	3	chr9	127500000	138394717	+	q34.11	q34.3	#derivative_chrom::insertion_recipiant_chrom|chrom_2	11	11pter->11q13::11q23->11q13::9q34->9q34::11q23->11qter
+CPX060_1	fus_2	der(11)ins(11;9)(q23;q34q34)inv(11)(q13q23)	1	FALSE	4	chr11	110600000	135086622	+	q23.1	q25	#derivative_chrom::insertion_recipiant_chrom|chrom_2	11	11pter->11q13::11q23->11q13::9q34->9q34::11q23->11qter
