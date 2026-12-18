@@ -1290,44 +1290,63 @@ breakpoint_table <- function(derivatives, junctions, bidx) {
     key <- paste(d[["Sample ID"]], d$Fusion_ID)
     info <- d[!duplicated(key), c("Sample ID", "Fusion_ID", "Abnormality", "Copies", "Added", "Type", "Rebuilt")]
     rownames(info) <- paste(info[["Sample ID"]], info$Fusion_ID)
-    rows <- list()
+    # rows are collected as plain vectors and made into one table at the end
+    # (a one-row table per breakpoint, and a row-name search per lookup, made
+    # this slow on large cohorts)
+    info_keys <- rownames(info)
+    r_k <- integer(0); r_kind <- character(0); r_chr <- character(0); r_pos <- numeric(0)
+    r_band <- character(0); r_partner <- character(0); r_junction <- character(0)
+    n_rows <- 0L
+    info_row <- function(k) {
+        i <- match(k, info_keys)
+        if (is.na(i)) i <- pmatch(k, info_keys, duplicates.ok = TRUE)
+        i
+    }
     add <- function(k, kind, chr, pos, band, partner, junction) {
-        i <- info[k, ]
-        rows[[length(rows) + 1]] <<- data.frame(
-            "Sample ID" = i[["Sample ID"]], Fusion_ID = i$Fusion_ID, Abnormality = i$Abnormality,
-            Kind = kind, Chr = chr, Position = pos, Band = band, Partner = partner, Junction = junction,
-            Copies = i$Copies, Added = i$Added, Type = sub("\\|chrom_.*$", "", i$Type), Rebuilt = i$Rebuilt,
-            check.names = FALSE, stringsAsFactors = FALSE)
+        n_rows <<- n_rows + 1L
+        r_k[n_rows] <<- info_row(k); r_kind[n_rows] <<- kind; r_chr[n_rows] <<- chr
+        r_pos[n_rows] <<- pos; r_band[n_rows] <<- band; r_partner[n_rows] <<- partner
+        r_junction[n_rows] <<- junction
     }
     if (!is.null(junctions) && nrow(junctions) > 0) {
         j <- as.data.frame(junctions, stringsAsFactors = FALSE, check.names = FALSE)
+        j_id <- j[["Sample ID"]]; j_fid <- j$Fusion_ID; j_junc <- j$Junction
+        j_ca <- j$Chr_A; j_pa <- j$Pos_A; j_cb <- j$Chr_B; j_pb <- j$Pos_B
         for (r in seq_len(nrow(j))) {
-            k <- paste(j[["Sample ID"]][r], j$Fusion_ID[r])
-            ab <- strsplit(j$Junction[r], "::", fixed = TRUE)[[1]]
+            k <- paste(j_id[r], j_fid[r])
+            ab <- strsplit(j_junc[r], "::", fixed = TRUE)[[1]]
             if (length(ab) != 2) ab <- c("?", "?")
-            add(k, "junction", j$Chr_A[r], as.numeric(j$Pos_A[r]), ab[1], ab[2], j$Junction[r])
-            add(k, "junction", j$Chr_B[r], as.numeric(j$Pos_B[r]), ab[2], ab[1], j$Junction[r])
+            add(k, "junction", j_ca[r], as.numeric(j_pa[r]), ab[1], ab[2], j_junc[r])
+            add(k, "junction", j_cb[r], as.numeric(j_pb[r]), ab[2], ab[1], j_junc[r])
         }
     }
     # outer ends of each rebuilt chromosome that are breaks, not telomeres
-    for (k in unique(key)) {
-        x <- d[key == k, , drop = FALSE]
-        x <- x[order(as.numeric(x$Segment)), , drop = FALSE]
-        if (grepl("ring", x$Rebuilt[1])) next
-        ends <- list(list(s = x[1, ], first = TRUE), list(s = x[nrow(x), ], first = FALSE))
+    d_chr <- d$Chr; d_strand <- d$Strand; d_start <- d$Start; d_end <- d$End
+    d_rebuilt <- d$Rebuilt; d_seg <- as.numeric(d$Segment)
+    by_key <- split(seq_len(nrow(d)), factor(key, levels = unique(key)))
+    for (k in names(by_key)) {
+        rws <- by_key[[k]]
+        rws <- rws[order(d_seg[rws])]
+        if (grepl("ring", d_rebuilt[rws[1]])) next
+        ends <- list(list(s = rws[1], first = TRUE), list(s = rws[length(rws)], first = FALSE))
         for (e in ends) {
             s <- e$s
-            if (s$Chr == "?") next
-            ch <- sub("^chr", "", s$Chr)
+            if (d_chr[s] == "?") next
+            ch <- sub("^chr", "", d_chr[s])
             if (is.null(bidx[[ch]])) next
-            pos <- if (e$first == (s$Strand == "+")) as.numeric(s$Start) else as.numeric(s$End)
+            pos <- if (e$first == (d_strand[s] == "+")) as.numeric(d_start[s]) else as.numeric(d_end[s])
             if (pos <= 0 || pos >= chr_length(bidx, ch)) next
-            if (as.numeric(s$End) <= as.numeric(s$Start)) next
-            add(k, "terminal break", s$Chr, pos, paste0(ch, break_band(bidx, ch, pos)), "", "")
+            if (as.numeric(d_end[s]) <= as.numeric(d_start[s])) next
+            add(k, "terminal break", d_chr[s], pos, paste0(ch, break_band(bidx, ch, pos)), "", "")
         }
     }
-    if (length(rows) == 0) return(empty)
-    out <- do.call(rbind, rows)
+    if (n_rows == 0) return(empty)
+    out <- data.frame(
+        "Sample ID" = info[["Sample ID"]][r_k], Fusion_ID = info$Fusion_ID[r_k], Abnormality = info$Abnormality[r_k],
+        Kind = r_kind, Chr = r_chr, Position = r_pos, Band = r_band, Partner = r_partner, Junction = r_junction,
+        Copies = info$Copies[r_k], Added = info$Added[r_k], Type = sub("\\|chrom_.*$", "", info$Type[r_k]),
+        Rebuilt = info$Rebuilt[r_k],
+        check.names = FALSE, stringsAsFactors = FALSE)
     rownames(out) <- NULL
     out
 }

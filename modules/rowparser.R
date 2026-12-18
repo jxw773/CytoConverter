@@ -47,6 +47,10 @@ mod_utils <- modules::use('modules/utils.R')
 mod_merge <- modules::use('modules/merge.R')
 mod_colparser <- modules::use('modules/colparser.R')
 
+# per-chromosome count dumps on the console; set options(cytoconverter.debug = FALSE)
+# (main.R --quiet) to skip them, which makes large runs about 7% faster
+debug_print <- function(x) { force(x); if (isTRUE(getOption("cytoconverter.debug", TRUE))) print(x) }
+
 rowparse <- function(
         cyto_ref_table,
         ref_table,
@@ -497,8 +501,8 @@ rowparse <- function(
             val_remainder <- val_remainder[pick]
           }
           
-          print(c(val, idealval, val_remainder, val_divider))
-          print(c(diffval,orgval))
+          debug_print(c(val, idealval, val_remainder, val_divider))
+          debug_print(c(diffval,orgval))
           
           
           if (val_remainder == 0 )
@@ -527,7 +531,7 @@ rowparse <- function(
               
               ploidy=val_divider+2
               
-              print(c("val_div>0", Cyto_sample))
+              debug_print(c("val_div>0", Cyto_sample))
             }
             
             if (val_divider < 0 )
@@ -555,7 +559,7 @@ rowparse <- function(
                 
               }
               
-              print(c("val_div<0", Cyto_sample))
+              debug_print(c("val_div<0", Cyto_sample))
             }
             
           }else if (grepl("^ids$", Cyto_sample[length(Cyto_sample)]) && any(diffval / length(clone_chrom_tracker) > 0 &
@@ -602,7 +606,7 @@ rowparse <- function(
             }
             ##think about how to implement this beyond teraploidy
             ##doesnt work
-            print(new_diffval)
+            debug_print(new_diffval)
             if(new_diffval < (-14))
             {
               
@@ -720,7 +724,7 @@ rowparse <- function(
                       as.vector(Con_data[1]),
                       "Warning in some chromosomes unaccounted for"
                     ))
-            print(c("unaccounted", Cyto_sample))
+            debug_print(c("unaccounted", Cyto_sample))
             
             
           }else if((guess_by_first_val==T | forMtn==T) &
@@ -753,7 +757,7 @@ rowparse <- function(
             }else{
               new_val<-orgval
             }
-            print(c(new_val))
+            debug_print(c(new_val))
             
             ##assign ploidy here 
             if(new_val >= 0 & new_val <= 34){
@@ -821,7 +825,7 @@ rowparse <- function(
               
             }  
             
-            print(c(new_val,ploidy))
+            debug_print(c(new_val,ploidy))
             
             ##time to guess according to ranges if guessing is true
             
@@ -832,7 +836,7 @@ rowparse <- function(
                       as.vector(Con_data[1]),
                       "Warning in some chromosomes unaccounted for"
                     ))
-            print(c("unaccounted", Cyto_sample))
+            debug_print(c("unaccounted", Cyto_sample))
             
           }else if(val_divider>1){
             ##if current ploidy cannot be estimated, see if the next decrease level in ploidy can be calculated
@@ -860,7 +864,7 @@ rowparse <- function(
               
             }
             
-            print(c("val_div>0", Cyto_sample))
+            debug_print(c("val_div>0", Cyto_sample))
             ##add this to uncertain 
             
             ##put in dump table
@@ -870,7 +874,7 @@ rowparse <- function(
                       as.vector(Con_data[1]),
                       "Warning in some chromosomes unaccounted for"
                     ))
-            print(c("unaccounted", Cyto_sample))
+            debug_print(c("unaccounted", Cyto_sample))
             
           }
           
@@ -1257,7 +1261,7 @@ rowparse <- function(
       
       ##&& ((constitutionalcount==0) ||((constitutionalcount*(ploidy-2) + constitutionalcount) > (count_before_extras)))
       
-      print(c("count_before_extras",count_before_extras,"ploidy_count", ploidy_count,"count_after_mods",count_after_mods ,
+      debug_print(c("count_before_extras",count_before_extras,"ploidy_count", ploidy_count,"count_after_mods",count_after_mods ,
               "constitutionalcount",constitutionalcount,"idealtotal",idealTotal,"sexDev_from_norm",sexDev_from_norm,"difference",difference,"normx",normX,"normY",normY,"ycount",ycount,"ymod",ymod))
       
       

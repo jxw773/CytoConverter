@@ -187,6 +187,34 @@ CytoConverter_core <- function(
     Final_fusion_table <- matrix(ncol = 5, nrow = 0)
     colnames(Final_fusion_table) <- c("Sample ID", "Chr", "Start", "End", "Type")
 
+    # rows of the result tables, collected per sample and bound once after the
+    # sample loop (binding onto the growing table each time made the run
+    # quadratic in the number of samples). The first rows go in as before, so
+    # the one-row type fix below is kept.
+    ft_more <- list(); fft_more <- list()
+    fix_types <- function(x) {
+        x <- as.data.frame(x)
+        x[, 1] <- as.character(x[, 1])
+        x[, 2] <- as.character(x[, 2])
+        x[, 3] <- as.integer(as.numeric(as.character(x[, 3])))
+        x[, 4] <- as.integer(as.numeric(as.character(x[, 4])))
+        x[, 5] <- as.character(x[, 5])
+        x
+    }
+    add_final <- function(temp2) {
+        if (nrow(Final_table) == 0) {
+            Final_table <<- rbind(Final_table, temp2)
+            if (nrow(Final_table) == 1) Final_table <<- fix_types(Final_table)
+        } else ft_more[[length(ft_more) + 1]] <<- temp2
+    }
+    add_final_fusion <- function(temp2) {
+        if (nrow(Final_fusion_table) == 0) {
+            Final_fusion_table <<- rbind(Final_fusion_table, temp2)
+            if (nrow(Final_fusion_table) == 1) Final_fusion_table <<- fix_types(Final_fusion_table)
+        } else fft_more[[length(fft_more) + 1]] <<- temp2
+    }
+    deriv_parts <- list(); junc_parts <- list(); note_parts <- list()
+
     # Derivative chromosome paths (fusion nomenclature): one ordered list of
     # segments per abnormal chromosome, its junctions, and anything that could
     # not be rebuilt. Built only when count_fusions is TRUE.
@@ -236,6 +264,11 @@ CytoConverter_core <- function(
    
     # Clone and cell line data
     Con_data = matrix(nrow = 0, ncol = 2)
+
+    # rows of Con_data before this one hold no idem/sl/sdl left to resolve, so
+    # the idem step below only searches the rows after it (it used to search
+    # every row added so far, once per input line)
+    idem_clean_upto <- 0
 
     # Split cell lines
     for (i in 1:nrow(in_data)) {
@@ -302,8 +335,10 @@ CytoConverter_core <- function(
         }
       
         # Make idems here
-        if (any(grepl("idem|sl|sdl", Con_data[, 2]))) {
-            idem_index <- grep("idem|sl|sdl", Con_data[, 2])
+        idem_index <- if (nrow(Con_data) > idem_clean_upto)
+            idem_clean_upto + grep("idem|sl|sdl", Con_data[(idem_clean_upto + 1):nrow(Con_data), 2]) else integer(0)
+        if (length(idem_index) == 0) idem_clean_upto <- nrow(Con_data)
+        if (length(idem_index) > 0) {
             ##### !! CHECK THIS !! #####
             temp_data <- Con_data[(idem_index[1] - 1):idem_index[length(idem_index)], ]
 
@@ -387,6 +422,7 @@ CytoConverter_core <- function(
                 Con_data[
                     (idem_index[1] - 1):idem_index[length(idem_index)],
                 ] <- temp_data
+                if (!any(grepl("idem|sl|sdl", temp_data[, 2]))) idem_clean_upto <- idem_index[length(idem_index)]
 
             } else {
                 # Put it in the error table
@@ -567,9 +603,9 @@ CytoConverter_core <- function(
                 )
                 if (!is.null(fp_res)) {
                     fp_translocs <- fp_res$translocs
-                    Derivative_table <- rbind(Derivative_table, fp_res$derivatives)
-                    Junction_table <- rbind(Junction_table, fp_res$junctions)
-                    Fusion_notes <- rbind(Fusion_notes, fp_res$notes)
+                    deriv_parts[[length(deriv_parts) + 1]] <- fp_res$derivatives
+                    junc_parts[[length(junc_parts) + 1]] <- fp_res$junctions
+                    note_parts[[length(note_parts) + 1]] <- fp_res$notes
                 }
             }
 
@@ -739,17 +775,7 @@ CytoConverter_core <- function(
                     sorted_sample_fusion_table
                   )
                   colnames(temp2) <- colnames(Final_fusion_table)
-                  Final_fusion_table <- rbind(Final_fusion_table, temp2)
-                  
-                  # Correct data formats from factors into chr int int chr
-                  if (nrow(Final_fusion_table) == 1) {
-                    Final_fusion_table <- as.data.frame(Final_fusion_table)
-                    Final_fusion_table[, 1] <- as.character(Final_fusion_table[, 1])
-                    Final_fusion_table[, 2] <- as.character(Final_fusion_table[, 2])
-                    Final_fusion_table[, 3] <- as.integer(as.numeric(as.character(Final_fusion_table[, 3])))
-                    Final_fusion_table[, 4] <- as.integer(as.numeric(as.character(Final_fusion_table[, 4])))
-                    Final_fusion_table[, 5] <- as.character(Final_fusion_table[, 5])
-                  }
+                  add_final_fusion(temp2)
                 }else{
                   sorted_sample_fusion_table<-NULL
                 }
@@ -763,17 +789,7 @@ CytoConverter_core <- function(
                 # Sort temp2 to remove gains and losses that are cooresponding
                     
                 colnames(temp2) <- colnames(Final_table)
-                Final_table <- rbind(Final_table, temp2)
-
-                # Correct data formats from factors into chr int int chr
-                if (nrow(Final_table) == 1) {
-                    Final_table <- as.data.frame(Final_table)
-                    Final_table[, 1] <- as.character(Final_table[, 1])
-                    Final_table[, 2] <- as.character(Final_table[, 2])
-                    Final_table[, 3] <- as.integer(as.numeric(as.character(Final_table[, 3])))
-                    Final_table[, 4] <- as.integer(as.numeric(as.character(Final_table[, 4])))
-                    Final_table[, 5] <- as.character(Final_table[, 5])
-                }
+                add_final(temp2)
           
                 # Make list to store translocations and insertions
                 # If clone line, then, carry over transloctable to next one
@@ -851,17 +867,7 @@ CytoConverter_core <- function(
                     # Sort temp2 to remove gains and losses that are cooresponding
                     
                     colnames(temp2) <- colnames(Final_table)
-                    Final_table <- rbind(Final_table, temp2)
-                    
-                    # Correct data formats from factors into chr int int chr
-                    if (nrow(Final_table) == 1) {
-                      Final_table <- as.data.frame(Final_table)
-                      Final_table[, 1] <- as.character(Final_table[, 1])
-                      Final_table[, 2] <- as.character(Final_table[, 2])
-                      Final_table[, 3] <- as.integer(as.numeric(as.character(Final_table[, 3])))
-                      Final_table[, 4] <- as.integer(as.numeric(as.character(Final_table[, 4])))
-                      Final_table[, 5] <- as.character(Final_table[, 5])
-                    }
+                    add_final(temp2)
                     
                     if(count_fusions==T){
                       sorted_sample_fusion_table<-tottable[[25]]  
@@ -873,17 +879,7 @@ CytoConverter_core <- function(
                             # Sort temp2 to remove gains and losses that are cooresponding
                             
                             colnames(temp2) <- colnames(Final_fusion_table)
-                            Final_fusion_table <- rbind(Final_fusion_table, temp2)
-                            
-                            # Correct data formats from factors into chr int int chr
-                            if (nrow(Final_fusion_table) == 1) {
-                              Final_fusion_table <- as.data.frame(Final_fusion_table)
-                              Final_fusion_table[, 1] <- as.character(Final_fusion_table[, 1])
-                              Final_fusion_table[, 2] <- as.character(Final_fusion_table[, 2])
-                              Final_fusion_table[, 3] <- as.integer(as.numeric(as.character(Final_fusion_table[, 3])))
-                              Final_fusion_table[, 4] <- as.integer(as.numeric(as.character(Final_fusion_table[, 4])))
-                              Final_fusion_table[, 5] <- as.character(Final_fusion_table[, 5])
-                            }
+                            add_final_fusion(temp2)
                     }else{sorted_sample_fusion_table <- NULL}
                     
                     # Make list to store translocations and insertions
@@ -920,6 +916,11 @@ CytoConverter_core <- function(
         }
 
     } # for (i in 1:nrow(Con_data)) {
+    if (length(ft_more) > 0) Final_table <- do.call(rbind, c(list(Final_table), ft_more))
+    if (length(fft_more) > 0) Final_fusion_table <- do.call(rbind, c(list(Final_fusion_table), fft_more))
+    if (length(deriv_parts) > 0) Derivative_table <- do.call(rbind, deriv_parts)
+    if (length(junc_parts) > 0) Junction_table <- do.call(rbind, junc_parts)
+    if (length(note_parts) > 0) Fusion_notes <- do.call(rbind, note_parts)
     
     # Remove duplicates and redundancy (same region loss/gain within group do this first,
     # then duplicates)
@@ -948,11 +949,23 @@ CytoConverter_core <- function(
     )
 
     IDs <- unique(IDs)
-    
+
+    # rows of each sample: the clone ids that start with "<id>_". Looked up by
+    # prefix instead of a regular-expression search of every row per sample;
+    # ids with other regular-expression characters keep the search.
+    out_ids <- as.character(out[, 1])
+    us <- gregexpr("_", out_ids, fixed = TRUE)
+    pre_rows <- rep(seq_along(out_ids), vapply(us, function(u) sum(u > 0), integer(1)))
+    pre_keys <- unlist(Map(function(x, u) substring(x, 1, u[u > 0] - 1), out_ids, us), use.names = FALSE)
+    rows_by_prefix <- split(pre_rows, pre_keys)
+
     for (i in 1:length(IDs)) {
         # Get all ids with same base name
         # gsub away all regular expressions
-        w <- grep(
+        w <- if (!grepl("[.\\\\|()\\[\\]{}^$?]", IDs[i], perl = TRUE)) {
+            r <- rows_by_prefix[[IDs[i]]]
+            if (is.null(r)) integer(0) else unique(r)
+        } else grep(
             gsub("\\+", "\\\\+",
                 gsub("\\*", "\\\\*",
                     gsub("\\!", "\\\\!",
@@ -1015,7 +1028,34 @@ CytoConverter_core <- function(
 
     }
     
-    for (i in 1:length(IDs)) {
+    # each row takes the value of the last clone id found in its sample id.
+    # Found by looking up the substrings of each row's id instead of searching
+    # every row once per clone; ids with regular-expression characters keep
+    # the search.
+    literal_ids <- length(IDs) > 0 && all(nchar(IDs) > 0) && !any(grepl("[.\\\\|()\\[\\]{}^$*+?]", IDs, perl = TRUE))
+    if (!is.vector(Final_table) && literal_ids && nrow(Final_table) > 0) {
+        rid <- as.character(Final_table[, 1])
+        u <- unique(rid)
+        lens <- sort(unique(nchar(IDs)))
+        last_of <- length(IDs) + 1L - match(IDs, rev(IDs))  # last position of each id
+        sub_u <- integer(0); sub_s <- character(0)
+        for (L in lens) {
+            nu <- nchar(u); ok <- which(nu >= L)
+            if (length(ok) == 0) next
+            st <- unlist(lapply(nu[ok], function(n) seq_len(n - L + 1)))
+            ui <- rep(ok, nu[ok] - L + 1)
+            sub_u <- c(sub_u, ui); sub_s <- c(sub_s, substr(u[ui], st, st + L - 1))
+        }
+        hit <- last_of[match(sub_s, IDs)]
+        keep <- !is.na(hit)
+        best <- rep(NA_integer_, length(u))
+        if (any(keep)) {
+            mx <- tapply(hit[keep], sub_u[keep], max)
+            best[as.integer(names(mx))] <- as.integer(mx)
+        }
+        rb <- best[match(rid, u)]
+        colvect[which(!is.na(rb))] <- col3[rb[!is.na(rb)]]
+    } else for (i in 1:length(IDs)) {
         if (is.vector(Final_table)) {
             colvect[grep(IDs[i], Final_table[1])] <- col3[i]
         
