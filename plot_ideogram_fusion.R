@@ -8,6 +8,9 @@
 #' cytoband file as the run, segments in reverse orientation are drawn upside
 #' down, junctions are marked, and every derivative is outlined in the colour
 #' of its fusion type, using the same palette as plot_cyto_graph_fusion().
+#' Every chromosome (1-22, X, Y) has its own colour from chromosome_colors():
+#' G-bands are drawn as light-to-dark shades of that colour, so each piece of a
+#' derivative shows which chromosome it came from. Centromeres are hatched.
 #'
 #' @param derivative_table result$Derivative_table from CytoConverter()
 #' @param fusion_table result$Fusion_table; used so colours match the fusion
@@ -50,6 +53,7 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
     stain_col <- c(gneg = "white", gpos25 = "#D0D0D0", gpos33 = "#B8B8B8", gpos50 = "#909090",
                    gpos66 = "#686868", gpos75 = "#505050", gpos100 = "#202020",
                    acen = "#C0392B", gvar = "#9AA0C8", stalk = "#C8D8F0")
+    chr_col <- chromosome_colors()
 
     # ---- colours shared with the fusion graph -------------------------------
     ft <- if (!is.null(fusion_table) && nrow(fusion_table) > 0) as.data.frame(fusion_table) else
@@ -82,8 +86,13 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
             bs <- max(b$start[k], s); be <- min(b$end[k], e)
             off1 <- if (strand == "+") bs - s else e - be
             off2 <- if (strand == "+") be - s else e - bs
-            col <- stain_col[b$stain[k]]; if (is.na(col)) col <- "white"
+            col <- chromosome_band_color(chr, b$stain[k], chr_col)
+            if (is.na(col)) { col <- stain_col[b$stain[k]]; if (is.na(col)) col <- "white" }
             rect(x, y_top - off2 * scale, x + w, y_top - off1 * scale, col = col, border = NA)
+            if (b$stain[k] %in% c("acen", "gvar", "stalk")) {
+                rect(x, y_top - off2 * scale, x + w, y_top - off1 * scale, col = "grey15",
+                     border = NA, density = 40, angle = if (b$stain[k] == "acen") 45 else -45, lwd = 0.7)
+            }
         }
         rect(x, y_top - (e - s) * scale, x + w, y_top, col = NA, border = "grey30", lwd = 0.6)
         (e - s) * scale
@@ -114,7 +123,8 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
         for (k in seq_along(normals)) {
             cx <- k - 0.5 - w / 2
             draw_segment(cx, w, y_top, normals[k], 0, chr_len[[normals[k]]], "+", scale)
-            text(k - 0.5, y_top + 0.03, gsub("^chr", "", normals[k]), cex = 0.8)
+            text(k - 0.5, y_top + 0.03, gsub("^chr", "", normals[k]), cex = 0.85, font = 2,
+                 col = chromosome_label_color(normals[k], chr_col))
         }
         text(length(normals) / 2, -0.02, "normal homologs", cex = 0.75, col = "grey30")
         abline(v = length(normals) + 0.5, col = "grey80", lty = 3)
@@ -134,7 +144,7 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
                 seg_mid <- c(seg_mid, y - h / 2)
                 lab <- gsub("^chr", "", x$Chr[s])
                 text(cx + w + 0.03, y - h / 2, paste0(lab, if (x$Strand[s] == "-") " rev" else ""),
-                     cex = 0.6, adj = 0, col = "grey20")
+                     cex = 0.65, adj = 0, font = 2, col = chromosome_label_color(x$Chr[s], chr_col))
                 if (s > 1) segments(cx - 0.06, y, cx + w + 0.06, y, lwd = 1.5, col = "black")
                 y <- y - h
             }
@@ -169,4 +179,46 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
         }
     }
     invisible(NULL)
+}
+
+#' One distinct colour per chromosome
+#'
+#' @description
+#' Returns a named vector (chr1 ... chr22, chrX, chrY) of 24 hand-picked
+#' colours, ordered so that neighbouring chromosome numbers get unrelated
+#' colours. Bands are drawn as tints (gneg) and shades (gpos100) of these.
+chromosome_colors <- function() {
+    stats::setNames(c(
+        "#E6194B", "#3CB44B", "#4363D8", "#F58231", "#911EB4", "#42D4F4",
+        "#F032E6", "#9A6324", "#BFEF45", "#469990", "#800000", "#FFE119",
+        "#000075", "#808000", "#FF69B4", "#2E8B57", "#7B68EE", "#B8860B",
+        "#1E90FF", "#556B2F", "#C71585", "#20B2AA", "#A0522D", "#708090"),
+        paste0("chr", c(1:22, "X", "Y")))
+}
+
+# mix a colour with white (amount > 0) or black (amount < 0)
+.mix_color <- function(col, amount) {
+    rgb <- grDevices::col2rgb(col)[, 1] / 255
+    target <- if (amount >= 0) 1 else 0
+    a <- abs(amount)
+    grDevices::rgb(rgb[1] * (1 - a) + target * a, rgb[2] * (1 - a) + target * a,
+                   rgb[3] * (1 - a) + target * a)
+}
+
+#' Band fill: a tint of the chromosome colour for gneg, a shade for gpos100
+chromosome_band_color <- function(chr, stain, chr_col = chromosome_colors()) {
+    base <- chr_col[chr]
+    if (is.na(base)) return(NA_character_)
+    amount <- switch(stain,
+                     gneg = 0.82, gpos25 = 0.6, gpos33 = 0.5, gpos50 = 0.3,
+                     gpos66 = 0.08, gpos75 = -0.15, gpos100 = -0.45,
+                     acen = 0.45, gvar = 0.65, stalk = 0.75, 0.82)
+    .mix_color(base, amount)
+}
+
+# text colour for a chromosome label (darkened so light colours stay readable)
+chromosome_label_color <- function(chr, chr_col = chromosome_colors()) {
+    base <- chr_col[chr]
+    if (is.na(base)) return("grey20")
+    .mix_color(base, -0.25)
 }

@@ -245,6 +245,10 @@ named bands; p10/q10 are the centromere and keep the named arm.
 Ideograms: `plot_ideogram_fusion(result$Derivative_table, result$Fusion_table)`
 (file `plot_ideogram_fusion.R`) draws one page per clone with the banded normal
 homologs and the derivative chromosomes, outlined in the fusion graph's colours.
+Each chromosome (1-22, X, Y) has its own colour (`chromosome_colors()`); its bands are
+drawn as light-to-dark shades of that colour, so every piece of a derivative shows
+which chromosome it came from. Centromeres are hatched. In the web app, turn on
+"Display Ideograms (BETA)".
 From the command line: `Rscript main.R -i in.txt -o out.tsv --ideogram --graph`.
 
 Validation against Mitelman examples: `tests/fusion_validation/README.md`.
