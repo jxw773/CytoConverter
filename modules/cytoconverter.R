@@ -588,7 +588,12 @@ CytoConverter_core <- function(
                 g <- regmatches(x, gregexpr("[a-z]+\\(([0-9XY]+(;[0-9XY]+)+)\\)", x))[[1]]
                 any(vapply(g, function(o) { ch <- strsplit(sub("^[a-z]+\\((.*)\\)$", "\\1", o), ";")[[1]]; anyDuplicated(ch) > 0 }, logical(1)))
             }
-            sc_idx <- setdiff(which(vapply(cyto_sample, same_chr, logical(1)) & seq_along(cyto_sample) > 1), det_idx)
+            # forms the engine does not know: dicentric rings, pseudodicentrics,
+            # recombinants named by an insertion, dicentrics inside der() or
+            # named by a following t()
+            model_only <- function(x) grepl("(^|[^a-z])(dicr|trcr|psui?dic)\\(|^[+]?rec\\([^)]*\\)(dup|del)\\([^)]*\\)ins\\(|^[+]?der\\([^)]*\\)(.*[)])?i?dic\\(|^[+]?i?dic\\([0-9XY]+\\)t\\(", x)
+            sc_idx <- setdiff(which((vapply(cyto_sample, same_chr, logical(1)) | vapply(cyto_sample, model_only, logical(1))) &
+                                    seq_along(cyto_sample) > 1), det_idx)
             det_idx <- sort(c(det_idx, sc_idx))
             if (length(det_idx) > 0) {
                 if (is.null(fp_res)) {
@@ -612,7 +617,8 @@ CytoConverter_core <- function(
                     drop <- c(drop, di)
                     Dump_table <- rbind(Dump_table, c(Con_data[i, ], paste0(
                         "Note in ", cyto_sample[di], if (di %in% sc_idx)
-                            ": same-chromosome rearrangement, gain/loss taken from the rebuilt derivative"
+                            if (same_chr(cyto_sample[di])) ": same-chromosome rearrangement, gain/loss taken from the rebuilt derivative"
+                            else ": recombinant/dicentric form, gain/loss taken from the rebuilt derivative"
                         else ": detailed-system chromosome, gain/loss taken from the rebuilt derivative")))
                 }
                 if (length(drop) > 0) {

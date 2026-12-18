@@ -378,11 +378,17 @@ long_form_path <- function(bidx, txt) {
     for (pt in parts) {
         # unknown material (::?::) adds nothing that can be placed
         if (pt %in% c("?", "")) next
-        pt <- gsub("neo", "", pt, fixed = TRUE)
         pt <- sub("->$", "", pt)
         ends <- strsplit(pt, "->|~>")[[1]]
+        # neo marks a new centromere: 3q26->neo->3q26 (at the band before it)
+        # or neo3qter (at that end)
+        neo_at <- NULL
+        w <- which(ends == "neo")
+        if (length(w) > 0) { neo_at <- if (w[1] > 1) ends[w[1] - 1] else ends[min(w[1] + 1, length(ends))]; ends <- ends[-w] }
+        wn <- grep("^neo", ends)
+        if (length(wn) > 0) { ends <- sub("^neo", "", ends); if (is.null(neo_at)) neo_at <- ends[wn[1]] }
         if (length(ends) == 1) ends <- c(ends, ends)
-        # a chain 3q11->3q26->3qter (neo marker removed) runs end to end
+        # a chain 3q11->3q26->3qter runs end to end
         if (length(ends) > 2) ends <- ends[c(1, length(ends))]
         parse_end <- function(e) {
             mm <- regmatches(e, regexec("^([0-9]+|X|Y)(pter|qter|cen|[pq][0-9.]*)$", e))[[1]]
@@ -394,9 +400,27 @@ long_form_path <- function(bidx, txt) {
         from <- break_pos(bidx, a$chr, a$band)
         to <- break_pos(bidx, b$chr, b$band)
         out <- rbind(out, piece(a$chr, from, to))
+        if (!is.null(neo_at)) {
+            n <- parse_end(neo_at)
+            neo <- list(chr = n$chr, pos = break_pos(bidx, n$chr, n$band), row = nrow(out))
+        }
     }
+    if (exists("neo", inherits = FALSE)) attr(out, "neo") <- neo
     out
 }
+
+#' Put the active centromere on a neocentromere recorded by long_form_path
+mark_neocentromere <- function(p) {
+    neo <- attr(p, "neo")
+    if (is.null(neo) || nrow(p) == 0) return(p)
+    p$cen <- FALSE
+    p$cen[min(neo$row, nrow(p))] <- TRUE
+    attr(p, "cenpos") <- neo$pos
+    attr(p, "neo") <- neo
+    p
+}
+
+keep_neo <- function(new, old) { attr(new, "neo") <- attr(old, "neo"); new }
 
 mark_centromere <- function(bidx, p, main_chr) {
     p$cen <- FALSE
@@ -608,6 +632,20 @@ isodicentric <- function(bidx, chr, band) {
     out
 }
 
+#' idic() applied to a chromosome that is already changed (der(20)del(20)(q11)idic(20)(p11)):
+#' keep the side of the break that carries the centromere and mirror it
+isodicentric_path <- function(bidx, p, chr, band) {
+    b <- split_bands(band)[1]
+    sp <- split_path(p, chr, break_pos(bidx, chr, b), substr(b, 1, 1))
+    if (is.null(sp)) return(unsupported("isodicentric break not on this derivative"))
+    use_left <- if (nrow(sp$right) == 0) TRUE else if (nrow(sp$left) == 0) FALSE else has_cen(sp$left)
+    out <- if (use_left) rbind(sp$left, rev_path(sp$left)) else rbind(rev_path(sp$right), sp$right)
+    if (nrow(out) == 0) return(unsupported("isodicentric of an empty derivative"))
+    out$cen <- FALSE
+    out$cen[if (use_left) nrow(sp$left) else nrow(sp$right)] <- TRUE
+    keep_attr(drop_empty(out), p)
+}
+
 ring <- function(bidx, chr, bands) {
     b <- split_bands(bands)
     if (length(b) != 2) return(unsupported("ring needs two bands"))
@@ -631,6 +669,7 @@ component_tag <- function(ops, prefix) {
             else if ("t" %in% rest) "#derivative_chrom::translocation"
             else if ("ins" %in% rest) "#derivative_chrom::insertion_recipiant_chrom"
             else if ("dic" %in% rest) "#centric_chrom::dicentric_chrom"
+            else if ("idic" %in% rest) "#concentric_chrom::dicentric_chrom::isometric_chrom"
             else if ("i" %in% rest) "#derivative_chrom::isometric_chrom"
             else "#derivative_chrom"
         },
@@ -642,6 +681,11 @@ component_tag <- function(ops, prefix) {
         "ider" = "#ider::isochrom::der",
         "rob" = "#derivative_chrom::translocation_robertsonian",
         "r" = "#ring_chrom",
+        "dicr" = "#ring_chrom::dicentric_chrom",
+        "trcr" = "#ring_chrom::tricentric_chrom",
+        "psudic" = "#centric_chrom::dicentric_chrom",
+        "psuidic" = "#concentric_chrom::dicentric_chrom::isometric_chrom",
+        "neo" = "#neocentric_chrom",
         "inv" = "#inversion",
         "ins" = "#insertion",
         "tas" = "#telomeric_association",
@@ -678,6 +722,8 @@ apply_ops <- function(bidx, p, ops, main_chr, translocs) {
             "add" = apply_add(bidx, p, chrs[1], bands[1]),
             "hsr" = p,
             "fra" = p,
+            "recins" = apply_insertion_recipient(bidx, p, chrs[1], bands[1], chrs[1], bands[2]),
+            "idic" = isodicentric_path(bidx, p, chrs[1], bands[1]),
             "ins" = {
                 if (length(chrs) == 1) {
                     b <- split_bands(bands[1])
@@ -709,9 +755,52 @@ build_component <- function(bidx, comp, translocs = list()) {
         return(unsupported(paste("could not tokenise", comp)))
     }
     ops <- pc$ops
+    tag <- component_tag(ops, pc$prefix)
+    # pseudodicentrics are dicentrics with one centromere inactive
+    ops <- lapply(ops, function(o) { o$op <- sub("^psu", "", o$op); o })
+    # der(3)dic(3;10)(p11;q25)del(3)(q13): the derivative is the dicentric,
+    # changed further by the operations after it
+    if (length(ops) >= 2 && ops[[1]]$op == "der" && is.null(ops[[1]]$bands) &&
+        ops[[2]]$op == "dic" && !is.null(ops[[2]]$bands) &&
+        all(ops[[1]]$chrs %in% ops[[2]]$chrs)) ops <- ops[-1]
+    # dic(12)t(12;21)(p11;p11), idic(17)t(15;17)(q22;q11): a dicentric named
+    # by the rearrangements that follow it, read like der()
+    if (length(ops) >= 2 && ops[[1]]$op %in% c("dic", "idic") && is.null(ops[[1]]$bands) &&
+        is.null(translocs[[paste0(ops[[1]]$op, "(", paste(ops[[1]]$chrs, collapse = ";"), ")")]])) {
+        o2 <- ops[[2]]
+        if (ops[[1]]$op == "dic" && length(ops[[1]]$chrs) == 1 && o2$op == "t" && length(o2$chrs) == 2 &&
+            ops[[1]]$chrs %in% o2$chrs && length(o2$bands) == 2) {
+            # dic(12)t(12;21)(p11;p11): the two chromosomes joined at the
+            # translocation breakpoints, both centromeres kept
+            ops <- c(list(list(op = "dic", chrs = o2$chrs, bands = o2$bands)), ops[-(1:2)])
+        } else ops[[1]]$op <- "der"
+    }
+    # inside a derivative idic() mirrors the finished chromosome
+    # (der(22)idic(22)(p11)t(9;22)(q34;q11) is an isodicentric Ph), so apply it last
+    if (ops[[1]]$op == "der" && length(ops) > 2) {
+        w <- which(vapply(ops, function(o) o$op == "idic", logical(1)))
+        w <- w[w > 1]
+        if (length(w) > 0) ops <- c(ops[-w], ops[w])
+    }
+    # recombinants named by the duplicated or deleted part:
+    # rec(1)dup(5q)ins(1;5)(q32;q11.2q22) is the chromosome 1 that received the
+    # insertion, rec(21)del(21)ins(21)(p13q22.2q22.3) the one that lost it
+    if (ops[[1]]$op == "rec" && length(ops) >= 3 && ops[[2]]$op %in% c("dup", "del") &&
+        is.null(ops[[2]]$bands) && ops[[3]]$op == "ins" && !is.null(ops[[3]]$bands)) {
+        kind <- ops[[2]]$op; ins <- ops[[3]]
+        if (length(ins$chrs) == 1) {
+            b <- split_bands(ins$bands[1])
+            if (length(b) != 3) return(unsupported(paste("cannot read", comp)))
+            seg_b <- paste0(b[2], b[3])
+            ops <- c(list(list(op = "der", chrs = ins$chrs, bands = NULL)),
+                     if (kind == "del") list(list(op = "del", chrs = ins$chrs, bands = seg_b))
+                     else list(list(op = "recins", chrs = ins$chrs, bands = c(b[1], seg_b))), ops[-(1:3)])
+        } else {
+            ops <- c(list(list(op = "der", chrs = ops[[1]]$chrs, bands = NULL)), list(ins), ops[-(1:3)])
+        }
+    }
     head <- ops[[1]]
     added <- pc$prefix == "+"
-    tag <- component_tag(ops, pc$prefix)
     entry <- function(name, path, replaces, tag_, circular = FALSE) {
         list(name = name, tag = tag_, path = path, copies = pc$copies,
              added = added, replaces = if (added) character(0) else replaces,
@@ -733,7 +822,7 @@ build_component <- function(bidx, comp, translocs = list()) {
                     cp <- chr_centromere(bidx, ch)
                     if (any(p$chr == ch & pmin(p$start, p$end) <= cp & pmax(p$start, p$end) >= cp)) { mc <- ch; break }
                 }
-                p <- mark_centromere(bidx, p, mc)
+                p <- mark_neocentromere(keep_neo(mark_centromere(bidx, p, mc), p))
                 res[[i]] <- entry(comp, p, head$chrs[i], tag)
             }
             return(res)
@@ -741,7 +830,7 @@ build_component <- function(bidx, comp, translocs = list()) {
         p <- tryCatch(long_form_path(bidx, paste(head$bands, collapse = ";")),
                       error = function(e) unsupported(conditionMessage(e)))
         if (inherits(p, "fp_unsupported")) return(p)
-        p <- mark_centromere(bidx, p, head$chrs[1])
+        p <- mark_neocentromere(keep_neo(mark_centromere(bidx, p, head$chrs[1]), p))
         return(list(entry(comp, p, head$chrs, tag)))
     }
     if (head$op == "rec" && length(ops) == 3 && ops[[2]]$op %in% c("dup", "del") &&
@@ -872,6 +961,21 @@ build_component <- function(bidx, comp, translocs = list()) {
             if (inherits(p, "fp_unsupported")) return(p)
             list(entry(comp, p, head$chrs[1], tag))
         },
+        "dicr" = ,
+        "trcr" = {
+            # dicentric ring: dicr(1;3)(p36.1q32;p24q26.2) keeps 1p36.1->1q32 and
+            # 3p24->3q26.2 joined end to end in a circle
+            if (length(head$bands) != length(head$chrs)) return(unsupported("ring needs one band pair per chromosome"))
+            pcs <- lapply(seq_along(head$chrs), function(i) ring(bidx, head$chrs[i], head$bands[i]))
+            if (any(vapply(pcs, inherits, logical(1), "fp_unsupported"))) return(unsupported("ring needs two bands per chromosome"))
+            p <- do.call(rbind, pcs)
+            p$cen <- FALSE; p$cen[which(vapply(pcs, function(x) any(x$cen), logical(1)))[1]] <- TRUE
+            if (!any(p$cen)) p$cen[1] <- TRUE
+            attr(p, "cenpos") <- chr_centromere(bidx, head$chrs[1])
+            p <- apply_ops(bidx, p, ops[-1], head$chrs[1], translocs)
+            if (inherits(p, "fp_unsupported")) return(p)
+            list(entry(comp, p, head$chrs, tag, circular = TRUE))
+        },
         "r" = {
             if (length(head$chrs) != 1) return(unsupported("ring of several chromosomes"))
             p <- ring(bidx, head$chrs[1], head$bands[1])
@@ -994,7 +1098,13 @@ build_sample <- function(cyto_ref_table, cyto_sample, sample_id, translocs = lis
                 End_band = mapply(function(c, s, e, st) if (st == "+") band_at(bidx, c, e, "end") else band_at(bidx, c, s, "start"), p$chr, p$start, p$end, p$strand),
                 Type = paste0(d$tag, "|chrom_", fid),
                 Replaces = paste(d$replaces, collapse = ";"),
-                Rebuilt = paste0(long_form(bidx, p), if (isTRUE(d$circular)) " (ring: ends joined)" else ""),
+                Rebuilt = paste0(long_form(bidx, p), if (isTRUE(d$circular)) " (ring: ends joined)" else "",
+                                 if (!is.null(attr(p, "neo"))) paste0(" (neocentromere at ", attr(p, "neo")$chr,
+                                     break_band(bidx, attr(p, "neo")$chr, attr(p, "neo")$pos), ")") else ""),
+                # new centromere (neo in the detailed system): chr:position on its segment
+                Neocentromere = if (is.null(attr(p, "neo"))) rep("", nrow(p)) else
+                    ifelse(seq_len(nrow(p)) == min(attr(p, "neo")$row, nrow(p)),
+                           paste0("chr", attr(p, "neo")$chr, ":", attr(p, "neo")$pos), ""),
                 check.names = FALSE, stringsAsFactors = FALSE
             )
             j <- path_junctions(p)
@@ -1028,7 +1138,7 @@ build_sample <- function(cyto_ref_table, cyto_sample, sample_id, translocs = lis
         m <- as.data.frame(matrix(nrow = 0, ncol = length(cols))); colnames(m) <- cols; m
     } else do.call(rbind, l)
     dcols <- c("Sample ID", "Fusion_ID", "Abnormality", "Copies", "Added", "Segment", "Chr",
-               "Start", "End", "Strand", "Start_band", "End_band", "Type", "Replaces", "Rebuilt")
+               "Start", "End", "Strand", "Start_band", "End_band", "Type", "Replaces", "Rebuilt", "Neocentromere")
     jcols <- c("Sample ID", "Fusion_ID", "Abnormality", "Junction", "Chr_A", "Pos_A",
                "Chr_B", "Pos_B", "Type")
     notes_df <- if (length(notes) == 0) {

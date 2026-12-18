@@ -57,7 +57,7 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
         return(invisible(NULL))
     }
     dcols <- c("Sample ID", "Fusion_ID", "Abnormality", "Copies", "Added", "Segment", "Chr",
-               "Start", "End", "Strand", "Type", "Replaces", "Rebuilt")
+               "Start", "End", "Strand", "Type", "Replaces", "Rebuilt", "Neocentromere")
     der <- if (no_der) {
         m <- as.data.frame(matrix(character(0), nrow = 0, ncol = length(dcols)), stringsAsFactors = FALSE)
         colnames(m) <- dcols; m
@@ -140,6 +140,18 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
                      cex = 0.65, adj = 0, font = 2, col = chromosome_label_color(x$Chr[s], chr_col))
             }
             if (s > 1) segments(cx - w * 0.19, y, cx + w * 1.19, y, lwd = 1.5, col = "black")
+            neo <- if ("Neocentromere" %in% names(x)) x$Neocentromere[s] else ""
+            if (!is.na(neo) && nzchar(neo)) {
+                # a new centromere (neo): drawn as a generic centromere, a
+                # constriction of two dark wedges, rather than reference acen bands
+                pos <- as.numeric(sub("^.*:", "", neo))
+                off <- if (x$Strand[s] == "+") pos - x$Start[s] else x$End[s] - pos
+                yc <- y - max(0, min(off, x$End[s] - x$Start[s])) * scale
+                dh <- max(2.5e6 * scale, 0.006)
+                polygon(c(cx, cx + w * 0.42, cx), c(yc + dh, yc, yc - dh), col = "grey15", border = NA)
+                polygon(c(cx + w, cx + w * 0.58, cx + w), c(yc + dh, yc, yc - dh), col = "grey15", border = NA)
+                text(cx - w * 0.34, yc, "neo", cex = 0.55, adj = 1, font = 3, col = "grey15")
+            }
             y <- y - h
         }
         pad <- w * 0.06
