@@ -12,7 +12,8 @@ This document provides a comprehensive reference for CytoConverter functions and
 CytoConverter(in_data, build = "GRCh38", constitutional = TRUE, guess = FALSE, 
               guess_q = FALSE, guess_by_first_val = FALSE, forMtn = TRUE, 
               orOption = TRUE, sexstimate = FALSE, allow_Shorthand = FALSE, 
-              count_fusions = FALSE, include_normals_graph = FALSE)
+              count_fusions = FALSE, include_normals_graph = FALSE,
+              mixed_methods = "auto", segments = "auto")
 ```
 
 **Parameters:**
@@ -28,9 +29,40 @@ CytoConverter(in_data, build = "GRCh38", constitutional = TRUE, guess = FALSE,
 - `allow_Shorthand` - Boolean to allow shorthand notation
 - `count_fusions` - Boolean to enable fusion detection and analysis
 - `include_normals_graph` - Boolean for including normal samples in fusion graphs
+- `mixed_methods` - `"auto"` (default), `TRUE` or `FALSE`. Splits results that hold several
+  techniques (ISCN 2024 4.6: `46,XX,...[20].nuc ish (...)...[180/200].arr[GRCh38] ...`) and runs
+  each part with its own parser: the banded karyotype with the gain/loss engine, microarray-format
+  results (`arr`, `sseq`, `rsa`, copy-number `ogm`/`seq`) with `modules/methods.R`, FISH (`ish`,
+  `nuc ish`) with the FISH decoder (`modules/fishparser.R`, or the file in the
+  `CYTOCONVERTER_FISH_DECODER` environment variable). Without the decoder, only the banded part of
+  metaphase ish results (`ish del(22)(q11.2q11.2)(HIRA-)`) is converted. Karyotype-format `ogm`/`seq`
+  results (`ogm[GRCh38] del(17)(q11.2q11.2)(29,069,481_30,273,120)`) run as karyotype segments.
+  Each technique's rows are added to `Result` under `<id>_arr`, `<id>_ish`, `<id>_nucish`,
+  `<id>_rsa`, `<id>_ogm`, `<id>_seq`, next to the karyotype clones `<id>_1`, `<id>_2`. `"auto"`
+  turns this on when any input has a technique part. With `FALSE`, FISH parts are dropped with a
+  warning, as before.
+- `segments` - `"auto"` (default), `TRUE` or `FALSE`. Input with no chromosome count
+  (`del(5)(q13q33)` or `t(9;22)(q34;q11.2),del(7)(q22)`) is run as the abnormalities of a nominal
+  46,XX complement, and a note is added to the error log.
+
+ISCN typography pasted from documents (`→`, `×`, en dash, `∼`, `′`) is normalised first. A
+detailed-system (`->`) description gets a warning because the gain/loss engine can report the
+retained segments of such chromosomes as losses, so check them against `Derivative_table`.
 
 **Returns:**
-List with `Results` (data.frame) and `Error_log` (data.frame)
+List with `Result` (data.frame) and `Error_log` (data.frame), plus `Fusion_table`,
+`Derivative_table`, `Fusion_junctions` and `Fusion_notes` (count_fusions = TRUE), `Method_table`
+(mixed methods: Sample ID, Method, Notation, Rows) and `Fish_table` (when the FISH decoder ran).
+
+**Microarray-format parser** (`modules/methods.R`, `parse_array(s, sample_id, build, sex)`):
+abbreviated (`arr (X,1-22)x2`, `arr (18)x3`, `(8,9p)x3`), short
+(`arr[GRCh38] 1p36.33p36.31(632,287_5,983,870)x1`), and extended
+(`22q11.21(18855621x2,18858640_21290760x1,21294586x2)`) systems, targeted assays that name probes or
+genes instead of coordinates (`rsa 13q14.2(RB1,DLEU2)x1`, which uses band coordinates), mosaic fractions
+(`[0.3]`, `[0.7~0.9]` go to Cells Present), `amp`, `x0`, clones split by `/`. Copy number is
+compared with 2 for autosomes, and for X and Y with the karyotype's sex (XX if it is not given). Each copy away
+from normal is one row, the same way the karyotype engine counts them. Copy-neutral results (`hmz`, methylation) give
+no row and a note. A build in the string that differs from the run's build gets a note.
 
 **Example:**
 ```r

@@ -71,6 +71,20 @@ option_list = list(
         help="Also draw banded ideograms of each clone's normal and derivative chromosomes, coloured by fusion type as in the fusion graph (<output>_ideograms.pdf, one page per clone). Turns on --fusions."
     ),
     optparse::make_option(
+        c("-m", "--mixed"),
+        type="character",
+        default="auto",
+        help="Mixed-method results (karyotype.ish ....arr[GRCh38] ...): auto (default: on when any input has a technique part), yes or no. Each part is run with its own parser and added to the results as <id>_arr, <id>_ish, <id>_nucish, <id>_rsa, <id>_ogm, <id>_seq. Also writes <output>_methods.tsv, and <output>_fish.tsv when the FISH decoder is installed.",
+        metavar="auto|yes|no"
+    ),
+    optparse::make_option(
+        c("-s", "--segments"),
+        type="character",
+        default="auto",
+        help="Run abnormality-only input with no chromosome count (e.g. del(5)(q13q33)) as the changes of a 46,XX complement: auto (default), yes or no.",
+        metavar="auto|yes|no"
+    ),
+    optparse::make_option(
         c("-l", "--log"),
         type="character",
         default=NULL,
@@ -92,6 +106,8 @@ if (is.null(opt$output)) {
 
 
 # Call CytoConverter
+yes_no_auto <- function(x) switch(tolower(x), yes = TRUE, true = TRUE, no = FALSE, false = FALSE, "auto")
+
 # Process input data and generate results using core CytoConverter functionality
 
 input_m <- if (is.null(opt$input)) {
@@ -108,7 +124,8 @@ input_m <- if (is.null(opt$input)) {
 # guess=T: Enable guessing for ambiguous cytogenetic regions (improves parsing success)
 # These defaults work well for most cancer cytogenetics datasets
 result <- mod_cytoconverter$CytoConverter(
-    input_m, build=opt$build, constitutional=F, guess=T, count_fusions=opt$fusions
+    input_m, build=opt$build, constitutional=F, guess=T, count_fusions=opt$fusions,
+    mixed_methods=yes_no_auto(opt$mixed), segments=yes_no_auto(opt$segments)
 )
 
 # Write output files
@@ -131,6 +148,9 @@ write_tsv <- function(x, suffix) {
     if (is.null(x)) x <- data.frame()
     write.table(x, file=paste0(stem, suffix), quote=FALSE, sep='\t', row.names=FALSE)
 }
+
+if (!is.null(result$Method_table)) write_tsv(result$Method_table, "_methods.tsv")
+if (!is.null(result$Fish_table)) write_tsv(result$Fish_table, "_fish.tsv")
 
 if (opt$fusions) {
     write_tsv(result$Fusion_table, "_fusion_table.tsv")

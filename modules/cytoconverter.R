@@ -92,9 +92,10 @@
 mod_rowparser <- modules::use('modules/rowparser.R')
 mod_colparser <- modules::use('modules/colparser.R')
 mod_fusionpaths <- modules::use('modules/fusionpaths.R')
+mod_methods <- modules::use('modules/methods.R')
 
 
-CytoConverter <- function(
+CytoConverter_core <- function(
         in_data,
         build = "GRCh38",
         constitutional = T,
@@ -1026,6 +1027,196 @@ CytoConverter <- function(
 ##we are soliciting feedback on use of . write up email. 
 
 
-## long form chromosome conversion of entire chromosomes 
+## long form chromosome conversion of entire chromosomes
 
+#' CytoConverter with mixed-method and segment handling
+#'
+#' @description
+#' Same arguments and result as the original CytoConverter (now
+#' CytoConverter_core), plus:
+#' @param mixed_methods "auto" (default), TRUE or FALSE. A result string can
+#'   hold several techniques separated by periods (ISCN 2024 4.6), e.g.
+#'   \code{46,XX,t(9;22)(q34;q11.2)[20].nuc ish (ABL1,BCR)x3(ABL1 con BCR)x2[180/200].arr[GRCh38] ...}.
+#'   With TRUE, or "auto" when any input has such a part, each part is run
+#'   with its own parser: the banded karyotype by CytoConverter_core,
+#'   microarray-format results (arr, sseq, rsa, copy-number ogm/seq) by
+#'   methods.R parse_array, and FISH (ish, nuc ish) by the FISH decoder when
+#'   it is installed (modules/fishparser.R, or the file named in the
+#'   CYTOCONVERTER_FISH_DECODER environment variable). Without the decoder,
+#'   the banded part of metaphase ish results (\code{ish del(22)(q11.2q11.2)(HIRA-)})
+#'   is run as a karyotype segment. Results of each technique are added to
+#'   Result under their own sample id: <id>_arr, <id>_ish, <id>_ogm ... next
+#'   to the karyotype clones <id>_1, <id>_2, so they can be compared or
+#'   graphed side by side. With FALSE the original behaviour is kept (FISH
+#'   parts are dropped with a warning).
+#' @param segments "auto" (default), TRUE or FALSE. A karyotype-format string
+#'   with no chromosome count (\code{del(5)(q13q33)},
+#'   \code{t(9;22)(q34;q11.2),del(7)(q22)}) is run as the abnormalities of a
+#'   nominal 46,XX (or the sex of the karyotype it came from) complement.
+#' @return the CytoConverter result list, plus Method_table (one row per
+#'   technique part: Sample ID, Method, Notation, Rows) and, when the FISH
+#'   decoder ran, Fish_table.
+CytoConverter <- function(
+        in_data,
+        build = "GRCh38",
+        constitutional = T,
+        guess = F,
+        guess_q = F,
+        guess_by_first_val = F,
+        forMtn = T,
+        orOption = T,
+        sexstimate = F,
+        allow_Shorthand = F,
+        count_fusions = F,
+        include_normals_graph = F,
+        mixed_methods = "auto",
+        segments = "auto"
+) {
+    core <- function(m) CytoConverter_core(m, build, constitutional, guess, guess_q, guess_by_first_val,
+                                           forMtn, orOption, sexstimate, allow_Shorthand, count_fusions,
+                                           include_normals_graph)
+    if (is.null(dim(in_data))) {
+        in_data <- cbind(if (length(in_data) == 1) "sample" else paste0("sample", seq_along(in_data)), in_data)
+    }
+    in_data <- as.matrix(in_data)[, 1:2, drop = FALSE]
+    ids <- as.character(in_data[, 1]); kary <- as.character(in_data[, 2])
+    kary[is.na(kary)] <- ""
+    # ISCN typography pasted from documents: arrows, multiplication sign, dashes
+    kary <- gsub("\u2192", "->", kary); kary <- gsub("\u00d7", "x", kary)
+    kary <- gsub("[\u2013\u2212]", "-", kary); kary <- gsub("\u223c", "~", kary)
+    kary <- gsub("\u2032", "'", kary)
+    splits <- lapply(kary, mod_methods$split_methods)
+    detected <- any(vapply(splits, function(x) any(x$parts$method != "karyotype"), logical(1)))
+    use_mixed <- isTRUE(mixed_methods) || (identical(mixed_methods, "auto") && detected)
+    seg_on <- isTRUE(segments) || identical(segments, "auto")
 
+    new_k <- if (use_mixed) vapply(splits, function(x) x$karyotype, character(1)) else kary
+    notes <- list()
+    note <- function(id, k, msg) notes[[length(notes) + 1]] <<- c(id, k, msg)
+    sex_of <- vapply(new_k, function(k) { s <- mod_methods$karyotype_sex(k); if (is.na(s)) "" else s }, character(1))
+    if (seg_on) {
+        for (i in seq_along(new_k)) {
+            if (mod_methods$is_segment(new_k[i])) {
+                note(ids[i], new_k[i], "Note: abnormality-only segment, run as the changes of a 46,XX complement")
+                new_k[i] <- mod_methods$segment_karyotype(new_k[i], "XX")
+            }
+        }
+    }
+
+    for (i in seq_along(new_k)) {
+        if (grepl("->", new_k[i])) note(ids[i], new_k[i], paste(
+            "Warning: detailed-system (->) description; the gain/loss engine can report the retained",
+            "segments of such chromosomes as losses, so check against Derivative_table (count_fusions = TRUE)"))
+    }
+    keep <- nchar(new_k) > 0
+    if (any(keep)) {
+        res <- core(cbind(ids[keep], new_k[keep]))
+    } else {
+        empty <- data.frame(character(0), character(0), numeric(0), numeric(0), character(0), character(0))
+        colnames(empty) <- c("Sample ID", "Chr", "Start", "End", "Type", "Cells Present")
+        el <- matrix(ncol = 3, nrow = 0); colnames(el) <- c("Sample ID", "Karyotype", "Error Message")
+        res <- list(Result = empty, Error_log = el, Fusion_table = NULL, List_of_samples = NULL)
+    }
+    if (!is.list(res)) return(res)
+
+    method_rows <- list()
+    if (use_mixed) {
+        fish <- NULL
+        fish_path <- Sys.getenv("CYTOCONVERTER_FISH_DECODER", "modules/fishparser.R")
+        if (file.exists(fish_path)) {
+            fish <- tryCatch({
+                f <- modules::use(fish_path)
+                ddir <- file.path(dirname(fish_path), "Builds")
+                if (dirname(fish_path) != "modules" && dir.exists(ddir)) f$set_fish_data_dir(file.path(ddir, "genes"), ddir)
+                f
+            }, error = function(e) NULL)
+        }
+        bt <- mod_methods$band_table(build)
+        extra <- list(); seg_in <- list(); fish_tables <- list()
+        for (i in seq_along(ids)) {
+            p <- splits[[i]]$parts
+            sx <- if (nchar(sex_of[i]) > 0) sex_of[i] else "XX"
+            for (j in seq_len(nrow(p))) {
+                meth <- p$method[j]; txt <- p$text[j]
+                if (meth == "karyotype") {
+                    method_rows[[length(method_rows) + 1]] <- c(ids[i], "karyotype", txt, NA)
+                    next
+                }
+                sid <- paste0(ids[i], "_", gsub(" ", "", meth))
+                body <- sub("^[a-z -]+(\\[[^]]+\\])?\\s*", "", txt)
+                if (meth %in% c("ish", "nuc ish")) {
+                    if (!is.null(fish)) {
+                        fr <- tryCatch(fish$DecodeFISH(paste0("46,", sx, ".", txt), sample = sid, build = build),
+                                       error = function(e) list(Fish_table = NULL, Warnings = conditionMessage(e)))
+                        ft <- fr$Fish_table
+                        n <- 0
+                        if (!is.null(ft) && nrow(ft) > 0) {
+                            fish_tables[[length(fish_tables) + 1]] <- ft
+                            g <- ft[ft[, "Call"] %in% c("Gain", "Loss", "Amplification") & !is.na(ft[, "Chr"]) & ft[, "Chr"] != "", , drop = FALSE]
+                            if (nrow(g) > 0) {
+                                cells <- ifelse(is.na(g[, "Cells"]) | g[, "Cells"] == "", "unknown", sub("/", " of ", g[, "Cells"]))
+                                extra[[length(extra) + 1]] <- data.frame(sid, g[, "Chr"], as.numeric(g[, "Start"]), as.numeric(g[, "End"]),
+                                    ifelse(g[, "Call"] == "Loss", "Loss", "Gain"), cells, stringsAsFactors = FALSE)
+                                n <- nrow(g)
+                            }
+                        }
+                        for (w in fr$Warnings) note(sid, txt, paste("Warning in fish decoder:", w))
+                        method_rows[[length(method_rows) + 1]] <- c(sid, meth, txt, n)
+                    } else {
+                        segs <- if (meth == "ish") mod_methods$ish_segments(txt) else character(0)
+                        if (length(segs)) {
+                            seg_in[[length(seg_in) + 1]] <- c(sid, mod_methods$segment_karyotype(paste(segs, collapse = ","), sx))
+                            method_rows[[length(method_rows) + 1]] <- c(sid, meth, txt, NA)
+                        } else {
+                            note(sid, txt, "Warning in fish reading: FISH decoder not installed; only banded ish segments can be converted")
+                            method_rows[[length(method_rows) + 1]] <- c(sid, meth, txt, 0)
+                        }
+                    }
+                } else if (meth %in% c("ogm", "seq") && grepl("^[+-]?(add|del|der|dic|dup|ins|inv|i|idic|r|t|trp)\\(", body)) {
+                    # karyotype-format ogm/seq: drop nucleotide groups and HGVS strings, run the banded part
+                    kb <- gsub("\\((?=[^()]*(?:\\d{4}|_))(?:[0-9,_~:;?]|pter|qter)+\\)", "", body, perl = TRUE)
+                    kb <- gsub("\\s+NC_\\S+", "", kb)
+                    kb <- trimws(sub("\\[[^]]*\\]$", "", kb))
+                    seg_in[[length(seg_in) + 1]] <- c(sid, mod_methods$segment_karyotype(kb, sx))
+                    method_rows[[length(method_rows) + 1]] <- c(sid, meth, txt, NA)
+                } else if (meth == "rsa-ms") {
+                    note(sid, txt, "Note: methylation-specific result, no gain/loss rows")
+                    method_rows[[length(method_rows) + 1]] <- c(sid, meth, txt, 0)
+                } else {
+                    pa <- tryCatch(mod_methods$parse_array(txt, sid, build, sx, bt),
+                                   error = function(e) list(rows = NULL, notes = paste("Error in array parsing:", conditionMessage(e))))
+                    if (!is.null(pa$rows) && nrow(pa$rows) > 0) extra[[length(extra) + 1]] <- pa$rows
+                    for (n in pa$notes) note(sid, txt, paste("Note in", meth, "result:", n))
+                    method_rows[[length(method_rows) + 1]] <- c(sid, meth, txt, if (is.null(pa$rows)) 0 else nrow(pa$rows))
+                }
+            }
+        }
+        if (length(seg_in)) {
+            sr <- core(do.call(rbind, seg_in))
+            if (is.list(sr)) {
+                if (!is.null(sr$Result) && NROW(sr$Result) > 0) extra[[length(extra) + 1]] <- as.data.frame(sr$Result, stringsAsFactors = FALSE)
+                if (!is.null(sr$Error_log) && NROW(sr$Error_log) > 0) res$Error_log <- rbind(res$Error_log, sr$Error_log)
+            }
+        }
+        if (length(extra)) {
+            ex <- do.call(rbind, lapply(extra, function(x) { x <- as.data.frame(x, stringsAsFactors = FALSE); colnames(x) <- colnames(res$Result)[1:6]; x }))
+            r0 <- as.data.frame(res$Result, stringsAsFactors = FALSE, check.names = FALSE)
+            colnames(ex) <- colnames(r0)
+            res$Result <- rbind(r0, ex)
+            rownames(res$Result) <- NULL
+            res$Result$Start <- as.integer(round(as.numeric(res$Result$Start)))
+            res$Result$End <- as.integer(round(as.numeric(res$Result$End)))
+        }
+        if (length(fish_tables)) res$Fish_table <- do.call(rbind, fish_tables)
+    }
+    if (length(notes)) {
+        nt <- do.call(rbind, notes); colnames(nt) <- colnames(res$Error_log)
+        res$Error_log <- rbind(res$Error_log, nt)
+    }
+    if (length(method_rows)) {
+        mt <- as.data.frame(do.call(rbind, method_rows), stringsAsFactors = FALSE)
+        colnames(mt) <- c("Sample ID", "Method", "Notation", "Rows")
+        res$Method_table <- mt
+    }
+    res
+}

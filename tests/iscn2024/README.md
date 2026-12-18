@@ -18,7 +18,22 @@ handles the karyotype-style ones.
   CytoConverter one sample at a time and records status, gain/loss rows and
   rebuilt derivatives.
 
-CytoConverter results: 450 converted, 84 converted with a warning, 112 skipped
-by design (`?`, `~`, `or`, markers, ish-only changes), 15 errors (`rec`,
-`t(1;1)` between homologues, breakpoint-less repeats, `der(5;7)` with extra
-translocations).
+CytoConverter results (mixed methods and segments on "auto", FISH decoder
+installed), counted as examples that give gain/loss rows:
+
+| technology | converted | of |
+|---|---|---|
+| karyotype | 395 | 553 |
+| ish (FISH) | 117 | 180 |
+| microarray | 117 | 156 |
+| ogm | 64 | 96 |
+| rsa | 33 | 83 |
+| sequencing | 49 | 71 |
+
+Most of the rest are normal or balanced results, which give no rows. 152 give no
+rows with a warning (`?`, `~` and `or` uncertainty, markers, copy-neutral `hmz`,
+methylation). 16 fail: `rec(...)` recombinants, `t(1;1)` between homologues,
+breakpoint-less repeats such as `der(5)t(2;5)dmat`, and detailed-system `ogm`
+or `seq` strings. The `guess_mode_*` columns rerun everything with guess,
+guess_q, guess_by_first_val and allow_Shorthand on. That converts 17 more of the
+`?` cases but turns 14 others into errors, so it isn't a better default.

@@ -74,6 +74,11 @@ tabPanel("Main Page",
                      choices = list("yes" = T, "no" = F), 
                      selected = F),
         
+        ##mixed methods (karyotype.ish.arr) and microarray-format input
+        radioButtons("radio8", label = h3("Mixed Methods: karyotype, FISH, microarray (BETA)"),
+                     choices = list("auto (when detected)" = "auto", "yes" = "yes", "no" = "no"), 
+                     selected = "auto"),
+        
         ##buttons for displaying normal values in graphs
         radioButtons("radio5", label = h3("Display Normal Karyotypes in Graph (BETA)"),
                      choices = list("yes" = T, "no" = F), 

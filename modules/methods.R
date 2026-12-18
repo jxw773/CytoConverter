@@ -1,0 +1,277 @@
+#' Mixed-method and microarray-format module for CytoConverter
+#'
+#' @description
+#' ISCN 2024 (Sections 4.6, 4.7, Chapters 7-11) lets one result string hold
+#' several techniques: the banded karyotype first, then each further
+#' technique after a period, e.g.
+#' \code{46,XX,del(5)(q13q33)[20].ish del(5)(q13q33)(EGR1-)[10].arr[GRCh38] 5q23.1q33.1(119,000,000_150,000,000)x1}.
+#'
+#' This module
+#' \itemize{
+#'   \item splits such strings into their technique parts (split_methods),
+#'   \item turns abnormality-only "segments" (no chromosome count, e.g.
+#'         \code{del(5)(q13q33)} or the banded part of a metaphase ish) into a
+#'         runnable karyotype (segment_karyotype, ish_segments),
+#'   \item parses microarray-format results (arr, sseq, rsa, and the
+#'         copy-number form of ogm and seq) into gain/loss rows with the same
+#'         columns as CytoConverter's Result table (parse_array).
+#' }
+#'
+#' Copy number is compared with the normal for the chromosome: 2 for
+#' autosomes, and for X and Y the sex given (XX: X=2, Y=0; XY: X=1, Y=1).
+#' Each copy away from normal is one row, as the karyotype engine does
+#' (48,XX,+8,+8 gives two chr8 Gain rows; x0 on an autosome gives two Loss
+#' rows). Copy-neutral results (hmz/LOH, methylation, inversions) give no
+#' row and are listed as notes.
+
+TECH_RE <- "^(nuc ish|ish|arr|sseq|rsa-ms|rsa|ogm|seq|cht)\\b"
+
+#' Split a result string into technique parts
+#'
+#' @param s one result string
+#' @return list(karyotype = "", parts = data.frame(method, text)) where
+#'   method is one of karyotype, ish, nuc ish, arr, sseq, rsa, rsa-ms, ogm, seq
+split_methods <- function(s) {
+    s <- trimws(gsub("\\s+", " ", as.character(s)))
+    # technique boundaries: ".ish", ". nuc ish", ".arr[GRCh38]" ...
+    pieces <- unlist(strsplit(s, "\\.\\s*(?=(nuc ish|ish|arr|sseq|rsa-ms|rsa|ogm|seq)(\\b|\\[))", perl = TRUE))
+    pieces <- trimws(pieces[nchar(trimws(pieces)) > 0])
+    method <- vapply(pieces, function(p) {
+        m <- regmatches(p, regexpr(TECH_RE, p, perl = TRUE))
+        if (length(m) == 0) "karyotype" else m
+    }, character(1), USE.NAMES = FALSE)
+    list(karyotype = paste(pieces[method == "karyotype"], collapse = ","),
+         parts = data.frame(method = method, text = pieces, stringsAsFactors = FALSE))
+}
+
+#' TRUE when a string holds a technique other than the banded karyotype
+is_mixed <- function(s) {
+    p <- split_methods(s)$parts
+    any(p$method != "karyotype")
+}
+
+#' TRUE when a karyotype-format string has no chromosome count (a segment)
+is_segment <- function(s) {
+    s <- trimws(s)
+    nchar(s) > 0 && !grepl("^(mos |chi )?\\d{1,3}(~\\d{1,3})?(<[0-9n]+>)?(,|$|\\[)", s) &&
+        grepl("^[+-]?\\??(add|del|der|dic|dup|fis|fra|hsr|i|idic|ider|ins|inv|mar|neo|psu|qdp|r|rec|rob|t|tas|trc|trp)\\(|^[+-]\\d|^[+-][XY]", s)
+}
+
+#' Make a runnable karyotype from abnormality-only segments
+#'
+#' Prefixes a normal 46-chromosome complement so the karyotype engine accepts
+#' the string. The count is only nominal: gains and losses come from the
+#' abnormalities themselves.
+segment_karyotype <- function(s, sex = "XX") {
+    paste0("46,", sex, ",", sub("^,", "", trimws(s)))
+}
+
+#' Banded abnormalities from a metaphase ish result, as karyotype segments
+#'
+#' \code{ish del(22)(q11.2q11.2)(HIRA-)} gives \code{del(22)(q11.2q11.2)}.
+#' Items whose second parentheses hold probes rather than bands
+#' (\code{der(4)(3'KMT2A+)}) and enumeration items (\code{22(HIRA)x2}) are
+#' left for the FISH decoder.
+ish_segments <- function(s) {
+    s <- sub("^ish\\s*", "", trimws(s))
+    s <- sub("\\[[^]]*\\]\\s*$", "", s)
+    items <- split_top(s, ",")
+    out <- character(0)
+    for (it in items) {
+        m <- regmatches(it, regexec("^(\\+?[a-z]+(?: [a-z]+)?\\([^()]*\\))(\\([^()]*\\))", it, perl = TRUE))[[1]]
+        if (length(m) == 0) next
+        bands <- gsub("[()]", "", m[3])
+        if (grepl("^[pq;0-9.?~ -]+$", bands) && grepl("[pq]", bands)) out <- c(out, paste0(m[2], m[3]))
+    }
+    out
+}
+
+# split at a separator outside () and []
+split_top <- function(s, sep = ",") {
+    ch <- strsplit(s, "")[[1]]
+    depth <- 0; cur <- ""; out <- character(0)
+    for (c in ch) {
+        if (c %in% c("(", "[")) depth <- depth + 1
+        if (c %in% c(")", "]")) depth <- depth - 1
+        if (c == sep && depth == 0) { out <- c(out, cur); cur <- "" } else cur <- paste0(cur, c)
+    }
+    out <- c(out, cur)
+    trimws(out[nchar(trimws(out)) > 0])
+}
+
+# cytoband helpers -----------------------------------------------------------
+
+band_table <- function(build = "GRCh38") {
+    files <- c(GRCh38 = "Builds/cytoBand_GRCh38.txt", hg19 = "Builds/cytoBand_hg19.txt",
+               hg18 = "Builds/cytoBand_hg18.txt", hg17 = "Builds/cytoBand_hg17.txt")
+    b <- utils::read.delim(files[[build]], header = FALSE, stringsAsFactors = FALSE)[, 1:4]
+    colnames(b) <- c("chr", "start", "end", "band")
+    b$start <- as.numeric(b$start); b$end <- as.numeric(b$end)
+    b
+}
+
+# coordinates of a band name ("p36.33", "q2", "p") on a chromosome
+band_span <- function(bt, chr, band) {
+    rows <- bt[bt$chr == chr, , drop = FALSE]
+    if (nrow(rows) == 0) return(c(NA, NA))
+    if (is.null(band) || band == "") return(c(0, max(rows$end)))
+    if (band %in% c("pter")) return(c(0, 0))
+    if (band %in% c("qter")) return(c(max(rows$end), max(rows$end)))
+    if (band %in% c("p10", "cen")) { p <- rows[startsWith(rows$band, "p"), ]; return(c(max(p$end), max(p$end))) }
+    if (band == "q10") { p <- rows[startsWith(rows$band, "p"), ]; return(c(max(p$end), max(p$end))) }
+    hit <- rows[rows$band == band | startsWith(rows$band, band) &
+                  (nchar(rows$band) == nchar(band) | substr(rows$band, nchar(band) + 1, nchar(band) + 1) %in% c(".", as.character(0:9))), , drop = FALSE]
+    if (nrow(hit) == 0) {
+        # sub-band finer than the file (e.g. q11.221 vs q11.22): trim digits
+        b2 <- band
+        while (nrow(hit) == 0 && nchar(b2) > 2) {
+            b2 <- sub("\\.$", "", substr(b2, 1, nchar(b2) - 1))
+            hit <- rows[startsWith(rows$band, b2), , drop = FALSE]
+        }
+    }
+    if (nrow(hit) == 0) return(c(NA, NA))
+    c(min(hit$start), max(hit$end))
+}
+
+normal_copies <- function(chr, sex) {
+    if (chr == "chrX") return(if (grepl("Y", sex)) 1 else 2)
+    if (chr == "chrY") return(if (grepl("Y", sex)) 1 else 0)
+    2
+}
+
+# whole chromosome / arm list "X,1-22" or "8,9p" -> list of c(chr, arm)
+expand_chrom_list <- function(x) {
+    out <- list()
+    for (it in trimws(unlist(strsplit(x, ",")))) {
+        it <- gsub("–", "-", it)
+        if (grepl("^\\d+-\\d+$", it)) {
+            r <- as.integer(strsplit(it, "-")[[1]])
+            for (k in seq(r[1], r[2])) out[[length(out) + 1]] <- c(paste0("chr", k), "")
+        } else if (grepl("^([0-9]{1,2}|X|Y)([pq])?$", it)) {
+            out[[length(out) + 1]] <- c(paste0("chr", sub("[pq]$", "", it)), sub("^([0-9]{1,2}|X|Y)", "", it))
+        }
+    }
+    out
+}
+
+#' Parse a microarray-format result into gain/loss rows
+#'
+#' Handles the abbreviated system (\code{arr (X,1-22)x2}, \code{arr (18)x3},
+#' \code{rsa (21)x3}), the short system
+#' (\code{arr[GRCh38] 1p36.33p36.31(632,287_5,983,870)x1}), the extended
+#' system (\code{22q11.21(18855621x2,18858640_21290760x1,21294586x2)}), and
+#' targeted results that give probes or genes instead of coordinates
+#' (\code{rsa 13q14.2(RB1,DLEU2)x1}: band coordinates are used). Clones split by
+#' "/" become separate units. Mosaic fractions ([0.3]) go into Cells Present.
+#'
+#' @param s the technique part, starting with arr, sseq, rsa, ogm or seq
+#' @param sample_id id written into the Sample ID column (clone suffix added)
+#' @param build the run's build; a different build named in the string is
+#'   reported in the notes
+#' @param sex sex chromosome complement used for X/Y copy number ("XX", "XY")
+#' @param bt optional band table from band_table(build)
+#' @return list(rows = data.frame(Sample ID, Chr, Start, End, Type, Cells
+#'   Present), notes = character)
+parse_array <- function(s, sample_id, build = "GRCh38", sex = "XX", bt = NULL) {
+    if (is.null(bt)) bt <- band_table(build)
+    notes <- character(0)
+    s <- gsub("×", "x", s); s <- gsub("[–−]", "-", s); s <- gsub("∼", "~", s)
+    tech <- regmatches(s, regexpr(TECH_RE, s, perl = TRUE))
+    m <- regmatches(s, regexec("^[a-z -]+(\\[([^]]+)\\])?\\s*(.*)$", s))[[1]]
+    sbuild <- m[3]; body <- m[4]
+    if (nchar(sbuild) > 0) {
+        same <- (sbuild %in% c("GRCh38", "hg38") && build == "GRCh38") ||
+            (sbuild %in% c("GRCh37", "hg19") && build == "hg19") || (sbuild == build)
+        if (!same) notes <- c(notes, paste0("result is on ", sbuild, " but the run uses ", build,
+                                            "; coordinates were used as given"))
+    }
+    clones <- split_top(gsub("//", "/", body), "/")
+    rows <- list()
+    for (ci in seq_along(clones)) {
+        cl <- clones[ci]
+        # clone-level cell fraction: trailing [..] after the whole clone is per item in arr
+        sid <- if (length(clones) > 1) paste0(sample_id, "_", ci) else sample_id
+        for (it in split_top(cl, ",")) {
+            it <- trimws(sub("^(cx|cth|chp|cha) ", "", it))
+            it <- sub("^<[0-9]*n>", "", it)                       # ploidy prefix <4n>
+            it <- sub("(x\\d+(~\\d+)?[a-z]*)( (mat|pat|dn|inh|htz|hmz))+$", "\\1", it)  # "x4mat pat"
+            it <- gsub("~([pq]?[0-9.]+)(?=[pq(]|$)", "", it, perl = TRUE)  # band ranges 17p13.3~p13.1: keep outer band
+            frac <- regmatches(it, regexpr("\\[[^]]*\\]$", it))
+            cells <- "unknown"
+            if (length(frac) == 1) {
+                f <- gsub("\\[|\\]|VAF", "", frac)
+                cells <- if (grepl("^[0-9.]+$", f)) paste0(round(100 * as.numeric(f)), "% of sample") else
+                    if (grepl("^[0-9.]+~[0-9.]+$", f)) paste0(paste(round(100 * as.numeric(strsplit(f, "~")[[1]])), collapse = "-"), "% of sample") else f
+                it <- sub("\\[[^]]*\\]$", "", it)
+            }
+            if (grepl("^cht", it)) { notes <- c(notes, paste("polar body chromatid result not converted:", it)); next }
+            # copy number suffix
+            cnm <- regmatches(it, regexec("x(\\d+)(?:~(\\d+))?([a-z]*)$|(amp)$", it, perl = TRUE))[[1]]
+            extended <- length(cnm) == 0 && grepl("\\(.*_.*x\\d.*\\)[a-z]*$", it)
+            if (length(cnm) == 0 && !extended) { notes <- c(notes, paste("no copy number, not converted:", it)); next }
+            if (extended) {
+                cn <- NA; extra <- sub("^.*\\)", "", it)
+            } else if (!is.na(cnm[5]) && nchar(cnm[5]) > 0) { cn <- 3; extra <- "amp" } else { cn <- as.numeric(cnm[2]); extra <- cnm[4] }
+            loc <- if (extended) sub("\\)[a-z]*$", ")", it) else sub("x\\d+(~\\d+)?[a-z]*$|amp$", "", it, perl = TRUE)
+            loc <- sub("(met|gom|lom)$", "", loc)
+            segs <- list()
+            if (grepl("^\\(", loc)) {
+                for (ca in expand_chrom_list(gsub("[()]", "", loc))) {
+                    sp <- if (ca[2] == "") band_span(bt, ca[1], "") else {
+                        a <- bt[bt$chr == ca[1] & startsWith(bt$band, ca[2]), ]
+                        c(min(a$start), max(a$end))
+                    }
+                    segs[[length(segs) + 1]] <- list(chr = ca[1], start = sp[1], end = sp[2], cn = cn)
+                }
+            } else {
+                lm <- regmatches(loc, regexec("^([0-9]{1,2}|X|Y)([pq][0-9.]*)?([pq][0-9.]*)?(?:\\((.*)\\))?$", loc, perl = TRUE))[[1]]
+                if (length(lm) == 0) { notes <- c(notes, paste("not a copy-number item, not converted:", it)); next }
+                chr <- paste0("chr", lm[2]); inner <- lm[5]
+                if (grepl("x\\d", inner)) {
+                    # extended system: flanking normal, abnormal range, flanking normal
+                    for (sub_it in split_top(inner, ",")) {
+                        sm <- regmatches(sub_it, regexec("^([0-9,~]+)_([0-9,~]+)x(\\d+)", sub_it))[[1]]
+                        if (length(sm) == 0) next
+                        segs[[length(segs) + 1]] <- list(chr = chr,
+                            start = as.numeric(gsub(",", "", sub("~.*", "", sm[2]))),
+                            end = as.numeric(gsub(",", "", sub(".*~", "", sm[3]))), cn = as.numeric(sm[4]))
+                    }
+                } else if (grepl("^[0-9,~?]+_[0-9,~?]+$", inner) || grepl("^(pter|[0-9,~]+)_(qter|[0-9,~]+)$", inner)) {
+                    ab <- strsplit(inner, "_")[[1]]
+                    st <- if (ab[1] == "pter") 0 else as.numeric(gsub(",", "", sub("~.*", "", ab[1])))
+                    en <- if (ab[2] == "qter") band_span(bt, chr, "")[2] else as.numeric(gsub(",", "", sub(".*~", "", ab[2])))
+                    segs[[length(segs) + 1]] <- list(chr = chr, start = st, end = en, cn = cn)
+                } else {
+                    # band only (targeted assays name probes or genes): use band coordinates
+                    b1 <- band_span(bt, chr, if (nchar(lm[3]) > 0) lm[3] else "")
+                    b2 <- if (nchar(lm[4]) > 0) band_span(bt, chr, lm[4]) else b1
+                    if (any(is.na(c(b1, b2)))) { notes <- c(notes, paste("band not found, not converted:", it)); next }
+                    segs[[length(segs) + 1]] <- list(chr = chr, start = min(b1[1], b2[1]), end = max(b1[2], b2[2]), cn = cn)
+                    if (nchar(inner) > 0) notes <- c(notes, paste0(it, ": no coordinates given (", inner, "), used band coordinates"))
+                }
+            }
+            for (sg in segs) {
+                if (is.na(sg$start) || is.na(sg$end)) { notes <- c(notes, paste("coordinates not found:", it)); next }
+                d <- sg$cn - normal_copies(sg$chr, sex)
+                if (d == 0) {
+                    if (grepl("hmz", extra)) notes <- c(notes, paste0(it, ": copy-neutral loss of heterozygosity (no gain/loss row)"))
+                    next
+                }
+                for (k in seq_len(abs(d))) {
+                    rows[[length(rows) + 1]] <- data.frame(sid, sg$chr, as.integer(round(sg$start)), as.integer(round(sg$end)),
+                        if (d > 0) "Gain" else "Loss", cells, stringsAsFactors = FALSE, check.names = FALSE)
+                }
+            }
+        }
+    }
+    out <- if (length(rows)) do.call(rbind, rows) else
+        data.frame(character(0), character(0), numeric(0), numeric(0), character(0), character(0))
+    colnames(out) <- c("Sample ID", "Chr", "Start", "End", "Type", "Cells Present")
+    list(rows = out, notes = notes)
+}
+
+#' Sex chromosome complement from a karyotype string ("XX", "XY", ...)
+karyotype_sex <- function(s) {
+    m <- regmatches(s, regexec("^(?:mos |chi )?\\d{1,3}(?:~\\d{1,3})?(?:<[0-9n]+>)?,([XYU]+)", s, perl = TRUE))[[1]]
+    if (length(m) == 0) NA_character_ else m[2]
+}
