@@ -44,8 +44,14 @@ CYTOBAND_FILES <- c(
 # Cache so the gene tables are read once per R session
 fish_cache <- new.env()
 
-#' Point the decoder at another copy of the data (default: Builds/genes and Builds/ in the
-#' working directory). Clears the cache.
+#' Point the FISH decoder at another copy of its data
+#'
+#' Clears the cache.
+#'
+#' @param gene_dir folder of the gene tables (genes_<build>.txt.gz,
+#'   gene_aliases.txt.gz, fish_probes_curated.txt)
+#' @param cytoband_dir folder of the cytoBand_<build>.txt files
+#' @return invisibly TRUE
 set_fish_data_dir <- function(gene_dir = "Builds/genes", cytoband_dir = "Builds") {
     assign("FISH_DATA_DIR", gene_dir, envir = parent.env(environment()))
     assign("CYTOBAND_FILES", stats::setNames(
@@ -77,7 +83,14 @@ fish_user$cytobands <- list()
 GENE_COLUMNS <- c("symbol", "chr", "start", "end", "strand", "band", "n_transcripts")
 PROBE_COLUMNS <- c("probe", "kind", "target", "note")
 
-#' Read a user table from a file (tab-delimited, header row) or take a data.frame
+#' Read a user gene or probe list
+#'
+#' @param x file (tab-delimited, header row, # comments) or data frame
+#' @param required column names that must be present (case ignored)
+#' @param optional named list of columns added with that default when missing
+#' @return data frame of character columns, names lower case; stops when a
+#'   required column is missing
+#' @keywords internal
 read_user_table <- function(x, required, optional) {
     tab <- if (is.data.frame(x)) x else utils::read.delim(x, header = TRUE, sep = "\t", quote = "",
                                                            stringsAsFactors = FALSE,
@@ -96,6 +109,12 @@ read_user_table <- function(x, required, optional) {
     tab
 }
 
+#' Drop the cached merged gene tables and cytobands
+#'
+#' Called whenever a user list or build changes.
+#'
+#' @return called for its side effect
+#' @noRd
 clear_merged_cache <- function() {
     rm(list = grep("^merged_genes:|^cyto:", ls(fish_cache), value = TRUE), envir = fish_cache)
 }
@@ -130,6 +149,7 @@ set_gene_list <- function(x, mode = c("append", "replace"), build = "*") {
 #'   "gene" (target is a gene symbol), "sts" or "band" (target is a band such as 7q31.2) or
 #'   "centromere" (target is a chromosome such as 7 or X).
 #' @param mode "append" (a row replaces a curated probe of the same name) or "replace".
+#' @return Invisibly, the number of probes read
 set_probe_list <- function(x, mode = c("append", "replace")) {
     mode <- match.arg(mode)
     tab <- read_user_table(x, c("probe", "kind", "target"), list(note = ""))
@@ -143,6 +163,7 @@ set_probe_list <- function(x, mode = c("append", "replace")) {
 #'
 #' @param build Name to use for the build, e.g. "T2T-CHM13"
 #' @param file Path to the cytoBand file
+#' @return Invisibly, build
 set_cytoband <- function(build, file) {
     if (!file.exists(file)) stop("cytoband file not found: ", file)
     fish_user$cytobands[[build]] <- file
@@ -151,6 +172,8 @@ set_cytoband <- function(build, file) {
 }
 
 #' Drop all user gene lists, probe lists and builds
+#'
+#' @return Invisibly TRUE
 reset_user_lists <- function() {
     fish_user$genes <- list()
     fish_user$probes <- NULL
@@ -160,6 +183,11 @@ reset_user_lists <- function() {
 }
 
 #' Find a user-listed gene by symbol or by one of its aliases
+#'
+#' @param key symbol or alias, upper case
+#' @param build build of the run; lists for that build are searched, then lists
+#'   for any build ("*")
+#' @return the listed symbol, or NULL
 user_gene_match <- function(key, build) {
     for (b in c(build, "*")) {
         user <- fish_user$genes[[b]]
@@ -175,7 +203,11 @@ user_gene_match <- function(key, build) {
     NULL
 }
 
-#' Read a tab-delimited table from the gene data folder (cached)
+#' Read a table from the gene data folder (cached)
+#'
+#' @param name file name inside the gene data folder
+#' @return data frame of character columns, or NULL when the file is missing
+#' @keywords internal
 read_fish_file <- function(name) {
     key <- paste0("file:", name)
     if (!exists(key, envir = fish_cache, inherits = FALSE)) {
@@ -192,7 +224,14 @@ read_fish_file <- function(name) {
     get(key, envir = fish_cache, inherits = FALSE)
 }
 
-#' Gene coordinates for one build, or NULL when the build has none
+#' Gene coordinates for one build
+#'
+#' The shipped table merged with the user gene lists (set_gene_list()) for this
+#' build and for any build, cached per build.
+#'
+#' @param build build name
+#' @return data frame with GENE_COLUMNS plus key (upper-case symbol), or NULL
+#'   when the build has no genes
 load_gene_table <- function(build) {
     key <- paste0("merged_genes:", build)
     if (exists(key, envir = fish_cache, inherits = FALSE)) {
@@ -218,6 +257,10 @@ load_gene_table <- function(build) {
     tab
 }
 
+#' HGNC alias table
+#'
+#' @return data frame of gene aliases with key (upper-case alias), or NULL
+#' @keywords internal
 load_alias_table <- function() {
     tab <- read_fish_file("gene_aliases.txt.gz")
     if (!is.null(tab)) {
@@ -226,6 +269,10 @@ load_alias_table <- function() {
     tab
 }
 
+#' Curated FISH probe names, merged with the user probe list
+#'
+#' @return data frame with PROBE_COLUMNS plus key (upper-case probe), or NULL
+#' @keywords internal
 load_curated_probes <- function() {
     tab <- read_fish_file("fish_probes_curated.txt")
     user <- fish_user$probes
@@ -243,7 +290,13 @@ load_curated_probes <- function() {
     tab
 }
 
-#' Cytoband table for a build as a data.frame (chr, start, end, band, stain)
+#' Cytoband table for a build
+#'
+#' @param build build name: shipped, registered with set_cytoband(), or the
+#'   path of a cytoBand-format file
+#' @param cyto_ref_table cytoband table already loaded by CytoConverter, used
+#'   in place of reading one, or NULL
+#' @return data frame (chr, start, end, band, stain), start and end numeric
 load_cytobands <- function(build, cyto_ref_table = NULL) {
     if (!is.null(cyto_ref_table)) {
         tab <- as.data.frame(cyto_ref_table, stringsAsFactors = FALSE)
@@ -273,6 +326,7 @@ load_cytobands <- function(build, cyto_ref_table = NULL) {
 #' @param chrom Chromosome without "chr" ("7", "X")
 #' @param band Band such as "q31", "q11.2", "p13q22", "cen", "pter", "qter", "p", "q"
 #'   or "" for the whole chromosome
+#' @param cyto cytoband table (load_cytobands())
 #' @return c(start, end) or NULL
 band_to_coords <- function(chrom, band, cyto) {
     rows <- cyto[cyto$chr == paste0("chr", chrom), ]
@@ -314,7 +368,11 @@ band_to_coords <- function(chrom, band, cyto) {
     c(min(sapply(spans, `[`, 1)), max(sapply(spans, `[`, 2)))
 }
 
-#' Split an HGNC location ("7q31.2", "Xp22.3 and Yp11.3", "17p13.1-p12") into chr and band
+#' Split an HGNC location into chromosome and band
+#'
+#' @param location e.g. "7q31.2", "Xp22.3 and Yp11.3", "17p13.1-p12" (the
+#'   first location and the first band of a range are used)
+#' @return list(chr, band), or NULL when it cannot be read
 split_location <- function(location) {
     location <- trimws(sub(" and .*$", "", location))
     m <- regmatches(location, regexec("^([0-9]{1,2}|X|Y)(cen|p.*|q.*)?$", location))[[1]]
@@ -326,7 +384,10 @@ split_location <- function(location) {
     list(chr = m[2], band = band)
 }
 
-#' Parse a locus written before a probe group: "7q31", "22q11.2", "7cen", "7qter", "X"
+#' Parse a locus written before a probe group
+#'
+#' @param prefix e.g. "7q31", "22q11.2", "7cen", "7qter", "X"
+#' @return list(chr, band), or NULL when it is not a locus
 parse_locus <- function(prefix) {
     prefix <- gsub("\\s", "", prefix)
     m <- regmatches(prefix, regexec("^([0-9]{1,2}|X|Y)(cen|pter|qter|(?:p|q)[0-9.]*(?:(?:p|q)[0-9.]*)?)?(~.*)?$",
@@ -337,14 +398,33 @@ parse_locus <- function(prefix) {
     list(chr = toupper(m[2]), band = tolower(m[3]))
 }
 
-#' Build a resolution result
+#' Build a probe resolution result
+#'
+#' @param gene gene or probe name
+#' @param chr chromosome, with or without "chr" (NA or NULL when unknown)
+#' @param coords c(start, end), or NULL
+#' @param by how it was resolved, e.g. "gene", "curated", "band", "unresolved"
+#' @param note free-text note
+#' @return list(gene, chr, start, end, by, note)
+#' @keywords internal
 resolved <- function(gene, chr, coords, by, note = "") {
     list(gene = gene, chr = if (is.null(chr) || is.na(chr)) NA else paste0("chr", sub("^chr", "", chr)),
          start = if (is.null(coords)) NA else coords[1],
          end = if (is.null(coords)) NA else coords[2], by = by, note = note)
 }
 
-#' Coordinates for an HGNC symbol in the build: gene table, curated loci, then cytoband
+#' Coordinates of an HGNC symbol in a build
+#'
+#' Looks in the gene table, then the curated loci, then places the gene by its
+#' band.
+#'
+#' @param symbol gene symbol
+#' @param build build name
+#' @param cyto cytoband table
+#' @param band_hint band of the gene, used when the build has no coordinates for it
+#' @param locus optional list(chr, band) written before the probe group; picks
+#'   the copy on that chromosome when the symbol is on several
+#' @return a resolved() list, or NULL when not found
 gene_coords <- function(symbol, build, cyto, band_hint = "", locus = NULL) {
     genes <- load_gene_table(build)
     if (!is.null(genes)) {
@@ -382,8 +462,12 @@ gene_coords <- function(symbol, build, cyto, band_hint = "", locus = NULL) {
 #' Resolve one probe name to a gene and genomic coordinates
 #'
 #' @param probe Probe name as written ("ABL1", "5'KMT2A", "D7Z1", "CEP17", "wcp7", "TEL")
-#' @param build "GRCh38", "hg19", "hg18" or "hg17"
+#' @param build build name: "GRCh38", "hg19", "hg18", "hg17" or one registered
+#'   with set_cytoband()
 #' @param locus Optional list(chr, band) from a locus written before the probe group
+#' @param cyto cytoband table; NULL loads the build's
+#' @param use_curated look the name up in the curated probe list first (FALSE
+#'   when resolving the target of a curated probe)
 #' @return list(gene, chr, start, end, by, note); by is "unresolved" when nothing matched
 resolve_probe <- function(probe, build = "GRCh38", locus = NULL, cyto = NULL,
                           use_curated = TRUE) {
@@ -488,6 +572,11 @@ resolve_probe <- function(probe, build = "GRCh38", locus = NULL, cyto = NULL,
 }
 
 #' Split a string at separators that are outside parentheses and brackets
+#'
+#' @param s one string
+#' @param seps one or more one-character separators
+#' @return the pieces
+#' @keywords internal
 split_top <- function(s, seps = ",") {
     chars <- strsplit(s, "")[[1]]
     out <- character(0)
@@ -506,7 +595,15 @@ split_top <- function(s, seps = ",") {
     c(out, cur)
 }
 
-#' Split "prefix(g1)x2(g2)" into the prefix and a list of groups with multipliers
+#' Split a FISH item into its prefix and probe groups
+#'
+#' "prefix(g1)x2(g2)" gives the prefix and a list of groups, each with its text
+#' before it (lead), its content, its multiplier or state (x2, amp, enh, dim)
+#' and the text after it.
+#'
+#' @param item one FISH item
+#' @return list(prefix, groups = list of list(lead, content, mult, tail))
+#' @keywords internal
 split_groups <- function(item) {
     chars <- strsplit(item, "")[[1]]
     first <- match("(", chars)
@@ -555,7 +652,11 @@ split_groups <- function(item) {
     list(prefix = prefix, groups = groups)
 }
 
-#' TRUE when a group holds chromosomes ("9;22") or bands ("q34;q11.2", "p13.1q22", "q10")
+#' Does a group hold chromosomes or bands rather than probes?
+#'
+#' @param content text inside one pair of parentheses
+#' @return TRUE for chromosomes ("9;22") or bands ("q34;q11.2", "p13.1q22", "q10")
+#' @keywords internal
 is_structure_group <- function(content) {
     c2 <- gsub("\\s", "", sub("\\s+or\\s+.*$", "", content))  # "q13.13q13.3 or q13.3"
     grepl("^[0-9XY;]+$", c2) ||
@@ -563,7 +664,12 @@ is_structure_group <- function(content) {
 }
 
 #' Parse one signal token inside a probe group
-#' @return list of probe signals; con/sep tokens return the first probe with a partner
+#'
+#' @param tok token, e.g. "ABL1x3", "BCR+", "ABL1 con BCRx2", "RUNX1 amp"
+#' @param mult multiplier or state written after the group ("2", "amp", ...), or NA
+#' @return list of probe signals, each list(probe, names, signal, copies,
+#'   partner, relation); con/sep tokens return the first probe with its partner
+#' @keywords internal
 parse_token <- function(tok, mult) {
     tok <- trimws(tok)
     if (tok == "") return(list())
@@ -597,7 +703,11 @@ parse_token <- function(tok, mult) {
               copies = copies, partner = "", relation = ""))
 }
 
-#' Combine the resolutions of a contig (A/B/C on one chromosome) into one span
+#' Combine the resolutions of a contig into one span
+#'
+#' @param res_list resolved() lists of the probes of a contig (A/B/C on one chromosome)
+#' @return one resolved() list spanning them all (the first one when none resolved)
+#' @keywords internal
 merge_resolutions <- function(res_list) {
     ok <- Filter(function(r) !is.na(r$chr), res_list)
     if (length(ok) == 0) return(res_list[[1]])
@@ -612,6 +722,13 @@ merge_resolutions <- function(res_list) {
 #' A probe in k fusion (con) signals shows (expected - 1 + k) signals with a balanced
 #' dual-fusion probe set, e.g. (ABL1,BCR)x3(ABL1 con BCRx2). Those rows are called
 #' "Rearranged (fusion signals)" in place of Gain.
+#'
+#' @param rows list of FISH table rows (character vectors in FISH_COLUMNS order)
+#' @param item_start index of the first row of the current item
+#' @param build build name
+#' @param cyto cytoband table
+#' @return rows, with the Call of those rows changed
+#' @keywords internal
 adjust_fusion_counts <- function(rows, item_start, build, cyto) {
     if (length(rows) < item_start) return(rows)
     idx <- item_start:length(rows)
@@ -639,7 +756,11 @@ adjust_fusion_counts <- function(rows, item_start, build, cyto) {
     rows
 }
 
-#' Read the sex chromosome complement from the karyotype ("46,XY" -> X=1, Y=1)
+#' Sex chromosome complement of a karyotype
+#'
+#' @param karyotype karyotype string, e.g. "46,XY,..."
+#' @return c(X = copies, Y = copies), or NULL when the karyotype gives none
+#' @keywords internal
 sex_complement <- function(karyotype) {
     m <- regmatches(karyotype, regexec("^\\s*[0-9]+(?:[~-][0-9]+)?(?:<[0-9n~]+>)?,\\s*([XYxy]+)\\b",
                                        karyotype, perl = TRUE))[[1]]
@@ -649,7 +770,13 @@ sex_complement <- function(karyotype) {
       Y = lengths(regmatches(sx, gregexpr("Y", sx))))
 }
 
-#' Expected copies of a probe on one chromosome in a normal diploid cell
+#' Expected copies of a probe on one chromosome in a normal cell
+#'
+#' @param chr chromosome, e.g. "chr7" (NA gives NA)
+#' @param sex sex_complement() result, or NULL
+#' @param ploidy expected autosome copies
+#' @return number of copies; NA for X or Y when the sex is unknown
+#' @keywords internal
 expected_copies <- function(chr, sex, ploidy = 2) {
     if (is.na(chr)) return(NA)
     chrom <- sub("^chr", "", chr)
@@ -660,7 +787,16 @@ expected_copies <- function(chr, sex, ploidy = 2) {
     ploidy
 }
 
-#' Call gain, loss, fusion and so on for one signal
+#' Call one FISH signal
+#'
+#' @param sig parsed signal (parse_token())
+#' @param expected expected copies (expected_copies())
+#' @param context "count" (signal counts with no locus), "aberration" (signals on a
+#'   rearranged chromosome) or "locus" (signals at a locus written before the group)
+#' @param keyword abnormality keyword of the item, e.g. "inv", "del"
+#' @return a call such as "Gain", "Loss", "Normal", "Fusion", "Split
+#'   (rearranged)", "Amplification", "Absent at band (inversion)"
+#' @keywords internal
 call_signal <- function(sig, expected, context, keyword = "") {
     if (sig$relation == "con") return("Fusion")
     if (sig$relation == "sep") return("Split (rearranged)")
@@ -693,7 +829,10 @@ call_signal <- function(sig, expected, context, keyword = "") {
 }
 
 #' Find the ish blocks in a karyotype
+#'
+#' @param karyotype full result string
 #' @return list of list(mode, text); mode is "nuc ish", "ish" or "rev ish"
+#' @keywords internal
 split_ish_blocks <- function(karyotype) {
     pos <- gregexpr("(nuc|rev|con)?\\s*ish", karyotype, perl = TRUE)[[1]]
     if (pos[1] == -1) return(list())
@@ -710,7 +849,10 @@ split_ish_blocks <- function(karyotype) {
     })
 }
 
-#' Strip the ish part from a karyotype, leaving the conventional karyotype
+#' Strip the ish part from a karyotype
+#'
+#' @param karyotype full result string
+#' @return the conventional karyotype before the ish part
 strip_ish <- function(karyotype) {
     trimws(sub("[.,]?\\s*(nuc|rev|con)?\\s*ish.*$", "", karyotype, perl = TRUE))
 }

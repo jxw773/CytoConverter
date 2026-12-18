@@ -32,14 +32,31 @@
 original_rules_file <- "modules/fusion_tag_rules_default.tsv"
 default_rules_file <- "modules/fusion_tag_rules.tsv"
 
+#' Path of the active tag rules file
+#'
+#' @param file active rules file (default modules/fusion_tag_rules.tsv); made
+#'   from the original rules when missing
+#' @return file
+#' @keywords internal
 active_rules_file <- function(file = default_rules_file) {
     if (!file.exists(file)) file.copy(original_rules_file, file)
     file
 }
 
-#' Save rules into the active rules file, so they apply to every later run.
-#' They are checked against the vocabulary first; nothing is written if any
-#' row is at fault. Returns the active file.
+#' Save tag rules for every later run
+#'
+#' Adds rules to the active rules file. They are checked against the vocabulary
+#' first; nothing is written if any row is at fault. A descriptor row replaces
+#' the active descriptor row for the same descriptor and key.
+#'
+#' @param rules TSV file or data frame with columns rule, match, key, value,
+#'   description (rule: vocabulary, descriptor or pattern)
+#' @param file active rules file
+#' @return invisibly, the active rules file
+#' @examples
+#' \dontrun{
+#' add_tag_rules("my_tags.tsv")
+#' }
 add_tag_rules <- function(rules, file = default_rules_file) {
     f <- active_rules_file(file)
     cur <- read_rules(f); new <- read_rules(rules)
@@ -54,10 +71,15 @@ add_tag_rules <- function(rules, file = default_rules_file) {
     invisible(f)
 }
 
-#' Put the original rules back. Every rule added since (descriptor, pattern
-#' and vocabulary rows saved with add_tag_rules or by editing the file) is
-#' lost, so it only runs with confirm = TRUE; the replaced file is kept as
-#' <file>.before_reset.
+#' Put the original tag rules back
+#'
+#' Every rule added since (descriptor, pattern and vocabulary rows saved with
+#' add_tag_rules() or by editing the file) is lost, so it only runs with
+#' confirm = TRUE; the replaced file is kept as <file>.before_reset.
+#'
+#' @param confirm TRUE to reset; FALSE (default) only warns
+#' @param file active rules file
+#' @return invisibly TRUE when reset, FALSE when not confirmed
 reset_tag_rules <- function(confirm = FALSE, file = default_rules_file) {
     msg <- paste0("Resetting the tag rules to the defaults: all user tag rules in ", file, " will be lost.")
     if (!isTRUE(confirm)) {
@@ -70,12 +92,22 @@ reset_tag_rules <- function(confirm = FALSE, file = default_rules_file) {
     invisible(TRUE)
 }
 
-#' Rows of the active rules that the original rules do not have (the user's)
+#' The user's saved tag rules
+#'
+#' @param file active rules file
+#' @return data frame of the rows of the active rules that the original rules
+#'   (modules/fusion_tag_rules_default.tsv) do not have
 user_tag_rules <- function(file = default_rules_file) {
     a <- read_rules(active_rules_file(file)); o <- read_rules(original_rules_file)
     a[!paste(a$rule, a$match, a$key, a$value) %in% paste(o$rule, o$match, o$key, o$value), , drop = FALSE]
 }
 
+#' Read a tag rules table
+#'
+#' @param x TSV file or data frame
+#' @return data frame with columns rule, match, key, value, description (all
+#'   character, trimmed); stops when a column is missing
+#' @keywords internal
 read_rules <- function(x) {
     if (is.data.frame(x)) r <- x
     else r <- utils::read.delim(x, stringsAsFactors = FALSE, colClasses = "character", quote = "",
@@ -88,7 +120,16 @@ read_rules <- function(x) {
     r[nchar(r$rule) > 0, , drop = FALSE]
 }
 
-#' Load the default rules plus a user's rules (file path or data.frame)
+#' Load the tag rules for a run
+#'
+#' The active rules (defaults plus saved rules) with this run's rules added; a
+#' user descriptor row replaces the active one for the same descriptor and key.
+#' The result is checked with validate_tag_rules().
+#'
+#' @param user TSV file or data frame of rules for this run only, or NULL
+#' @param defaults active rules file
+#' @return data frame of rules (rule, match, key, value, description) with a
+#'   source column: "default", "saved" or "user"
 load_tag_rules <- function(user = NULL, defaults = default_rules_file) {
     d <- read_rules(active_rules_file(defaults))
     o <- read_rules(original_rules_file)
@@ -111,6 +152,15 @@ load_tag_rules <- function(user = NULL, defaults = default_rules_file) {
     d
 }
 
+#' Check tag rules against their vocabulary
+#'
+#' Every key=value a descriptor or pattern rule sets must be declared as a
+#' vocabulary row; keys and values may use letters, digits and _ + . -; every
+#' pattern must be a valid regular expression.
+#'
+#' @param r data frame of rules (as from read_rules())
+#' @return invisibly NULL; stops listing every row at fault
+#' @keywords internal
 validate_tag_rules <- function(r) {
     v <- r[r$rule == "vocabulary", ]
     keys <- unique(v$key)
@@ -134,7 +184,12 @@ validate_tag_rules <- function(r) {
     invisible(TRUE)
 }
 
-# pairs (named character vector) -> tag string in vocabulary key order
+#' Write key=value pairs as a tag string
+#'
+#' @param p named character vector of values (names are keys); empty values dropped
+#' @param key_order keys in vocabulary order
+#' @return "key=value;key=value..." in vocabulary key order
+#' @noRd
 pairs_to_tag <- function(p, key_order) {
     p <- p[nchar(p) > 0]
     o <- order(match(names(p), key_order), names(p))
@@ -142,10 +197,17 @@ pairs_to_tag <- function(p, key_order) {
 }
 
 #' Tags for rebuilt chromosomes
+#'
+#' Joins the descriptor rules of the legacy type, the pattern rules that match
+#' the abnormality, and the computed facets (chromosomes, material,
+#' neocentromere, shape) into one tag per chromosome.
+#'
 #' @param type legacy Type ("#deletion|chrom_1")
 #' @param abnormality the abnormality as written
+#' @param rules tag rules (load_tag_rules())
 #' @param chrs,unknown,neo,ring per chromosome: number of distinct
 #'   chromosomes, has a ? segment, has a neocentromere, is a ring (NA: not computed)
+#' @return character vector of tags, one per element of type
 tag_chromosomes <- function(type, abnormality, rules, chrs = NA, unknown = NA, neo = NA, ring = NA) {
     n <- length(type)
     rec <- function(x) rep_len(x, n)
@@ -170,8 +232,14 @@ tag_chromosomes <- function(type, abnormality, rules, chrs = NA, unknown = NA, n
     }, character(1))
 }
 
-#' Add a Tags column to a derivative table (one row per segment; the tag is
-#' worked out once per rebuilt chromosome)
+#' Add a Tags column to a derivative table
+#'
+#' One row per segment; the tag is worked out once per rebuilt chromosome.
+#'
+#' @param d Derivative_table (Sample ID, Fusion_ID, Chr, Type, Abnormality,
+#'   Rebuilt, optional Neocentromere, ...)
+#' @param rules tag rules (load_tag_rules())
+#' @return d with a Tags column (unchanged when empty)
 tag_derivative_table <- function(d, rules) {
     if (is.null(d) || NROW(d) == 0) return(d)
     d <- as.data.frame(d, stringsAsFactors = FALSE, check.names = FALSE)
@@ -189,7 +257,13 @@ tag_derivative_table <- function(d, rules) {
     d
 }
 
-#' Tag lookup: the value of one key for each tag string (NA when absent)
+#' Value of one key in each tag string
+#'
+#' @param tags tag strings ("key=value;key=value...")
+#' @param key tag key
+#' @return character vector, NA where the key is absent
+#' @examples
+#' tag_value("event=t;group=exchange", "group")   # "exchange"
 tag_value <- function(tags, key) {
     vapply(strsplit(as.character(tags), ";", fixed = TRUE), function(p) {
         kv <- strsplit(p, "=", fixed = TRUE)
@@ -198,13 +272,24 @@ tag_value <- function(tags, key) {
     }, character(1))
 }
 
-#' TRUE where the tag has key=value (value NULL: has the key at all)
+#' Test tags for a key or a key=value
+#'
+#' @param tags tag strings
+#' @param key tag key
+#' @param value one or more values; NULL tests only that the key is present
+#' @return logical vector
 has_tag <- function(tags, key, value = NULL) {
     v <- tag_value(tags, key)
     if (is.null(value)) !is.na(v) else !is.na(v) & v %in% value
 }
 
-# colours of the fusion graph and ideograms, for the lookup document
+#' Graph colours section of the tag lookup document
+#'
+#' @param keys tag keys of the vocabulary
+#' @param file saved colour table
+#' @param original default colour table (marks each colour default or saved)
+#' @return Markdown lines; empty when there is no colour table
+#' @keywords internal
 tag_color_section <- function(keys, file = "modules/fusion_tag_colors.tsv",
                               original = "modules/fusion_tag_colors_default.tsv") {
     f <- if (file.exists(file)) file else original
@@ -229,8 +314,14 @@ tag_color_section <- function(keys, file = "modules/fusion_tag_colors.tsv",
       "`reset_fusion_colors(confirm = TRUE)` puts back the original colours and your saved colours are lost.")
 }
 
-#' Write the lookup document: every key and value, every descriptor and
-#' pattern rule, how the tags are built and how to add rules (Markdown)
+#' Write the tag lookup document
+#'
+#' Every key and value, every descriptor and pattern rule, how the tags are
+#' built, how to add rules, and the graph colours, as Markdown (main.R --tag-doc).
+#'
+#' @param rules tag rules (load_tag_rules())
+#' @param file Markdown file to write
+#' @return invisibly, file
 tag_lookup_document <- function(rules, file) {
     md <- function(x) gsub("\\|", "\\\\|", x)
     v <- rules[rules$rule == "vocabulary", ]
@@ -291,10 +382,15 @@ tag_lookup_document <- function(rules, file) {
     invisible(file)
 }
 
-#' Recolour by a tag key: Type becomes "#<key>=<value>|chrom_N", so the fusion
-#' graph, the ideograms and the cluster heatmap colour and label each
-#' chromosome by that key's value (rows without the key get <key>=none).
-#' Needs the Tags column; the table is returned unchanged without it.
+#' Recolour a fusion table by a tag key
+#'
+#' Type becomes "#<key>=<value>|chrom_N", so the fusion graph, the ideograms
+#' and the cluster heatmap colour and label each chromosome by that key's value
+#' (rows without the key get <key>=none).
+#'
+#' @param x Fusion_table, Derivative_table or Breakpoint_table with a Tags column
+#' @param key tag key; NULL, "" or "type" keep the legacy types
+#' @return x with Type rewritten; unchanged without a Tags column
 retype_by_tag <- function(x, key) {
     if (is.null(x) || NROW(x) == 0 || is.null(key) || !nchar(key) || key == "type" || !"Tags" %in% colnames(x)) return(x)
     v <- tag_value(x$Tags, key); v[is.na(v)] <- "none"
@@ -304,8 +400,15 @@ retype_by_tag <- function(x, key) {
     x
 }
 
-#' Tags for a table keyed by Sample ID and the chromosome label of Type
-#' ("|chrom_N" is chromosome fus_N of the derivative table)
+#' Copy the tags of the rebuilt chromosomes onto a fusion table
+#'
+#' Rows are matched by Sample ID and the chromosome label of Type ("|chrom_N"
+#' is chromosome fus_N of the derivative table).
+#'
+#' @param ft Fusion_table
+#' @param derivatives tagged Derivative_table
+#' @return ft with a Tags column; unchanged when either table is empty or
+#'   derivatives has no Tags
 tags_for_fusion_table <- function(ft, derivatives) {
     if (is.null(ft) || NROW(ft) == 0 || is.null(derivatives) || !"Tags" %in% colnames(derivatives)) return(ft)
     n <- sub("^.*\\|chrom_", "", ft$Type)

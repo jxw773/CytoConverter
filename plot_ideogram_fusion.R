@@ -36,6 +36,7 @@
 #'   that clone, printed under the title; needed for the "full" view (see
 #'   clone_karyotypes() to build it from sample-level karyotypes)
 #' @param view "involved", "derivatives" or "full"
+#' @return invisibly NULL; draws one page per clone on the open device
 #'
 #' @examples
 #' \dontrun{
@@ -385,8 +386,13 @@ clone_karyotypes <- function(ids, karyotypes) {
 #' gains, minus losses, minus the homologs each structural derivative stands
 #' in for (its Replaces column; added +der copies replace nothing). Sex
 #' chromosomes are counted from the sex field (which lists the normal ones),
-#' plus +X/+Y and minus -X/-Y. Returns NULL when the karyotype has no
-#' chromosome count (a segment), so the whole set cannot be drawn.
+#' plus +X/+Y and minus -X/-Y.
+#'
+#' @param karyotype the clone's karyotype string
+#' @param derivatives the clone's rows of the Derivative_table, or NULL
+#' @return list(copies = normal copies per chromosome (named chr1 ... chrY),
+#'   gained, lost, markers, count, count_text, ploidy), or NULL when the karyotype has no chromosome
+#'   count (a segment), so the whole set cannot be drawn
 clone_chromosome_set <- function(karyotype, derivatives = NULL) {
     if (is.null(karyotype) || is.na(karyotype)) return(NULL)
     parts <- trimws(strsplit(gsub("\\[[^]]*\\]", "", karyotype), ",")[[1]])
@@ -443,6 +449,8 @@ clone_chromosome_set <- function(karyotype, derivatives = NULL) {
 #' colours chosen greedily to be as far apart as possible in CIELAB (every
 #' pair differs by at least 32 delta-E), ordered so that nearby chromosome
 #' numbers get unrelated colours. Bands are drawn as tints (gneg) and shades (gpos100) of these.
+#'
+#' @return named character vector of 24 colours
 chromosome_colors <- function() {
     stats::setNames(c(
         "#E61A1A", "#331AFF", "#00E600", "#00CCFF", "#FF8033", "#FF00FF",
@@ -453,6 +461,12 @@ chromosome_colors <- function() {
 }
 
 # mix a colour with white (amount > 0) or black (amount < 0)
+#' Mix a colour with white or black
+#'
+#' @param col one colour
+#' @param amount 0 to 1 mixes towards white, 0 to -1 towards black
+#' @return hex colour
+#' @noRd
 .mix_color <- function(col, amount) {
     rgb <- grDevices::col2rgb(col)[, 1] / 255
     target <- if (amount >= 0) 1 else 0
@@ -461,7 +475,14 @@ chromosome_colors <- function() {
                    rgb[3] * (1 - a) + target * a)
 }
 
-#' Band fill: a tint of the chromosome colour for gneg, a shade for gpos100
+#' Band fill colour of an ideogram band
+#'
+#' A tint of the chromosome colour for gneg, a shade for gpos100.
+#'
+#' @param chr chromosome, e.g. "chr7"
+#' @param stain cytoband stain (gneg, gpos25 ... gpos100, acen, gvar, stalk)
+#' @param chr_col colour of each chromosome (chromosome_colors())
+#' @return hex colour, NA for an unknown chromosome
 chromosome_band_color <- function(chr, stain, chr_col = chromosome_colors()) {
     base <- chr_col[chr]
     if (is.na(base)) return(NA_character_)
@@ -472,7 +493,13 @@ chromosome_band_color <- function(chr, stain, chr_col = chromosome_colors()) {
     .mix_color(base, amount)
 }
 
-# text colour for a chromosome label (darkened so light colours stay readable)
+#' Text colour of a chromosome label
+#'
+#' The chromosome colour darkened so light colours stay readable.
+#'
+#' @param chr chromosome, e.g. "chr7"
+#' @param chr_col colour of each chromosome (chromosome_colors())
+#' @return colour ("grey20" for an unknown chromosome)
 chromosome_label_color <- function(chr, chr_col = chromosome_colors()) {
     base <- chr_col[chr]
     if (is.na(base)) return("grey20")

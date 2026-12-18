@@ -47,8 +47,15 @@ mod_utils <- modules::use('modules/utils.R')
 mod_merge <- modules::use('modules/merge.R')
 mod_colparser <- modules::use('modules/colparser.R')
 
-# per-chromosome count dumps on the console; set options(cytoconverter.debug = FALSE)
-# (main.R --quiet) to skip them, which makes large runs about 7% faster
+#' Print a debugging dump unless debugging is off
+#'
+#' Per-chromosome count dumps on the console; set
+#' options(cytoconverter.debug = FALSE) (main.R --quiet) to skip them, which
+#' makes large runs about 7% faster.
+#'
+#' @param x object to print (always evaluated)
+#' @return invisibly NULL; prints x when getOption("cytoconverter.debug", TRUE)
+#' @noRd
 debug_print <- function(x) { force(x); if (isTRUE(getOption("cytoconverter.debug", TRUE))) print(x) }
 
 rowparse <- function(

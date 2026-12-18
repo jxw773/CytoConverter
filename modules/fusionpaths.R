@@ -49,10 +49,22 @@ make_band_index <- function(cyto_ref_table) {
     lapply(idx, function(x) x[order(x$start), ])
 }
 
+#' Length of a chromosome
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome name without "chr"
+#' @return length in bp (end of the last band)
+#' @keywords internal
 chr_length <- function(bidx, chr) {
     max(bidx[[chr]]$end)
 }
 
+#' Centromere position of a chromosome
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome name without "chr"
+#' @return the end of the last p band in bp (0 without p bands)
+#' @keywords internal
 chr_centromere <- function(bidx, chr) {
     b <- bidx[[chr]]
     p <- b[grepl("^p", b$band), ]
@@ -61,7 +73,15 @@ chr_centromere <- function(bidx, chr) {
 }
 
 #' Rows of the band table that a band designation covers
-#' e.g. "q1" covers q11.1 ... q14, "q11.2" covers q11.21 ... q11.23
+#'
+#' e.g. "q1" covers q11.1 ... q14, "q11.2" covers q11.21 ... q11.23; a band
+#' finer than the table falls back to its main band.
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome name without "chr"
+#' @param band band designation (? and ~ are ignored)
+#' @return data frame rows (start, end, band); stops when nothing matches
+#' @keywords internal
 band_rows <- function(bidx, chr, band) {
     b <- bidx[[chr]]
     if (is.null(b)) stop(paste("unknown chromosome", chr))
@@ -80,6 +100,15 @@ band_rows <- function(bidx, chr, band) {
 }
 
 #' Coordinate of a single breakpoint
+#'
+#' A p band breaks at its end and a q band at its start (the named band goes
+#' with the distal side); p10, q10 and cen break at the centromere.
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome name without "chr"
+#' @param band band, "pter", "qter", "cen", "p10" or "q10"
+#' @return position in bp
+#' @keywords internal
 break_pos <- function(bidx, chr, band) {
     band <- gsub("[?~]", "", band)
     if (band %in% c("pter")) return(0)
@@ -96,6 +125,12 @@ break_pos <- function(bidx, chr, band) {
 }
 
 #' Coordinates covered by an interval of two bands (both bands included)
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome name without "chr"
+#' @param b1,b2 the two bands, in either order
+#' @return c(start, end) in bp
+#' @keywords internal
 interval_pos <- function(bidx, chr, b1, b2) {
     edge <- function(b) {
         b <- gsub("[?~]", "", b)
@@ -118,6 +153,14 @@ interval_pos <- function(bidx, chr, b1, b2) {
 # derivative chromosome.
 # --------------------------------------------------------------------------
 
+#' Make path segments
+#'
+#' @param chr chromosome(s), "?" for unknown material
+#' @param start,end reference coordinates in bp
+#' @param strand "+" (pter to qter on the reference) or "-"
+#' @param cen TRUE for the segment that carries the active centromere
+#' @return data frame (chr, start, end, strand, cen)
+#' @keywords internal
 seg <- function(chr, start, end, strand = "+", cen = FALSE) {
     data.frame(
         chr = as.character(chr), start = as.numeric(start), end = as.numeric(end),
@@ -125,17 +168,38 @@ seg <- function(chr, start, end, strand = "+", cen = FALSE) {
     )
 }
 
+#' A path with no segments
+#'
+#' @return zero-row seg() data frame
+#' @keywords internal
 empty_path <- function() seg(character(0), numeric(0), numeric(0), character(0), logical(0))
 
+#' Path of an unchanged chromosome
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome name without "chr"
+#' @return one-segment path, pter to qter, carrying the centromere
+#' @keywords internal
 normal_chrom <- function(bidx, chr) {
     seg(chr, 0, chr_length(bidx, chr), "+", TRUE)
 }
 
-#' Orient a piece of chromosome so that it starts or ends at a given coordinate
+#' Orient a piece of chromosome so that it runs from one coordinate to another
+#'
+#' @param chr chromosome name without "chr"
+#' @param from,to start and end of the piece along the derivative; from > to
+#'   gives a "-" strand segment
+#' @return one-segment path
+#' @keywords internal
 piece <- function(chr, from, to) {
     if (from <= to) seg(chr, from, to, "+") else seg(chr, to, from, "-")
 }
 
+#' Reverse a path
+#'
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @return p in reverse order with every strand flipped
+#' @keywords internal
 rev_path <- function(p) {
     if (nrow(p) == 0) return(p)
     p <- p[nrow(p):1, , drop = FALSE]
@@ -143,15 +207,27 @@ rev_path <- function(p) {
     p
 }
 
+#' Drop zero-length segments of a path
+#'
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @return p without empty segments (unknown "?" segments are kept)
+#' @keywords internal
 drop_empty <- function(p) {
     p[p$end > p$start | p$chr == "?", , drop = FALSE]
 }
 
-#' Locate a chromosome coordinate inside a path; returns row index or NA.
+#' Locate a chromosome coordinate inside a path
+#'
 #' When the coordinate occurs more than once (after an inversion or a
 #' duplication), the occurrence farthest from the centromere along the
 #' derivative is used: a later break written at that band refers to the
 #' rearranged end of the chromosome.
+#'
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param chr chromosome name without "chr"
+#' @param pos reference position in bp
+#' @return row index of the segment holding pos, or NA
+#' @keywords internal
 locate <- function(p, chr, pos) {
     w <- which(p$chr == chr & p$start <= pos & (p$end >= pos))
     if (length(w) == 0) return(NA)
@@ -173,10 +249,16 @@ locate <- function(p, chr, pos) {
     w[which(d >= max(d) - 1e-6)[1]]
 }
 
-#' Split a path at reference coordinate (chr,pos). Returns list(left, right),
-#' where left is the part on the pter side of the derivative.
-#' arm ("p"/"q") names the arm of the break band; it decides which half keeps
-#' the centromere when the break falls exactly on it (e.g. 9p11 or 21q11).
+#' Split a path at a reference coordinate
+#'
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param chr chromosome name without "chr"
+#' @param pos reference position in bp
+#' @param arm "p" or "q", the arm of the break band; decides which half keeps
+#'   the centromere when the break falls exactly on it (e.g. 9p11 or 21q11)
+#' @return list(left, right), left being the part on the pter side of the
+#'   derivative; NULL when the coordinate is not on the path
+#' @keywords internal
 split_path <- function(p, chr, pos, arm = NULL) {
     w <- locate(p, chr, pos)
     if (is.na(w)) return(NULL)
@@ -212,15 +294,32 @@ split_path <- function(p, chr, pos, arm = NULL) {
     list(left = left, right = right)
 }
 
+#' Does a path carry a centromere?
+#'
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @return TRUE when any segment carries the active centromere
+#' @keywords internal
 has_cen <- function(p) nrow(p) > 0 && any(p$cen)
 
+#' Carry the centromere position over to a new path
+#'
+#' @param new,old paths; the "cenpos" attribute of old is set on new
+#' @return new
+#' @keywords internal
 keep_attr <- function(new, old) {
     attr(new, "cenpos") <- attr(old, "cenpos")
     new
 }
 
-#' Distal piece of a normal chromosome beyond a single breakpoint, oriented so
-#' the break end comes first (attach_after=TRUE) or last (attach_after=FALSE).
+#' Distal piece of a normal chromosome beyond a single breakpoint
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome name without "chr"
+#' @param band the breakpoint band
+#' @param attach_after TRUE orients the piece break end first (to attach after
+#'   a break), FALSE break end last
+#' @return one-segment path
+#' @keywords internal
 distal_piece <- function(bidx, chr, band, attach_after) {
     pos <- break_pos(bidx, chr, band)
     if (startsWith(band, "p") || band == "pter") {
@@ -231,8 +330,18 @@ distal_piece <- function(bidx, chr, band, attach_after) {
     if (attach_after) pc else rev_path(pc)
 }
 
-#' Replace everything distal (away from the centromere) of a break in a path
-#' with `incoming` (oriented break-end first, as from distal_piece(...,TRUE)).
+#' Replace everything distal of a break in a path
+#'
+#' Distal means away from the centromere.
+#'
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param chr chromosome name without "chr"
+#' @param pos reference position of the break
+#' @param incoming_after path to attach, oriented break end first (as from
+#'   distal_piece(..., TRUE))
+#' @param arm arm of the break band (see split_path())
+#' @return the new path, or NULL when the break is not on the path
+#' @keywords internal
 replace_distal <- function(p, chr, pos, incoming_after, arm = NULL) {
     sp <- split_path(p, chr, pos, arm)
     if (is.null(sp)) return(NULL)
@@ -244,8 +353,14 @@ replace_distal <- function(p, chr, pos, incoming_after, arm = NULL) {
     keep_attr(drop_empty(out), p)
 }
 
-#' Junctions of a path: every boundary between two segments that are not
-#' continuous on the reference.
+#' Junctions of a path
+#'
+#' Every boundary between two segments that are not continuous on the reference.
+#'
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @return data frame (After_segment, Chr_A, Pos_A, Strand_A, Chr_B, Pos_B,
+#'   Strand_B), empty when there is none
+#' @keywords internal
 path_junctions <- function(p) {
     if (nrow(p) < 2) return(data.frame())
     out <- list()
@@ -267,8 +382,14 @@ path_junctions <- function(p) {
     do.call(rbind, out)
 }
 
-#' Band of the reference that a segment starts (side="start") or ends
-#' (side="end") in
+#' Band of the reference at a segment end
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome name without "chr" ("?" gives "?")
+#' @param pos position in bp
+#' @param side "start" for the band a segment starts in, "end" for the band it ends in
+#' @return band name
+#' @keywords internal
 band_at <- function(bidx, chr, pos, side) {
     if (chr == "?") return("?")
     b <- bidx[[chr]]
@@ -277,9 +398,17 @@ band_at <- function(bidx, chr, pos, side) {
     b$band[w[1]]
 }
 
-#' Name of the breakpoint band at a coordinate, as written in the karyotype
-#' when it is known, otherwise the band on the telomeric side of the break
-#' (the side the breakpoint conventions assign the named band to).
+#' Name of the breakpoint band at a coordinate
+#'
+#' The band as written in the karyotype when it is known (remember_band()),
+#' otherwise the band on the telomeric side of the break (the side the
+#' breakpoint conventions assign the named band to).
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome name without "chr"
+#' @param pos position in bp
+#' @return band name, "pter", "qter" or "?"
+#' @keywords internal
 break_band <- function(bidx, chr, pos) {
     if (chr == "?") return("?")
     key <- paste(chr, pos)
@@ -291,13 +420,28 @@ break_band <- function(bidx, chr, pos) {
 
 .typed_bands <- new.env()
 
+#' Remember the band a karyotype wrote for a breakpoint
+#'
+#' The first band written for a position wins; reset for each clone by build_sample().
+#'
+#' @param chr chromosome name without "chr"
+#' @param pos position in bp
+#' @param band band as written
+#' @return called for its side effect
+#' @keywords internal
 remember_band <- function(chr, pos, band) {
     key <- paste(chr, pos)
     if (is.null(.typed_bands[[key]])) assign(key, band, envir = .typed_bands)
 }
 
-#' ISCN-style long form of a rebuilt chromosome, e.g.
-#' "9pter->9q34::22q11.2->22qter". Segment ends use the breakpoint band names.
+#' ISCN-style long form of a rebuilt chromosome
+#'
+#' e.g. "9pter->9q34::22q11.2->22qter". Segment ends use the breakpoint band names.
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @return the long form, "" for an empty path
+#' @keywords internal
 long_form <- function(bidx, p) {
     if (nrow(p) == 0) return("")
     parts <- character(0)
@@ -315,16 +459,26 @@ long_form <- function(bidx, p) {
 # Karyotype component parsing
 # --------------------------------------------------------------------------
 
-#' Split "q21q31" / "p13.1q22" / "pterq21" into individual band tokens
+#' Split a band group into band tokens
+#'
+#' @param x band group: "q21q31", "p13.1q22", "pterq21" (? and ~ ignored)
+#' @return character vector of bands
+#' @keywords internal
 split_bands <- function(x) {
     x <- gsub("[?~]", "", x)
     if (x == "") return(character(0))
     regmatches(x, gregexpr("(pter|qter|cen|[pq][0-9]+(\\.[0-9]+)?|[pq])", x))[[1]]
 }
 
-#' Tokenise one karyotype component into its operations.
-#' "+der(1)t(1;3)(p32;q21)del(1)(q31)X2" ->
-#'   list(prefix="+", copies=2, ops=list(list(op="der",chrs="1",bands=NULL), ...))
+#' Tokenise one karyotype component into its operations
+#'
+#' "+der(1)t(1;3)(p32;q21)del(1)(q31)x2" gives list(prefix = "+", copies = 2,
+#' ops = list(list(op = "der", chrs = "1", bands = NULL), ...)).
+#'
+#' @param comp one karyotype component
+#' @return list(prefix, copies, ops, unparsed); unparsed holds any text that
+#'   could not be tokenised ("" when all of it was)
+#' @keywords internal
 parse_component <- function(comp) {
     comp <- gsub("\\s", "", comp)
     prefix <- ""
@@ -366,11 +520,28 @@ parse_component <- function(comp) {
 # Building derivative chromosomes
 # --------------------------------------------------------------------------
 
+#' Mark a component that cannot be rebuilt
+#'
+#' @param msg reason, written to the fusion notes
+#' @return an object of class fp_unsupported
+#' @keywords internal
 unsupported <- function(msg) structure(list(msg = msg), class = "fp_unsupported")
 
+#' Are all chromosomes in the band index?
+#'
+#' @param bidx band index (make_band_index())
+#' @param chrs chromosome names without "chr"
+#' @return TRUE or FALSE
+#' @keywords internal
 valid_chr <- function(bidx, chrs) all(chrs %in% names(bidx))
 
-#' Parse an ISCN long-form description "1pter->1q21::3q21->3qter"
+#' Parse an ISCN long-form description into a path
+#'
+#' @param bidx band index (make_band_index())
+#' @param txt long form such as "1pter->1q21::3q21->3qter" (:: joins, ? is
+#'   unknown material, neo marks a neocentromere)
+#' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
+#' @keywords internal
 long_form_path <- function(bidx, txt) {
     txt <- gsub("(^:+(?!:))|((?<!:):+$)", "", txt, perl = TRUE)
     parts <- strsplit(txt, "::")[[1]]
@@ -409,7 +580,11 @@ long_form_path <- function(bidx, txt) {
     out
 }
 
-#' Put the active centromere on a neocentromere recorded by long_form_path
+#' Put the active centromere on a neocentromere recorded by long_form_path()
+#'
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @return p with cen and the "cenpos" attribute moved to the neocentromere
+#' @keywords internal
 mark_neocentromere <- function(p) {
     neo <- attr(p, "neo")
     if (is.null(neo) || nrow(p) == 0) return(p)
@@ -420,8 +595,20 @@ mark_neocentromere <- function(p) {
     p
 }
 
+#' Carry the neocentromere record over to a new path
+#'
+#' @param new,old paths; the "neo" attribute of old is set on new
+#' @return new
+#' @keywords internal
 keep_neo <- function(new, old) { attr(new, "neo") <- attr(old, "neo"); new }
 
+#' Mark the segment that carries the centromere of the main chromosome
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param main_chr chromosome whose centromere is active
+#' @return p with cen set on the first segment holding that centromere
+#' @keywords internal
 mark_centromere <- function(bidx, p, main_chr) {
     p$cen <- FALSE
     if (nrow(p) == 0) return(p)
@@ -433,6 +620,14 @@ mark_centromere <- function(bidx, p, main_chr) {
 }
 
 #' Apply one t() to a derivative path
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param chrs chromosomes of the translocation
+#' @param bands one band group per chromosome
+#' @param main_chr chromosome of the derivative
+#' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
+#' @keywords internal
 apply_translocation <- function(bidx, p, chrs, bands, main_chr) {
     n <- length(chrs)
     if (length(bands) != n) stop("translocation needs one band group per chromosome")
@@ -455,6 +650,17 @@ apply_translocation <- function(bidx, p, chrs, bands, main_chr) {
     out
 }
 
+#' Apply a del() to a derivative path
+#'
+#' One band deletes from the break to the telomere; two bands delete the
+#' interval (both bands included).
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param chr chromosome
+#' @param bands band group
+#' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
+#' @keywords internal
 apply_deletion <- function(bidx, p, chr, bands) {
     b <- split_bands(bands)
     if (length(b) == 1) {
@@ -483,6 +689,14 @@ apply_deletion <- function(bidx, p, chr, bands) {
 }
 
 #' Tandem duplication (dup), triplication (trp) or quadruplication (qdp)
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param chr chromosome
+#' @param bands band group (an inverted order gives inverted copies)
+#' @param times total copies of the segment (2, 3 or 4)
+#' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
+#' @keywords internal
 apply_multiplication <- function(bidx, p, chr, bands, times) {
     b <- split_bands(bands)
     if (length(b) == 1) b <- c(b, b)
@@ -515,6 +729,17 @@ apply_multiplication <- function(bidx, p, chr, bands, times) {
     keep_attr(drop_empty(out), p)
 }
 
+#' Apply an inv() to a derivative path
+#'
+#' Breaks use the single-break convention, so that a following t() at the same
+#' band finds its tip.
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param chr chromosome
+#' @param bands two bands
+#' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
+#' @keywords internal
 apply_inversion <- function(bidx, p, chr, bands) {
     b <- split_bands(bands)
     if (length(b) != 2) return(unsupported("inversion needs two bands"))
@@ -541,6 +766,14 @@ apply_inversion <- function(bidx, p, chr, bands) {
     keep_attr(drop_empty(out), p)
 }
 
+#' Apply an add(): unknown material replaces the part distal of the break
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param chr chromosome
+#' @param bands one band
+#' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
+#' @keywords internal
 apply_add <- function(bidx, p, chr, bands) {
     b <- split_bands(bands)
     if (length(b) != 1) return(unsupported("add needs one band"))
@@ -551,7 +784,16 @@ apply_add <- function(bidx, p, chr, bands) {
     out
 }
 
-#' Insert a piece of `donor_chr` [b1..b2] into the path at `chr`:`at_band`
+#' Insert a piece of another chromosome into a path
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param chr recipient chromosome
+#' @param at_band band of the recipient where the piece goes in
+#' @param donor_chr donor chromosome
+#' @param donor_bands donor bands b1..b2 (an inverted order inserts the piece inverted)
+#' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
+#' @keywords internal
 apply_insertion_recipient <- function(bidx, p, chr, at_band, donor_chr, donor_bands) {
     db <- split_bands(donor_bands)
     if (length(db) == 1) db <- c(db, db)
@@ -566,8 +808,15 @@ apply_insertion_recipient <- function(bidx, p, chr, at_band, donor_chr, donor_ba
     keep_attr(drop_empty(rbind(sp$left, ins, sp$right)), p)
 }
 
-#' The part of a chromosome kept in a dicentric / whole-arm join, oriented so
-#' that it ENDS at the break (the named arm is kept for p10/q10)
+#' Part of a chromosome kept in a dicentric or whole-arm join
+#'
+#' Oriented so that it ends at the break (the named arm is kept for p10/q10).
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome
+#' @param band the break band
+#' @return one-segment path
+#' @keywords internal
 retained_arm_ending <- function(bidx, chr, band) {
     L <- chr_length(bidx, chr); cpos <- chr_centromere(bidx, chr)
     if (band %in% c("p10", "q10")) remember_band(chr, cpos, band)
@@ -579,6 +828,13 @@ retained_arm_ending <- function(bidx, chr, band) {
     if (startsWith(band, "p")) piece(chr, L, pos) else piece(chr, 0, pos)
 }
 
+#' Join two chromosomes at their breaks (dic, whole-arm der, rob)
+#'
+#' @param bidx band index (make_band_index())
+#' @param chrs the two chromosomes
+#' @param bands one band per chromosome
+#' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
+#' @keywords internal
 join_centric <- function(bidx, chrs, bands) {
     b <- sapply(bands, function(x) { s <- split_bands(x); if (length(s) != 1) NA else s })
     if (any(is.na(b))) return(unsupported("dicentric/whole-arm join needs one band per chromosome"))
@@ -592,6 +848,12 @@ join_centric <- function(bidx, chrs, bands) {
 }
 
 #' Telomeric association: whole A joined at telomere band a to whole B at b
+#'
+#' @param bidx band index (make_band_index())
+#' @param chrs the two chromosomes
+#' @param bands one telomere band per chromosome (p.. or q..)
+#' @return the joined path (centromere on A)
+#' @keywords internal
 join_telomeric <- function(bidx, chrs, bands) {
     b <- sapply(bands, function(x) split_bands(x)[1])
     A <- normal_chrom(bidx, chrs[1]); B <- normal_chrom(bidx, chrs[2])
@@ -602,6 +864,14 @@ join_telomeric <- function(bidx, chrs, bands) {
     p
 }
 
+#' Isochromosome of a path: the named arm twice, mirrored at the centromere
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param band "p10" or "q10" (or a break band) naming the arm kept,
+#'   relative to the active centromere
+#' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
+#' @keywords internal
 isochromosome <- function(bidx, p, band) {
     # keep the arm named by band (relative to the active centromere) twice
     cpos <- attr(p, "cenpos")
@@ -621,6 +891,15 @@ isochromosome <- function(bidx, p, band) {
     keep_attr(drop_empty(out), p)
 }
 
+#' Isodicentric chromosome of a normal chromosome
+#'
+#' The side of the break that carries the centromere, mirrored at the break.
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome
+#' @param band the break band
+#' @return path with two centromeres
+#' @keywords internal
 isodicentric <- function(bidx, chr, band) {
     b <- split_bands(band)[1]
     pos <- break_pos(bidx, chr, b)
@@ -632,8 +911,17 @@ isodicentric <- function(bidx, chr, band) {
     out
 }
 
-#' idic() applied to a chromosome that is already changed (der(20)del(20)(q11)idic(20)(p11)):
-#' keep the side of the break that carries the centromere and mirror it
+#' idic() applied to a chromosome that is already changed
+#'
+#' e.g. der(20)del(20)(q11)idic(20)(p11): keep the side of the break that
+#' carries the centromere and mirror it.
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param chr chromosome of the break
+#' @param band the break band
+#' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
+#' @keywords internal
 isodicentric_path <- function(bidx, p, chr, band) {
     b <- split_bands(band)[1]
     sp <- split_path(p, chr, break_pos(bidx, chr, b), substr(b, 1, 1))
@@ -646,6 +934,16 @@ isodicentric_path <- function(bidx, p, chr, band) {
     keep_attr(drop_empty(out), p)
 }
 
+#' Ring chromosome
+#'
+#' The segment between the two breaks (named bands kept), closed into a ring.
+#'
+#' @param bidx band index (make_band_index())
+#' @param chr chromosome
+#' @param bands two bands
+#' @return one-segment path between the breaks (carrying the centromere when
+#'   it lies inside), or an fp_unsupported object (unsupported())
+#' @keywords internal
 ring <- function(bidx, chr, bands) {
     b <- split_bands(bands)
     if (length(b) != 2) return(unsupported("ring needs two bands"))
@@ -658,7 +956,15 @@ ring <- function(bidx, chr, bands) {
     out
 }
 
-#' Main tag for a component, following Fusion_tags_WIP.txt
+#' Main fusion tag of a component
+#'
+#' The legacy fusion type (#translocation_balanced, #derivative_chrom::..., ...),
+#' following Fusion_tags_WIP.txt.
+#'
+#' @param ops operations of the component (parse_component()$ops)
+#' @param prefix "+" for an added chromosome, "" otherwise
+#' @return the legacy type string, starting with "#"
+#' @keywords internal
 component_tag <- function(ops, prefix) {
     first <- ops[[1]]$op
     rest <- if (length(ops) > 1) sapply(ops[-1], function(o) o$op) else character(0)
@@ -702,6 +1008,15 @@ component_tag <- function(ops, prefix) {
 }
 
 #' Apply the operations that follow der(A)/rec(A)/ider(A)
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param ops operations (parse_component()$ops without the first)
+#' @param main_chr chromosome of the derivative
+#' @param translocs named list of band groups for shorthand lookups, e.g.
+#'   list("t(9;22)" = c("q34", "q11.2"))
+#' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
+#' @keywords internal
 apply_ops <- function(bidx, p, ops, main_chr, translocs) {
     for (o in ops) {
         if (inherits(p, "fp_unsupported")) return(p)
@@ -746,7 +1061,12 @@ apply_ops <- function(bidx, p, ops, main_chr, translocs) {
     p
 }
 
-#' Build all abnormal chromosomes described by one karyotype component.
+#' Build all abnormal chromosomes described by one karyotype component
+#'
+#' @param bidx band index (make_band_index())
+#' @param comp one karyotype component, e.g. "der(9)t(9;22)(q34;q11.2)"
+#' @param translocs named list of band groups for shorthand lookups, e.g.
+#'   list("t(9;22)" = c("q34", "q11.2"))
 #' @return list of entries, each with name, tag, path, copies, added, replaces
 #'   (character vector of normal homologs it replaces), or an fp_unsupported
 build_component <- function(bidx, comp, translocs = list()) {
@@ -1035,6 +1355,7 @@ build_component <- function(bidx, comp, translocs = list()) {
 #' @param sample_id sample/clone id written to the output
 #' @param translocs named list of band groups for shorthand lookups, e.g.
 #'   list("t(9;22)"=c("q34","q11.2")); updated and returned
+#' @param bidx band index (make_band_index()); NULL builds it from cyto_ref_table
 #' @return list(derivatives, junctions, notes, translocs, model)
 #'   derivatives: Sample ID, Fusion_ID, Abnormality, Copies, Added, Segment,
 #'                Chr, Start, End, Strand, Start_band, End_band, Type,
@@ -1161,6 +1482,9 @@ build_sample <- function(cyto_ref_table, cyto_sample, sample_id, translocs = lis
 #' Rows of added copies (+der, X2) are listed once per derivative: the copy
 #' count lives in the derivative table, so no segment is listed twice unless it
 #' is present twice on the chromosome itself (dup, i(), idic ...).
+#'
+#' @param derivatives Derivative_table (build_sample()$derivatives of every sample)
+#' @return data frame (Sample ID, Chr, Start, End, Type), unknown ("?") segments dropped
 as_fusion_table <- function(derivatives) {
     d <- derivatives[derivatives$Chr != "?", , drop = FALSE]
     out <- data.frame(
@@ -1246,6 +1570,10 @@ gainloss_from_derivatives <- function(derivatives, item, bidx) {
 #' exists). Used to keep the derivative fallback away from fields whose
 #' bands the band table does not have (e.g. 6p13), where any position would
 #' be a guess.
+#'
+#' @param item one karyotype field
+#' @param bidx band index (make_band_index())
+#' @return TRUE or FALSE
 item_bands_valid <- function(item, bidx) {
     ops <- regmatches(item, gregexpr("[a-z]+\\([^()]*\\)(\\([^()]*\\))?", item))[[1]]
     ok_band <- function(ch, b) {

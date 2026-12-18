@@ -16,6 +16,7 @@ args <- commandArgs(TRUE)
 dir <- if (length(args)) args[1] else "tests/cluster_example/leukemia_lymphoma"
 k <- if (length(args) > 1) as.integer(args[2]) else 12
 source("cluster_cytoconverter.R")
+# read a tab-delimited file of the run folder
 rd <- function(f, ...) utils::read.delim(file.path(dir, f), stringsAsFactors = FALSE, quote = "",
                                          encoding = "UTF-8", check.names = FALSE, ...)
 gl  <- rd("leuk.tsv", header = FALSE)

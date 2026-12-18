@@ -14,6 +14,8 @@
 #' @param ylabel Boolean flag to enable/disable sample name labels on y-axis (auto-determined if NULL)
 #' @param include_normals_graph Boolean flag to include normal samples for comparison (default: FALSE)
 #' @param list_of_samples Vector of normal sample names when include_normals_graph is TRUE
+#' @param chromosome_pictures draw banded chromosome pictures along the x axis
+#'   (draw_chromosome_strip(); default FALSE draws the plain chromosome labels)
 #' 
 #' @return Creates a plot showing chromosomal aberrations (no return value)
 #' 

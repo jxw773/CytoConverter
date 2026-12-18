@@ -50,6 +50,11 @@ chr_len <- sapply(bidx, function(b) max(b$end))
 # between two homologs of the same chromosome (t(1;1), tas(21;21), ins(3;3) ...)
 real_dup <- "(^|[^a-z])(dup|trp|qdp|i|ider|idic|rec)\\(|ins\\([0-9XY]+\\)\\(|\\(([0-9XY]+;)*([0-9XY]+);([0-9XY]+;)*\\4[;)]"
 
+#' Data frame or NULL
+#'
+#' @param x matrix, data frame or NULL
+#' @return x as a data frame (names kept), NULL for NULL
+#' @noRd
 as_df <- function(x) {
     if (is.null(x)) return(NULL)
     x <- as.data.frame(x, stringsAsFactors = FALSE, check.names = FALSE)
@@ -58,6 +63,11 @@ as_df <- function(x) {
 
 # ---- copy number from the rebuilt chromosomes --------------------------------
 
+#' Whole-chromosome gains and losses of a karyotype
+#'
+#' @param karyotype karyotype string
+#' @return named numeric vector, +1 per gained and -1 per lost copy, named by chromosome
+#' @noRd
 whole_changes <- function(karyotype) {
     comps <- strsplit(karyotype, ",")[[1]][-1]
     out <- c()
@@ -71,7 +81,13 @@ whole_changes <- function(karyotype) {
     out
 }
 
-# piecewise-constant copy-number change on one chromosome from intervals
+#' Piecewise-constant copy-number change on one chromosome
+#'
+#' @param starts,ends interval ends in bp
+#' @param weights copy change of each interval
+#' @param L chromosome length
+#' @return data frame of start, end, delta covering 0..L
+#' @noRd
 step_profile <- function(starts, ends, weights, L) {
     br <- sort(unique(c(0, L, starts, ends)))
     br <- br[br >= 0 & br <= L]
@@ -83,6 +99,13 @@ step_profile <- function(starts, ends, weights, L) {
     data.frame(start = br[-length(br)], end = br[-1], delta = v)
 }
 
+#' Compare the copy number of the rebuilt chromosomes with the gain/loss output
+#'
+#' @param der the clone's Derivative_table rows
+#' @param gl the clone's gain/loss rows
+#' @param karyotype the clone's karyotype (for whole-chromosome changes)
+#' @return character vector of mismatches ("chr5:...-... paths -1, gain/loss +0"), empty when they agree
+#' @noRd
 cn_compare <- function(der, gl, karyotype) {
     whole <- whole_changes(karyotype)
     autos <- as.character(1:22)
@@ -119,7 +142,11 @@ cn_compare <- function(der, gl, karyotype) {
     issues
 }
 
-# bands written in an abnormality, as chromosome -> band tokens
+#' Bands written in an abnormality
+#'
+#' @param abnormality one abnormality, e.g. "t(9;22)(q34;q11.2)"
+#' @return list chromosome -> band tokens
+#' @noRd
 typed_bands <- function(abnormality) {
     pc <- mod_fusionpaths$parse_component(abnormality)
     out <- list()
@@ -132,10 +159,17 @@ typed_bands <- function(abnormality) {
     out
 }
 
-# TRUE when an overlap [s, e) on chr lies inside one band that the
-# abnormality names: an artefact of the band conventions (an inserted piece
-# includes its named bands, a single break gives the band to the distal side),
-# not a duplicated chromosome segment
+#' Is an overlap only a band-convention artefact?
+#'
+#' TRUE when an overlap [s, e) on chr lies inside one band that the abnormality
+#' names: an inserted piece includes its named bands, a single break gives the
+#' band to the distal side; not a duplicated chromosome segment.
+#'
+#' @param abnormality the abnormality as written
+#' @param chr chromosome
+#' @param s,e overlap in bp
+#' @return TRUE or FALSE
+#' @noRd
 band_edge_overlap <- function(abnormality, chr, s, e) {
     tb <- typed_bands(abnormality)[[chr]]
     for (b in unique(tb)) {
@@ -147,6 +181,18 @@ band_edge_overlap <- function(abnormality, chr, s, e) {
 
 # ---- checks per clone ---------------------------------------------------------
 
+#' Run every validation check on one clone
+#'
+#' @param id clone id
+#' @param der,fus,junc,notes the run's Derivative_table, Fusion_table,
+#'   Fusion_junctions and Fusion_notes
+#' @param gl the run's gain/loss result
+#' @param errs the run's Error_log
+#' @param karyotype the clone's karyotype
+#' @param gene_fusion expected gene fusion from the source (e.g. "BCR::ABL1"), or NA
+#' @return list of check results: clone, derivatives, junctions, rebuild,
+#'   duplicate, copynumber, fusion, gainloss_error, notes, detail, rebuilt
+#' @noRd
 check_clone <- function(id, der, fus, junc, notes, gl, errs, karyotype, gene_fusion) {
     r <- list(clone = id, derivatives = 0, junctions = 0, rebuild = "pass",
               duplicate = "pass", copynumber = "not checked", fusion = "",

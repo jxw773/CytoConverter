@@ -54,6 +54,7 @@ write.table(summary, file.path(dir, "cohort_cluster_summary.tsv"), sep = "\t", q
 
 # clustering methods and modalities compared (agreement with cancer type)
 cmp <- NULL
+# add a row to the comparison: setting label and the result's adjusted Rand index
 add <- function(label, cl) cmp <<- rbind(cmp, data.frame(setting = label,
     adjusted_rand_index = round(adjusted_rand_index(cl$clusters, cl$annotation[["Cancer type"]]), 3)))
 for (a in c("hierarchical", "kmeans", "pam"))

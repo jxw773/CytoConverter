@@ -1,94 +1,3 @@
-#' CytoConverter Main Function
-#'
-#' @description
-#' This function accepts string or matrix input for cytogenetic karyotype analysis. 
-#' Strings must be karyotypes and tables must have sample name in the first column 
-#' and karyotype in the second column. The function outputs a table with genomic 
-#' coordinates for gains, losses, and optionally fusion events. Assumes order of 
-#' aberrations is from top to bottom (e.g., no q20p23).
-#' 
-#' @param in_data Input data containing karyotypes. Can be:
-#'   \itemize{
-#'     \item Single karyotype string (e.g., "46,XY,t(9;22)(q34;q11.2)")
-#'     \item Matrix/data.frame with sample names in column 1, karyotypes in column 2
-#'   }
-#' @param build Reference genome build for coordinate mapping. Options:
-#'   "GRCh38" (default), "hg19", "hg18", "hg17"
-#' @param constitutional Boolean flag for constitutional analysis mode (default: TRUE)
-#' @param guess Boolean flag to enable guessing of ambiguous chromosomal regions (default: FALSE)
-#' @param guess_q Boolean flag for q-arm specific guessing logic (default: FALSE)
-#' @param guess_by_first_val Boolean flag to guess coordinates based on first values (default: FALSE)
-#' @param forMtn Boolean flag for Montreal nomenclature compatibility (default: TRUE)
-#' @param orOption Boolean flag to enable OR logic in parsing (default: TRUE)
-#' @param sexstimate Boolean flag for sex chromosome estimation (default: FALSE)
-#' @param allow_Shorthand Boolean flag to allow shorthand cytogenetic notation (default: FALSE)
-#' @param count_fusions Boolean flag to enable fusion detection and analysis (default: FALSE).
-#'   When TRUE, the function will:
-#'   \itemize{
-#'     \item Detect and classify chromosomal fusions and structural rearrangements
-#'     \item Apply fusion-specific tags to results (marked with # symbols)
-#'     \item Provide detailed breakpoint information for structural aberrations
-#'     \item Support visualization with cyto_graph_fusion()
-#'   }
-#' @param include_normals_graph Boolean flag for including normal samples in fusion graphs (default: FALSE).
-#'   Used in conjunction with fusion analysis for comparative visualization.
-#' 
-#' @return List containing:
-#'   \item{Results}{Data frame with genomic coordinates of aberrations. Columns include:
-#'     \itemize{
-#'       \item Sample ID - Sample identifier
-#'       \item Chr - Chromosome name  
-#'       \item Start - Starting genomic coordinate
-#'       \item End - Ending genomic coordinate
-#'       \item Type - Aberration type ("Gain", "Loss", or fusion tags like "#translocation_balanced")
-#'       \item Percent Present - Percentage of cells with the aberration
-#'     }
-#'   }
-#'   \item{Error_log}{Data frame containing any errors or warnings encountered during processing}
-#' 
-#' @details
-#' The function supports comprehensive cytogenetic analysis including:
-#' \itemize{
-#'   \item Standard gains and losses from numerical aberrations
-#'   \item Structural rearrangements (when count_fusions = TRUE):
-#'     \itemize{
-#'       \item Translocations: t(chr1;chr2)(breakpoint1;breakpoint2)
-#'       \item Inversions: inv(chr)(breakpoints)
-#'       \item Insertions: ins(chr1;chr2)(insertion_point;breakpoints)
-#'       \item Derivative chromosomes: der(chr)
-#'       \item Ring chromosomes: r(chr)(breakpoints)  
-#'       \item Dicentric chromosomes: dic(chr1;chr2)
-#'       \item And many other structural aberrations
-#'     }
-#'   \item Complex karyotypes with multiple aberrations
-#'   \item Constitutional and acquired aberrations
-#'   \item Sex chromosome aberrations with specialized handling
-#' }
-#' 
-#' @examples
-#' \dontrun{
-#' # Basic gain/loss analysis
-#' result <- CytoConverter("47,XY,+21")
-#' 
-#' # Analysis with fusion detection
-#' result <- CytoConverter("46,XY,t(9;22)(q34;q11.2)", count_fusions = TRUE)
-#' 
-#' # Batch analysis of multiple samples
-#' data <- data.frame(
-#'   Sample = c("Sample1", "Sample2"), 
-#'   Karyotype = c("47,XY,+21", "46,XY,del(17p)")
-#' )
-#' result <- CytoConverter(data, count_fusions = TRUE)
-#' 
-#' # Access results
-#' gains_losses <- result$Results[result$Results$Type %in% c("Gain", "Loss"), ]
-#' fusions <- result$Results[grepl("#", result$Results$Type), ]
-#' }
-#' 
-#' @seealso 
-#' \code{\link{cyto_graph_fusion}} for fusion-specific visualization
-#' \code{\link{plot_cyto_graph}} for standard gain/loss visualization
-
 mod_rowparser <- modules::use('modules/rowparser.R')
 mod_colparser <- modules::use('modules/colparser.R')
 mod_fusionpaths <- modules::use('modules/fusionpaths.R')
@@ -96,6 +5,18 @@ mod_fusiontags <- modules::use('modules/fusiontags.R')
 mod_methods <- modules::use('modules/methods.R')
 
 
+#' Banded-karyotype parser (the original CytoConverter)
+#'
+#' Parses ISCN karyotypes into gains and losses and, with count_fusions, rebuilds
+#' the abnormal chromosomes. CytoConverter() calls it once per technique part
+#' and adds mixed-method, segment, FISH and tag handling; call that instead.
+#'
+#' @inheritParams CytoConverter
+#' @return the Result, Error_log, Fusion_table, List_of_samples,
+#'   Derivative_table, Fusion_junctions, Fusion_notes, Breakpoint_table and
+#'   Fusion_table_legacy entries described in CytoConverter(), or an error
+#'   string when the build is not found
+#' @keywords internal
 CytoConverter_core <- function(
         in_data,
         build = "GRCh38",
@@ -1121,11 +1042,41 @@ CytoConverter_core <- function(
 
 ## long form chromosome conversion of entire chromosomes
 
-#' CytoConverter with mixed-method and segment handling
+#' CytoConverter Main Function
 #'
 #' @description
-#' Same arguments and result as the original CytoConverter (now
-#' CytoConverter_core), plus:
+#' This function accepts string or matrix input for cytogenetic karyotype analysis. 
+#' Strings must be karyotypes and tables must have sample name in the first column 
+#' and karyotype in the second column. The function outputs a table with genomic 
+#' coordinates for gains, losses, and optionally fusion events. Assumes order of 
+#' aberrations is from top to bottom (e.g., no q20p23).
+#' 
+#' @param in_data Input data containing karyotypes. Can be:
+#'   \itemize{
+#'     \item Single karyotype string (e.g., "46,XY,t(9;22)(q34;q11.2)")
+#'     \item Matrix/data.frame with sample names in column 1, karyotypes in column 2
+#'   }
+#' @param build Reference genome build for coordinate mapping: "GRCh38"
+#'   (default), "hg19", "hg18", "hg17", a build added with add_build()
+#'   (modules/builds.R), or the path of a cytoBand-format file
+#' @param constitutional Boolean flag for constitutional analysis mode (default: TRUE)
+#' @param guess Boolean flag to enable guessing of ambiguous chromosomal regions (default: FALSE)
+#' @param guess_q Boolean flag for q-arm specific guessing logic (default: FALSE)
+#' @param guess_by_first_val Boolean flag to guess coordinates based on first values (default: FALSE)
+#' @param forMtn Boolean flag for Montreal nomenclature compatibility (default: TRUE)
+#' @param orOption Boolean flag to enable OR logic in parsing (default: TRUE)
+#' @param sexstimate Boolean flag for sex chromosome estimation (default: FALSE)
+#' @param allow_Shorthand Boolean flag to allow shorthand cytogenetic notation (default: FALSE)
+#' @param count_fusions Boolean flag to enable fusion detection and analysis (default: FALSE).
+#'   When TRUE, the function will:
+#'   \itemize{
+#'     \item Detect and classify chromosomal fusions and structural rearrangements
+#'     \item Apply fusion-specific tags to results (marked with # symbols)
+#'     \item Provide detailed breakpoint information for structural aberrations
+#'     \item Support visualization with cyto_graph_fusion()
+#'   }
+#' @param include_normals_graph Boolean flag for including normal samples in fusion graphs (default: FALSE).
+#'   Used in conjunction with fusion analysis for comparative visualization.
 #' @param mixed_methods "auto" (default), TRUE or FALSE. A result string can
 #'   hold several techniques separated by periods (ISCN 2024 4.6), e.g.
 #'   \code{46,XX,t(9;22)(q34;q11.2)[20].nuc ish (ABL1,BCR)x3(ABL1 con BCR)x2[180/200].arr[GRCh38] ...}.
@@ -1133,7 +1084,7 @@ CytoConverter_core <- function(
 #'   with its own parser: the banded karyotype by CytoConverter_core,
 #'   microarray-format results (arr, sseq, rsa, copy-number ogm/seq) by
 #'   methods.R parse_array, and FISH (ish, nuc ish) by the FISH decoder when
-#'   it is installed (modules/fishparser.R, or the file named in the
+#'   it is present (modules/fishparser.R, or the file named in the
 #'   CYTOCONVERTER_FISH_DECODER environment variable). Without the decoder,
 #'   the banded part of metaphase ish results (\code{ish del(22)(q11.2q11.2)(HIRA-)})
 #'   is run as a karyotype segment. Results of each technique are added to
@@ -1145,9 +1096,85 @@ CytoConverter_core <- function(
 #'   with no chromosome count (\code{del(5)(q13q33)},
 #'   \code{t(9;22)(q34;q11.2),del(7)(q22)}) is run as the abnormalities of a
 #'   nominal 46,XX (or the sex of the karyotype it came from) complement.
-#' @return the CytoConverter result list, plus Method_table (one row per
-#'   technique part: Sample ID, Method, Notation, Rows) and, when the FISH
-#'   decoder ran, Fish_table.
+#' @param band_range how to read a band range written with a dash inside an
+#'   abnormality, e.g. del(5)(q21-32q34): "first" (default) reads q21-32 as
+#'   q21, "second" as q32. Each range read is logged as a warning.
+#' @param tag_rules with count_fusions: a TSV of extra fusion tag rules
+#'   (columns rule, match, key, value, description) added to the default
+#'   rules for this run (see modules/fusiontags.R and FUSION_TAGS.md), or NULL
+#' @param gene_list FISH decoder: a file or data frame of gene coordinates
+#'   (columns symbol, chr, start, end; optional strand, band, aliases), in
+#'   the coordinates of build, or NULL (see set_gene_list() in fishparser.R)
+#' @param gene_list_mode "append" (default) adds gene_list to the shipped
+#'   list, a row replacing a shipped gene of the same symbol; "replace" uses
+#'   gene_list alone
+#' @param probe_list FISH decoder: a file or data frame of named probes
+#'   (columns probe, kind, target; optional note; kind is gene, sts, band or
+#'   centromere), or NULL (see set_probe_list())
+#' @param probe_list_mode "append" (default) or "replace", as gene_list_mode
+#' 
+#' @return List containing:
+#'   \item{Result}{Data frame with genomic coordinates of gains and losses:
+#'     Sample ID, Chr, Start, End, Type ("Gain", "Loss"), Cells Present.
+#'     Results of other techniques in a mixed-method string are added under
+#'     their own sample id (<id>_arr, <id>_ish, ...).}
+#'   \item{Error_log}{Data frame of the errors and warnings for each sample}
+#'   \item{Fusion_table}{With count_fusions: one row per reference segment of
+#'     each rebuilt chromosome (Sample ID, Chr, Start, End, Type, Tags)}
+#'   \item{List_of_samples}{Sample ids when include_normals_graph is TRUE}
+#'   \item{Derivative_table, Fusion_junctions, Fusion_notes,
+#'     Breakpoint_table}{With count_fusions: each rebuilt chromosome with its
+#'     tags, its junctions, notes on what could not be rebuilt, and every new
+#'     chromosome breakpoint}
+#'   \item{Fusion_table_legacy}{The older per-segment fusion table, for comparison}
+#'   \item{Tag_rules}{With count_fusions: the tag rules used}
+#'   \item{Method_table}{One row per technique part of each input (Sample ID,
+#'     Method, Notation, Rows)}
+#'   \item{Fish_table}{When the FISH decoder ran: each decoded probe signal}
+#' 
+#' @details
+#' The function supports comprehensive cytogenetic analysis including:
+#' \itemize{
+#'   \item Standard gains and losses from numerical aberrations
+#'   \item Structural rearrangements (when count_fusions = TRUE):
+#'     \itemize{
+#'       \item Translocations: t(chr1;chr2)(breakpoint1;breakpoint2)
+#'       \item Inversions: inv(chr)(breakpoints)
+#'       \item Insertions: ins(chr1;chr2)(insertion_point;breakpoints)
+#'       \item Derivative chromosomes: der(chr)
+#'       \item Ring chromosomes: r(chr)(breakpoints)  
+#'       \item Dicentric chromosomes: dic(chr1;chr2)
+#'       \item And many other structural aberrations
+#'     }
+#'   \item Complex karyotypes with multiple aberrations
+#'   \item Constitutional and acquired aberrations
+#'   \item Sex chromosome aberrations with specialized handling
+#' }
+#' 
+#' @examples
+#' \dontrun{
+#' # Basic gain/loss analysis
+#' result <- CytoConverter("47,XY,+21")
+#' 
+#' # Analysis with fusion detection
+#' result <- CytoConverter("46,XY,t(9;22)(q34;q11.2)", count_fusions = TRUE)
+#' 
+#' # Batch analysis of multiple samples
+#' data <- data.frame(
+#'   Sample = c("Sample1", "Sample2"), 
+#'   Karyotype = c("47,XY,+21", "46,XY,del(17p)")
+#' )
+#' result <- CytoConverter(data, count_fusions = TRUE)
+#' 
+#' # Access results
+#' gains_losses <- result$Results[result$Results$Type %in% c("Gain", "Loss"), ]
+#' fusions <- result$Results[grepl("#", result$Results$Type), ]
+#' }
+#' 
+#' @seealso 
+#' \code{\link{cyto_graph_fusion}} for fusion-specific visualization
+#' \code{\link{plot_cyto_graph}} for standard gain/loss visualization
+#' @export
 CytoConverter <- function(
         in_data,
         build = "GRCh38",

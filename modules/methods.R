@@ -44,13 +44,21 @@ split_methods <- function(s) {
          parts = data.frame(method = method, text = pieces, stringsAsFactors = FALSE))
 }
 
-#' TRUE when a string holds a technique other than the banded karyotype
+#' Does a result string hold another technique?
+#'
+#' @param s one result string
+#' @return TRUE when s has a part other than the banded karyotype (ish, nuc
+#'   ish, arr, sseq, rsa, rsa-ms, ogm, seq)
 is_mixed <- function(s) {
     p <- split_methods(s)$parts
     any(p$method != "karyotype")
 }
 
-#' TRUE when a karyotype-format string has no chromosome count (a segment)
+#' Is a karyotype-format string a segment?
+#'
+#' @param s one karyotype-format string
+#' @return TRUE when s has no chromosome count but starts with an abnormality
+#'   or a numerical change (\code{del(5)(q13q33)}, \code{+8})
 is_segment <- function(s) {
     s <- trimws(s)
     nchar(s) > 0 && !grepl("^(mos |chi )?\\d{1,3}(~\\d{1,3})?(<[0-9n]+>)?(,|$|\\[)", s) &&
@@ -62,6 +70,10 @@ is_segment <- function(s) {
 #' Prefixes a normal 46-chromosome complement so the karyotype engine accepts
 #' the string. The count is only nominal: gains and losses come from the
 #' abnormalities themselves.
+#'
+#' @param s abnormalities, comma-separated (\code{t(9;22)(q34;q11.2),del(7)(q22)})
+#' @param sex sex chromosomes of the nominal complement, e.g. "XX" or "XY"
+#' @return a karyotype string, "46,<sex>,<s>"
 segment_karyotype <- function(s, sex = "XX") {
     paste0("46,", sex, ",", sub("^,", "", trimws(s)))
 }
@@ -70,8 +82,11 @@ segment_karyotype <- function(s, sex = "XX") {
 #'
 #' \code{ish del(22)(q11.2q11.2)(HIRA-)} gives \code{del(22)(q11.2q11.2)}.
 #' Items whose second parentheses hold probes rather than bands
-#' (\code{der(4)(3'KMT2A+)}) and enumeration items (\code{22(HIRA)x2}) are
+#' (\verb{der(4)(3'KMT2A+)}) and enumeration items (\code{22(HIRA)x2}) are
 #' left for the FISH decoder.
+#'
+#' @param s one ish result ("ish ...", with or without a cell count)
+#' @return comma-separated karyotype segment, "" when there is none
 ish_segments <- function(s) {
     s <- sub("^ish\\s*", "", trimws(s))
     s <- sub("\\[[^]]*\\]\\s*$", "", s)
@@ -86,7 +101,12 @@ ish_segments <- function(s) {
     out
 }
 
-# split at a separator outside () and []
+#' Split a string at a separator outside () and []
+#'
+#' @param s one string
+#' @param sep one-character separator
+#' @return the trimmed, non-empty pieces
+#' @noRd
 split_top <- function(s, sep = ",") {
     ch <- strsplit(s, "")[[1]]
     depth <- 0; cur <- ""; out <- character(0)
@@ -101,6 +121,10 @@ split_top <- function(s, sep = ",") {
 
 # cytoband helpers -----------------------------------------------------------
 
+#' Band table of a build
+#'
+#' @param build build name, cytoband file (see cytoband_file()), or NULL for GRCh38
+#' @return data frame with columns chr, start, end, band (numeric start and end)
 band_table <- function(build = "GRCh38") {
     f <- if (is.null(build)) "Builds/cytoBand_GRCh38.txt" else if (file.exists(build)) build else file.path("Builds", paste0("cytoBand_", build, ".txt"))
     b <- utils::read.delim(f, header = FALSE, stringsAsFactors = FALSE)[, 1:4]
@@ -109,7 +133,13 @@ band_table <- function(build = "GRCh38") {
     b
 }
 
-# coordinates of a band name ("p36.33", "q2", "p") on a chromosome
+#' Coordinates of a band on a chromosome
+#'
+#' @param bt band table (band_table())
+#' @param chr chromosome, e.g. "chr7"
+#' @param band band name ("p36.33", "q2", "p"), "pter", "qter", "cen",
+#'   "p10", "q10", or "" / NULL for the whole chromosome
+#' @return c(start, end) in bp, c(NA, NA) when not found
 band_span <- function(bt, chr, band) {
     rows <- bt[bt$chr == chr, , drop = FALSE]
     if (nrow(rows) == 0) return(c(NA, NA))
@@ -132,13 +162,23 @@ band_span <- function(bt, chr, band) {
     c(min(hit$start), max(hit$end))
 }
 
+#' Normal copy number of a chromosome
+#'
+#' @param chr chromosome, e.g. "chrX"
+#' @param sex sex chromosome complement, e.g. "XY"
+#' @return 2 for autosomes; for X and Y, the copies the complement implies
+#' @noRd
 normal_copies <- function(chr, sex) {
     if (chr == "chrX") return(if (grepl("Y", sex)) 1 else 2)
     if (chr == "chrY") return(if (grepl("Y", sex)) 1 else 0)
     2
 }
 
-# whole chromosome / arm list "X,1-22" or "8,9p" -> list of c(chr, arm)
+#' Expand a list of whole chromosomes and arms
+#'
+#' @param x list such as "X,1-22" or "8,9p"
+#' @return list of c(chr, arm), arm "" for a whole chromosome
+#' @noRd
 expand_chrom_list <- function(x) {
     out <- list()
     for (it in trimws(unlist(strsplit(x, ",")))) {
@@ -282,7 +322,10 @@ parse_array <- function(s, sample_id, build = "GRCh38", sex = "XX", bt = NULL) {
     list(rows = out, notes = notes)
 }
 
-#' Sex chromosome complement from a karyotype string ("XX", "XY", ...)
+#' Sex chromosome complement of a karyotype
+#'
+#' @param s karyotype string; for several clones the last one with a count is used
+#' @return the sex chromosomes after the count ("XX", "XY", ...), NA when none
 karyotype_sex <- function(s) {
     lines <- trimws(unlist(strsplit(s, "/+")))
     lines <- lines[grepl("^(mos |chi )?\\d", lines)]
@@ -295,7 +338,9 @@ karyotype_sex <- function(s) {
 #'
 #' arr/rsa/ogm/seq give X and Y copy numbers ("(X,Y)x1", "Yp11.32p11.2(..)x1",
 #' "(DXZ1x1,DYZ3x1)"); any Y at one copy or more means a male profile.
-#' Returns "XY", "XX" or NA when nothing is said about Y.
+#'
+#' @param s one microarray-format or FISH result string
+#' @return "XY", "XX", or NA when nothing is said about Y
 result_sex <- function(s) {
     s <- gsub("\u00d7", "x", s)
     if (grepl("\\(X,Y\\)\\s*(\\([^)]*\\))?x[1-9]|\\bY[pq0-9.]*\\([^)]*\\)x[1-9]|\\(Y\\)x[1-9]|DYZ\\d+x[1-9]|SRYx[1-9]|Y\\(SRY\\)x[1-9]|\\bY\\(", s)) return("XY")
@@ -303,12 +348,14 @@ result_sex <- function(s) {
     NA_character_
 }
 
-#' Targeted (rsa) chromosome results that list structural chromosomes
+#' Karyotype segment from a targeted (rsa) result with structural chromosomes
 #'
 #' ISCN 10.2.1: \code{rsa (21)x1,i(21)(q10)x1} lists the normal homologues and
-#' the rearranged ones with their copy numbers. Returns a karyotype segment
-#' (\code{-21,+i(21)(q10)}) to run through the karyotype engine, or NA when the
-#' result has no structural item.
+#' the rearranged ones with their copy numbers.
+#'
+#' @param s one rsa (or similar) result string
+#' @return a karyotype segment (\code{-21,+i(21)(q10)}) to run through the
+#'   karyotype engine, or NA when the result has no structural item
 rsa_structural_segment <- function(s) {
     body <- sub("^(nuc ish|ish|arr|sseq|rsa-ms|rsa|ogm|seq)(\\[[^]]+\\])?\\s*", "", gsub("\u00d7", "x", s))
     body <- sub("\\[[^]]*\\]$", "", body)
@@ -335,15 +382,23 @@ rsa_structural_segment <- function(s) {
 }
 
 # band groups the gain/loss engine cannot place -------------------------------
-#
-# Rewrites, inside each op(chromosomes)(bands) group of a karyotype:
-#  - a band range written with "-" (q21-32, p23-21, q13-q21) as its first
-#    band, which is how the engine already reads it in add() and t() (it
-#    failed on the field elsewhere);
-#  - a sub-band finer than the band table, or one the table does not have at
-#    that level (17p11.3 when the table has p11.1/p11.2), as its main band
-#    (17p11), when the main band exists.
-# Returns list(k = new karyotype, notes = character vector of what changed).
+
+#' Rewrite bands the gain/loss engine cannot place
+#'
+#' Inside each op(chromosomes)(bands) group of a karyotype:
+#' \itemize{
+#'   \item a band range written with "-" (q21-32, p23-21, q13-q21) becomes its
+#'     first band (or its second, with band_range = "second"), as the engine
+#'     already reads it in add() and t();
+#'   \item a sub-band finer than the band table, or one the table does not have
+#'     at that level (17p11.3 when the table has p11.1/p11.2), becomes its main
+#'     band (17p11), when the main band exists.
+#' }
+#'
+#' @param k karyotype string
+#' @param bt band table (band_table())
+#' @param band_range "first" or "second": which end of a dashed range to use
+#' @return list(k = new karyotype, notes = character vector of what changed)
 normalize_bands <- function(k, bt, band_range = "first") {
     use_second <- identical(band_range, "second")
     notes <- character(0)
@@ -399,8 +454,14 @@ normalize_bands <- function(k, bt, band_range = "first") {
     list(k = k, notes = notes)
 }
 
-# why a karyotype field cannot be converted, in plain words (NA if no
-# obvious input problem). Used to replace the engine's internal R error.
+#' Explain why a karyotype field cannot be converted
+#'
+#' Used to replace the engine's internal R error with a plain message.
+#'
+#' @param item one karyotype field, e.g. "del(5)(q13q99)"
+#' @param bt band table (band_table())
+#' @return a message naming the input problem (unknown band, ...), NA when
+#'   there is no obvious one
 diagnose_item <- function(item, bt) {
     item <- sub("\\[.*$", "", gsub("\\s", "", item))
     ops <- regmatches(item, gregexpr("[a-z]+\\([^()]*\\)(\\([^()]*\\))?", item))[[1]]
@@ -438,9 +499,16 @@ diagnose_item <- function(item, bt) {
     NA_character_
 }
 
-# detailed-system groups of a single-chromosome rearrangement written without
-# chromosome numbers, der(6)(pter->q25.1::q21->qter), get them added
-# (6pter->6q25.1::6q21->6qter) so the derivative can be rebuilt
+#' Add chromosome numbers to detailed-system groups
+#'
+#' A single-chromosome rearrangement written without them,
+#' der(6)(pter->q25.1::q21->qter), becomes (6pter->6q25.1::6q21->6qter) so the
+#' derivative can be rebuilt. Also rewrites recombinants of pericentric
+#' inversions (rec(8)dup(8p)inv(8)(p23q22)) as detailed-system derivatives and
+#' drops parental-origin suffixes after detailed groups.
+#'
+#' @param k karyotype string
+#' @return the rewritten karyotype
 prefix_detailed <- function(k) {
     # recombinant of a pericentric inversion: rec(8)dup(8p)inv(8)(p23q22) is
     # 8pter->8q22::8p23->8pter; rec(2)dup(2q)inv(2)(p21q31) is 2qter->2q31::2p21->2qter

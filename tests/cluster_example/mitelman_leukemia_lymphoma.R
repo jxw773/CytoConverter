@@ -23,6 +23,17 @@ leukemia_lymphoma_groups <- c(
     "19" = "Mature T/NK-cell neoplasm",
     "20" = "Hodgkin lymphoma")
 
+#' Leukemia and lymphoma cases from the Mitelman database
+#'
+#' Downloads the public export once into db_dir and takes every case in the
+#' morphology groups, one karyotype per case (the first investigation, long
+#' form when given).
+#'
+#' @param db_dir folder for the downloaded export (reused when present)
+#' @param groups named vector: morphology group code (first two digits of the
+#'   morphology code) -> cancer group name; default leukemia_lymphoma_groups
+#' @return list(input = data frame of id and karyotype (CytoConverter input),
+#'   annotation = data frame of Sample ID, Cancer group, Cancer type, Morphology code)
 mitelman_leukemia_lymphoma <- function(db_dir = file.path(tempdir(), "mitelman_db"),
                                        groups = leukemia_lymphoma_groups) {
     files <- c("CYTINV.TXT.DATA", "CYTOGEN.TXT.DATA", "KODER.TXT.DATA")

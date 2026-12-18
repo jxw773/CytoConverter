@@ -348,13 +348,25 @@ original_colors_file <- "modules/fusion_tag_colors_default.tsv"
 default_colors_file <- "modules/fusion_tag_colors.tsv"
 fusion_color_by_default <- "detail"
 
-# legend title for a set of fusion types: "Tag: <key>" when coloured by one tag key
+#' Legend title for a set of fusion types
+#'
+#' @param types fusion types shown in the legend
+#' @param default title when they are not all tag values
+#' @return "Tag: <key>" when every type is a value of one tag key ("key=value"),
+#'   "Tags" for several keys, else default
 fusion_legend_title <- function(types, default = "Fusion Types") {
   if (length(types) == 0 || !all(grepl("=", types, fixed = TRUE))) return(default)
   k <- unique(sub("=.*$", "", types))
   if (length(k) == 1) paste0("Tag: ", k) else "Tags"
 }
 
+#' Read and check a fusion colour table
+#'
+#' @param x TSV file or data frame with columns key, value, color; NULL gives an
+#'   empty table
+#' @return data frame (key, value, color), rows with an empty key or value
+#'   dropped; stops on a missing column or a colour R does not know
+#' @noRd
 .read_color_table <- function(x) {
     if (is.null(x)) return(data.frame(key = character(0), value = character(0), color = character(0), stringsAsFactors = FALSE))
     t <- if (is.data.frame(x)) x else utils::read.delim(x, colClasses = "character", quote = "", check.names = FALSE)
@@ -367,7 +379,15 @@ fusion_legend_title <- function(types, default = "Fusion Types") {
     t
 }
 
-#' The colour table in use: saved colours overridden by this session's
+#' The fusion colour table in use
+#'
+#' Colours set for this R session with set_fusion_colors() override the saved
+#' table, which overrides nothing else (values with no colour get the fallback
+#' palette in create_fusion_color_mapping()). The saved table is created from
+#' the default copy when it is missing.
+#'
+#' @param file saved colour table (default modules/fusion_tag_colors.tsv)
+#' @return data frame with columns key, value, color, one row per key and value
 fusion_color_table <- function(file = default_colors_file) {
     if (!file.exists(file) && file.exists(original_colors_file)) file.copy(original_colors_file, file)
     saved <- if (file.exists(file)) .read_color_table(file) else .read_color_table(NULL)
@@ -383,6 +403,8 @@ fusion_color_table <- function(file = default_colors_file) {
 #' @param key tag key for unqualified names, e.g. "group"
 #' @param save FALSE: this R session only; TRUE: write into
 #'   modules/fusion_tag_colors.tsv so every later run uses them
+#' @param file saved colour table written when save = TRUE
+#' @return invisibly, the colour table now in use (fusion_color_table())
 #' @examples
 #' set_fusion_colors(c(exchange = "#1b9e77", copy_change = "orange"), key = "group")
 #' set_fusion_colors("my_colors.tsv", save = TRUE)
@@ -414,8 +436,15 @@ set_fusion_colors <- function(colors, key = NULL, save = FALSE, file = default_c
     invisible(fusion_color_table(file))
 }
 
-#' Back to the original colours. Saved colours are lost: needs confirm = TRUE
-#' (a copy is kept as <file>.before_reset)
+#' Reset the fusion colours to the defaults
+#'
+#' Copies modules/fusion_tag_colors_default.tsv over the saved table and drops
+#' this session's colours. Saved colours are lost, so it only warns unless
+#' confirm = TRUE; a copy is kept as <file>.before_reset.
+#'
+#' @param confirm TRUE to reset; FALSE (default) only warns
+#' @param file saved colour table to reset
+#' @return invisibly TRUE when reset, FALSE when not confirmed
 reset_fusion_colors <- function(confirm = FALSE, file = default_colors_file) {
     if (!confirm) {
         warning("reset_fusion_colors: your saved fusion colours will be lost. Run reset_fusion_colors(confirm = TRUE) to reset.")
@@ -428,8 +457,19 @@ reset_fusion_colors <- function(confirm = FALSE, file = default_colors_file) {
     invisible(TRUE)
 }
 
-# full names of tag values: the vocabulary description, first letter capital
-# (value with spaces for "_" when the vocabulary has none)
+#' Full names of tag values
+#'
+#' The vocabulary description of each value in the tag rules (used as legend
+#' labels), or the value with spaces for "_" when the vocabulary has none.
+#'
+#' @param key tag key, e.g. "group"
+#' @param value tag values of that key
+#' @param rules_file tag rules file holding the vocabulary
+#' @return character vector of names, first letter capital, one per value
+#' @examples
+#' \dontrun{
+#' tag_full_names("group", "copy_change")   # "Copy-number change within one chromosome"
+#' }
 tag_full_names <- function(key, value, rules_file = "modules/fusion_tag_rules.tsv") {
     out <- gsub("_", " ", value)
     if (file.exists(rules_file)) {
@@ -443,7 +483,12 @@ tag_full_names <- function(key, value, rules_file = "modules/fusion_tag_rules.ts
     paste0(toupper(substring(out, 1, 1)), substring(out, 2))
 }
 
-# values of a key in vocabulary order (for stable fallback colours)
+#' Values of a tag key in vocabulary order
+#'
+#' @param key tag key
+#' @param rules_file tag rules file holding the vocabulary
+#' @return character vector of values in the order declared (for stable fallback colours)
+#' @noRd
 .vocabulary_values <- function(key, rules_file = "modules/fusion_tag_rules.tsv") {
     if (!file.exists(rules_file)) return(character(0))
     r <- utils::read.delim(rules_file, colClasses = "character", quote = "", check.names = FALSE)

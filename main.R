@@ -330,6 +330,11 @@ if (is.null(opt$output)) {
 
 
 # Call CytoConverter
+#' Read a yes/no/auto option
+#'
+#' @param x option value: yes, true, no, false or anything else
+#' @return TRUE, FALSE or "auto"
+#' @noRd
 yes_no_auto <- function(x) switch(tolower(x), yes = TRUE, true = TRUE, no = FALSE, false = FALSE, "auto")
 
 # Process input data and generate results using core CytoConverter functionality
@@ -371,6 +376,12 @@ if (!is.null(opt$log)) {
 # Fusion tables and graphs (optional)
 stem <- sub("\\.[^./]*$", "", opt$output)
 
+#' Write a result table next to the output file
+#'
+#' @param x data frame (NULL writes an empty file)
+#' @param suffix appended to the output path without its extension, e.g. "_fusion_table.tsv"
+#' @return called for its side effect
+#' @noRd
 write_tsv <- function(x, suffix) {
     if (is.null(x)) x <- data.frame()
     write.table(x, file=paste0(stem, suffix), quote=FALSE, sep='\t', row.names=FALSE)

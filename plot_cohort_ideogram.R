@@ -23,7 +23,12 @@
 #' @param merge_clones count the clones of a sample (id_1, id_2 ...) once
 #' @param n_samples number of samples the shares are of (default: every
 #'   sample id in the two tables)
+#' @param title plot title
 #' @param file PNG or PDF to draw into (NULL draws on the open device)
+#' @param width,height size of the PNG in pixels (PDF: pixels / 150 inches)
+#' @return invisibly, a list: gain and loss (per-bin share of samples with a
+#'   gain and with a loss), fusions (per-bin share with a fusion, by tag
+#'   value; NULL without fusion data) and n_samples
 #' @examples
 #' \dontrun{
 #' res <- CytoConverter(x, count_fusions = TRUE)
