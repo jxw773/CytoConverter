@@ -443,6 +443,16 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
     unname(create_fusion_color_mapping(types)[types])
 }
 
+# legend label of a fusion type: the full name of a "key=value" tag value
+.ft_label <- function(t) {
+    if (!grepl("=", t, fixed = TRUE)) return(t)
+    if (!exists("tag_full_names", mode = "function")) {
+        env <- new.env(); sys.source("modules/fusion_colors.R", envir = env)
+        return(env$tag_full_names(sub("=.*$", "", t), sub("^[^=]*=", "", t)))
+    }
+    tag_full_names(sub("=.*$", "", t), sub("^[^=]*=", "", t))
+}
+
 # value of one key in "key=value;key=value" tags (NA when absent)
 .tag_value <- function(tags, key) {
     vapply(strsplit(as.character(tags), ";", fixed = TRUE), function(p) {
@@ -641,7 +651,7 @@ draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, 
         used <- sort(unique(as.vector(M[, block == "fusion_table"])))
         for (ci in used[used > 0]) {
             rect(lx, ly - 0.007 * sc, lx + 0.011, ly + 0.007 * sc, col = ft_pal[ci], border = NA)
-            text(lx + 0.016, ly, sub("=", ": ", ft_types[ci], fixed = TRUE), adj = c(0, 0.5), cex = 0.5 * max(0.8, sc), col = ink); ly <- ly - 0.017 * sc
+            text(lx + 0.016, ly, .ft_label(ft_types[ci]), adj = c(0, 0.5), cex = 0.5 * max(0.8, sc), col = ink); ly <- ly - 0.017 * sc
         }
         ly <- ly - 0.02 * sc
     }

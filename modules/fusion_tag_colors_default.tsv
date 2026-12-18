@@ -5,9 +5,9 @@ detail	der_t_whole_arm	#1e30d2	exchange: derivative from a whole-arm translocati
 detail	t	#7770eb	exchange: translocation, balance not known
 detail	rob	#3718aa	exchange: Robertsonian translocation
 detail	der_rob	#7f44e4	exchange: derivative from a Robertsonian translocation
-detail	ins_donor	#7d1ed2	exchange: chromosome that gave the inserted segment
-detail	ins_recipient	#c470eb	exchange: chromosome that took an inserted segment
-detail	der_ins_recipient	#9318aa	exchange: derivative that took an inserted segment
+detail	ins_donor	#7d1ed2	exchange: insertion donor chromosome
+detail	ins_recipient	#c470eb	exchange: insertion recipient chromosome
+detail	der_ins_recipient	#9318aa	exchange: derivative insertion recipient chromosome
 detail	rec	#e444e4	exchange: recombinant chromosome
 detail	inv	#0fb361	intrachromosomal: inversion
 detail	ins	#39efc9	intrachromosomal: insertion within one chromosome
@@ -30,7 +30,7 @@ detail	trcr	#e48144	centromere: tricentric ring chromosome
 detail	fis	#d26a1e	centromere: centric fission
 detail	neo	#eba970	centromere: neocentric chromosome
 detail	add	#595959	unidentified: additional material of unknown origin
-detail	der	#9e9e9e	unidentified: derivative chromosome named by more than one change
+detail	der	#9e9e9e	unidentified: derivative chromosome (several changes)
 group	exchange	#6a4ce2	material exchanged between chromosomes
 group	intrachromosomal	#00b894	rearranged within one chromosome
 group	copy_change	#f2a600	segment lost or gained within one chromosome

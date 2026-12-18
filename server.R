@@ -17,6 +17,8 @@ source("cyto_graph.R")
 source("cyto_graph_fusion.R")
 source("plot_cyto_graph.R")
 source("plot_cyto_graph_fusion.R")
+source("chromosome_strip.R")
+source("plot_cohort_ideogram.R")
 source("plot_ideogram_fusion.R")
 mod_fusiontags <- modules::use("modules/fusiontags.R")
 example_table<-read.delim(file="cyto_example.txt",sep='\t',header=F)
@@ -88,6 +90,19 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       op <- options(cytoconverter.fusion_colors = tag_state$colors)
       do.call(on.exit, list(substitute(options(op), list(op = op)), add = TRUE, after = FALSE), envir = env)
     }
+    output$downloadCohortIdeogram <- downloadHandler(
+      filename = function() { "CytoConverter_cohort_ideogram.png" },
+      content = function(file) {
+        runs <- switch(input$dataset, "Both" = list(CytotableString(), CytotableFile()),
+                       "Text" = list(CytotableString()), "File" = list(CytotableFile()))
+        gl <- do.call(rbind, lapply(runs, function(r) as.data.frame(r$Result, check.names = FALSE)))
+        bp <- do.call(rbind, lapply(runs, function(r) r$Breakpoint_table))
+        session_colors()
+        key <- if (is.null(input$colorby) || !nzchar(input$colorby)) "detail" else input$colorby
+        plot_cohort_ideogram(gl, bp, ref_list = input$radio, color_key = key, file = file,
+                             title = "CytoConverter cohort: gains, losses and fusion breakpoints")
+      }
+    )
     output$downloadTagDoc <- downloadHandler(
       filename = function() { "CytoConverter_tag_lookup.md" },
       content = function(file) { mod_fusiontags$tag_lookup_document(tag_rules_in_use(), file) }
@@ -341,6 +356,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         lines(x=c(xcoord_master,xcoord_master),y=c(y_above+0.02,y_above+0.08))
         sapply(cum_length_coords*(1-xcoord_master)+xcoord_master,function(x){lines(x=c(x,x),y=c(y_above+0.02,y_above+0.08));lines(x=c(x,x),y=c(y_above,y_below),col="white")})
         lines(x=c(xcoord_master,1),y=c(y_above+0.02,y_above+0.02))
+        if (isTRUE(input$chrompics == "TRUE")) draw_chromosome_strip(sorted_reflist, start_cum_length, xcoord_master, y_above + 0.003, y_above + 0.017, input$radio)
         text(x=c(start_cum_length*(1-xcoord_master)+xcoord_master+as.numeric(sorted_reflist[,2])/sum(as.numeric(sorted_reflist[,2]))/2*(1-xcoord_master)),y=(y_above*2+0.1)/2,labels=gsub("chr","",sorted_reflist[,1]),cex=1,offset=0)
         
         
@@ -425,6 +441,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
           lines(x=c(xcoord_master,xcoord_master),y=c(y_above+0.02,y_above+0.08))
           sapply(cum_length_coords*(1-xcoord_master)+xcoord_master,function(x){lines(x=c(x,x),y=c(y_above+0.02,y_above+0.08));lines(x=c(x,x),y=c(y_above,y_below),col="white")})
           lines(x=c(xcoord_master,1),y=c(y_above+0.02,y_above+0.02))
+          if (isTRUE(input$chrompics == "TRUE")) draw_chromosome_strip(sorted_reflist, start_cum_length, xcoord_master, y_above + 0.003, y_above + 0.017, input$radio)
           text(x=c(start_cum_length*(1-xcoord_master)+xcoord_master+as.numeric(sorted_reflist[,2])/sum(as.numeric(sorted_reflist[,2]))/2*(1-xcoord_master)),y=(y_above*2+0.1)/2,labels=gsub("chr","",sorted_reflist[,1]),cex=1,offset=0)
           
           
@@ -449,6 +466,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
           plot_cyto_graph_fusion(cyto_list=colour_by(CytotableString()[[3]]),
                                  ref_list=input$radio,
                                  include_normals_graph=input$radio5,
+                                 chromosome_pictures=isTRUE(input$chrompics == "TRUE"),
                                  list_of_samples=CytotableString()[[4]])
         }
         
@@ -468,6 +486,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
           plot_cyto_graph_fusion(cyto_list=colour_by(CytotableFile()[[3]]),
                                  ref_list=input$radio,
                                  include_normals_graph=input$radio5,
+                                 chromosome_pictures=isTRUE(input$chrompics == "TRUE"),
                                  list_of_samples=CytotableFile()[[4]])
         }
       },height=800,width=1200)

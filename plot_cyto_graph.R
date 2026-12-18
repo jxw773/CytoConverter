@@ -88,7 +88,7 @@
 #' \code{\link{cyto_graph}} for data preparation
 #' 
 #' @export
-plot_cyto_graph<-function(cyto_list=NULL,list_from_cyto=NULL,ref_list="GRCh38",ylabel=NULL,include_normals_graph=F,list_of_samples=NULL){
+plot_cyto_graph<-function(cyto_list=NULL,list_from_cyto=NULL,ref_list="GRCh38",ylabel=NULL,include_normals_graph=F,list_of_samples=NULL,chromosome_pictures=FALSE){
   
    if(!is.null(cyto_list))
   {
@@ -163,6 +163,11 @@ plot_cyto_graph<-function(cyto_list=NULL,list_from_cyto=NULL,ref_list="GRCh38",y
   lines(x=c(xcoord_master,xcoord_master),y=c(y_above+0.02,y_above+0.08))
   sapply(cum_length_coords*(1-xcoord_master)+xcoord_master,function(x){lines(x=c(x,x),y=c(y_above+0.02,y_above+0.08));lines(x=c(x,x),y=c(y_above,y_below),col="white")})
   lines(x=c(xcoord_master,1),y=c(y_above+0.02,y_above+0.02))
+  # optional banded chromosome pictures between the numbers and the plot
+  if (isTRUE(chromosome_pictures)) {
+    if (!exists("draw_chromosome_strip", mode = "function")) source("chromosome_strip.R")
+    draw_chromosome_strip(sorted_reflist, start_cum_length, xcoord_master, y_above + 0.003, y_above + 0.017, ref_list)
+  }
   text(x=c(start_cum_length*(1-xcoord_master)+xcoord_master+as.numeric(sorted_reflist[,2])/sum(as.numeric(sorted_reflist[,2]))/2*(1-xcoord_master)),y=(y_above*2+0.1)/2,labels=gsub("chr","",sorted_reflist[,1]),cex=1,offset=0)
   
   

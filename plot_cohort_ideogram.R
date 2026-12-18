@@ -1,0 +1,154 @@
+#' Cohort ideogram: gains, losses and fusion breakpoints on every chromosome
+#'
+#' @description
+#' One banded ideogram per chromosome, as in the cohort summaries of the
+#' Mitelman database: the share of samples with a loss is drawn to the left
+#' of each chromosome (blue), with a gain to the right (red), and the share
+#' with a fusion breakpoint further right, stacked by the tag value of the
+#' rebuilt chromosome (default detail, coloured as the fusion graph).
+#'
+#' @param gainloss CytoConverter Result (Sample ID, Chr, Start, End, Type)
+#' @param breakpoints CytoConverter Breakpoint_table (needs Kind, Chr,
+#'   Position and Tags; only junctions are counted), or NULL
+#' @param ref_list build (GRCh38, hg19, hg18, hg17)
+#' @param color_key tag key that colours the breakpoints ("detail", "group",
+#'   any key), or "type" for the legacy fusion types
+#' @param bin_size bin width of the gains and losses in bp
+#' @param fusion_bin_size bin width of the fusion breakpoints in bp
+#' @param merge_clones count the clones of a sample (id_1, id_2 ...) once
+#' @param n_samples number of samples the shares are of (default: every
+#'   sample id in the two tables)
+#' @param file PNG or PDF to draw into (NULL draws on the open device)
+#' @examples
+#' \dontrun{
+#' res <- CytoConverter(x, count_fusions = TRUE)
+#' plot_cohort_ideogram(res$Result, res$Breakpoint_table, file = "cohort_ideogram.png")
+#' }
+plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh38", color_key = "detail",
+                                 bin_size = 1e6, fusion_bin_size = 4e6, merge_clones = TRUE, n_samples = NULL,
+                                 title = "Gains, losses and fusion breakpoints", file = NULL,
+                                 width = 2400, height = 1700) {
+    if (!exists("create_fusion_color_mapping", mode = "function")) source("modules/fusion_colors.R")
+    bands <- utils::read.delim(file.path("Builds", paste0("cytoBand_", ref_list, ".txt")), header = FALSE,
+                               stringsAsFactors = FALSE)
+    chrs <- paste0("chr", c(1:22, "X", "Y"))
+    bands <- bands[bands[, 1] %in% chrs, ]
+    clen <- vapply(chrs, function(c) max(bands[bands[, 1] == c, 3]), numeric(1))
+    base_id <- function(x) if (merge_clones) sub("_[0-9]+$", "", x) else x
+
+    gl <- as.data.frame(gainloss, stringsAsFactors = FALSE)
+    if (nrow(gl) > 0 && identical(as.character(gl[1, 2]), "Chr")) gl <- gl[-1, ]
+    gl <- gl[, 1:5]; colnames(gl) <- c("id", "chr", "start", "end", "type")
+    gl$start <- as.numeric(gl$start); gl$end <- as.numeric(gl$end)
+    gl$chr <- ifelse(grepl("^chr", gl$chr), gl$chr, paste0("chr", gl$chr))
+    gl$sid <- base_id(gl$id)
+    bp <- NULL
+    if (!is.null(breakpoints) && NROW(breakpoints) > 0) {
+        bp <- as.data.frame(breakpoints, stringsAsFactors = FALSE, check.names = FALSE)
+        bp <- bp[bp$Kind == "junction", , drop = FALSE]
+        bp$sid <- base_id(bp[["Sample ID"]])
+        bp$pos <- as.numeric(bp$Position)
+        bp$cat <- if (identical(color_key, "type") || !"Tags" %in% colnames(bp)) sub("^#", "", bp$Type) else {
+            v <- vapply(strsplit(bp$Tags, ";", fixed = TRUE), function(p) {
+                h <- startsWith(p, paste0(color_key, "=")); if (any(h)) substring(p[which(h)[1]], nchar(color_key) + 2) else "none"
+            }, character(1))
+            paste0(color_key, "=", v)
+        }
+    }
+    if (is.null(n_samples)) n_samples <- length(unique(c(gl$sid, bp$sid)))
+
+    # samples with a change in each bin
+    nb <- ceiling(clen / bin_size); fnb <- ceiling(clen / fusion_bin_size)
+    count_ranges <- function(x) {
+        out <- lapply(chrs, function(c) numeric(nb[c])); names(out) <- chrs
+        x <- x[x$chr %in% chrs & x$end > x$start, ]
+        if (nrow(x) == 0) return(out)
+        b0 <- floor(x$start / bin_size) + 1; b1 <- floor((x$end - 1) / bin_size) + 1
+        k <- unique(data.frame(sid = rep(x$sid, b1 - b0 + 1), chr = rep(x$chr, b1 - b0 + 1),
+                               bin = unlist(mapply(seq, b0, b1, SIMPLIFY = FALSE)), stringsAsFactors = FALSE))
+        for (c in unique(k$chr)) { t <- tabulate(k$bin[k$chr == c], nb[c]); out[[c]] <- t }
+        out
+    }
+    gain <- count_ranges(gl[gl$type == "Gain", ])
+    loss <- count_ranges(gl[gl$type == "Loss", ])
+    cats <- character(0); fus <- NULL
+    if (!is.null(bp) && nrow(bp) > 0) {
+        bp <- bp[bp$Chr %in% chrs & !is.na(bp$pos), ]
+        cmap <- create_fusion_color_mapping(unique(bp$cat))
+        cats <- names(cmap)
+        k <- unique(data.frame(sid = bp$sid, chr = bp$Chr, bin = floor(bp$pos / fusion_bin_size) + 1, cat = bp$cat,
+                               stringsAsFactors = FALSE))
+        k$bin <- pmin(k$bin, fnb[k$chr])
+        fus <- lapply(chrs, function(c) {
+            m <- matrix(0, fnb[c], length(cats), dimnames = list(NULL, cats))
+            kc <- k[k$chr == c, ]
+            for (j in seq_along(cats)) m[, j] <- tabulate(kc$bin[kc$cat == cats[j]], fnb[c])
+            m
+        }); names(fus) <- chrs
+    }
+    gmax <- max(1, unlist(gain), unlist(loss)) / n_samples
+    fmax <- if (is.null(fus)) 1 else max(1, unlist(lapply(fus, rowSums))) / n_samples
+
+    if (!is.null(file)) {
+        if (grepl("\\.pdf$", file, ignore.case = TRUE)) grDevices::pdf(file, width = width / 150, height = height / 150)
+        else grDevices::png(file, width = width, height = height, res = 150)
+        on.exit(grDevices::dev.off(), add = TRUE)
+    }
+    ink <- "#191919"; ink2 <- "#666666"; gcol <- "#ec4647"; lcol <- "#257de0"
+    stain <- c(gneg = "#ffffff", gpos25 = "#c8c8c8", gpos50 = "#999999", gpos75 = "#666666",
+               gpos100 = "#000000", gvar = "#dcdcdc", stalk = "#b4b4b4", acen = "#c0392b")
+    op <- graphics::par(mar = c(0, 0, 0, 0), family = "sans"); on.exit(graphics::par(op), add = TRUE)
+    graphics::plot.new(); graphics::plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
+    graphics::text(0.01, 0.975, title, adj = c(0, 0.5), cex = 1.25, col = ink)
+    graphics::text(0.01, 0.945, paste0(n_samples, " samples; left of each chromosome: share with a loss, right: with a gain",
+                                       if (!is.null(fus)) ", then with a fusion breakpoint" else "",
+                                       ""), adj = c(0, 0.5), cex = 0.8, col = ink2)
+    rows <- list(chrs[1:12], chrs[13:24])
+    per <- if (length(cats)) ceiling(length(cats) / 4) else 0
+    bottom <- 0.05 + per * 0.017 + 0.02                 # room for the scales and legend
+    row_len <- c(max(clen[rows[[1]]]), max(clen[rows[[2]]]))
+    yscale <- (0.9 - bottom - 0.06) / sum(row_len)
+    top <- c(0.9, 0.9 - row_len[1] * yscale - 0.06); cw <- 0.98 / 12
+    iw <- cw * 0.13; lw <- cw * 0.22; gw <- cw * 0.22; fw <- cw * 0.22
+    for (r in 1:2) for (i in seq_along(rows[[r]])) {
+        c <- rows[[r]][i]
+        x0 <- 0.01 + (i - 1) * cw + lw + cw * 0.04       # left edge of the ideogram
+        y <- function(p) top[r] - p * yscale
+        b <- bands[bands[, 1] == c, ]
+        st <- stain[as.character(b[, 5])]; st[is.na(st)] <- "#ffffff"
+        graphics::rect(x0, y(b[, 3]), x0 + iw, y(b[, 2]), col = st, border = NA)
+        graphics::rect(x0, y(clen[c]), x0 + iw, y(0), col = NA, border = "#444444", lwd = 0.6)
+        ys <- y((seq_len(nb[c]) - 1) * bin_size); ye <- y(pmin(seq_len(nb[c]) * bin_size, clen[c]))
+        l <- loss[[c]] / n_samples; g <- gain[[c]] / n_samples
+        w <- l > 0; if (any(w)) graphics::rect(x0 - 0.002 - l[w] / gmax * lw, ye[w], x0 - 0.002, ys[w], col = lcol, border = NA)
+        w <- g > 0; if (any(w)) graphics::rect(x0 + iw + 0.002, ye[w], x0 + iw + 0.002 + g[w] / gmax * gw, ys[w], col = gcol, border = NA)
+        if (!is.null(fus)) {
+            fx <- x0 + iw + 0.004 + gw; left <- rep(fx, fnb[c])
+            fys <- y((seq_len(fnb[c]) - 1) * fusion_bin_size); fye <- y(pmin(seq_len(fnb[c]) * fusion_bin_size, clen[c]))
+            graphics::segments(fx, y(0), fx, y(clen[c]), col = "#dddddd", lwd = 0.5)
+            for (j in seq_along(cats)) {
+                v <- fus[[c]][, j] / n_samples; w <- v > 0
+                if (any(w)) graphics::rect(left[w], fye[w], left[w] + v[w] / fmax * fw, fys[w], col = cmap[j], border = NA)
+                left <- left + v / fmax * fw
+            }
+        }
+        graphics::text(x0 + iw / 2, top[r] + 0.015, sub("^chr", "", c), cex = 0.95, col = ink)
+    }
+    # scales and legend
+    sy <- bottom - 0.03
+    graphics::rect(0.01, sy, 0.01 + lw, sy + 0.012, col = lcol, border = NA)
+    graphics::text(0.01 + lw + 0.004, sy + 0.006, paste0("loss: full width = ", round(100 * gmax), "% of samples"), adj = c(0, 0.5), cex = 0.7, col = ink2)
+    graphics::rect(0.17, sy, 0.17 + gw, sy + 0.012, col = gcol, border = NA)
+    graphics::text(0.17 + gw + 0.004, sy + 0.006, paste0("gain: full width = ", round(100 * gmax), "% of samples"), adj = c(0, 0.5), cex = 0.7, col = ink2)
+    if (!is.null(fus)) {
+        graphics::text(0.33, sy + 0.006, paste0("fusion breakpoints (", fusion_bin_size / 1e6, " Mb bins, stacked by ", color_key, "): full width = ", round(100 * fmax, 1), "% of samples"),
+                       adj = c(0, 0.5), cex = 0.7, col = ink2)
+        lab <- generate_fusion_legend_data(cmap)$display_name
+        for (j in seq_along(cats)) {
+            cx <- 0.01 + ((j - 1) %/% per) * 0.245; cy <- sy - 0.022 - ((j - 1) %% per) * 0.017
+            graphics::rect(cx, cy - 0.006, cx + 0.012, cy + 0.006, col = cmap[j], border = NA)
+            graphics::text(cx + 0.016, cy, lab[j], adj = c(0, 0.5), cex = 0.62, col = ink)
+        }
+    }
+    invisible(list(gain = gain, loss = loss, fusions = fus, n_samples = n_samples))
+}

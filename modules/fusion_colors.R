@@ -317,7 +317,7 @@ generate_fusion_legend_data <- function(color_mapping) {
   tagged <- grepl("=", names(color_mapping), fixed = TRUE)
   if (any(tagged)) {
     kv <- names(color_mapping)[tagged]
-    k <- sub("=.*$", "", kv); v <- gsub("_", " ", sub("^[^=]*=", "", kv))
+    k <- sub("=.*$", "", kv); v <- tag_full_names(k, sub("^[^=]*=", "", kv))
     # one key: the legend title names it, the entries show the values
     display_names[tagged] <- if (length(unique(k)) == 1) v else paste0(k, ": ", v)
   }
@@ -426,6 +426,21 @@ reset_fusion_colors <- function(confirm = FALSE, file = default_colors_file) {
     options(cytoconverter.fusion_colors = NULL)
     warning("Fusion colours reset to the defaults; saved colours were lost (copy in ", file, ".before_reset)")
     invisible(TRUE)
+}
+
+# full names of tag values: the vocabulary description, first letter capital
+# (value with spaces for "_" when the vocabulary has none)
+tag_full_names <- function(key, value, rules_file = "modules/fusion_tag_rules.tsv") {
+    out <- gsub("_", " ", value)
+    if (file.exists(rules_file)) {
+        r <- utils::read.delim(rules_file, colClasses = "character", quote = "", check.names = FALSE)
+        r <- r[r$rule == "vocabulary" & nchar(r$value) > 0, ]
+        d <- r$description[match(paste(key, value), paste(r$key, r$value))]
+        ok <- !is.na(d) & nchar(d) > 0
+        out[ok] <- d[ok]
+    }
+    out[value == "none"] <- "no value"
+    paste0(toupper(substring(out, 1, 1)), substring(out, 2))
 }
 
 # values of a key in vocabulary order (for stable fallback colours)

@@ -130,6 +130,20 @@ option_list = list(
         metavar="key"
     ),
     optparse::make_option(
+        c("--cohort-ideogram"),
+        action="store_true",
+        dest="cohort_ideogram",
+        default=FALSE,
+        help="Draw <output>_cohort_ideogram.png: every chromosome as a banded ideogram with the share of samples with a loss (left), a gain (right) and a fusion breakpoint (stacked by the --color-by tag). Turns on --breakpoints."
+    ),
+    optparse::make_option(
+        c("--chromosome-pictures"),
+        action="store_true",
+        dest="chromosome_pictures",
+        default=FALSE,
+        help="Draw banded chromosome pictures along the axis of the gain/loss and fusion graphs (-g)."
+    ),
+    optparse::make_option(
         c("--colors"),
         type="character",
         dest="colors",
@@ -193,6 +207,7 @@ opt = optparse::parse_args(opt_parser)
 if (opt$quiet) options(cytoconverter.debug = FALSE)
 opt$view <- match.arg(tolower(opt$view), c("involved", "derivatives", "full"))
 if (opt$view != "involved") opt$ideogram <- TRUE
+if (opt$cohort_ideogram) opt$breakpoints <- TRUE
 if (opt$ideogram || opt$breakpoints || !is.null(opt$tag_rules) || !is.null(opt$tag_doc)) opt$fusions <- TRUE
 
 # Tag rule maintenance: reset, save, lookup document (on their own, these run and stop)
@@ -325,14 +340,22 @@ if (opt$graph) {
     }
     if (nrow(as.data.frame(result$Result)) > 0) {
         grDevices::png(paste0(stem, "_gainloss.png"), width=1800, height=graph_height(result$Result), res=110)
-        plot_cyto_graph(result$Result, ref_list=opt$build)
+        plot_cyto_graph(result$Result, ref_list=opt$build, chromosome_pictures=opt$chromosome_pictures)
         grDevices::dev.off()
     }
     if (opt$fusions && !is.null(plot_fusion_table) && nrow(plot_fusion_table) > 0) {
         grDevices::png(paste0(stem, "_fusion.png"), width=1800, height=graph_height(plot_fusion_table), res=110)
-        plot_cyto_graph_fusion(plot_fusion_table, ref_list=opt$build)
+        plot_cyto_graph_fusion(plot_fusion_table, ref_list=opt$build, chromosome_pictures=opt$chromosome_pictures)
         grDevices::dev.off()
     }
+}
+
+if (opt$cohort_ideogram && nrow(as.data.frame(result$Result)) > 0) {
+    source("plot_cohort_ideogram.R")
+    plot_cohort_ideogram(result$Result, result$Breakpoint_table, ref_list = opt$build,
+                         color_key = opt$color_by, n_samples = length(unique(input_m[, 1])),
+                         title = paste0(basename(stem), ": gains, losses and fusion breakpoints"),
+                         file = paste0(stem, "_cohort_ideogram.png"))
 }
 
 if (opt$ideogram) {

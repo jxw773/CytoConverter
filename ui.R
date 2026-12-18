@@ -120,6 +120,11 @@ tabPanel("Main Page",
         radioButtons("radio5", label = h3("Display Normal Karyotypes in Graph (BETA)"),
                      choices = list("yes" = T, "no" = F), 
                      selected = F),
+        
+        ##banded chromosome pictures along the graph axes
+        radioButtons("chrompics", label = h3("Chromosome Pictures on Graphs"),
+                     choices = list("yes" = T, "no" = F),
+                     selected = F),
         hr(),
         fluidRow(column(3, verbatimTextOutput("value"))),
   
@@ -142,6 +147,9 @@ tabPanel("Main Page",
        br(),
        br(),
        downloadButton("downloadBreakpoints", "Download Breakpoints"),
+       br(),
+       br(),
+       downloadButton("downloadCohortIdeogram", "Download Cohort Ideogram (gains, losses, fusions)"),
        br(),
        br(),
        
