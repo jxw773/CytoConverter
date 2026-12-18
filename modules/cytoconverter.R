@@ -250,56 +250,31 @@ CytoConverter_core <- function(
             data_split <- unlist(strsplit(
                 gsub("/", "/-;-;opj", data_split), "/"
             ))
+            # shorthand items take the full form written elsewhere in the
+            # sample (see the same step per clone below). Cell counts ([5]) and
+            # the clone separator are kept off the match and put back after.
             mut_index <- grep("\\(.*\\)(?!\\()", data_split, perl = T)
-
-            if (length(mut_index) > 0) {
-                mut_list <- sapply(
-                    data_split[mut_index],
-                    function(x) {
-                        gsub("\\[|\\]", "",
-                            gsub("\\)", "\\\\)",
-                                gsub("\\(", "\\\\(",
-                                    gsub("\\?", "\\\\?",
-                                        gsub("\\+", "",
-                                            substr(x, 2, nchar(x))
-                                        )
-                                    )
-                                )
-                            )
-                        )
+            bare <- sub("\\[.*$", "", sub("^-;-;opj", "", data_split))
+            for (mi in mut_index) {
+                lead <- if (startsWith(data_split[mi], "-;-;opj")) "-;-;opj" else ""
+                rest <- sub("^-;-;opj", "", data_split[mi])
+                suffix <- sub("^[^[]*", "", rest)
+                core <- sub("^[+]+", "", bare[mi])
+                pref <- sub("^([+]*).*$", "\\1", bare[mi])
+                mult <- regmatches(core, regexpr("[xX][0-9]+$", core))
+                core <- sub("[xX][0-9]+$", "", core)
+                if (!grepl("(", core, fixed = TRUE)) next
+                hits <- setdiff(which(grepl(core, bare, fixed = TRUE)), mi)
+                for (h in hits) {
+                    full <- sub("[xX][0-9]+$", "", sub("^[+-]+", "", bare[h]))
+                    if (nchar(full) > nchar(core) && startsWith(full, core)
+                        && substr(full, nchar(core) + 1, nchar(core) + 1) == "(") {
+                        data_split[mi] <- paste0(lead, pref, full, mult, suffix)
+                        break
                     }
-                )
-
-                index_match <- sapply(
-                    mut_list,
-                    function(x) {
-                        grep(x, data_split)[1]
-                    }
-                )
-
-                index_match <- index_match[
-                    intersect(
-                        which(!is.na(index_match)),
-                        which(index_match > 0)
-                    )
-                ]
-
-                if (
-                    is.numeric(mut_index)
-                    && is.numeric(index_match)
-                    && length(index_match) > 0
-                ) {
-                    additional_to_add <- substring(
-                        names(index_match), 0, regexpr("\\+", names(index_match))
-                    )
-                    data_split[mut_index] <- paste(
-                        additional_to_add , data_split[index_match], sep = ""
-                    )
-
                 }
-
             }
-        
+
             in_data[i, 2] <- gsub(
                 ",-;-;opj",
                 "/",
@@ -494,51 +469,28 @@ CytoConverter_core <- function(
             # think about what to do if assymmetric (2 defined, one mystery, one defined, 2 mystery)
             # takes first occurance if more than 2 of the same category -- f
             # fix it to skip
+            # shorthand items (e.g. +der(22)t(9;22) in a later clone) take the
+            # full form written elsewhere in the clone (der(22)t(9;22)(q34;q11.2)),
+            # keeping their own leading "+". An item never matches itself, and is
+            # only replaced by a longer form that starts with it, so a full item
+            # such as +der(22)t(9;22)(q34;q11.2) is left alone (it used to become
+            # "++der", or shift onto the wrong item when a lookup failed).
             mut_index <- grep("\\(.*\\)(?!\\()", cyto_sample, perl = T)
-            if (length(mut_index) > 0) {
-                mut_list <- sapply(
-                    cyto_sample[mut_index],
-                    function(x) {
-                        gsub("\\)", "\\\\)",
-                            gsub("\\(", "\\\\(",
-                                gsub("\\?", "\\\\?",
-                                    gsub("\\+", "",
-                                        substr(x, 2, nchar(x))
-                                    )
-                                )
-                            )
-                        )
+            for (mi in mut_index) {
+                item <- cyto_sample[mi]
+                core <- sub("^[+]+", "", item)
+                pref <- sub("^([+]*).*$", "\\1", item)
+                mult <- regmatches(core, regexpr("[xX][0-9]+$", core))
+                core <- sub("[xX][0-9]+$", "", core)
+                hits <- setdiff(which(grepl(core, cyto_sample, fixed = TRUE)), mi)
+                for (h in hits) {
+                    full <- sub("[xX][0-9]+$", "", sub("^[+-]+", "", cyto_sample[h]))
+                    if (nchar(full) > nchar(core) && startsWith(full, core)
+                        && substr(full, nchar(core) + 1, nchar(core) + 1) == "(") {
+                        cyto_sample[mi] <- paste0(pref, full, mult)
+                        break
                     }
-                )
-
-                index_match <- sapply(
-                    mut_list,
-                    function(x) {
-                        grep(x, cyto_sample)[1]
-                    }
-                )
-
-                index_match <- index_match[
-                    intersect(which(!is.na(index_match)), which(index_match > 0))
-                ]
-
-                if (
-                    is.numeric(mut_index)
-                    && is.numeric(index_match)
-                    && length(index_match) > 0
-                ) {
-                    additional_to_add <- substring(
-                        names(index_match),
-                        0,
-                        regexpr("\\+", names(index_match))
-                    )
-
-                    cyto_sample[mut_index] <- paste(
-                        additional_to_add , cyto_sample[index_match], sep = ""
-                    )
-
                 }
-
             }
 
             # Index of anything thats - in a clonal evolution step
