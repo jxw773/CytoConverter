@@ -211,9 +211,9 @@ chromosome_band_color <- function(chr, stain, chr_col = chromosome_colors()) {
     base <- chr_col[chr]
     if (is.na(base)) return(NA_character_)
     amount <- switch(stain,
-                     gneg = 0.62, gpos25 = 0.45, gpos33 = 0.38, gpos50 = 0.22,
-                     gpos66 = 0.06, gpos75 = -0.12, gpos100 = -0.3,
-                     acen = 0.35, gvar = 0.5, stalk = 0.55, 0.62)
+                     gneg = 0.82, gpos25 = 0.68, gpos33 = 0.62, gpos50 = 0.5,
+                     gpos66 = 0.36, gpos75 = 0.24, gpos100 = 0.05,
+                     acen = 0.6, gvar = 0.7, stalk = 0.75, 0.82)
     .mix_color(base, amount)
 }
 
