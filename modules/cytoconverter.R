@@ -695,7 +695,9 @@ CytoConverter_core <- function(
                 transloctable <- data.frame()
 
             } else if (!is.list(tottable)) {
-                Dump_table <- tottable
+                # the parser returns nothing for a chromosome count it cannot use (5,X,-Y
+                # for 45,X,-Y): log it instead of losing the error table and stopping the run
+                Dump_table <- if (is.null(tottable)) rbind(Dump_table, c(Con_data[i, ], "Error in chromosome count, karyotype could not be parsed")) else tottable
                 transloctable <- data.frame()
 
             } else {
@@ -850,7 +852,9 @@ CytoConverter_core <- function(
                     transloctable <- data.frame()
                     
                   } else if (!is.list(tottable)) {
-                    Dump_table <- tottable
+                    # the parser returns nothing for a chromosome count it cannot use (5,X,-Y
+                    # for 45,X,-Y): log it instead of losing the error table and stopping the run
+                    Dump_table <- if (is.null(tottable)) rbind(Dump_table, c(Con_data[i, ], "Error in chromosome count, karyotype could not be parsed")) else tottable
                     transloctable <- data.frame()
                     
                   } else {
