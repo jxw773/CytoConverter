@@ -1,0 +1,19 @@
+key	value	color	description
+group	exchange	#6a4ce2	material exchanged between chromosomes
+group	intrachromosomal	#00b894	rearranged within one chromosome
+group	copy_change	#f2a600	segment lost or gained within one chromosome
+group	centromere	#a84a1a	centromere-defined products (dicentric, ring, isochromosome, fission)
+group	unidentified	#8a8a8a	added or unknown material
+balance	balanced	#6a4ce2	
+balance	unbalanced	#f2a600	
+balance	unknown	#8a8a8a	
+copy	neutral	#00b894	
+copy	loss	#257de0	
+copy	gain	#ec4647	
+copy	amplification	#a3306a	
+copy	mixed	#f2a600	
+copy	unknown	#8a8a8a	
+shape	linear	#6a4ce2	
+shape	ring	#00b894	
+material	identified	#6a4ce2	
+material	unknown	#8a8a8a	

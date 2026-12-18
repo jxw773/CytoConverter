@@ -26,8 +26,8 @@ Rscript tests/cluster_example/run_cluster_example.R <dir>
 ```
 
 Cut into seven clusters, the samples match cancer type with an adjusted Rand
-index of 0.33 using gains, losses, the whole fusion table and breakpoints,
-0.28 with gains, losses and breakpoints, and 0.11 with gains and losses only. Translocation-defined types (CML, APL, Ewing sarcoma, follicular
+index of 0.31 using gains, losses, the whole fusion table and breakpoints,
+0.28 with gains, losses and breakpoints, and 0.14 with gains and losses only. Translocation-defined types (CML, APL, Ewing sarcoma, follicular
 lymphoma) form their own clusters; myeloma and meningioma partly do; CLL and
 the cases with few changes share one large cluster.
 
@@ -42,9 +42,9 @@ the cases with few changes share one large cluster.
   homozygous loss orange, and each fusion type in the fusion graph's colour.
 
 `cohort_cluster_methods.tsv` compares them on this cohort (adjusted Rand
-index with cancer type): k-means 0.36, PAM 0.35, Ward 0.33, complete 0.23,
+index with cancer type): k-means 0.40, PAM 0.35, Ward 0.31, complete 0.21,
 average 0.00 (one giant cluster); breakpoints alone 0.31, fusion table alone
-0.27, gains and losses alone 0.11.
+0.27, gains and losses alone 0.14.
 
 ## All Mitelman leukemias and lymphomas
 

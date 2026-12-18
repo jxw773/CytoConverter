@@ -173,11 +173,32 @@ create_fusion_color_mapping <- function(fusion_types) {
   # Sort fusion types for consistent ordering
   sorted_types <- sort(fusion_types)
   
-  # Generate colors
-  colors <- generate_colorblind_palette(length(sorted_types))
-  
-  # Create named vector
+  # colours from the colour table (tag values "key=value", or key "type" for
+  # the legacy types); the rest from the palette as before
+  tab <- fusion_color_table()
+  tagged <- grepl("=", sorted_types, fixed = TRUE)
+  key <- ifelse(tagged, sub("=.*$", "", sorted_types), "type")
+  val <- ifelse(tagged, sub("^[^=]*=", "", sorted_types), sorted_types)
+  colors <- tab$color[match(paste(key, val), paste(tab$key, tab$value))]
   names(colors) <- sorted_types
+  colors[is.na(colors) & val == "none"] <- "#CCCCCC"
+  for (k in unique(key)) {
+    todo <- which(key == k & is.na(colors))
+    if (length(todo) == 0) next
+    used <- tab$color[tab$key == k]
+    # the 22 fixed palette colours, then distinct hues (never a repeat)
+    pal <- c(generate_colorblind_palette(22), grDevices::hcl.colors(length(todo) + length(used) + 22, "Dark 3"))
+    pal <- pal[!toupper(pal) %in% toupper(used)]
+    if (k == "type") {
+      colors[todo] <- if (length(used) == 0) generate_colorblind_palette(length(todo)) else pal[seq_along(todo)]
+    } else {
+      # vocabulary order, so a value keeps its colour in every cohort
+      voc <- .vocabulary_values(k)
+      voc <- c(voc, sort(setdiff(val[todo], voc)))
+      voc <- voc[!voc %in% tab$value[tab$key == k]]
+      colors[todo] <- pal[match(val[todo], voc)]
+    }
+  }
   
   return(colors)
 }
@@ -283,6 +304,13 @@ generate_fusion_legend_data <- function(color_mapping) {
   display_names <- sapply(strsplit(display_names, " "), function(x) {
     paste(toupper(substring(x, 1, 1)), substring(x, 2), sep = "", collapse = " ")
   })
+  # Types retyped by a tag key ("key=value") are shown as "key: value" as written
+  tagged <- grepl("=", names(color_mapping), fixed = TRUE)
+  if (any(tagged)) {
+    kv <- names(color_mapping)[tagged]
+    display_names[tagged] <- paste0(sub("=.*$", "", kv), ": ",
+                                    gsub("_", " ", sub("^[^=]*=", "", kv)))
+  }
   
   return(data.frame(
     fusion_type = names(color_mapping),
@@ -290,4 +318,103 @@ generate_fusion_legend_data <- function(color_mapping) {
     display_name = display_names,
     stringsAsFactors = FALSE
   ))
+}# ---------------------------------------------------------------------------
+# Tag colours
+#
+# The fusion graph and the ideograms colour each rebuilt chromosome by a tag
+# key (default "group", see the tag lookup document). Colours come from, in
+# order of precedence:
+#   1. this session's colours, set with set_fusion_colors(..., save = FALSE)
+#   2. modules/fusion_tag_colors.tsv (columns key, value, color, description),
+#      which starts as a copy of modules/fusion_tag_colors_default.tsv (never
+#      written to) and takes colours saved with set_fusion_colors(save = TRUE)
+#   3. for a value with no colour: the palette above in the order the values
+#      are declared in the tag vocabulary, skipping colours already used, so a
+#      value keeps its colour whatever else a cohort holds
+# Key "type" gives colours to the legacy fusion types (e.g. key type, value
+# translocation_balanced) when the graph is coloured by type.
+# ---------------------------------------------------------------------------
+original_colors_file <- "modules/fusion_tag_colors_default.tsv"
+default_colors_file <- "modules/fusion_tag_colors.tsv"
+fusion_color_by_default <- "group"
+
+.read_color_table <- function(x) {
+    if (is.null(x)) return(data.frame(key = character(0), value = character(0), color = character(0), stringsAsFactors = FALSE))
+    t <- if (is.data.frame(x)) x else utils::read.delim(x, colClasses = "character", quote = "", check.names = FALSE)
+    miss <- setdiff(c("key", "value", "color"), colnames(t))
+    if (length(miss)) stop("fusion colours: missing column(s) ", paste(miss, collapse = ", "))
+    t <- data.frame(key = trimws(t$key), value = trimws(t$value), color = trimws(t$color), stringsAsFactors = FALSE)
+    t <- t[nchar(t$key) > 0 & nchar(t$value) > 0, , drop = FALSE]
+    bad <- !vapply(t$color, function(cl) !inherits(try(grDevices::col2rgb(cl), silent = TRUE), "try-error"), logical(1))
+    if (any(bad)) stop("fusion colours: not a colour: ", paste(unique(t$color[bad]), collapse = ", "))
+    t
+}
+
+#' The colour table in use: saved colours overridden by this session's
+fusion_color_table <- function(file = default_colors_file) {
+    if (!file.exists(file) && file.exists(original_colors_file)) file.copy(original_colors_file, file)
+    saved <- if (file.exists(file)) .read_color_table(file) else .read_color_table(NULL)
+    sess <- .read_color_table(getOption("cytoconverter.fusion_colors"))
+    t <- rbind(sess, saved)
+    t[!duplicated(paste(t$key, t$value)), , drop = FALSE]
+}
+
+#' Change fusion colours
+#'
+#' @param colors a named vector (names "value" with key, or "key=value"),
+#'   a data.frame or TSV file with columns key, value, color
+#' @param key tag key for unqualified names, e.g. "group"
+#' @param save FALSE: this R session only; TRUE: write into
+#'   modules/fusion_tag_colors.tsv so every later run uses them
+#' @examples
+#' set_fusion_colors(c(exchange = "#1b9e77", copy_change = "orange"), key = "group")
+#' set_fusion_colors("my_colors.tsv", save = TRUE)
+set_fusion_colors <- function(colors, key = NULL, save = FALSE, file = default_colors_file) {
+    if (is.character(colors) && length(colors) == 1 && is.null(names(colors)) && file.exists(colors)) {
+        t <- .read_color_table(colors)
+    } else if (is.data.frame(colors)) {
+        t <- .read_color_table(colors)
+    } else {
+        n <- names(colors)
+        if (is.null(n) || any(!nzchar(n))) stop("set_fusion_colors: name every colour by its value")
+        k <- ifelse(grepl("=", n, fixed = TRUE), sub("=.*$", "", n), if (is.null(key)) NA_character_ else key)
+        if (anyNA(k)) stop("set_fusion_colors: give key, or name colours as key=value")
+        t <- .read_color_table(data.frame(key = k, value = sub("^[^=]*=", "", n), color = unname(colors), stringsAsFactors = FALSE))
+    }
+    if (save) {
+        cur <- .read_color_table(if (file.exists(file)) file else NULL)
+        out <- rbind(t, cur); out <- out[!duplicated(paste(out$key, out$value)), , drop = FALSE]
+        old <- if (file.exists(file)) utils::read.delim(file, colClasses = "character", quote = "", check.names = FALSE) else NULL
+        out$description <- if (!is.null(old) && "description" %in% colnames(old))
+            old$description[match(paste(out$key, out$value), paste(old$key, old$value))] else ""
+        out$description[is.na(out$description)] <- ""
+        utils::write.table(out, file, sep = "\t", quote = FALSE, row.names = FALSE)
+    } else {
+        s <- .read_color_table(getOption("cytoconverter.fusion_colors"))
+        s <- rbind(t, s); s <- s[!duplicated(paste(s$key, s$value)), , drop = FALSE]
+        options(cytoconverter.fusion_colors = s)
+    }
+    invisible(fusion_color_table(file))
+}
+
+#' Back to the original colours. Saved colours are lost: needs confirm = TRUE
+#' (a copy is kept as <file>.before_reset)
+reset_fusion_colors <- function(confirm = FALSE, file = default_colors_file) {
+    if (!confirm) {
+        warning("reset_fusion_colors: your saved fusion colours will be lost. Run reset_fusion_colors(confirm = TRUE) to reset.")
+        return(invisible(FALSE))
+    }
+    if (file.exists(file)) file.copy(file, paste0(file, ".before_reset"), overwrite = TRUE)
+    file.copy(original_colors_file, file, overwrite = TRUE)
+    options(cytoconverter.fusion_colors = NULL)
+    warning("Fusion colours reset to the defaults; saved colours were lost (copy in ", file, ".before_reset)")
+    invisible(TRUE)
+}
+
+# values of a key in vocabulary order (for stable fallback colours)
+.vocabulary_values <- function(key, rules_file = "modules/fusion_tag_rules.tsv") {
+    if (!file.exists(rules_file)) return(character(0))
+    r <- utils::read.delim(rules_file, colClasses = "character", quote = "", check.names = FALSE)
+    v <- r$value[r$rule == "vocabulary" & r$key == key & nchar(r$value) > 0]
+    unique(v)
 }

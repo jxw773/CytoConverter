@@ -95,6 +95,22 @@ tabPanel("Main Page",
                      choices = list("yes" = T, "no" = F),
                      selected = F),
         
+        ##fusion tags: the user's own rules, colour by a tag key, lookup document
+        conditionalPanel(
+          condition = "input.radio6 == 'TRUE' || input.radio7 == 'TRUE' || input.radio11 == 'TRUE'",
+          h3("Fusion tags (BETA)"),
+          fileInput("tagrules", "Add your own tag rules (TSV: rule, match, key, value, description)",
+                    accept = c(".tsv", ".txt", "text/tab-separated-values")),
+          fileInput("tagcolors", "Graph colours (TSV: key, value, color)",
+                    accept = c(".tsv", ".txt", "text/tab-separated-values")),
+          actionButton("resettags", "Reset to default rules and colours"),
+          br(), br(),
+          uiOutput("colorby_ui"),
+          downloadButton("downloadTagDoc", "Download Tag Lookup Document"),
+          br(), br(),
+          downloadButton("downloadTagRules", "Download Tag Rules in Use")
+        ),
+        
         ##which band of a range such as q21-32 to use
         radioButtons("radio10", label = h3("Band ranges (e.g. q21-32)"),
                      choices = list("first band (q21)" = "first", "second band (q32)" = "second"),

@@ -92,6 +92,7 @@
 mod_rowparser <- modules::use('modules/rowparser.R')
 mod_colparser <- modules::use('modules/colparser.R')
 mod_fusionpaths <- modules::use('modules/fusionpaths.R')
+mod_fusiontags <- modules::use('modules/fusiontags.R')
 mod_methods <- modules::use('modules/methods.R')
 
 
@@ -1199,9 +1200,13 @@ CytoConverter <- function(
         include_normals_graph = F,
         mixed_methods = "auto",
         segments = "auto",
-        band_range = "first"
+        band_range = "first",
+        tag_rules = NULL
 ) {
     band_range <- match.arg(tolower(band_range), c("first", "second"))
+    # faceted tags of the rebuilt chromosomes: default rules plus the user's
+    # (checked before the run, so a bad rules file fails fast)
+    tag_set <- if (count_fusions) mod_fusiontags$load_tag_rules(tag_rules) else NULL
     core <- function(m) CytoConverter_core(m, build, constitutional, guess, guess_q, guess_by_first_val,
                                            forMtn, orOption, sexstimate, allow_Shorthand, count_fusions,
                                            include_normals_graph)
@@ -1370,5 +1375,17 @@ CytoConverter <- function(
         colnames(mt) <- c("Sample ID", "Method", "Notation", "Rows")
         res$Method_table <- mt
     }
+    if (!is.null(tag_set) && !is.null(res$Derivative_table) && NROW(res$Derivative_table) > 0) {
+        res$Derivative_table <- mod_fusiontags$tag_derivative_table(res$Derivative_table, tag_set)
+        if (!is.null(res$Breakpoint_table) && NROW(res$Breakpoint_table) > 0) {
+            dk <- paste(res$Derivative_table[["Sample ID"]], res$Derivative_table$Fusion_ID)
+            bk <- paste(res$Breakpoint_table[["Sample ID"]], res$Breakpoint_table$Fusion_ID)
+            res$Breakpoint_table$Tags <- res$Derivative_table$Tags[match(bk, dk)]
+        }
+        if (!is.null(res$Fusion_table) && NROW(res$Fusion_table) > 0)
+            res$Fusion_table <- mod_fusiontags$tags_for_fusion_table(as.data.frame(res$Fusion_table, check.names = FALSE,
+                                                                                   stringsAsFactors = FALSE), res$Derivative_table)
+    }
+    res$Tag_rules <- tag_set
     res
 }

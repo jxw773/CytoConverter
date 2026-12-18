@@ -150,7 +150,9 @@ The code has been split into multiple "modules" and structured as follows.
 ### Additional Files
 - **cyto_graph_fusion.R**: specialized plotting functions for fusion visualization
 - **plot_cyto_graph.R**: standard plotting functions for gains and losses
-- **Fusion_tags_WIP.txt**: documentation of fusion tag system and supported fusion types  
+- **FUSION_TAGS.md**: lookup document of the fusion tags (every key, value, rule and graph colour); regenerate with `Rscript main.R --tag-doc FUSION_TAGS.md`
+- **modules/fusion_tag_rules.tsv**, **modules/fusion_tag_colors.tsv**: the active tag rules and graph colours (the originals are kept in `*_default.tsv`)
+- **Fusion_tags_WIP.txt**: earlier notes on the legacy fusion types (the `#...` part of Type)  
 
 
 ```
@@ -287,6 +289,29 @@ fusion_table <- result$Results[grepl("#", result$Results$Type), ]
 plot_result <- cyto_graph_fusion(fusion_table, ref_list = "GRCh38")
 ```
 
+### Fusion Tags
+
+Every rebuilt chromosome gets a faceted tag in the `Tags` column of the derivative, breakpoint and fusion tables, `key=value` pairs that can be read in any order:
+
+```
+event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;arms=segment;balance=balanced;copy=neutral;shape=linear;material=identified;group=exchange
+```
+
+[FUSION_TAGS.md](FUSION_TAGS.md) lists every key, value and rule. Rules and colours can be extended without touching the code:
+
+| Task | Command line | R |
+|---|---|---|
+| Use your own tag rules for a run | `--tag-rules my_tags.tsv` | `CytoConverter(x, count_fusions = TRUE, tag_rules = "my_tags.tsv")` |
+| Keep your tag rules for every run | `--add-tags my_tags.tsv` | `add_tag_rules("my_tags.tsv")` |
+| Back to the original rules (saved rules are lost) | `--reset-tags --confirm` | `reset_tag_rules(confirm = TRUE)` |
+| Write the lookup document | `--tag-doc tags.md` | `tag_lookup_document(rules, "tags.md")` |
+| Colour graphs by a tag key (default `group`) | `--color-by event` (`--color-by type` for the fusion types) | `retype_by_tag(fusion_table, "event")` |
+| Your own colours for a run | `--colors my_colors.tsv` | `set_fusion_colors(c(exchange = "#1b9e77"), key = "group")` |
+| Keep your colours for every run | `--save-colors my_colors.tsv` | `set_fusion_colors("my_colors.tsv", save = TRUE)` |
+| Back to the original colours (saved colours are lost) | `--reset-colors --confirm` | `reset_fusion_colors(confirm = TRUE)` |
+
+Without `--confirm` the reset options only print a warning and change nothing. Rule files have the columns `rule, match, key, value, description`; colour files have `key, value, color`. The web app has the same options under "Fusion tags": rules and colours uploaded there apply to that session only. `cluster_cytoconverter()` takes `category_key` (cluster on a tag key) and `color_key` (default `group` when the fusion table has Tags).
+
 ### Fusion Visualization
 
 CytoConverter provides specialized visualization capabilities for fusion data:
@@ -375,7 +400,7 @@ Complete function reference with detailed parameters, examples, and usage patter
 ### ⚙️ **[Configuration Guide](CONFIGURATION.md)**  
 Detailed guide for configuring CytoConverter for different analysis scenarios including constitutional vs somatic analysis, fusion detection, and parameter optimization.
 
-### 🏷️ **[Fusion Tags Documentation](Fusion_tags_WIP.txt)**
+### 🏷️ **[Fusion Tags Lookup](FUSION_TAGS.md)**
 Comprehensive reference for fusion tag classification system used to identify and categorize chromosomal fusions and structural aberrations.
 
 ### 📁 **Module Documentation**

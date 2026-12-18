@@ -106,6 +106,74 @@ option_list = list(
         help="Write the new chromosome breakpoints created by each karyotype (<output>_breakpoints.tsv): both ends of every junction in the rebuilt chromosomes, with band, partner band, junction and abnormality, plus new chromosome ends that are breaks rather than telomeres (terminal deletions). Turns on --fusions."
     ),
     optparse::make_option(
+        c("-t", "--tag-rules"),
+        type="character",
+        dest="tag_rules",
+        default=NULL,
+        help="Your own fusion tag rules (tab-separated: rule, match, key, value, description), added to modules/fusion_tag_rules.tsv. Tags go in the Tags column of the derivative and breakpoint tables. See --tag-doc.",
+        metavar="file"
+    ),
+    optparse::make_option(
+        c("--tag-doc"),
+        type="character",
+        dest="tag_doc",
+        default=NULL,
+        help="Write the tag lookup document (Markdown: every key, value, descriptor and pattern rule) for the rules in use. With no --input and --output, writes it and stops.",
+        metavar="file"
+    ),
+    optparse::make_option(
+        c("--color-by"),
+        type="character",
+        dest="color_by",
+        default=NULL,
+        help="Colour the fusion graph and the ideograms by one tag key (default group; e.g. event, copy, balance, centromeres, or a key of your own), or by the full fusion type with --color-by type. Colours come from modules/fusion_tag_colors.tsv (see --colors). The written tables keep their Type.",
+        metavar="key"
+    ),
+    optparse::make_option(
+        c("--colors"),
+        type="character",
+        dest="colors",
+        default=NULL,
+        help="Fusion colours for this run (tab-separated: key, value, color; e.g. group exchange #1b9e77, or type translocation_balanced red), over the saved ones.",
+        metavar="file"
+    ),
+    optparse::make_option(
+        c("--save-colors"),
+        type="character",
+        dest="save_colors",
+        default=NULL,
+        help="Save the fusion colours in this file (key, value, color) into modules/fusion_tag_colors.tsv, so every later run uses them. The original colours stay in modules/fusion_tag_colors_default.tsv.",
+        metavar="file"
+    ),
+    optparse::make_option(
+        c("--reset-colors"),
+        action="store_true",
+        dest="reset_colors",
+        default=FALSE,
+        help="Reset the fusion colours to the original colours. Saved colours are lost (kept as modules/fusion_tag_colors.tsv.before_reset); needs --confirm."
+    ),
+    optparse::make_option(
+        c("--add-tags"),
+        type="character",
+        dest="add_tags",
+        default=NULL,
+        help="Save the tag rules in this file into the active rules (modules/fusion_tag_rules.tsv), so they apply to every later run. The original rules stay in modules/fusion_tag_rules_default.tsv.",
+        metavar="file"
+    ),
+    optparse::make_option(
+        c("--reset-tags"),
+        action="store_true",
+        dest="reset_tags",
+        default=FALSE,
+        help="Reset the active tag rules to the original rules. All saved user tag rules are lost (the replaced file is kept as modules/fusion_tag_rules.tsv.before_reset); needs --confirm."
+    ),
+    optparse::make_option(
+        c("--confirm"),
+        action="store_true",
+        default=FALSE,
+        help="Confirm --reset-tags or --reset-colors."
+    ),
+    optparse::make_option(
         c("-q", "--quiet"),
         action="store_true",
         default=FALSE,
@@ -125,7 +193,49 @@ opt = optparse::parse_args(opt_parser)
 if (opt$quiet) options(cytoconverter.debug = FALSE)
 opt$view <- match.arg(tolower(opt$view), c("involved", "derivatives", "full"))
 if (opt$view != "involved") opt$ideogram <- TRUE
-if (opt$ideogram || opt$breakpoints) opt$fusions <- TRUE
+if (opt$ideogram || opt$breakpoints || !is.null(opt$tag_rules) || !is.null(opt$tag_doc)) opt$fusions <- TRUE
+
+# Tag rule maintenance: reset, save, lookup document (on their own, these run and stop)
+if (opt$reset_colors || !is.null(opt$save_colors) || !is.null(opt$colors)) {
+    source("modules/fusion_colors.R")
+    if (opt$reset_colors) {
+        if (!opt$confirm) {
+            message("WARNING: --reset-colors puts back the original fusion colours and all saved colours will be lost.\n",
+                    "Nothing was changed. Run again with --reset-colors --confirm to reset.")
+            quit(save = "no", status = 1)
+        }
+        suppressWarnings(reset_fusion_colors(confirm = TRUE))
+        message("Fusion colours reset to the original colours (previous colours kept in modules/fusion_tag_colors.tsv.before_reset).")
+    }
+    if (!is.null(opt$save_colors)) {
+        set_fusion_colors(opt$save_colors, save = TRUE)
+        message("Fusion colours from ", opt$save_colors, " saved into modules/fusion_tag_colors.tsv.")
+    }
+    if (!is.null(opt$colors)) set_fusion_colors(opt$colors)
+    if (is.null(opt$input) && is.null(opt$output) && !opt$reset_tags && is.null(opt$add_tags) && is.null(opt$tag_doc))
+        quit(save = "no")
+}
+if (opt$reset_tags || !is.null(opt$add_tags) || !is.null(opt$tag_doc)) {
+    mod_fusiontags <- modules::use('modules/fusiontags.R')
+    if (opt$reset_tags) {
+        if (!opt$confirm) {
+            message("WARNING: --reset-tags puts back the original tag rules and all saved user tag rules will be lost.\n",
+                    "Nothing was changed. Run again with --reset-tags --confirm to reset.")
+            quit(save = "no", status = 1)
+        }
+        mod_fusiontags$reset_tag_rules(confirm = TRUE)
+        message("Tag rules reset to the original rules (previous rules kept in modules/fusion_tag_rules.tsv.before_reset).")
+    }
+    if (!is.null(opt$add_tags)) {
+        mod_fusiontags$add_tag_rules(opt$add_tags)
+        message("Tag rules from ", opt$add_tags, " saved into modules/fusion_tag_rules.tsv.")
+    }
+    if (is.null(opt$input) && is.null(opt$output)) {
+        if (!is.null(opt$tag_doc))
+            mod_fusiontags$tag_lookup_document(mod_fusiontags$load_tag_rules(opt$tag_rules), opt$tag_doc)
+        quit(save = "no")
+    }
+}
 
 # Validate required arguments
 if (is.null(opt$output)) {
@@ -156,7 +266,7 @@ input_m <- if (is.null(opt$input)) {
 result <- mod_cytoconverter$CytoConverter(
     input_m, build=opt$build, constitutional=F, guess=T, count_fusions=opt$fusions,
     mixed_methods=yes_no_auto(opt$mixed), segments=yes_no_auto(opt$segments),
-    band_range=opt$band_range
+    band_range=opt$band_range, tag_rules=opt$tag_rules
 )
 
 # Write output files
@@ -190,6 +300,19 @@ if (opt$fusions) {
     write_tsv(result$Fusion_notes, "_fusion_notes.tsv")
 }
 if (opt$breakpoints) write_tsv(result$Breakpoint_table, "_breakpoints.tsv")
+if (!is.null(opt$tag_doc) && !is.null(result$Tag_rules)) {
+    mod_fusiontags <- modules::use('modules/fusiontags.R')
+    mod_fusiontags$tag_lookup_document(result$Tag_rules, opt$tag_doc)
+}
+
+# colour the graphs by one tag key (default group; "type" keeps the fusion types)
+plot_fusion_table <- result$Fusion_table; plot_derivatives <- result$Derivative_table
+if (is.null(opt$color_by)) opt$color_by <- "group"
+if (opt$color_by != "type") {
+    mod_fusiontags <- modules::use('modules/fusiontags.R')
+    plot_fusion_table <- mod_fusiontags$retype_by_tag(plot_fusion_table, opt$color_by)
+    plot_derivatives <- mod_fusiontags$retype_by_tag(plot_derivatives, opt$color_by)
+}
 
 if (opt$graph) {
     `%overlaps%` <- DescTools::`%overlaps%`  # used by the graph generators
@@ -204,9 +327,9 @@ if (opt$graph) {
         plot_cyto_graph(result$Result, ref_list=opt$build)
         grDevices::dev.off()
     }
-    if (opt$fusions && !is.null(result$Fusion_table) && nrow(result$Fusion_table) > 0) {
-        grDevices::png(paste0(stem, "_fusion.png"), width=1800, height=graph_height(result$Fusion_table), res=110)
-        plot_cyto_graph_fusion(result$Fusion_table, ref_list=opt$build)
+    if (opt$fusions && !is.null(plot_fusion_table) && nrow(plot_fusion_table) > 0) {
+        grDevices::png(paste0(stem, "_fusion.png"), width=1800, height=graph_height(plot_fusion_table), res=110)
+        plot_cyto_graph_fusion(plot_fusion_table, ref_list=opt$build)
         grDevices::dev.off()
     }
 }
@@ -217,7 +340,7 @@ if (opt$ideogram) {
     # titles and the whole-set view
     kary <- clone_karyotypes(input_m[, 1], input_m[, 2])
     grDevices::pdf(paste0(stem, "_ideograms.pdf"), width=11, height=8.5)
-    plot_ideogram_fusion(result$Derivative_table, result$Fusion_table, ref_list=opt$build,
+    plot_ideogram_fusion(plot_derivatives, plot_fusion_table, ref_list=opt$build,
                          karyotypes=kary, view=opt$view)
     grDevices::dev.off()
 }

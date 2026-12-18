@@ -18,6 +18,7 @@ source("cyto_graph_fusion.R")
 source("plot_cyto_graph.R")
 source("plot_cyto_graph_fusion.R")
 source("plot_ideogram_fusion.R")
+mod_fusiontags <- modules::use("modules/fusiontags.R")
 example_table<-read.delim(file="cyto_example.txt",sep='\t',header=F)
 colnames(example_table)<-NULL
 example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
@@ -25,7 +26,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
 # Define server logic for CytoConverter web interface
 # Handles reactive data processing, file I/O, and visualization generation
 
-  function(input, output) {
+  function(input, output, session) {
     
     # File Upload Detection
     # Reactive function to check if user has uploaded a file
@@ -36,6 +37,68 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       return(!is.null(getData()))
     })
     outputOptions(output, 'fileUploaded', suspendWhenHidden=FALSE)
+
+    # Fusion tags: a user's rules apply to this session only (the shared
+    # rule files on the server are never written from the app)
+    tag_state <- reactiveValues(user = NULL, colors = NULL)
+    observeEvent(input$tagcolors, {
+      r <- tryCatch({ source("modules/fusion_colors.R", local = TRUE); .read_color_table(input$tagcolors$datapath) },
+                    error = function(e) e)
+      if (inherits(r, "error")) {
+        showNotification(paste("Colours not used:", conditionMessage(r)), type = "error", duration = NULL)
+      } else {
+        tag_state$colors <- r
+        showNotification(paste(nrow(r), "colours set for this session"), type = "message")
+      }
+    })
+    observeEvent(input$tagrules, {
+      r <- tryCatch(mod_fusiontags$load_tag_rules(input$tagrules$datapath), error = function(e) e)
+      if (inherits(r, "error")) {
+        showNotification(paste("Tag rules not used:", conditionMessage(r)), type = "error", duration = NULL)
+      } else {
+        tag_state$user <- input$tagrules$datapath
+        showNotification(paste(sum(r$source == "user"), "tag rules added for this session"), type = "message")
+      }
+    })
+    observeEvent(input$resettags, {
+      showModal(modalDialog(title = "Reset tag rules to the defaults?",
+                            "Your uploaded tag rules and colours will be lost and the original CytoConverter rules and colours used. Download the rules first to keep them.",
+                            footer = tagList(modalButton("Cancel"), actionButton("resettags_ok", "Reset, my rules will be lost"))))
+    })
+    observeEvent(input$resettags_ok, {
+      tag_state$user <- NULL
+      tag_state$colors <- NULL
+      removeModal()
+      showNotification("Tag rules and colours reset to the defaults", type = "warning")
+    })
+    tag_rules_in_use <- reactive({ mod_fusiontags$load_tag_rules(tag_state$user) })
+    output$colorby_ui <- renderUI({
+      r <- tag_rules_in_use()
+      keys <- unique(r$key[r$rule == "vocabulary"])
+      selectInput("colorby", "Colour fusion graph and ideograms by",
+                  choices = c(setNames(as.list(keys), keys), list("fusion type" = "type")),
+                  selected = if ("group" %in% keys) "group" else "type")
+    })
+    colour_by <- function(x) {
+      key <- if (is.null(input$colorby) || !nzchar(input$colorby)) "group" else input$colorby
+      mod_fusiontags$retype_by_tag(x, key)
+    }
+    # this session's colours, for one drawing only (other sessions keep theirs)
+    session_colors <- function(env = parent.frame()) {
+      op <- options(cytoconverter.fusion_colors = tag_state$colors)
+      do.call(on.exit, list(substitute(options(op), list(op = op)), add = TRUE, after = FALSE), envir = env)
+    }
+    output$downloadTagDoc <- downloadHandler(
+      filename = function() { "CytoConverter_tag_lookup.md" },
+      content = function(file) { mod_fusiontags$tag_lookup_document(tag_rules_in_use(), file) }
+    )
+    output$downloadTagRules <- downloadHandler(
+      filename = function() { "CytoConverter_tag_rules.tsv" },
+      content = function(file) {
+        r <- tag_rules_in_use()[, c("rule", "match", "key", "value", "description")]
+        utils::write.table(r, file, sep = "\t", quote = FALSE, row.names = FALSE)
+      }
+    )
     
     
     #' Process Text Input Karyotypes
@@ -58,7 +121,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       # input$radio = build selection, input$radio2 = constitutional mode
       # input$radio3 = guess mode, input$radio4 = guess_q mode  
       # input$radio5 = include normals, input$radio6 = count fusions
-      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10)
+      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10,tag_rules=tag_state$user)
       })
     
     #' Process Uploaded File Karyotypes
@@ -83,7 +146,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       }
       
       # Apply same parameter configuration as text input processing
-      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10)
+      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10,tag_rules=tag_state$user)
     })
     
     ##return booleaen on length of error log
@@ -382,7 +445,8 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         {
           
           # Use the new plot_cyto_graph_fusion function with automatic color assignment
-          plot_cyto_graph_fusion(cyto_list=CytotableString()[[3]],
+          session_colors()
+          plot_cyto_graph_fusion(cyto_list=colour_by(CytotableString()[[3]]),
                                  ref_list=input$radio,
                                  include_normals_graph=input$radio5,
                                  list_of_samples=CytotableString()[[4]])
@@ -400,7 +464,8 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         {
           
           # Use the new plot_cyto_graph_fusion function with automatic color assignment
-          plot_cyto_graph_fusion(cyto_list=CytotableFile()[[3]],
+          session_colors()
+          plot_cyto_graph_fusion(cyto_list=colour_by(CytotableFile()[[3]]),
                                  ref_list=input$radio,
                                  include_normals_graph=input$radio5,
                                  list_of_samples=CytotableFile()[[4]])
@@ -444,7 +509,8 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         res <- CytotableString()
         kary <- text_karyotypes()
         req(input$ideogram_clone_text %in% ideogram_clones(res, kary))
-        plot_ideogram_fusion(res$Derivative_table, res[[3]], ref_list = input$radio,
+        session_colors()
+        plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = input$radio,
                              samples = input$ideogram_clone_text,
                              karyotypes = kary, view = ideogram_view())
       }, height = 760, width = "auto")
@@ -453,7 +519,8 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         res <- CytotableFile()
         kary <- file_karyotypes()
         req(input$ideogram_clone_file %in% ideogram_clones(res, kary))
-        plot_ideogram_fusion(res$Derivative_table, res[[3]], ref_list = input$radio,
+        session_colors()
+        plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = input$radio,
                              samples = input$ideogram_clone_file,
                              karyotypes = kary, view = ideogram_view())
       }, height = 760, width = "auto")
@@ -469,7 +536,8 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
           for (run in runs) {
             res <- run[[1]]; kary <- run[[2]]
             if (length(ideogram_clones(res, kary)) > 0) {
-              plot_ideogram_fusion(res$Derivative_table, res[[3]], ref_list = input$radio,
+              session_colors()
+              plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = input$radio,
                                    karyotypes = kary, view = ideogram_view())
             }
           }

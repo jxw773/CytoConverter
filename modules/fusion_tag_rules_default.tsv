@@ -1,0 +1,322 @@
+rule	match	key	value	description
+vocabulary		event		ISCN operation that made the chromosome
+vocabulary		product		kind of chromosome it produced
+vocabulary		role		part the chromosome plays in a two-chromosome event
+vocabulary		chromosomes		number of different chromosomes joined in it
+vocabulary		centromeres		number of centromeres (0 for an acentric fragment)
+vocabulary		arms		what a breakpoint joins: whole arms at the centromere, or arm segments
+vocabulary		balance		whether the event as written leaves copy number unchanged
+vocabulary		copy		copy-number effect of the chromosome
+vocabulary		shape		linear or ring
+vocabulary		material		whether all of the chromosome's material is identified
+vocabulary		neocentromere		whether a new centromere was written (neo)
+vocabulary		group		supergroup of the descriptor
+vocabulary		unmapped		descriptor with no rule: add one
+vocabulary		event	t	translocation
+vocabulary		event	del	deletion
+vocabulary		event	add	additional material of unknown origin
+vocabulary		event	inv	inversion
+vocabulary		event	dup	duplication
+vocabulary		event	trp	triplication
+vocabulary		event	qdp	quadruplication
+vocabulary		event	ins	insertion
+vocabulary		event	i	isochromosome
+vocabulary		event	ider	isoderivative chromosome
+vocabulary		event	idic	isodicentric chromosome
+vocabulary		event	dic	dicentric chromosome
+vocabulary		event	trc	tricentric chromosome
+vocabulary		event	dicr	dicentric ring chromosome
+vocabulary		event	r	ring chromosome
+vocabulary		event	hsr	homogeneously staining region
+vocabulary		event	tas	telomeric association
+vocabulary		event	fis	centric fission
+vocabulary		event	der	derivative chromosome named by more than one change
+vocabulary		event	rob	Robertsonian translocation
+vocabulary		event	rec	recombinant chromosome
+vocabulary		event	fra	fragile site
+vocabulary		product	derivative	structurally rearranged chromosome with one centromere
+vocabulary		product	isochromosome	mirror-image chromosome
+vocabulary		product	dicentric	chromosome with two centromeres
+vocabulary		product	tricentric	chromosome with three centromeres
+vocabulary		product	ring	ring chromosome
+vocabulary		product	fragment	centric or acentric fragment
+vocabulary		product	rearranged	chromosome rearranged in place
+vocabulary		role	partner	one of the chromosomes exchanging material
+vocabulary		role	donor	loses the inserted piece
+vocabulary		role	recipient	receives the inserted piece
+vocabulary		chromosomes	1	one chromosome
+vocabulary		chromosomes	2	two chromosomes
+vocabulary		chromosomes	3+	three or more chromosomes
+vocabulary		centromeres	0	none
+vocabulary		centromeres	1	one
+vocabulary		centromeres	2	two
+vocabulary		centromeres	3	three
+vocabulary		arms	whole	joined at the centromere (q10/p10)
+vocabulary		arms	segment	joined inside an arm
+vocabulary		balance	balanced	no gain or loss as written
+vocabulary		balance	unbalanced	gain or loss as written
+vocabulary		balance	unknown	cannot tell
+vocabulary		copy	neutral	no copy change
+vocabulary		copy	loss	loss of material
+vocabulary		copy	gain	gain of material
+vocabulary		copy	amplification	many extra copies
+vocabulary		copy	mixed	gain of some material and loss of other
+vocabulary		copy	unknown	cannot tell
+vocabulary		shape	linear	linear chromosome
+vocabulary		shape	ring	ring
+vocabulary		material	identified	every segment identified
+vocabulary		material	unknown	has material of unknown origin (?)
+vocabulary		neocentromere	yes	a neocentromere was written
+vocabulary		group	exchange	1 Exchange between chromosomes
+vocabulary		group	intrachromosomal	2 Rearranged within one chromosome, copy-neutral
+vocabulary		group	copy_change	3 Copy-number change within one chromosome
+vocabulary		group	centromere	4 Centromere and symmetry changes
+vocabulary		group	unidentified	5 Partly unidentified
+vocabulary		unmapped	yes	no descriptor rule matched
+descriptor	translocation_balanced	event	t	
+descriptor	translocation_balanced	product	derivative	
+descriptor	translocation_balanced	role	partner	
+descriptor	translocation_balanced	chromosomes	2	
+descriptor	translocation_balanced	centromeres	1	
+descriptor	translocation_balanced	arms	segment	
+descriptor	translocation_balanced	balance	balanced	
+descriptor	translocation_balanced	copy	neutral	
+descriptor	translocation_balanced	shape	linear	
+descriptor	translocation_balanced	group	exchange	
+descriptor	derivative_chrom::translocation	event	t	
+descriptor	derivative_chrom::translocation	product	derivative	
+descriptor	derivative_chrom::translocation	role	partner	
+descriptor	derivative_chrom::translocation	chromosomes	2	
+descriptor	derivative_chrom::translocation	centromeres	1	
+descriptor	derivative_chrom::translocation	arms	segment	
+descriptor	derivative_chrom::translocation	balance	unbalanced	
+descriptor	derivative_chrom::translocation	copy	mixed	
+descriptor	derivative_chrom::translocation	shape	linear	
+descriptor	derivative_chrom::translocation	group	exchange	
+descriptor	derivative_chrom::whole_arm_translocation	event	t	
+descriptor	derivative_chrom::whole_arm_translocation	product	derivative	
+descriptor	derivative_chrom::whole_arm_translocation	role	partner	
+descriptor	derivative_chrom::whole_arm_translocation	chromosomes	2	
+descriptor	derivative_chrom::whole_arm_translocation	centromeres	1	
+descriptor	derivative_chrom::whole_arm_translocation	arms	whole	
+descriptor	derivative_chrom::whole_arm_translocation	balance	unbalanced	
+descriptor	derivative_chrom::whole_arm_translocation	copy	mixed	
+descriptor	derivative_chrom::whole_arm_translocation	shape	linear	
+descriptor	derivative_chrom::whole_arm_translocation	group	exchange	
+descriptor	translocation	event	t	
+descriptor	translocation	product	derivative	
+descriptor	translocation	role	partner	
+descriptor	translocation	chromosomes	2	
+descriptor	translocation	centromeres	1	
+descriptor	translocation	balance	unknown	
+descriptor	translocation	copy	unknown	
+descriptor	translocation	shape	linear	
+descriptor	translocation	group	exchange	
+descriptor	translocation_robertsonian	event	rob	
+descriptor	translocation_robertsonian	product	derivative	
+descriptor	translocation_robertsonian	chromosomes	2	
+descriptor	translocation_robertsonian	centromeres	1	
+descriptor	translocation_robertsonian	arms	whole	
+descriptor	translocation_robertsonian	balance	unbalanced	
+descriptor	translocation_robertsonian	copy	loss	
+descriptor	translocation_robertsonian	shape	linear	
+descriptor	translocation_robertsonian	group	exchange	
+descriptor	derivative_chrom::translocation_robertsonian	event	rob	
+descriptor	derivative_chrom::translocation_robertsonian	product	derivative	
+descriptor	derivative_chrom::translocation_robertsonian	chromosomes	2	
+descriptor	derivative_chrom::translocation_robertsonian	centromeres	1	
+descriptor	derivative_chrom::translocation_robertsonian	arms	whole	
+descriptor	derivative_chrom::translocation_robertsonian	balance	unbalanced	
+descriptor	derivative_chrom::translocation_robertsonian	copy	loss	
+descriptor	derivative_chrom::translocation_robertsonian	shape	linear	
+descriptor	derivative_chrom::translocation_robertsonian	group	exchange	
+descriptor	insertion_chrom::donor_chrom	event	ins	
+descriptor	insertion_chrom::donor_chrom	product	derivative	
+descriptor	insertion_chrom::donor_chrom	role	donor	
+descriptor	insertion_chrom::donor_chrom	chromosomes	1	
+descriptor	insertion_chrom::donor_chrom	centromeres	1	
+descriptor	insertion_chrom::donor_chrom	copy	loss	
+descriptor	insertion_chrom::donor_chrom	shape	linear	
+descriptor	insertion_chrom::donor_chrom	group	exchange	
+descriptor	insertion_chrom::recipiant_chrom	event	ins	
+descriptor	insertion_chrom::recipiant_chrom	product	derivative	
+descriptor	insertion_chrom::recipiant_chrom	role	recipient	
+descriptor	insertion_chrom::recipiant_chrom	chromosomes	2	
+descriptor	insertion_chrom::recipiant_chrom	centromeres	1	
+descriptor	insertion_chrom::recipiant_chrom	copy	gain	
+descriptor	insertion_chrom::recipiant_chrom	shape	linear	
+descriptor	insertion_chrom::recipiant_chrom	group	exchange	
+descriptor	derivative_chrom::insertion_recipiant_chrom	event	ins	
+descriptor	derivative_chrom::insertion_recipiant_chrom	product	derivative	
+descriptor	derivative_chrom::insertion_recipiant_chrom	role	recipient	
+descriptor	derivative_chrom::insertion_recipiant_chrom	chromosomes	2	
+descriptor	derivative_chrom::insertion_recipiant_chrom	centromeres	1	
+descriptor	derivative_chrom::insertion_recipiant_chrom	balance	unbalanced	
+descriptor	derivative_chrom::insertion_recipiant_chrom	copy	gain	
+descriptor	derivative_chrom::insertion_recipiant_chrom	shape	linear	
+descriptor	derivative_chrom::insertion_recipiant_chrom	group	exchange	
+descriptor	inversion	event	inv	
+descriptor	inversion	product	rearranged	
+descriptor	inversion	chromosomes	1	
+descriptor	inversion	centromeres	1	
+descriptor	inversion	arms	segment	
+descriptor	inversion	balance	balanced	
+descriptor	inversion	copy	neutral	
+descriptor	inversion	shape	linear	
+descriptor	inversion	group	intrachromosomal	
+descriptor	insertion	event	ins	
+descriptor	insertion	product	rearranged	
+descriptor	insertion	chromosomes	1	
+descriptor	insertion	centromeres	1	
+descriptor	insertion	balance	balanced	
+descriptor	insertion	copy	neutral	
+descriptor	insertion	shape	linear	
+descriptor	insertion	group	intrachromosomal	
+descriptor	deletion	event	del	
+descriptor	deletion	product	rearranged	
+descriptor	deletion	chromosomes	1	
+descriptor	deletion	centromeres	1	
+descriptor	deletion	balance	unbalanced	
+descriptor	deletion	copy	loss	
+descriptor	deletion	shape	linear	
+descriptor	deletion	group	copy_change	
+descriptor	duplication	event	dup	
+descriptor	duplication	product	rearranged	
+descriptor	duplication	chromosomes	1	
+descriptor	duplication	centromeres	1	
+descriptor	duplication	balance	unbalanced	
+descriptor	duplication	copy	gain	
+descriptor	duplication	shape	linear	
+descriptor	duplication	group	copy_change	
+descriptor	triplication	event	trp	
+descriptor	triplication	product	rearranged	
+descriptor	triplication	chromosomes	1	
+descriptor	triplication	centromeres	1	
+descriptor	triplication	balance	unbalanced	
+descriptor	triplication	copy	gain	
+descriptor	triplication	shape	linear	
+descriptor	triplication	group	copy_change	
+descriptor	quadruplication	event	qdp	
+descriptor	quadruplication	product	rearranged	
+descriptor	quadruplication	chromosomes	1	
+descriptor	quadruplication	centromeres	1	
+descriptor	quadruplication	balance	unbalanced	
+descriptor	quadruplication	copy	gain	
+descriptor	quadruplication	shape	linear	
+descriptor	quadruplication	group	copy_change	
+descriptor	homogeneously_staining_region	event	hsr	
+descriptor	homogeneously_staining_region	product	rearranged	
+descriptor	homogeneously_staining_region	chromosomes	1	
+descriptor	homogeneously_staining_region	centromeres	1	
+descriptor	homogeneously_staining_region	balance	unbalanced	
+descriptor	homogeneously_staining_region	copy	amplification	
+descriptor	homogeneously_staining_region	shape	linear	
+descriptor	homogeneously_staining_region	material	unknown	
+descriptor	homogeneously_staining_region	group	copy_change	
+descriptor	isometric_chrom	event	i	
+descriptor	isometric_chrom	product	isochromosome	
+descriptor	isometric_chrom	chromosomes	1	
+descriptor	isometric_chrom	centromeres	1	
+descriptor	isometric_chrom	arms	whole	
+descriptor	isometric_chrom	balance	unbalanced	
+descriptor	isometric_chrom	copy	mixed	
+descriptor	isometric_chrom	shape	linear	
+descriptor	isometric_chrom	group	centromere	
+descriptor	ider::isochrom::der	event	ider	
+descriptor	ider::isochrom::der	product	isochromosome	
+descriptor	ider::isochrom::der	centromeres	1	
+descriptor	ider::isochrom::der	balance	unbalanced	
+descriptor	ider::isochrom::der	copy	mixed	
+descriptor	ider::isochrom::der	shape	linear	
+descriptor	ider::isochrom::der	group	centromere	
+descriptor	derivative_chrom::isometric_chrom	event	i	
+descriptor	derivative_chrom::isometric_chrom	product	isochromosome	
+descriptor	derivative_chrom::isometric_chrom	chromosomes	1	
+descriptor	derivative_chrom::isometric_chrom	centromeres	1	
+descriptor	derivative_chrom::isometric_chrom	balance	unbalanced	
+descriptor	derivative_chrom::isometric_chrom	copy	mixed	
+descriptor	derivative_chrom::isometric_chrom	shape	linear	
+descriptor	derivative_chrom::isometric_chrom	group	centromere	
+descriptor	concentric_chrom::dicentric_chrom::isometric_chrom	event	idic	
+descriptor	concentric_chrom::dicentric_chrom::isometric_chrom	product	isochromosome	
+descriptor	concentric_chrom::dicentric_chrom::isometric_chrom	chromosomes	1	
+descriptor	concentric_chrom::dicentric_chrom::isometric_chrom	centromeres	2	
+descriptor	concentric_chrom::dicentric_chrom::isometric_chrom	balance	unbalanced	
+descriptor	concentric_chrom::dicentric_chrom::isometric_chrom	copy	mixed	
+descriptor	concentric_chrom::dicentric_chrom::isometric_chrom	shape	linear	
+descriptor	concentric_chrom::dicentric_chrom::isometric_chrom	group	centromere	
+descriptor	centric_chrom::dicentric_chrom	event	dic	
+descriptor	centric_chrom::dicentric_chrom	product	dicentric	
+descriptor	centric_chrom::dicentric_chrom	chromosomes	2	
+descriptor	centric_chrom::dicentric_chrom	centromeres	2	
+descriptor	centric_chrom::dicentric_chrom	balance	unbalanced	
+descriptor	centric_chrom::dicentric_chrom	copy	mixed	
+descriptor	centric_chrom::dicentric_chrom	shape	linear	
+descriptor	centric_chrom::dicentric_chrom	group	centromere	
+descriptor	centric_chrom_tri	event	trc	
+descriptor	centric_chrom_tri	product	tricentric	
+descriptor	centric_chrom_tri	chromosomes	3+	
+descriptor	centric_chrom_tri	centromeres	3	
+descriptor	centric_chrom_tri	balance	unbalanced	
+descriptor	centric_chrom_tri	copy	mixed	
+descriptor	centric_chrom_tri	shape	linear	
+descriptor	centric_chrom_tri	group	centromere	
+descriptor	telomeric_association	event	tas	
+descriptor	telomeric_association	product	dicentric	
+descriptor	telomeric_association	chromosomes	2	
+descriptor	telomeric_association	centromeres	2	
+descriptor	telomeric_association	copy	neutral	
+descriptor	telomeric_association	shape	linear	
+descriptor	telomeric_association	group	centromere	
+descriptor	ring_chrom	event	r	
+descriptor	ring_chrom	product	ring	
+descriptor	ring_chrom	chromosomes	1	
+descriptor	ring_chrom	centromeres	1	
+descriptor	ring_chrom	balance	unbalanced	
+descriptor	ring_chrom	copy	loss	
+descriptor	ring_chrom	shape	ring	
+descriptor	ring_chrom	group	centromere	
+descriptor	ring_chrom::dicentric_chrom	event	dicr	
+descriptor	ring_chrom::dicentric_chrom	product	ring	
+descriptor	ring_chrom::dicentric_chrom	centromeres	2	
+descriptor	ring_chrom::dicentric_chrom	balance	unbalanced	
+descriptor	ring_chrom::dicentric_chrom	copy	mixed	
+descriptor	ring_chrom::dicentric_chrom	shape	ring	
+descriptor	ring_chrom::dicentric_chrom	group	centromere	
+descriptor	fission_centromere	event	fis	
+descriptor	fission_centromere	product	fragment	
+descriptor	fission_centromere	chromosomes	1	
+descriptor	fission_centromere	centromeres	1	
+descriptor	fission_centromere	copy	neutral	
+descriptor	fission_centromere	shape	linear	
+descriptor	fission_centromere	group	centromere	
+descriptor	additional_material	event	add	
+descriptor	additional_material	product	derivative	
+descriptor	additional_material	chromosomes	1	
+descriptor	additional_material	centromeres	1	
+descriptor	additional_material	balance	unbalanced	
+descriptor	additional_material	copy	unknown	
+descriptor	additional_material	shape	linear	
+descriptor	additional_material	material	unknown	
+descriptor	additional_material	group	unidentified	
+descriptor	derivative_chrom	event	der	
+descriptor	derivative_chrom	product	derivative	
+descriptor	derivative_chrom	centromeres	1	
+descriptor	derivative_chrom	balance	unknown	
+descriptor	derivative_chrom	copy	unknown	
+descriptor	derivative_chrom	shape	linear	
+descriptor	derivative_chrom	group	unidentified	
+descriptor	recombinate_chrom	event	rec	
+descriptor	recombinate_chrom	product	derivative	
+descriptor	recombinate_chrom	centromeres	1	
+descriptor	recombinate_chrom	balance	unbalanced	
+descriptor	recombinate_chrom	copy	mixed	
+descriptor	recombinate_chrom	shape	linear	
+descriptor	recombinate_chrom	group	exchange	
+descriptor	fragile	event	fra	
+descriptor	fragile	product	rearranged	
+descriptor	fragile	chromosomes	1	
+descriptor	fragile	centromeres	1	
+descriptor	fragile	copy	neutral	
+descriptor	fragile	shape	linear	
+descriptor	fragile	group	intrachromosomal	

@@ -181,7 +181,7 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
             lg <- generate_fusion_legend_data(color_mapping[names(color_mapping) %in% types])
             if (nrow(lg) > 0) {
                 legend("bottomright", legend = lg$display_name, fill = lg$color, cex = 0.65,
-                       title = "Fusion types", bty = "o", inset = 0.005)
+                       title = if (any(grepl("=", lg$fusion_type, fixed = TRUE))) "Tags" else "Fusion types", bty = "o", inset = 0.005)
             }
         }
     }
