@@ -1284,7 +1284,7 @@ rowparse <- function(
       
       
       
-      sample_table<-as.data.frame(sample_table,row.names = FALSE)
+      sample_table<-as.data.frame(sample_table)
       if (is.vector(sample_table))
       {
         sample_table[1]<-as.character(sample_table[1])
@@ -1353,7 +1353,7 @@ rowparse <- function(
                 sample_fusion_table <- sample_fusion_table[rowSums(!is.na(sample_fusion_table)) > 0, ]
               }
               
-              sample_fusion_table <- as.data.frame(sample_fusion_table, row.names = FALSE)
+              sample_fusion_table <- as.data.frame(sample_fusion_table)
               if (is.vector(sample_fusion_table)) {
                 sample_fusion_table[1] <- as.character(sample_fusion_table[1])
                 sample_fusion_table[2] <- as.integer(as.numeric(as.character(sample_fusion_table[2])))

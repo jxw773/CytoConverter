@@ -1,0 +1,1140 @@
+example_id	chapter	section	rule	example	technology	notation	notation_ascii	cytoconverter_status	cytoconverter_gain_loss_rows	cytoconverter_derivatives	cytoconverter_message
+ISCN0001	4	4.2.1	e	i	karyotype	48,XX,+8,+21c[20]	48,XX,+8,+21c[20]	converted	2	0	
+ISCN0002	4	4.2.1	e	ii	karyotype	46,XXYc,–X[10]/47,XXYc[2]	46,XXYc,-X[10]/47,XXYc[2]	converted	1	0	
+ISCN0003	4	4.2.1	i	i	karyotype	46,XX,add(19)(p13.3 or q13.3)	46,XX,add(19)(p13.3 or q13.3)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0004	4	4.2.1	i	ii	karyotype	46,Y,del(X)(q22) or i(X)(p10)	46,Y,del(X)(q22) or i(X)(p10)	converted	1	0	
+ISCN0005	4	4.2.1	i	iii	karyotype	46,XX,t(12;14)(q15;q24) or t(12;14)(q13;q22)	46,XX,t(12;14)(q15;q24) or t(12;14)(q13;q22)	converted	0	2	
+ISCN0006	4	4.2.1	j	i	karyotype	45∼48,XX,+8[cp10]	45~48,XX,+8[cp10]	converted with warning	1	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0007	4	4.2.1	j	ii	karyotype	46,XX,del(1)(q21∼24)	46,XX,del(1)(q21~24)	skipped with warning	0	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0008	4	4.2.1	j	iii	karyotype	46,XY,dup(1)(p34∼32p22)	46,XY,dup(1)(p34~32p22)	skipped with warning	0	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0009	4	4.2.1	j	iv	karyotype	46,XX,t(3;12)(q27∼29;q13∼15)	46,XX,t(3;12)(q27~29;q13~15)	skipped with warning	0	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0010	4	4.2.1	j	v	ogm	ogm[GRCh38] t(6;7)(q21;q32.1)(108,976,886∼108,982,237;128,310,022∼128,316,239)	ogm[GRCh38] t(6;7)(q21;q32.1)(108,976,886~108,982,237;128,310,022~128,316,239)	not run (not a karyotype)			
+ISCN0011	4	4.2.1	k	i	karyotype	45,XX,–?21	45,XX,-?21	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0012	4	4.2.1	k	ii	karyotype	47,XX,+?8	47,XX,+?8	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0013	4	4.2.1	k	iii	karyotype	46,XY,?del(1)(p36.1)	46,XY,?del(1)(p36.1)	skipped with warning	0	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0014	4	4.2.1	k	iv	karyotype	46,XX,del(19)(?q)	46,XX,del(19)(?q)	skipped with warning	0	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0015	4	4.2.1	k	v	karyotype	46,XX,del(20)(q?)	46,XX,del(20)(q?)	skipped with warning	0	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0016	4	4.2.1	k	vi	karyotype	46,XX,del(1)(q?2)	46,XX,del(1)(q?2)	skipped with warning	0	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0017	4	4.2.1	k	vii	karyotype	46,XY,del(1)(q?23)	46,XY,del(1)(q?23)	skipped with warning	0	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0018	4	4.2.1	k	viii	karyotype	46,XX,del(1)(q2?)	46,XX,del(1)(q2?)	skipped with warning	0	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0019	4	4.2.1	k	ix	karyotype	46,XY,del(1)(q2?3)	46,XY,del(1)(q2?3)	skipped with warning	0	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0020	4	4.2.1	k	x	karyotype	46,XY,t(5;6)(q31.1;q22.?1)	46,XY,t(5;6)(q31.1;q22.?1)	skipped with warning	0	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0021	4	4.2.1	k	xi	karyotype	46,XX,der(1)?t(1;3)(p22;q13)	46,XX,der(1)?t(1;3)(p22;q13)	skipped with warning	0	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0022	4	4.2.1	k	xii	karyotype	46,XY,der(5)ins(5;?)(q32;?)	46,XY,der(5)ins(5;?)(q32;?)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0023	4	4.2.1	k	xiii	karyotype	46,XY,–5,+der(?)t(?;5)(?;q13)	46,XY,-5,+der(?)t(?;5)(?;q13)	converted with warning	1	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0024	4	4.2.1	k	xiv	ish	46,XX.ish X(DXZ1×2),der(7)ins(7;Y)(q3?;p11.?2p11.?2)(SRY+)	46,XX.ish X(DXZ1x2),der(7)ins(7;Y)(q3?;p11.?2p11.?2)(SRY+)	skipped with warning	0	0	Warning in fish reading
+ISCN0025	4	4.3	a	i	karyotype	46,Y,t(X;10)(q27;p13)	46,Y,t(X;10)(q27;p13)	converted	0	2	
+ISCN0026	4	4.3	a	ii	ogm	ogm[GRCh38] (Y)×1,Xq25(126023321×1,126228413_126535347×0,126556900×1)mat	ogm[GRCh38] (Y)x1,Xq25(126023321x1,126228413_126535347x0,126556900x1)mat	not run (not a karyotype)			
+ISCN0027	4	4.3	b	i	karyotype	50,X,+X,−Y,+10,+14,+17,+21[5]	50,X,+X,-Y,+10,+14,+17,+21[5]	converted	6	0	
+ISCN0028	4	4.3	b	ii	karyotype	47,X,t(X;13)(q27;q12),inv(10)(p13q22),+21	47,X,t(X;13)(q27;q12),inv(10)(p13q22),+21	converted	1	3	
+ISCN0029	4	4.3	b	iii	karyotype	47,Y,t(X;13)(q27;q12),inv(10)(p13q22),+21	47,Y,t(X;13)(q27;q12),inv(10)(p13q22),+21	converted	1	3	
+ISCN0030	4	4.3	b	iv	karyotype	46,t(X;18)(p11.1;q11.2),t(Y;1)(q11.2;p13)[10]	46,t(X;18)(p11.1;q11.2),t(Y;1)(q11.2;p13)[10]	converted	0	4	
+ISCN0031	4	4.3	b	v	karyotype	48,X,t(Y;12)(q11.21;p12),del(6)(q11),+8,t(9;22)(q34;q11.2),+17,–21,+22[10]	48,X,t(Y;12)(q11.21;p12),del(6)(q11),+8,t(9;22)(q34;q11.2),+17,-21,+22[10]	converted	5	5	
+ISCN0032	4	4.3	b	vi	microarray	arr[GRCh38] Xp22.33(23,934_1,604,049)×3,9p24.3p23(56,537_9,401,480)×1	arr[GRCh38] Xp22.33(23,934_1,604,049)x3,9p24.3p23(56,537_9,401,480)x1	not run (not a karyotype)			
+ISCN0033	4	4.3	c	i	karyotype	46,XY,+13,der(13;14)(q10;q10)	46,XY,+13,der(13;14)(q10;q10)	converted	2	1	
+ISCN0034	4	4.3	c	ii	karyotype	46,XY,der(13;21)(q10;q10),+21	46,XY,der(13;21)(q10;q10),+21	converted	2	1	
+ISCN0035	4	4.3	c	iii	karyotype	47,X,inv(X)(p21q26),+3,inv(3)(q21q26.2),–7,+10,–20,del(20)(q11.2q13.1),+21[10]	47,X,inv(X)(p21q26),+3,inv(3)(q21q26.2),-7,+10,-20,del(20)(q11.2q13.1),+21[10]	converted	6	3	
+ISCN0036	4	4.3	c	iv	karyotype	50,XXYc,+X,+21c,+21[10]	50,XXYc,+X,+21c,+21[10]	converted	4	0	
+ISCN0037	4	4.3	d	i	karyotype	50,XX,+1,+del(1)(p13),+dup(1)(q21q32),+inv(1)(p31q41),+8,r(10)(p12q25),–21[10]	50,XX,+1,+del(1)(p13),+dup(1)(q21q32),+inv(1)(p31q41),+8,r(10)(p12q25),-21[10]	converted	8	4	
+ISCN0038	4	4.3	e	i	karyotype	46,XX,der(8)ins(8;?)(p23;?)del(8)(q22)	46,XX,der(8)ins(8;?)(p23;?)del(8)(q22)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0039	4	4.3	e	ii	microarray	arr[GRCh38] 8p23.3p23.1(176,814_7,691,960)×1,8p23.1p21.3(12,556,004_20,026,406)×3	arr[GRCh38] 8p23.3p23.1(176,814_7,691,960)x1,8p23.1p21.3(12,556,004_20,026,406)x3	not run (not a karyotype)			
+ISCN0040	4	4.3	f	i	karyotype	52,XX,+7,+12,+13,+17,+r,+mar,12∼20dmin[10]	52,XX,+7,+12,+13,+17,+r,+mar,12~20dmin[10]	converted with warning	4	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0041	4	4.3	g	i	karyotype	52,XX,+12,+13,+17,+der(?)t(?;6)(?;q16),+r,+mar,5∼9dmin[10]	52,XX,+12,+13,+17,+der(?)t(?;6)(?;q16),+r,+mar,5~9dmin[10]	converted with warning	3	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0042	4	4.4.1	a	i	ish	46,XY.ish 4p16.3(D4F26,WHS,D4S96)×2	46,XY.ish 4p16.3(D4F26,WHS,D4S96)x2	skipped with warning	0	0	Warning in fish reading
+ISCN0043	4	4.4.1	a	ii	ish	nuc ish (TP73×1,ANGPTL×2)[107/200]	nuc ish (TP73x1,ANGPTLx2)[107/200]	not run (not a karyotype)			
+ISCN0044	4	4.4.1	a	iii	microarray	arr (X)×1	arr (X)x1	not run (not a karyotype)			
+ISCN0045	4	4.4.1	a	iv	microarray	arr[GRCh38] 5q22.1q31.1(110,670,174_131,637,624)×3	arr[GRCh38] 5q22.1q31.1(110,670,174_131,637,624)x3	not run (not a karyotype)			
+ISCN0046	4	4.4.1	a	v	ogm	ogm (X)×1[0.6]	ogm (X)x1[0.6]	not run (not a karyotype)			
+ISCN0047	4	4.4.1	a	vi	ogm	ogm[GRCh38] 22q11.2(18,730,698_21,689,521)×1	ogm[GRCh38] 22q11.2(18,730,698_21,689,521)x1	not run (not a karyotype)			
+ISCN0048	4	4.4.1	b	i	ish	nuc ish (KAL1,D21S65)×2	nuc ish (KAL1,D21S65)x2	not run (not a karyotype)			
+ISCN0049	4	4.4.1	b	ii	karyotype	47,XY,+mar dn[14]/46,XY[16]	47,XY,+mar dn[14]/46,XY[16]	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0050	4	4.4.1	b	iii	karyotype	45,XY,psu dic(14;21)(q31;q22.1)	45,XY,psu dic(14;21)(q31;q22.1)	converted	2	0	
+ISCN0051	4	4.4.1	c	i	ish	nuc ish (MYH11,CBFB)×3(MYH11 con CBFB)×2[100/200]	nuc ish (MYH11,CBFB)x3(MYH11 con CBFB)x2[100/200]	not run (not a karyotype)			
+ISCN0052	4	4.4.1	c	ii	karyotype	46,XY,add(1)(q42) or dup(1)(q42q44)	46,XY,add(1)(q42) or dup(1)(q42q44)	converted with warning	1	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0053	4	4.4.2	a	i	karyotype	46,XY,t(5;8)(q23;q24),t(5;11)(p12;p11.1)	46,XY,t(5;8)(q23;q24),t(5;11)(p12;p11.1)	converted	0	4	
+ISCN0054	4	4.4.3	a	i	karyotype	47,XY,+5,del(5)(q13q33)×2[15]	47,XY,+5,del(5)(q13q33)x2[15]	converted	3	1	
+ISCN0055	4	4.4.3	b	i	ish	nuc ish (RB1,D21S259/D21S341/D21S342)×2	nuc ish (RB1,D21S259/D21S341/D21S342)x2	not run (not a karyotype)			
+ISCN0056	4	4.4.3	b	ii	ish	nuc ish (MYC×2,IGH×3)[90/200]	nuc ish (MYCx2,IGHx3)[90/200]	not run (not a karyotype)			
+ISCN0057	4	4.4.3	b	iii	rsa	46,XX.rsa (X,13,18,21)×2	46,XX.rsa (X,13,18,21)x2	converted	1	0	
+ISCN0058	4	4.4.4	b	i	karyotype	46,XY,der(9)(pter→p23::p13→p23::p13→q22::q33→qter)	46,XY,der(9)(pter->p23::p13->p23::p13->q22::q33->qter)	converted	1	0	
+ISCN0059	4	4.4.4	b	ii	karyotype	46,XY,der(7)(7pter→7q22::2q21→2qter)	46,XY,der(7)(7pter->7q22::2q21->2qter)	converted	2	1	
+ISCN0060	4	4.4.4	c	i	karyotype	46,XX,der(2)t(2;5)(p23;q35),der(8)(22qter→22q12::8q22→8q13::8p22→8q13::8p22→8p23::17q21→17qter)[10]	46,XX,der(2)t(2;5)(p23;q35),der(8)(22qter->22q12::8q22->8q13::8p22->8q13::8p22->8p23::17q21->17qter)[10]	converted	5	2	
+ISCN0061	4	4.4.5	f	i	microarray	46,X,der(Y)t(Y;20)(q11.23;q13.2).arr[GRCh38] Yq11.23q12(24,741,599_57,191,562)×0,20q13.2 q13.33(53,224,067_63,743,732)×3	46,X,der(Y)t(Y;20)(q11.23;q13.2).arr[GRCh38] Yq11.23q12(24,741,599_57,191,562)x0,20q13.2 q13.33(53,224,067_63,743,732)x3	converted	2	0	
+ISCN0062	4	4.5.1	b	i	karyotype	46,XY,del(5)(q13q33),–7,+8[2]/46,XY[18]	46,XY,del(5)(q13q33),-7,+8[2]/46,XY[18]	converted	3	1	
+ISCN0063	4	4.5.1	e	i	karyotype	46,XX,t(9;22)(q34;q11.2)[1]/46,XX[19]	46,XX,t(9;22)(q34;q11.2)[1]/46,XX[19]	converted	0	2	
+ISCN0064	4	4.5.3	e	i	karyotype	mos 45,X[15]/47,XXX[10]/46,XX[23]	mos 45,X[15]/47,XXX[10]/46,XX[23]	converted	2	0	
+ISCN0065	4	4.5.3	i	i	karyotype	45,X[10]/46,XX[20]	45,X[10]/46,XX[20]	converted	1	0	
+ISCN0066	4	4.5.3	i	ii	karyotype	chi 46,XY[25]/46,XX[10]	chi 46,XY[25]/46,XX[10]	converted	0	0	
+ISCN0067	4	4.5.3	i	iii	karyotype	46,XX[5]//46,XY[25]	46,XX[5]//46,XY[25]	skipped with warning	0	0	Warning in karyotype is incorrect
+ISCN0068	4	4.5.3	j	i	karyotype	45,XY,–21[5]/47,XY,+21c[10]/46,XY[10]	45,XY,-21[5]/47,XY,+21c[10]/46,XY[10]	converted	2	0	
+ISCN0069	4	4.5.3	j	ii	karyotype	47,XY,t(8;14)(q11.2;q32),+21c[5]/47,XY,+21c[7]/46,XY[10]	47,XY,t(8;14)(q11.2;q32),+21c[5]/47,XY,+21c[7]/46,XY[10]	converted	2	2	
+ISCN0070	4	4.5.3	l	i	ish	46,XX,del(20)(q11.2q13.3)[1]/46,XX[19].nuc ish (D20S108)×1[40/200]	46,XX,del(20)(q11.2q13.3)[1]/46,XX[19].nuc ish (D20S108)x1[40/200]	converted with warning	1	1	Warning in fish reading
+ISCN0071	4	4.5.3	l	ii	ish	47,XX,+8[1]/46,XX[19].nuc ish (D8Z2)×1[30/200]	47,XX,+8[1]/46,XX[19].nuc ish (D8Z2)x1[30/200]	converted with warning	1	0	Warning in fish reading
+ISCN0072	4	4.5.3	m	i	karyotype	46,XY[3]//46,XX[17]	46,XY[3]//46,XX[17]	skipped with warning	0	0	Warning in karyotype is incorrect
+ISCN0073	4	4.5.3	m	iii	karyotype	46,XY[20]//	46,XY[20]//	skipped with warning	0	0	Warning in karyotype is incorrect
+ISCN0074	4	4.5.3	m	iv	karyotype	46,XY,t(9;22)(q34;q11.2)[4]//46,XX[16]	46,XY,t(9;22)(q34;q11.2)[4]//46,XX[16]	skipped with warning	0	2	Warning in karyotype is incorrect
+ISCN0075	4	4.5.3	m	v	karyotype	46,XX[5]//45,XX,der(13;14)(q10;q10)c[15]	46,XX[5]//45,XX,der(13;14)(q10;q10)c[15]	converted with warning	2	1	Warning in karyotype is incorrect
+ISCN0076	4	4.5.3	n	i	microarray	arr[GRCh38] 17p13.3~p13.1(158,756_7,281,077)×1[0.7~0.9]	arr[GRCh38] 17p13.3~p13.1(158,756_7,281,077)x1[0.7~0.9]	not run (not a karyotype)			
+ISCN0077	4	4.5.3	n	ii	microarray	arr[GRCh38] 7p11.2(54,290,345_55,087,100)amp[?]	arr[GRCh38] 7p11.2(54,290,345_55,087,100)amp[?]	not run (not a karyotype)			
+ISCN0078	4	4.5.3	n	iii	ogm	ogm[GRCh38] t(1;17)(p36.23;p13.3)(8,781,440;2,208,744)(RERE::SMG6)[VAF0.3],del(6)(q12q23.3)(63,771,696_135,674,891)[0.5],del(12)(p13.1)(pter_12,722,843)[0.5]	ogm[GRCh38] t(1;17)(p36.23;p13.3)(8,781,440;2,208,744)(RERE::SMG6)[VAF0.3],del(6)(q12q23.3)(63,771,696_135,674,891)[0.5],del(12)(p13.1)(pter_12,722,843)[0.5]	not run (not a karyotype)			
+ISCN0079	4	4.6	c	i	ogm	46,XX,del(4)(q32q35).arr[GRCh38] 4q32.2q35.1(163,146,681_183,022,312)×1.ogm[GRCh38] del(4)(q32.2q35.1)(163,146,681_183,022,312)	46,XX,del(4)(q32q35).arr[GRCh38] 4q32.2q35.1(163,146,681_183,022,312)x1.ogm[GRCh38] del(4)(q32.2q35.1)(163,146,681_183,022,312)	converted	2	0	
+ISCN0080	4	4.6	c	ii	microarray	46,XX.arr[GRCh38] 22q11.21(18,339,130_21,086,225)×1.ish del(22)(q11.2q11.2)(TBX1-,SHANK3+)	46,XX.arr[GRCh38] 22q11.21(18,339,130_21,086,225)x1.ish del(22)(q11.2q11.2)(TBX1-,SHANK3+)	skipped with warning	0	0	Warning in fish reading
+ISCN0081	4	4.6	d	i	ish	46,XX,t(4;18)(q31.1;q21.1).ish t(4;18)(wcp4+,wcp18+;wcp18+,wcp4+)	46,XX,t(4;18)(q31.1;q21.1).ish t(4;18)(wcp4+,wcp18+;wcp18+,wcp4+)	skipped with warning	0	2	Warning in fish reading
+ISCN0082	4	4.6	d	ii	microarray	45,XY,der(7)t(7;15)(q36.2;q11.1),–15.arr[GRCh38] 7q36.2q36.3(154,257,444_159,128,556)×1.ish der(7)t(7;15)(wcp7+,RP11–324E12–,wcp15+)	45,XY,der(7)t(7;15)(q36.2;q11.1),-15.arr[GRCh38] 7q36.2q36.3(154,257,444_159,128,556)x1.ish der(7)t(7;15)(wcp7+,RP11-324E12-,wcp15+)	converted with warning	2	1	Warning in fish reading
+ISCN0083	4	4.6	d	iii	ish	47,XX,inv(6)(p21q25),+12[17]/47,XX,inv(6),+mar[11]/46,XX[2].ish der(8)(D8Z2+,MYC–)[10]	47,XX,inv(6)(p21q25),+12[17]/47,XX,inv(6),+mar[11]/46,XX[2].ish der(8)(D8Z2+,MYC-)[10]	converted with warning	1	1	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0084	4	4.6	e	i	ish	46,XY,t(1;18)(p31;q22)pat.ish t(1;18)(wcp18+,wcp1+;wcp18+,wcp1+)	46,XY,t(1;18)(p31;q22)pat.ish t(1;18)(wcp18+,wcp1+;wcp18+,wcp1+)	skipped with warning	0	0	Warning in fish reading
+ISCN0085	4	4.6	e	ii	ish	46,XY.ish del(22)(q11.2q11.2)(TBX1–)mat	46,XY.ish del(22)(q11.2q11.2)(TBX1-)mat	skipped with warning	0	0	Warning in fish reading
+ISCN0086	4	4.6	e	iii	microarray	arr[GRCh38] 7q35(145,733,219_146,772,842)×1mat.ish del(7)(q35q35)(RP11–79M8–)	arr[GRCh38] 7q35(145,733,219_146,772,842)x1mat.ish del(7)(q35q35)(RP11-79M8-)	not run (not a karyotype)			
+ISCN0087	4	4.6	e	iv	ish	46,XX,der(13)t(13;20)(q34;p13)dmat.ish der(13)(163C9–,dj1061L1+)	46,XX,der(13)t(13;20)(q34;p13)dmat.ish der(13)(163C9-,dj1061L1+)	converted with warning	2	0	Warning in fish reading
+ISCN0088	5	5.2		i	karyotype	46,XX	46,XX	converted	0	0	
+ISCN0089	5	5.2		ii	karyotype	46,XY	46,XY	converted	0	0	
+ISCN0090	5	5.2		iii	karyotype	46,U	46,U	converted	2	0	
+ISCN0091	5	5.3.1.1		i	karyotype	45,X	45,X	converted	1	0	
+ISCN0092	5	5.3.1.1		iii	karyotype	47,XYY	47,XYY	converted	1	0	
+ISCN0093	5	5.3.1.1		iv	karyotype	48,XXXY	48,XXXY	converted	2	0	
+ISCN0094	5	5.3.1.1		v	karyotype	45,X[13]/46,XY[17]	45,X[13]/46,XY[17]	converted	1	0	
+ISCN0095	5	5.3.1.1		vi	karyotype	mos 47,XXY[10]/46,XY[20]	mos 47,XXY[10]/46,XY[20]	converted	1	0	
+ISCN0096	5	5.3.1.1		vii	karyotype	47,XXY[15]/45,X[15]	47,XXY[15]/45,X[15]	converted	2	0	
+ISCN0097	5	5.3.1.1		viii	karyotype	45,X[25]/47,XXX[12]/46,XX[13]	45,X[25]/47,XXX[12]/46,XX[13]	converted	2	0	
+ISCN0098	5	5.3.1.1		ix	karyotype	47,XXX[25]/45,X[12]/46,XX[13]	47,XXX[25]/45,X[12]/46,XX[13]	converted	2	0	
+ISCN0099	5	5.3.1.2		i	karyotype	46,Xc,+X[10]	46,Xc,+X[10]	converted	0	0	
+ISCN0100	5	5.3.1.2		ii	karyotype	45,X,–X[8]	45,X,-X[8]	converted	1	0	
+ISCN0101	5	5.3.1.2		iii	karyotype	44,Xc,–X[10]	44,Xc,-X[10]	converted	2	0	
+ISCN0102	5	5.3.1.2		iv	karyotype	45,X,–Y[20]/46,XY[5]	45,X,-Y[20]/46,XY[5]	converted	1	0	
+ISCN0103	5	5.3.1.2		v	karyotype	45,Y,–X[10]	45,Y,-X[10]	converted	1	0	
+ISCN0104	5	5.3.1.2		vi	karyotype	47,XX,+X[10]	47,XX,+X[10]	converted	1	0	
+ISCN0105	5	5.3.1.2		vii	karyotype	48,XY,+X,+Y[15]	48,XY,+X,+Y[15]	converted	2	0	
+ISCN0106	5	5.3.1.2		viii	karyotype	48,XXYc,+X[5]	48,XXYc,+X[5]	converted	2	0	
+ISCN0107	5	5.3.1.2		ix	karyotype	46,XXYc,–X[20]	46,XXYc,-X[20]	converted	0	0	
+ISCN0108	5	5.3.1.2		x	karyotype	47,XXX?c[10]	47,XXX?c[10]	converted with warning	1	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0109	5	5.3.1.2		xi	karyotype	46,Xc,+21[15]	46,Xc,+21[15]	converted	2	0	
+ISCN0110	5	5.3.1.2		xii	karyotype	48,XY,+X,+mar c[6]	48,XY,+X,+mar c[6]	converted with warning	1	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0111	5	5.3.2		i	karyotype	47,XX,+21	47,XX,+21	converted	1	0	
+ISCN0112	5	5.3.2		ii	karyotype	48,XX,+13,+21	48,XX,+13,+21	converted	2	0	
+ISCN0113	5	5.3.2		iii	karyotype	45,XX,–22	45,XX,-22	converted	1	0	
+ISCN0114	5	5.3.2		iv	karyotype	46,XX,+8,–21	46,XX,+8,-21	converted	2	0	
+ISCN0115	5	5.3.2		v	karyotype	48,XY,+21c,+21[10]	48,XY,+21c,+21[10]	converted	2	0	
+ISCN0116	5	5.3.2		vi	karyotype	46,XY,+21c,–21[10]	46,XY,+21c,-21[10]	converted	0	0	
+ISCN0117	5	5.3.2		vii	karyotype	47,XY,+8[15]/46,XY[5]	47,XY,+8[15]/46,XY[5]	converted	1	0	
+ISCN0118	5	5.4.1	k	i	karyotype	46,XX,inv(3)(q21q26.2)[15]	46,XX,inv(3)(q21q26.2)[15]	converted	0	1	
+ISCN0119	5	5.4.1	k	ii	karyotype	46,Y,t(X;8)(p22.3;q24.1)	46,Y,t(X;8)(p22.3;q24.1)	converted	0	2	
+ISCN0120	5	5.4.1	k	iii	karyotype	45,XX,dic(13;15)(q22;q24)	45,XX,dic(13;15)(q22;q24)	converted	2	1	
+ISCN0121	5	5.4.1	k	iv	karyotype	46,XY,der(1)t(1;3)(p22;q13.1)	46,XY,der(1)t(1;3)(p22;q13.1)	converted	2	1	
+ISCN0122	5	5.4.1	k	v	karyotype	46,XX,der(1)ins(1;?)(p22;?)	46,XX,der(1)ins(1;?)(p22;?)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0123	5	5.4.1	k	vi	karyotype	46,XY,–10,+der(17)t(10;17)(q22;p12)	46,XY,-10,+der(17)t(10;17)(q22;p12)	converted	2	1	
+ISCN0124	5	5.4.2	b	i	karyotype	46,XX,inv(9)(p23q22),der(11)(11pter→11q12::5q11.2→5q23::8q24.1→8qter)	46,XX,inv(9)(p23q22),der(11)(11pter->11q12::5q11.2->5q23::8q24.1->8qter)	converted	3	2	
+ISCN0125	5	5.4.2.2	e	i	karyotype	46,XY,der(5)(qter→q13::q10→q13::p15→p13)[20]	46,XY,der(5)(qter->q13::q10->q13::p15->p13)[20]	converted	1	0	
+ISCN0126	5	5.4.2.2	e	ii	karyotype	46,XX,der(8)(10qter→10q11.2::7q11.2→7q32::8p21→8q22::3p12→3pter)	46,XX,der(8)(10qter->10q11.2::7q11.2->7q32::8p21->8q22::3p12->3pter)	converted	5	1	
+ISCN0127	5	5.4.3.2	d	i	karyotype	46,XX,rec(2)dup(2p)inv(2)(p21q31)dmat	46,XX,rec(2)dup(2p)inv(2)(p21q31)dmat	error	0	0	Error in temp[[(lengthcount * 2):length(temp)]]: subscript out of bounds  in 3 field
+ISCN0128	5	5.4.3.2	d	ii	karyotype	46,XX,rec(2)dup(2q)inv(2)(p21q31)dmat	46,XX,rec(2)dup(2q)inv(2)(p21q31)dmat	error	0	0	Error in temp[[(lengthcount * 2):length(temp)]]: subscript out of bounds  in 3 field
+ISCN0129	5	5.5.1	b	i	karyotype	46,XX,add(19)(p13.3)	46,XX,add(19)(p13.3)	converted with warning	1	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0130	5	5.5.1	b	ii	karyotype	46,XY,add(12)(q13)	46,XY,add(12)(q13)	converted with warning	1	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0131	5	5.5.1	c	i	karyotype	46,XX,der(5)add(5)(p15.3)add(5)(q23)	46,XX,der(5)add(5)(p15.3)add(5)(q23)	converted with warning	2	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0132	5	5.5.1	d	i	karyotype	46,XX,der(5)ins(5;?)(q13;?)	46,XX,der(5)ins(5;?)(q13;?)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0133	5	5.5.2	b	i	karyotype	46,XX,del(5)(q13)	46,XX,del(5)(q13)	converted	1	1	
+ISCN0134	5	5.5.2	b	ii	karyotype	46,XX,del(4)(p15.2)	46,XX,del(4)(p15.2)	converted	1	1	
+ISCN0135	5	5.5.2	b	iii	karyotype	46,XX,del(5)(q13q33)[20]	46,XX,del(5)(q13q33)[20]	converted	1	1	
+ISCN0136	5	5.5.2	b	iv	karyotype	46,XX,del(5)(q13q13)	46,XX,del(5)(q13q13)	converted	1	1	
+ISCN0137	5	5.5.2	b	v	karyotype	46,XY,del(5)(q?)[20]	46,XY,del(5)(q?)[20]	skipped with warning	0	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0138	5	5.5.2	b	vi	karyotype	46,Y,del(X)(p21p11.4)	46,Y,del(X)(p21p11.4)	converted	1	1	
+ISCN0139	5	5.5.2	b	vii	karyotype	46,XY,del(20)(q11.2–13.1q13.3)	46,XY,del(20)(q11.2-13.1q13.3)	converted	1	1	
+ISCN0140	5	5.5.3	c	i	karyotype	46,XY,der(9)del(9)(p12)del(9)(q31)	46,XY,der(9)del(9)(p12)del(9)(q31)	converted	2	1	
+ISCN0141	5	5.5.3	c	ii	karyotype	46,XY,der(9)inv(9)(p23p13)del(9)(q22q33)	46,XY,der(9)inv(9)(p23p13)del(9)(q22q33)	converted	2	1	
+ISCN0142	5	5.5.3	d	i	karyotype	46,Y,der(X)t(X;8)(p22.3;q24.1)	46,Y,der(X)t(X;8)(p22.3;q24.1)	converted	2	1	
+ISCN0143	5	5.5.3	d	ii	karyotype	46,XX,der(1)t(1;3)(p22;q13.1)	46,XX,der(1)t(1;3)(p22;q13.1)	converted	2	1	
+ISCN0144	5	5.5.3	d	iii	karyotype	45,XY,der(1)t(1;3)(p22;q13.1),–3	45,XY,der(1)t(1;3)(p22;q13.1),-3	converted	2	1	
+ISCN0145	5	5.5.3	d	iv	karyotype	47,XY,+der(4)t(4;11)(q21;q23),t(4;11)[10]	47,XY,+der(4)t(4;11)(q21;q23),t(4;11)[10]	converted	2	3	
+ISCN0146	5	5.5.3	d	v	karyotype	46,XY,der(3)ins(16;3)(p12;p21p13)dmat	46,XY,der(3)ins(16;3)(p12;p21p13)dmat	converted	1	0	
+ISCN0147	5	5.5.3	f	i	karyotype	46,XX,der(1)t(1;3)(p32;q21)t(1;11)(q25;q13)	46,XX,der(1)t(1;3)(p32;q21)t(1;11)(q25;q13)	converted	4	1	
+ISCN0148	5	5.5.3	f	ii	karyotype	46,XY,der(1)t(1;3)(p32;q21)t(3;7)(q28;q11.2)	46,XY,der(1)t(1;3)(p32;q21)t(3;7)(q28;q11.2)	converted	3	1	
+ISCN0149	5	5.5.3	f	iii	karyotype	46,XY,der(1)t(1;3)(p32;q21)dup(1)(q25q42)	46,XY,der(1)t(1;3)(p32;q21)dup(1)(q25q42)	converted	3	1	
+ISCN0150	5	5.5.3	f	iv	karyotype	46,XY,der(9)del(9)(p12)t(9;13)(q34;q11)	46,XY,der(9)del(9)(p12)t(9;13)(q34;q11)	converted	3	1	
+ISCN0151	5	5.5.3	f	v	karyotype	46,XX,der(1)t(1;11)(p32;q13)t(1;3)(q25;q21)	46,XX,der(1)t(1;11)(p32;q13)t(1;3)(q25;q21)	converted	4	1	
+ISCN0152	5	5.5.3	f	vi	karyotype	47,XY,+der(8)r(8;17;1)(p23q13;q12q25;p36.3p32)	47,XY,+der(8)r(8;17;1)(p23q13;q12q25;p36.3p32)	converted	3	0	
+ISCN0153	5	5.5.3	f	vii	karyotype	46,XX,der(1)del(1)(p34p22)ins(1;17)(p34;q25q11.2)	46,XX,der(1)del(1)(p34p22)ins(1;17)(p34;q25q11.2)	converted	2	1	
+ISCN0154	5	5.5.3	f	viii	karyotype	46,XY,der(7)ins(7;?)(q22;?)t(2;7)(q21;q22)	46,XY,der(7)ins(7;?)(q22;?)t(2;7)(q21;q22)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0155	5	5.5.3	f	ix	karyotype	47,XX,t(6;9;22)(p21;q34;q11.2),+der(22)t(6;9;22)[15]	47,XX,t(6;9;22)(p21;q34;q11.2),+der(22)t(6;9;22)[15]	converted	2	4	
+ISCN0156	5	5.5.3	f	x	karyotype	46,XX,der(8)t(8;17)(p23;q21)inv(8)(p22q13)t(8;22)(q22;q12)	46,XX,der(8)t(8;17)(p23;q21)inv(8)(p22q13)t(8;22)(q22;q12)	converted	4	1	
+ISCN0157	5	5.5.3	f	xi	karyotype	46,XY,der(5)t(5;11)(p10;p10)t(5;8)(q31;q23),der(8)t(5;8),der(11)t(5;11)	46,XY,der(5)t(5;11)(p10;p10)t(5;8)(q31;q23),der(8)t(5;8),der(11)t(5;11)	converted	0	3	
+ISCN0158	5	5.5.3	g	i	karyotype	46,XX,ider(22)(q10)t(9;22)(q34;q11.2)[20]	46,XX,ider(22)(q10)t(9;22)(q34;q11.2)[20]	converted	4	1	
+ISCN0159	5	5.5.3	g	ii	karyotype	46,XY,ider(9)(p10)ins(9;12)(p13;q22q13)[12]	46,XY,ider(9)(p10)ins(9;12)(p13;q22q13)[12]	converted	3	1	
+ISCN0160	5	5.5.3	h	i	karyotype	45,XX,der(5;7)t(5;7)(q22;p13)t(3;7)(q21;q21)	45,XX,der(5;7)t(5;7)(q22;p13)t(3;7)(q21;q21)	error	0	1	Error in transtemp[[2]]: subscript out of bounds  in 3 field
+ISCN0161	5	5.5.3	h	ii	karyotype	45,XY,der(5;7)t(3;5)(q21;q22)t(3;7)(q29;p13)	45,XY,der(5;7)t(3;5)(q21;q22)t(3;7)(q29;p13)	converted	3	0	
+ISCN0162	5	5.5.3	h	iii	karyotype	45,XY,der(5;7)t(3;5)(q21;q22)t(3;7)(q29;p13)del(7)(q32)	45,XY,der(5;7)t(3;5)(q21;q22)t(3;7)(q29;p13)del(7)(q32)	converted	3	0	
+ISCN0163	5	5.5.3	h	iv	karyotype	45,XX,der(8;8)(q10;q10)del(8)(q22)t(8;9)(q24.1;q12)	45,XX,der(8;8)(q10;q10)del(8)(q22)t(8;9)(q24.1;q12)	converted	2	1	
+ISCN0164	5	5.5.3	i	i	karyotype	47,XY,+der(?)t(?;9)(?;q22)	47,XY,+der(?)t(?;9)(?;q22)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0165	5	5.5.3	i	ii	karyotype	47,XX,+der(?)t(?;9)(?;p13)ins(?;7)(?;q11.2q32)[20]	47,XX,+der(?)t(?;9)(?;p13)ins(?;7)(?;q11.2q32)[20]	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0166	5	5.5.3	i	iii	karyotype	47,XX,+der(?)t(?;9)(?;p13)hsr(?)[20]	47,XX,+der(?)t(?;9)(?;p13)hsr(?)[20]	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0167	5	5.5.3	i	iv	karyotype	47,XY,+der(8)ins(8;?)(p22;?)t(8;9)(q24;q22)[10]	47,XY,+der(8)ins(8;?)(p22;?)t(8;9)(q24;q22)[10]	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0168	5	5.5.3	l	i	karyotype	46,XX,der(9)del(9)(p12)t(9;22)(q34;q11.2),der(9)t(9;12)(p13;q22)inv(9)(q13q22)[20]	46,XX,der(9)del(9)(p12)t(9;22)(q34;q11.2),der(9)t(9;12)(p13;q22)inv(9)(q13q22)[20]	converted	5	2	
+ISCN0169	5	5.5.3	l	ii	karyotype	46,XX,der(1)t(1;3)(p34.3;q21),der(1)t(1;3)(p34.3;q21)[15]	46,XX,der(1)t(1;3)(p34.3;q21),der(1)t(1;3)(p34.3;q21)[15]	converted	4	2	
+ISCN0170	5	5.5.3	l	iii	karyotype	46,XX,der(1)t(1;3)(p34.3;q21)[20]/46,XX,der(1)t(1;3)(p34.3;q21)[10]	46,XX,der(1)t(1;3)(p34.3;q21)[20]/46,XX,der(1)t(1;3)(p34.3;q21)[10]	converted	4	1	
+ISCN0171	5	5.5.3	l	iv	karyotype	46,XX,der(1)t(1;1)(p31;q32)	46,XX,der(1)t(1;1)(p31;q32)	error	0	1	Error in transtemp[[2]]: subscript out of bounds  in 3 field
+ISCN0172	5	5.5.3	l	v	karyotype	46,XX,der(1)t(1;1)(p31;q32)	46,XX,der(1)t(1;1)(p31;q32)	error	0	1	Error in transtemp[[2]]: subscript out of bounds  in 3 field
+ISCN0173	5	5.5.3	l	vi	karyotype	46,XX,der(1)t(1;1)(p31;q32)	46,XX,der(1)t(1;1)(p31;q32)	error	0	1	Error in transtemp[[2]]: subscript out of bounds  in 3 field
+ISCN0174	5	5.5.3	m	i	karyotype	47,XX,t(9;22)(q34;q11.2),+der(22)t(9;22)[10]	47,XX,t(9;22)(q34;q11.2),+der(22)t(9;22)[10]	converted	2	3	
+ISCN0175	5	5.5.3	m	ii	karyotype	46,XX,der(1)t(1;3)(p32;q21)inv(1)(p22q21)t(1;11)(q25;q13),der(3)t(1;3),der(11)t(1;11)	46,XX,der(1)t(1;3)(p32;q21)inv(1)(p22q21)t(1;11)(q25;q13),der(3)t(1;3),der(11)t(1;11)	converted	1	3	
+ISCN0176	5	5.5.3	m	iii	karyotype	47,XY,der(9)t(9;22)(q34;q11.2),+22,ider(22)(q10)t(9;22)[20]	47,XY,der(9)t(9;22)(q34;q11.2),+22,ider(22)(q10)t(9;22)[20]	converted	2	2	
+ISCN0177	5	5.5.4	f	i	karyotype	45,XX,dic(13;13)(q14;q32)	45,XX,dic(13;13)(q14;q32)	converted	2	1	
+ISCN0178	5	5.5.4	f	ii	karyotype	45,XX,dic(13;15)(q22;q24)	45,XX,dic(13;15)(q22;q24)	converted	2	1	
+ISCN0179	5	5.5.4	f	iii	karyotype	46,XX,+13,dic(13;15)(q22;q24)	46,XX,+13,dic(13;15)(q22;q24)	converted	2	1	
+ISCN0180	5	5.5.4	f	iv	karyotype	45,XY,dic(14;21)(p11.2;p11.2)	45,XY,dic(14;21)(p11.2;p11.2)	converted	2	1	
+ISCN0181	5	5.5.4	f	v	karyotype	47,XY,+dic(17;?)(q22;?)	47,XY,+dic(17;?)(q22;?)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0182	5	5.5.4	f	vi	karyotype	46,X,idic(Y)(q12)	46,X,idic(Y)(q12)	converted	2	1	
+ISCN0183	5	5.5.4	f	vii	karyotype	46,XX,idic(21)(q22.3)	46,XX,idic(21)(q22.3)	converted	2	1	
+ISCN0184	5	5.5.4	f	viii	karyotype	47,XX,+idic(13)(q22)	47,XX,+idic(13)(q22)	converted	2	1	
+ISCN0185	5	5.5.4	f	ix	karyotype	47,XY,+dic(15;15)(q12;q12)	47,XY,+dic(15;15)(q12;q12)	converted	2	1	
+ISCN0186	5	5.5.4	h	i	karyotype	45,XX,psu dic(15;13)(q12;q12)	45,XX,psu dic(15;13)(q12;q12)	converted	2	0	
+ISCN0187	5	5.5.4	h	ii	karyotype	46,XX,psu idic(20)(q11.2)	46,XX,psu idic(20)(q11.2)	converted	2	0	
+ISCN0188	5	5.5.5	a	i	karyotype	46,XX,dup(1)(p34p31)	46,XX,dup(1)(p34p31)	converted	1	1	
+ISCN0189	5	5.5.5	a	ii	karyotype	46,XX,dup(1)(p31p34)	46,XX,dup(1)(p31p34)	converted	1	1	
+ISCN0190	5	5.5.5	a	iii	karyotype	46,XX,dup(1)(q22q25)	46,XX,dup(1)(q22q25)	converted	1	1	
+ISCN0191	5	5.5.5	a	iv	karyotype	46,XY,dup(1)(q25q22)	46,XY,dup(1)(q25q22)	converted	1	1	
+ISCN0192	5	5.5.6	a	i	karyotype	47,XY,–10,+fis(10)(p10),+fis(10)(q10)	47,XY,-10,+fis(10)(p10),+fis(10)(q10)	converted	1	4	
+ISCN0193	5	5.5.7	a	i	karyotype	46,X,fra(X)(q27.3)	46,X,fra(X)(q27.3)	converted	0	1	
+ISCN0194	5	5.5.7	a	ii	karyotype	46,Y,fra(X)(q27.3)	46,Y,fra(X)(q27.3)	converted	0	1	
+ISCN0195	5	5.5.7	a	iii	karyotype	45,fra(X)(q27.3)	45,fra(X)(q27.3)	converted	1	1	
+ISCN0196	5	5.5.7	a	iv	karyotype	47,XY,fra(X)(q27.3)	47,XY,fra(X)(q27.3)	converted	1	1	
+ISCN0197	5	5.5.7	a	v	karyotype	46,XX,fra(11)(q23)	46,XX,fra(11)(q23)	converted	0	1	
+ISCN0198	5	5.5.8	b	i	karyotype	46,XX,hsr(1)(p22)[10]	46,XX,hsr(1)(p22)[10]	converted	0	1	
+ISCN0199	5	5.5.8	b	ii	karyotype	46,XY,hsr(21)(q22)[10]	46,XY,hsr(21)(q22)[10]	converted	0	1	
+ISCN0200	5	5.5.8	c	i	karyotype	46,XX,der(1)hsr(1)(p22)hsr(1)(q31)[10]	46,XX,der(1)hsr(1)(p22)hsr(1)(q31)[10]	converted	1	1	
+ISCN0201	5	5.5.8	d	i	karyotype	46,XY,der(1)del(1)(p33p21)hsr(1)(p33)[10]	46,XY,der(1)del(1)(p33p21)hsr(1)(p33)[10]	converted	1	1	
+ISCN0202	5	5.5.8	d	ii	karyotype	46,XX,der(2)del(2)(q21q31)hsr(2)(q21)[10]	46,XX,der(2)del(2)(q21q31)hsr(2)(q21)[10]	converted	1	1	
+ISCN0203	5	5.5.8	e	i	karyotype	46,XX,der(1)ins(1;7)(q21;p21p11.2)hsr(1;7)(q21;p11.2)[10]	46,XX,der(1)ins(1;7)(q21;p21p11.2)hsr(1;7)(q21;p11.2)[10]	converted	2	1	
+ISCN0204	5	5.5.8	e	ii	karyotype	46,XX,der(1)ins(1;7)(q21;p11.2p21)hsr(1;7)(q21;p11.2)[10]	46,XX,der(1)ins(1;7)(q21;p11.2p21)hsr(1;7)(q21;p11.2)[10]	converted	2	1	
+ISCN0205	5	5.5.9.1	a	i	karyotype	46,XX,ins(2)(p13q31q21)	46,XX,ins(2)(p13q31q21)	converted	0	1	
+ISCN0206	5	5.5.9.1	a	ii	karyotype	46,XY,ins(2)(p13q21q31)	46,XY,ins(2)(p13q21q31)	converted	0	1	
+ISCN0207	5	5.5.9.2	b	i	karyotype	46,X,ins(5;X)(p14;q21q25)	46,X,ins(5;X)(p14;q21q25)	converted	0	2	
+ISCN0208	5	5.5.9.2	b	ii	karyotype	46,XX,ins(5;2)(p14;q32q22)	46,XX,ins(5;2)(p14;q32q22)	converted	0	2	
+ISCN0209	5	5.5.9.2	b	iii	karyotype	46,XY,ins(5;2)(p14;q22q32)	46,XY,ins(5;2)(p14;q22q32)	converted	0	2	
+ISCN0210	5	5.5.9.2	b	iv	karyotype	46,XX,ins(5;2)(q31;p13p23)	46,XX,ins(5;2)(q31;p13p23)	converted	0	2	
+ISCN0211	5	5.5.9.2	b	v	karyotype	46,XX,ins(5;2)(q31;p23p13)	46,XX,ins(5;2)(q31;p23p13)	converted	0	2	
+ISCN0212	5	5.5.9.2	b	vi	karyotype	46,XY,der(5)ins(5;2)(q31;p23p13)dmat	46,XY,der(5)ins(5;2)(q31;p23p13)dmat	converted	1	0	
+ISCN0213	5	5.5.9.2	b	vii	karyotype	46,X,der(X)ins(X;7)(p21;q22q21)	46,X,der(X)ins(X;7)(p21;q22q21)	converted	1	1	
+ISCN0214	5	5.5.9.3	a	i	karyotype	46,XY,ins(5;6)(q13q23;q15q23)	46,XY,ins(5;6)(q13q23;q15q23)	converted	0	2	
+ISCN0215	5	5.5.9.3	a	ii	karyotype	46,XX,ins(5;14;9)(q13q23;q24q21;p12p23)	46,XX,ins(5;14;9)(q13q23;q24q21;p12p23)	converted	0	0	
+ISCN0216	5	5.5.10	b	i	karyotype	46,XX,inv(2)(p23p13)	46,XX,inv(2)(p23p13)	converted	0	1	
+ISCN0217	5	5.5.10	b	ii	karyotype	46,XX,inv(3)(q21q26.2)	46,XX,inv(3)(q21q26.2)	converted	0	1	
+ISCN0218	5	5.5.10	b	iii	karyotype	46,XY,inv(3)(p13q21)	46,XY,inv(3)(p13q21)	converted	0	1	
+ISCN0219	5	5.5.10	b	iv	karyotype	46,Y,inv(X)(p21q24)	46,Y,inv(X)(p21q24)	converted	0	1	
+ISCN0220	5	5.5.11	e	i	karyotype	46,XX,i(17)(q10)	46,XX,i(17)(q10)	converted	2	1	
+ISCN0221	5	5.5.11	e	ii	karyotype	46,X,i(X)(q10)	46,X,i(X)(q10)	converted	2	1	
+ISCN0222	5	5.5.11	e	iii	karyotype	47,XY,i(X)(q10)	47,XY,i(X)(q10)	converted	2	1	
+ISCN0223	5	5.5.11	e	iv	karyotype	46,XX,idic(17)(p11.2)	46,XX,idic(17)(p11.2)	converted	2	1	
+ISCN0224	5	5.5.11	e	v	karyotype	46,XX,i(21)(q10)	46,XX,i(21)(q10)	converted	2	1	
+ISCN0225	5	5.5.11	e	vi	karyotype	45,XX,–21,i(21)(q10)	45,XX,-21,i(21)(q10)	converted	2	1	
+ISCN0226	5	5.5.11	e	vii	karyotype	47,XX,+i(8)(q10)[10]	47,XX,+i(8)(q10)[10]	converted	2	1	
+ISCN0227	5	5.5.12	f	i	karyotype	47,XX,+mar	47,XX,+mar	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0228	5	5.5.12	f	ii	karyotype	47,XX,t(12;16)(q13;p11.2),+mar[10]	47,XX,t(12;16)(q13;p11.2),+mar[10]	skipped with warning	0	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0229	5	5.5.12	f	iii	karyotype	48,X,t(X;18)(p11.2;q11.2),+2mar[10]	48,X,t(X;18)(p11.2;q11.2),+2mar[10]	skipped with warning	0	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0230	5	5.5.12	f	iv	karyotype	47,X,t(X;18)(p11.2;q11.2),+mar1[5]/48,X,t(X;18)(p11.2;q11.2),+mar1,+mar2[12]	47,X,t(X;18)(p11.2;q11.2),+mar1[5]/48,X,t(X;18)(p11.2;q11.2),+mar1,+mar2[12]	skipped with warning	0	2	Warning in ?,~, marker, unknown additional material or incomplete karyotype detected
+ISCN0231	5	5.5.12	f	v	karyotype	47∼51,XY,t(11;22)(q24;q12),+1∼5mar[cp10]	47~51,XY,t(11;22)(q24;q12),+1~5mar[cp10]	skipped with warning	0	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0232	5	5.5.12	f	vi	karyotype	48,XX,i(17)(q10),+mar1,+mar2[17]/51,XX,i(17)(q10),+mar1×3,+mar2,+mar3[13]	48,XX,i(17)(q10),+mar1,+mar2[17]/51,XX,i(17)(q10),+mar1x3,+mar2,+mar3[13]	converted with warning	4	1	Warning in ?,~, marker, unknown additional material or incomplete karyotype detected
+ISCN0233	5	5.5.12	g	i	karyotype	47,XX,+der(?)t(?;15)(?;q22)	47,XX,+der(?)t(?;15)(?;q22)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0234	5	5.5.12	i	i	karyotype	49,XX,+3mar,3dmin[10]	49,XX,+3mar,3dmin[10]	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0235	5	5.5.12	i	ii	karyotype	49,XY,+3mar,∼14dmin[15]	49,XY,+3mar,~14dmin[15]	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0236	5	5.5.12	i	iii	karyotype	49,XX,+3mar,>50dmin[8]	49,XX,+3mar,>50dmin[8]	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0237	5	5.5.12	i	iv	karyotype	49,XX,+3mar,9∼>50dmin[8]	49,XX,+3mar,9~>50dmin[8]	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0238	5	5.5.13	b	i	karyotype	47,XX,+der(3)(:q28→qter)	47,XX,+der(3)(:q28->qter)	converted	2	0	
+ISCN0239	5	5.5.13	b	ii	karyotype	47,XX,der(3)(:p11→q11:),+neo(3)(pter→p11::q11→q26→neo→q26→qter)	47,XX,der(3)(:p11->q11:),+neo(3)(pter->p11::q11->q26->neo->q26->qter)	converted	2	0	
+ISCN0240	5	5.5.13	b	iii	karyotype	47,XX,+neo(10)(qter→q25::q25→qter)	47,XX,+neo(10)(qter->q25::q25->qter)	converted	2	0	
+ISCN0241	5	5.5.14	a	i	karyotype	46,XX,qdp(1)(q23q32)	46,XX,qdp(1)(q23q32)	converted	3	1	
+ISCN0242	5	5.5.15	d	i	karyotype	46,XX,rec(6)dup(6p)inv(6)(p22.2q25.2)dmat	46,XX,rec(6)dup(6p)inv(6)(p22.2q25.2)dmat	error	0	0	Error in temp[[(lengthcount * 2):length(temp)]]: subscript out of bounds  in 3 field
+ISCN0243	5	5.5.15	d	ii	karyotype	46,XX,rec(21)del(21)ins(21)(p13q22.2q22.3)dpat	46,XX,rec(21)del(21)ins(21)(p13q22.2q22.3)dpat	error	0	0	Error in temp[[(lengthcount * 2):length(temp)]]: no such index at level 1   in 3 field
+ISCN0244	5	5.5.15	d	iii	karyotype	46,XY,rec(1)dup(5q)ins(1;5)(q32;q11.2q22)dinh,der(5)ins(1;5)dinh 46,XY,rec(1)(1pter→1q32::5q11.2→5q22::5q22→5qter)dinh,der(5)(5pter→5q11.2::5q22→qter) dinh	46,XY,rec(1)dup(5q)ins(1;5)(q32;q11.2q22)dinh,der(5)ins(1;5)dinh 46,XY,rec(1)(1pter->1q32::5q11.2->5q22::5q22->5qter)dinh,der(5)(5pter->5q11.2::5q22->qter) dinh	error	4	0	Error in temp[[(lengthcount * 2):length(temp)]]: subscript out of bounds  in 3 field; Error in .subset2(x, i, exact = exact): subscript out of bounds  in 4 field
+ISCN0245	5	5.5.16.1	a	i	karyotype	46,XX,r(7)(p15q31)	46,XX,r(7)(p15q31)	converted	2	1	
+ISCN0246	5	5.5.16.1	a	ii	karyotype	46,XX,r(20)(p13q13.3)	46,XX,r(20)(p13q13.3)	converted	0	1	
+ISCN0247	5	5.5.16.2	b	i	karyotype	46,XX,der(1)r(1;3)(p36.1q23;q21q27)	46,XX,der(1)r(1;3)(p36.1q23;q21q27)	converted	3	0	
+ISCN0248	5	5.5.16.2	b	ii	karyotype	46,XX,der(1)r(1;3)(p36.1q23;q27q21)	46,XX,der(1)r(1;3)(p36.1q23;q27q21)	converted	3	0	
+ISCN0249	5	5.5.16.2	b	iii	karyotype	46,XY,der(8)r(8;2)(p21.3q24.1;q23q33)	46,XY,der(8)r(8;2)(p21.3q24.1;q23q33)	converted	3	0	
+ISCN0250	5	5.5.16.2	b	iv	karyotype	46,XX,der(1)r(1;?)(p36.1q23;?)	46,XX,der(1)r(1;?)(p36.1q23;?)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0251	5	5.5.16.2	b	i	karyotype	47,XX,+der(?)r(?;3;5)(?;q21q26.2;q13q33)	47,XX,+der(?)r(?;3;5)(?;q21q26.2;q13q33)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0252	5	5.5.16.2	b	i	karyotype	47,XX,+dic r(1;3)(p36.1q32;p24q26.2)	47,XX,+dic r(1;3)(p36.1q32;p24q26.2)	converted	2	0	
+ISCN0253	5	5.5.16.2	f	i	karyotype	47,XX,+trc r(1;3;12)(p36.1q32;q26.3p24;p12q23)	47,XX,+trc r(1;3;12)(p36.1q32;q26.3p24;p12q23)	converted	3	0	
+ISCN0254	5	5.5.16.2	i	i	karyotype	48,XX,+r1,+r2[10]	48,XX,+r1,+r2[10]	converted	0	0	
+ISCN0255	5	5.5.16.2	i	ii	karyotype	51,XY,+5r[10]	51,XY,+5r[10]	converted	0	0	
+ISCN0256	5	5.5.17	e	i	karyotype	46,XX,tas(12;13)(q24.3;q34)	46,XX,tas(12;13)(q24.3;q34)	converted	0	1	
+ISCN0257	5	5.5.17	e	ii	karyotype	46,Y,tas(X;12;3)(q28;p13q24.3;q29)	46,Y,tas(X;12;3)(q28;p13q24.3;q29)	converted	0	0	
+ISCN0258	5	5.5.17	e	iii	karyotype	46,X,tas(1;X;12;7)(p36.3;q28p22.3;p13q24.3;p22)	46,X,tas(1;X;12;7)(p36.3;q28p22.3;p13q24.3;p22)	converted	0	0	
+ISCN0259	5	5.5.18.1.1		i	karyotype	46,XY,t(2;5)(q21;q31)	46,XY,t(2;5)(q21;q31)	converted	0	2	
+ISCN0260	5	5.5.18.1.1		ii	karyotype	46,XY,t(2;5)(p12;q31)	46,XY,t(2;5)(p12;q31)	converted	0	2	
+ISCN0261	5	5.5.18.1.1		iii	karyotype	46,X,t(X;13)(q27;q12)	46,X,t(X;13)(q27;q12)	converted	0	2	
+ISCN0262	5	5.5.18.1.1		iv	karyotype	46,t(X;Y)(q22;q11.23)	46,t(X;Y)(q22;q11.23)	converted	0	2	
+ISCN0263	5	5.5.18.1.1		v	karyotype	46,t(X;18)(p11.2;q11.2),t(Y;1)(q11.23;p31)	46,t(X;18)(p11.2;q11.2),t(Y;1)(q11.23;p31)	converted	0	4	
+ISCN0264	5	5.5.18.1.2	a	i	karyotype	46,XX,t(2;7;5)(p21;q22;q23)	46,XX,t(2;7;5)(p21;q22;q23)	converted	0	3	
+ISCN0265	5	5.5.18.1.2	a	ii	karyotype	46,X,t(X;22;1)(q24;q11.2;p33)	46,X,t(X;22;1)(q24;q11.2;p33)	converted	0	3	
+ISCN0266	5	5.5.18.1.2	a	iii	karyotype	46,XX,t(2;7;7)(q21;q22;p13)	46,XX,t(2;7;7)(q21;q22;p13)	converted	0	3	
+ISCN0267	5	5.5.18.1.2	a	iv	karyotype	46,XX,t(9;22;17)(q34;q11.2;q22)[10]	46,XX,t(9;22;17)(q34;q11.2;q22)[10]	converted	0	3	
+ISCN0268	5	5.5.18.1.2	a	v	karyotype	46,Y,t(X;15;18)(p11.1;p11.1;q11.1)	46,Y,t(X;15;18)(p11.1;p11.1;q11.1)	converted	0	3	
+ISCN0269	5	5.5.18.1.3	a	i	karyotype	46,XX,t(3;9;22;21)(p13;q34;q11.2;q21)[10]	46,XX,t(3;9;22;21)(p13;q34;q11.2;q21)[10]	converted	0	4	
+ISCN0270	5	5.5.18.1.3	a	ii	karyotype	46,XX,t(3;9;9;22)(p13;q22;q34;q11.2)[10]	46,XX,t(3;9;9;22)(p13;q22;q34;q11.2)[10]	converted	0	4	
+ISCN0271	5	5.5.18.2	b	i	karyotype	46,XY,t(1;3)(p10;q10)	46,XY,t(1;3)(p10;q10)	converted	0	2	
+ISCN0272	5	5.5.18.2	b	ii	karyotype	46,XY,t(1;3)(p10;p10)	46,XY,t(1;3)(p10;p10)	converted	0	2	
+ISCN0273	5	5.5.18.2	b	i	karyotype	45,XX,der(1;3)(p10;q10)	45,XX,der(1;3)(p10;q10)	converted	2	1	
+ISCN0274	5	5.5.18.2	b	ii	karyotype	46,XX,+1,der(1;3)(p10;q10)	46,XX,+1,der(1;3)(p10;q10)	converted	2	1	
+ISCN0275	5	5.5.18.2	b	iii	karyotype	46,XX,der(1;3)(p10;q10),+3	46,XX,der(1;3)(p10;q10),+3	converted	2	1	
+ISCN0276	5	5.5.18.2	b	iv	karyotype	47,XX,+der(1;3)(p10;q10)	47,XX,+der(1;3)(p10;q10)	converted	4	1	
+ISCN0277	5	5.5.18.2	b	v	karyotype	44,XY,–1,der(1;3)(p10;q10)	44,XY,-1,der(1;3)(p10;q10)	converted	3	1	
+ISCN0278	5	5.5.18.3	b	i	karyotype	45,XX,der(13;21)(q10;q10)	45,XX,der(13;21)(q10;q10)	converted	2	1	
+ISCN0279	5	5.5.18.3	b	ii	karyotype	46,XX,der(13;21)(q10;q10),+21	46,XX,der(13;21)(q10;q10),+21	converted	2	1	
+ISCN0280	5	5.5.18.3	b	iii	karyotype	46,XX,+13,der(13;21)(q10;q10)	46,XX,+13,der(13;21)(q10;q10)	converted	2	1	
+ISCN0281	5	5.5.18.3	b	i	karyotype	46,XX,+21,der(21;21)(q10;q10)	46,XX,+21,der(21;21)(q10;q10)	converted	2	1	
+ISCN0282	5	5.5.18.4	a	i	karyotype	46,XX,t(4;7)(q35;q11.2)[6]/46,XX,t(1;7)(p36.3;q11.2)[4]/46,XX,t(7;9)(q11.2;p24)[3]	46,XX,t(4;7)(q35;q11.2)[6]/46,XX,t(1;7)(p36.3;q11.2)[4]/46,XX,t(7;9)(q11.2;p24)[3]	converted	0	2	
+ISCN0283	5	5.5.18.4	a	ii	karyotype	46,XX,+13,der(13;13)(q10;q10)[5]/45,XX,der(13;15)(q10;q10)[5]	46,XX,+13,der(13;13)(q10;q10)[5]/45,XX,der(13;15)(q10;q10)[5]	converted	4	1	
+ISCN0284	5	5.5.19	d	i	karyotype	44,XX,trc(4;12;9)(q31.2;q22p13;q34)	44,XX,trc(4;12;9)(q31.2;q22p13;q34)	converted	3	1	
+ISCN0285	5	5.5.20	a	i	karyotype	46,XX,trp(1)(q21q32)	46,XX,trp(1)(q21q32)	converted	2	1	
+ISCN0286	5	5.5.20	a	ii	karyotype	46,XX,trp(1)(q32q21)	46,XX,trp(1)(q32q21)	converted	2	1	
+ISCN0287	5	5.6	c	i	karyotype	46,XX,del(6)(q13q23)×2[10]	46,XX,del(6)(q13q23)x2[10]	converted	2	1	
+ISCN0288	5	5.6	c	ii	karyotype	48,XY,+del(6)(q13q23)×2[10]	48,XY,+del(6)(q13q23)x2[10]	converted	4	1	
+ISCN0289	5	5.6	c	iii	karyotype	47,XX,del(6)(q13q23)×2,+del(6)[15]	47,XX,del(6)(q13q23)x2,+del(6)[15]	converted	2	1	
+ISCN0290	5	5.6	c	iv	karyotype	48,XX,del(6)(q13q23)×2,+7,+7[10]	48,XX,del(6)(q13q23)x2,+7,+7[10]	converted	4	1	
+ISCN0291	5	5.6	c	v	karyotype	48,XX,t(8;14)(q24.1;q32),+der(14)t(8;14)×2[10]	48,XX,t(8;14)(q24.1;q32),+der(14)t(8;14)x2[10]	converted	4	3	
+ISCN0292	5	5.6	c	vi	karyotype	92,XXXX,t(8;14)(q24.1;q32)×2[10]	92,XXXX,t(8;14)(q24.1;q32)x2[10]	converted with warning	46	2	ISCN0292_1
+ISCN0293	5	5.6	c	vii	karyotype	94,XXYY,t(8;14)(q24.1;q32)×2,+der(14)t(8;14)×2[15]	94,XXYY,t(8;14)(q24.1;q32)x2,+der(14)t(8;14)x2[15]	converted with warning	50	3	ISCN0293_1
+ISCN0294	5	5.6	c	viii	karyotype	93,XXXX,t(8;14)(q24.1;q32)×2,der(14)t(8;14)×2,+der(14)t(8;14)[15]	93,XXXX,t(8;14)(q24.1;q32)x2,der(14)t(8;14)x2,+der(14)t(8;14)[15]	converted with warning	50	4	ISCN0294_1
+ISCN0295	5	5.6	c	ix	karyotype	94,XXYY,t(8;14)(q24.1;q32)×2,+14,der(14)t(8;14)×2,+der(14)t(8;14)[10]	94,XXYY,t(8;14)(q24.1;q32)x2,+14,der(14)t(8;14)x2,+der(14)t(8;14)[10]	converted with warning	51	4	ISCN0295_1
+ISCN0296	5	5.6	c	x	karyotype	47,XX,+8,i(8)(q10)×2[10]	47,XX,+8,i(8)(q10)x2[10]	converted	4	1	
+ISCN0297	5	5.6	c	xi	karyotype	49,XX,+1,+der(1)t(1;16)(p13;q13)×2,t(1;16)[10]	49,XX,+1,+der(1)t(1;16)(p13;q13)x2,t(1;16)[10]	converted	5	3	
+ISCN0298	5	5.7	a	i	karyotype	26,X,+4,+6,+21[12]	26,X,+4,+6,+21[12]	converted	20	0	
+ISCN0299	5	5.7	a	ii	karyotype	69,XXX,del(7)(p11.2)	69,XXX,del(7)(p11.2)	converted	23	1	
+ISCN0300	5	5.7	a	iii	karyotype	70,XXX,+del(7)(p11.2)	70,XXX,+del(7)(p11.2)	converted	24	1	
+ISCN0301	5	5.7	a	iv	karyotype	71,XXX,+8,+10	71,XXX,+8,+10	converted	25	0	
+ISCN0302	5	5.7	a	v	karyotype	69,XXY,del(7)(q22),inv(7)(p13q22),t(7;14)(p15;q11.1)	69,XXY,del(7)(q22),inv(7)(p13q22),t(7;14)(p15;q11.1)	converted	23	4	
+ISCN0303	5	5.7	a	vi	karyotype	69,XXX,der(7)inv(7)(p13q22)del(7)(q22),t(7;14)(p15;q11.1)	69,XXX,der(7)inv(7)(p13q22)del(7)(q22),t(7;14)(p15;q11.1)	converted	23	3	
+ISCN0304	5	5.7	a	vii	karyotype	92,XXYY,del(7)(p11.2),t(7;14)(p15;q11.1)	92,XXYY,del(7)(p11.2),t(7;14)(p15;q11.1)	converted	46	3	
+ISCN0305	5	5.7	a	viii	karyotype	92,XXYY,del(7)(p11.2),del(7)(q22),del(7)(q34)	92,XXYY,del(7)(p11.2),del(7)(q22),del(7)(q34)	converted	46	3	
+ISCN0306	5	5.7	a	ix	karyotype	89,XXYY,–1,–3,–5,+8,–21[5]	89,XXYY,-1,-3,-5,+8,-21[5]	converted	43	0	
+ISCN0307	5	5.7	b	i	karyotype	76∼102<4n>,XXXX,…[15]	76~102<4n>,XXXX,…[15]	converted with warning	46	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0308	5	5.7	b	ii	karyotype	58<2n>,XY,+X,+4,+6,+8,+10,+11,+14,+14,+17,+18,+21,+21[10]	58<2n>,XY,+X,+4,+6,+8,+10,+11,+14,+14,+17,+18,+21,+21[10]	converted	12	0	
+ISCN0309	6	6.3	a	i	karyotype	46,XY,t(7;11)(p15;p15)[12]/46,XY[8]	46,XY,t(7;11)(p15;p15)[12]/46,XY[8]	converted	0	2	
+ISCN0310	6	6.3	b	i	karyotype	46,XX,t(9;22)(q34;q11.2)[1]/46,XX[19]	46,XX,t(9;22)(q34;q11.2)[1]/46,XX[19]	converted	0	2	
+ISCN0311	6	6.3	c	i	ish	46,XX,del(20)(q11.2q13.3)[1]/46,XX[19].nuc ish (D20S108×1,RH74808×2)[40/200]	46,XX,del(20)(q11.2q13.3)[1]/46,XX[19].nuc ish (D20S108x1,RH74808x2)[40/200]	converted with warning	1	1	Warning in fish reading
+ISCN0312	6	6.3.1		i	karyotype	46,XX[20]	46,XX[20]	converted	0	0	
+ISCN0313	6	6.3.1		ii	karyotype	46,XX,t(8;21)(q22;q22)[23]	46,XX,t(8;21)(q22;q22)[23]	converted	0	2	
+ISCN0314	6	6.3.1		iii	karyotype	46,XX,t(9;22)(q34;q11.2)[18]/45,XX,der(7;9)(q10;q10)t(9;22),der(22)t(9;22)[2]	46,XX,t(9;22)(q34;q11.2)[18]/45,XX,der(7;9)(q10;q10)t(9;22),der(22)t(9;22)[2]	converted	6	0	
+ISCN0315	6	6.3.1	b	i	karyotype	46,XX,t(9;22)(q34;q11.2)[3]/47,XX,+8,t(9;22)[17]	46,XX,t(9;22)(q34;q11.2)[3]/47,XX,+8,t(9;22)[17]	converted	1	2	
+ISCN0316	6	6.3.1	b	ii	ish	46,XX,der(2)t(2;5)(p23;q35)[10]/47,XX,+2,der(2)t(2;5)[16].nuc ish (3′ALK×2,5′ALK×3)(3′ALK con 5′ALK)×2[135/200]/(3′ALK×1,5′ALK×2)(3′ALK con 5′ALK)×1[65/200]	46,XX,der(2)t(2;5)(p23;q35)[10]/47,XX,+2,der(2)t(2;5)[16].nuc ish (3'ALKx2,5'ALKx3)(3'ALK con 5'ALK)x2[135/200]/(3'ALKx1,5'ALKx2)(3'ALK con 5'ALK)x1[65/200]	converted with warning	4	1	Warning in fish reading
+ISCN0317	6	6.3.1	c	i	karyotype	45,XX,−7[10]/47,XX,+8[10]	45,XX,-7[10]/47,XX,+8[10]	converted	2	0	
+ISCN0318	6	6.3.2	a	i	karyotype	45,X,−Y,t(8;21)(q22;q22)[20]	45,X,-Y,t(8;21)(q22;q22)[20]	converted	1	2	
+ISCN0319	6	6.3.2	a	ii	karyotype	46,XX,t(10;11)(p12;q14–22),del(13)(q12q22),i(17)(q10)[10]/46,XX[5]	46,XX,t(10;11)(p12;q14-22),del(13)(q12q22),i(17)(q10)[10]/46,XX[5]	converted	1	5	
+ISCN0320	6	6.3.2	a	iii	karyotype	46,Y,i(X)(q10)[20]/46,XY[10]	46,Y,i(X)(q10)[20]/46,XY[10]	converted	2	1	
+ISCN0321	6	6.3.3.1	a	i	karyotype	46,XY,inv(16)(p13.1q22)[10]/46,XY,del(7)(q21),inv(16)[5]	46,XY,inv(16)(p13.1q22)[10]/46,XY,del(7)(q21),inv(16)[5]	converted	3	2	
+ISCN0322	6	6.3.3.1	b	i	karyotype	46,XY,t(1;19)(q23;p13.3),del(9)(p21)[10]/47,XY,t(1;19),+21[10]	46,XY,t(1;19)(q23;p13.3),del(9)(p21)[10]/47,XY,t(1;19),+21[10]	converted	1	4	
+ISCN0323	6	6.3.3.1	c	i	karyotype	47,XX,t(6;9)(p22;q34),+9[10]/45,XX,t(6;9),−9[10]	47,XX,t(6;9)(p22;q34),+9[10]/45,XX,t(6;9),-9[10]	converted	2	2	
+ISCN0324	6	6.3.3.1	d	i	karyotype	45,XX,−5,add(7)(q34)[15]/45,XX,−5,t(7;8)(q22;q22)[15]	45,XX,-5,add(7)(q34)[15]/45,XX,-5,t(7;8)(q22;q22)[15]	converted with warning	3	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0325	6	6.3.3.1	d	ii	karyotype	47,XY,+8,del(17)(p13)[15]/47,XY,+8,del(17)(q21)[15]	47,XY,+8,del(17)(p13)[15]/47,XY,+8,del(17)(q21)[15]	converted	4	1	
+ISCN0326	6	6.3.3.1	d	iii	karyotype	48,XY,+8,+17[15]/47,XY,+8,del(17)(p13)[15]/47,XY,+8,del(17)(q21)[15]	48,XY,+8,+17[15]/47,XY,+8,del(17)(p13)[15]/47,XY,+8,del(17)(q21)[15]	converted	6	1	
+ISCN0327	6	6.3.3.2	a	i	karyotype	46,XX,t(3;9)(p13;p13)[14]/48,XX,+3,+9[11]/46,XX,t(1;6)(p11;p12)[9]/47,XX,t(6;10)(q12;p15),+7[6]/45,X,−X[3]/46,XX,inv(6)(p22q23)[3]/46,XX[7]	46,XX,t(3;9)(p13;p13)[14]/48,XX,+3,+9[11]/46,XX,t(1;6)(p11;p12)[9]/47,XX,t(6;10)(q12;p15),+7[6]/45,X,-X[3]/46,XX,inv(6)(p22q23)[3]/46,XX[7]	converted	4	2	
+ISCN0328	6	6.3.3.2	b	i	karyotype	47,XX,+8[10]/47,XX,+21[10]	47,XX,+8[10]/47,XX,+21[10]	converted	2	0	
+ISCN0329	6	6.3.3.2	c	i	karyotype	47,XY,+Y[20]/45,X,−Y[20]	47,XY,+Y[20]/45,X,-Y[20]	converted	2	0	
+ISCN0330	6	6.3.3.2	c	ii	karyotype	47,XX,+8[10]/46,XX,t(8;21)(q22;q22)[10]	47,XX,+8[10]/46,XX,t(8;21)(q22;q22)[10]	converted	1	2	
+ISCN0331	6	6.3.3.2	d	i	karyotype	46,XX,del(9)(q13q22)[10]/46,XX,t(9;22)(q34;q11.2)[10]	46,XX,del(9)(q13q22)[10]/46,XX,t(9;22)(q34;q11.2)[10]	converted	1	2	
+ISCN0332	6	6.3.3.2	d	ii	karyotype	46,XY,del(9)(p13)[15]/46,XY,del(9)(q22)[15]	46,XY,del(9)(p13)[15]/46,XY,del(9)(q22)[15]	converted	2	1	
+ISCN0333	6	6.3.3.2	d	iii	karyotype	46,XX,add(7)(q22)[15]/46,XX,t(7;9)(q22;p21)[15]	46,XX,add(7)(q22)[15]/46,XX,t(7;9)(q22;p21)[15]	converted with warning	1	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0334	6	6.3.3.3	a	i	karyotype	45,XY,−5[3]/44,XY,−5,−7[15]/45,XY,−10[15]/46,XY,del(11)(q23)[15]	45,XY,-5[3]/44,XY,-5,-7[15]/45,XY,-10[15]/46,XY,del(11)(q23)[15]	converted	5	1	
+ISCN0335	6	6.3.3.3	a	ii	karyotype	50,XX,t(2;6)(p22;q16),+5,+5,+8,+11[19]/51,sl,+8[7]/52,sdl1,+9[12]/46,XX,del(3)(q13)[11]/47,XX,+7[6]/46,XX,t(1;3)(p22;p14)[4]	50,XX,t(2;6)(p22;q16),+5,+5,+8,+11[19]/51,sl,+8[7]/52,sdl1,+9[12]/46,XX,del(3)(q13)[11]/47,XX,+7[6]/46,XX,t(1;3)(p22;p14)[4]	converted	16	2	
+ISCN0336	6	6.3.3.3	b	i	karyotype	46,XY,t(9;22)(q34;q11.2)[6]/46,XY,t(1;3)(p22;p14)[14]	46,XY,t(9;22)(q34;q11.2)[6]/46,XY,t(1;3)(p22;p14)[14]	converted	0	2	
+ISCN0337	6	6.3.4	f	i	karyotype	46,XY,t(8;21)(q22;q22)[26]/47,XY,t(8;21),+21[7]	46,XY,t(8;21)(q22;q22)[26]/47,XY,t(8;21),+21[7]	converted	1	2	
+ISCN0338	6	6.3.4	f	ii	karyotype	46,XX,t(9;22)(q34;q11.2)[3]/47,sl,+8[17]/48,sdl1,+9[3]/49,sdl2,+11[12]	46,XX,t(9;22)(q34;q11.2)[3]/47,sl,+8[17]/48,sdl1,+9[3]/49,sdl2,+11[12]	converted	6	2	
+ISCN0339	6	6.3.4	f	iii	karyotype	46,XX,t(8;21)(q22;q22)[12]/45,sl,−X[19]/46,sdl1,+8[5]/47,sdl2,+9[8]	46,XX,t(8;21)(q22;q22)[12]/45,sl,-X[19]/46,sdl1,+8[5]/47,sdl2,+9[8]	converted	6	2	
+ISCN0340	6	6.3.4	f	iv	karyotype	48,XX,t(12;16)(q13;p11.1),+17,+20[23]/49,sl,+6[8]/50,sdl,+7,−8,+9[4]	48,XX,t(12;16)(q13;p11.1),+17,+20[23]/49,sl,+6[8]/50,sdl,+7,-8,+9[4]	converted	11	2	
+ISCN0341	6	6.3.4	f	v	karyotype	26,X,+4,+6,+21[3]/52,sl×2[13]	26,X,+4,+6,+21[3]/52,slx2[13]	converted	26	0	
+ISCN0342	6	6.3.4	f	vi	karyotype	52,XX,+4,+4,+6,+6,+21,+21[9]/51,idem,−10[3]/46,XX[18]	52,XX,+4,+4,+6,+6,+21,+21[9]/51,idem,-10[3]/46,XX[18]	converted	13	0	
+ISCN0343	6	6.3.4	f	vii	karyotype	46,XY,t(9;22)(q34;q11.2)[3]/92,sl×2[5]/93,sdl,+8[2]	46,XY,t(9;22)(q34;q11.2)[3]/92,slx2[5]/93,sdl,+8[2]	converted	93	4	
+ISCN0344	6	6.3.4	f	viii	karyotype	46,XY,t(9;22)(q34;q11.2)[3]/47,idem,+8[10]/47,idem,+19[3]/48,idem,+8,+der(22)t(9;22)[4]	46,XY,t(9;22)(q34;q11.2)[3]/47,idem,+8[10]/47,idem,+19[3]/48,idem,+8,+der(22)t(9;22)[4]	converted	5	3	
+ISCN0345	6	6.3.4	f	ix	karyotype	45,XY,−7[5]/46,sl1,+8[6]/46,XY,t(9;22)(q34;q11.2)[3]/92,sl2×2[5]/93,sl2×2,+8[2]	45,XY,-7[5]/46,sl1,+8[6]/46,XY,t(9;22)(q34;q11.2)[3]/92,sl2x2[5]/93,sl2x2,+8[2]	converted with warning	94	2	ISCN0345_4; ISCN0345_5
+ISCN0346	6	6.3.4	f	x	karyotype	48,XX,t(12;16)(q13;p11.1),+17,+20[7]/96,sl×2,inv(3)(q21q26.2),t(3;6)(p25;q21)[19]	48,XX,t(12;16)(q13;p11.1),+17,+20[7]/96,slx2,inv(3)(q21q26.2),t(3;6)(p25;q21)[19]	converted	52	7	
+ISCN0347	6	6.3.4	f	xi	karyotype	53,XY,+1,+12,+14,t(14;18)(q32;q21),+15,+16,+18,+20[21]/53,sl,del(7)(q21)[9]	53,XY,+1,+12,+14,t(14;18)(q32;q21),+15,+16,+18,+20[21]/53,sl,del(7)(q21)[9]	converted	14	4	
+ISCN0348	6	6.3.4	f	xii	karyotype	45,XY,t(1;6)(p34.1;q22),−3[13]/49,sl,+3,+del(7)(q11.2),+8,+9[22]	45,XY,t(1;6)(p34.1;q22),-3[13]/49,sl,+3,+del(7)(q11.2),+8,+9[22]	converted	4	3	
+ISCN0349	6	6.3.4	f	xiii	karyotype	45,XX,dic(9;20)(p13;q11.2)[11]/46,sl,+21[19]	45,XX,dic(9;20)(p13;q11.2)[11]/46,sl,+21[19]	converted	5	1	
+ISCN0350	6	6.3.4	f	xiv	karyotype	47,XX,inv(6)(p21q25),+12,del(13)(q12q14)[17]/47,sl,−inv(6),+mar[11]	47,XX,inv(6)(p21q25),+12,del(13)(q12q14)[17]/47,sl,-inv(6),+mar[11]	converted with warning	2	3	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0351	6	6.3.4	f	xv	karyotype	47,XX,inv(6)(p21q25),+12,del(13)(q12q14)[17]/48,sl,+6,−inv(6),+mar[11]	47,XX,inv(6)(p21q25),+12,del(13)(q12q14)[17]/48,sl,+6,-inv(6),+mar[11]	converted with warning	3	3	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0352	6	6.3.4	f	xvi	karyotype	46,XY,−2,−9,add(10)(q26),del(20)(q11.2q13.3),+mar1,+mar2[15]/44,sl,add(3)(p12),−5,+8,−add(10),−mar2[5]	46,XY,-2,-9,add(10)(q26),del(20)(q11.2q13.3),+mar1,+mar2[15]/44,sl,add(3)(p12),-5,+8,-add(10),-mar2[5]	converted with warning	12	4	Warning in ?,~, marker, unknown additional material or incomplete karyotype detected
+ISCN0353	6	6.3.4	f	xvii	karyotype	46,XY,t(9;22)(q34;q11.2)[10]/45,idem,−Y[4]/47,idem,+8[4]/44,idem,−Y,−7[4]/45,idem,−Y,i(17)(q10)[3]/48,idem,+8,+19[3]/48,idem,+8,+21[3]/45,idem,−Y,−7,+11[3]/45,idem,−Y,−7,+21[3]/45,idem,−Y,−7,+der(22)t(9;22)[3]/46,idem,−Y,i(17),+21[7]/49,idem,+8,+19,+21[3]	46,XY,t(9;22)(q34;q11.2)[10]/45,idem,-Y[4]/47,idem,+8[4]/44,idem,-Y,-7[4]/45,idem,-Y,i(17)(q10)[3]/48,idem,+8,+19[3]/48,idem,+8,+21[3]/45,idem,-Y,-7,+11[3]/45,idem,-Y,-7,+21[3]/45,idem,-Y,-7,+der(22)t(9;22)[3]/46,idem,-Y,i(17),+21[7]/49,idem,+8,+19,+21[3]	converted	52	2	
+ISCN0354	6	6.3.4	f	xviii	karyotype	46,XY,t(8;21)(q22;q22)[29]/47,idem,+9[3]/47,idem,+21[3]/46,idem,−7,+9[6]/45,idem,−5,−7,+9[3]/47,XY,+8[15]/46,X,−Y,+8[3]/46,XY,−7,+8[9]/45,X,−Y,−5,+8[6]/46,X,−Y,+8,del(9)(q22)[2]/46,XY,−7,+8,i(17)(q10)[3]/47,XY,−7,+8,+21[5]	46,XY,t(8;21)(q22;q22)[29]/47,idem,+9[3]/47,idem,+21[3]/46,idem,-7,+9[6]/45,idem,-5,-7,+9[3]/47,XY,+8[15]/46,X,-Y,+8[3]/46,XY,-7,+8[9]/45,X,-Y,-5,+8[6]/46,X,-Y,+8,del(9)(q22)[2]/46,XY,-7,+8,i(17)(q10)[3]/47,XY,-7,+8,+21[5]	converted	25	2	
+ISCN0355	6	6.3.5	d	i	karyotype	45~48,XX,del(3)(p12)[2],−5[4],+8[2],+11[3][cp7]	45~48,XX,del(3)(p12)[2],-5[4],+8[2],+11[3][cp7]	converted with warning	4	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0356	6	6.3.5	d	ii	karyotype	47~55,XX,del(3)(p12),+i(6)(p10),del(7)(q11.2),+8,dup(11)(q13q25),+16,+17,der(18)t(18;20)(q23;q11.1),+21,+21,+22[cp24]	47~55,XX,del(3)(p12),+i(6)(p10),del(7)(q11.2),+8,dup(11)(q13q25),+16,+17,der(18)t(18;20)(q23;q11.1),+21,+21,+22[cp24]	converted with warning	13	5	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0357	6	6.3.5	d	iii	karyotype	63~74(35,X,+X,+1,+6,+8,+10,+11,+14,+15,+18,+19,+21,+22)×2,−2,−5,−16[cp12]	63~74(35,X,+X,+1,+6,+8,+10,+11,+14,+15,+18,+19,+21,+22)x2,-2,-5,-16[cp12]	converted with warning	13	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected; ISCN0357_1
+ISCN0358	6	6.3.5	d	iv	karyotype	69~73,XXY,+Y,+1,−4,−13,del(17)(p11.2),+21,+21,+22[cp10]/46,XY[10]	69~73,XXY,+Y,+1,-4,-13,del(17)(p11.2),+21,+21,+22[cp10]/46,XY[10]	converted with warning	26	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0359	6	6.3.5	e	i	karyotype	48,XX,+7,+9 48,XX,+7,+11 48,XX,+9,+11 48,XX,+9,+13 48,XX,+13,+21	48,XX,+7,+9 48,XX,+7,+11 48,XX,+9,+11 48,XX,+9,+13 48,XX,+13,+21	converted	6	0	
+ISCN0360	6	6.3.5	e	ii	karyotype	42,XX,−2,−16,−21,−22 45,XX,−7,+9,−20 46,XX,−7,+8,−12,+13 43,XX,−7,−18,−20 46,XX,−7,+8	42,XX,-2,-16,-21,-22 45,XX,-7,+9,-20 46,XX,-7,+8,-12,+13 43,XX,-7,-18,-20 46,XX,-7,+8	converted	12	0	
+ISCN0361	6	6.3.5	e	iii	karyotype	51,XY,+1,−7,+8,t(9;22)(q34;q11.2),+11,+13,+19,+der(22)t(9;22) 51,XY,+1,+5,−7,+8,t(9;22)(q34;q11.2),+11,+19,+der(22)t(9;22) 51,XY,+1,+5,−7,+8,t(9;22)(q34;q11.2),+13,+19,+der(22)t(9;22) 52,XY,+1,+5,−7,+8,t(9;22)(q34;q11.2),+11,+13,+19,+der(22)t(9;22) 46,XY,t(9;22)(q34;q11.2)[5]	51,XY,+1,-7,+8,t(9;22)(q34;q11.2),+11,+13,+19,+der(22)t(9;22) 51,XY,+1,+5,-7,+8,t(9;22)(q34;q11.2),+11,+19,+der(22)t(9;22) 51,XY,+1,+5,-7,+8,t(9;22)(q34;q11.2),+13,+19,+der(22)t(9;22) 52,XY,+1,+5,-7,+8,t(9;22)(q34;q11.2),+11,+13,+19,+der(22)t(9;22) 46,XY,t(9;22)(q34;q11.2)[5]	converted with warning	41	10	ISCN0361_1
+ISCN0362	6	6.3.5	e	iv	karyotype	25,XY,−1,−1,−2,−2,inv(3)(q21q26.2),−7,+8,−9,−9,−10,–11,−11,−12,−12,−13,−14,−15,−16,−17,−18,−20,−20,−22,–22 45,XY,inv(3)(q21q26.2),−7,+8,−19 46,XY,inv(3)(q21q26.2),−7,+8 45,XY,inv(3)(q21q26.2),−7 46,XY,inv(3)(q21q26.2),−7,+21 44,XY,−3,inv(3)(q21q26.2),−7 46,XY,inv(3)(q21q26.2),−7,+14 47,XY,inv(3)(q21q26.2),+8 47,XY,inv(3)(q21q26.2),+8,+14,−21 47,XY,inv(3)(q21q26.2),+14 46,XY,inv(3)(q21q26.2)	25,XY,-1,-1,-2,-2,inv(3)(q21q26.2),-7,+8,-9,-9,-10,-11,-11,-12,-12,-13,-14,-15,-16,-17,-18,-20,-20,-22,-22 45,XY,inv(3)(q21q26.2),-7,+8,-19 46,XY,inv(3)(q21q26.2),-7,+8 45,XY,inv(3)(q21q26.2),-7 46,XY,inv(3)(q21q26.2),-7,+21 44,XY,-3,inv(3)(q21q26.2),-7 46,XY,inv(3)(q21q26.2),-7,+14 47,XY,inv(3)(q21q26.2),+8 47,XY,inv(3)(q21q26.2),+8,+14,-21 47,XY,inv(3)(q21q26.2),+14 46,XY,inv(3)(q21q26.2)	converted	28	11	
+ISCN0363	6	6.3.5	e	v	karyotype	48,X,i(X)(q10),+8,+9 47,XX,+9,del(17)(p13) 47,X,i(X)(q10),+11 47,X,i(X)(q10),+9,del(17)(p13) 47,X,i(X)(q10),+8 48,XX,+8,+9	48,X,i(X)(q10),+8,+9 47,XX,+9,del(17)(p13) 47,X,i(X)(q10),+11 47,X,i(X)(q10),+9,del(17)(p13) 47,X,i(X)(q10),+8 48,XX,+8,+9	converted	15	4	
+ISCN0364	6	6.3.5	e	vi	karyotype	45,X,−X 45,X,−X,del(16)(q24) 46,X,−X,del(16)(q24),+21 46,X,−X,+21 44,X,−X,−7 46,XX	45,X,-X 45,X,-X,del(16)(q24) 46,X,-X,del(16)(q24),+21 46,X,-X,+21 44,X,-X,-7 46,XX	converted	6	1	
+ISCN0365	6	6.3.5	f	i	karyotype	45,XX,−15,del(17)(p11.3) 46,XX,+7,−15,del(17)(p11.3) 46,XX,+12,−15 47,XX,+7 47,XX,+15,del(17)(p11.3) 48,XX,+12,+15	45,XX,-15,del(17)(p11.3) 46,XX,+7,-15,del(17)(p11.3) 46,XX,+12,-15 47,XX,+7 47,XX,+15,del(17)(p11.3) 48,XX,+12,+15	error	3	0	Error in `[.data.frame`(coord, , 4): undefined columns selected  in 4 field; Error in `[.data.frame`(coord, , 4): undefined columns selected  in 8 field; Error in `[.data.frame`(coord, , 4): undefined columns selected  in 16 field
+ISCN0366	6	6.3.6	c	i	karyotype	46,XX,del(1)(q21),inc[4]	46,XX,del(1)(q21),inc[4]	converted with warning	1	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0367	6	6.3.6	c	ii	karyotype	46,XX,der(19)t(1;19)(q23;p13),inc[4]	46,XX,der(19)t(1;19)(q23;p13),inc[4]	converted with warning	2	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0368	6	6.3.6	c	iii	karyotype	53~57,XY,+1,+3,+6,t(9;22)(q34;q11.2),+21,+3mar,inc[cp10]	53~57,XY,+1,+3,+6,t(9;22)(q34;q11.2),+21,+3mar,inc[cp10]	converted with warning	4	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0369	6	6.3.6	c	iv	ish	45~47,XY,–5,inc[cp2]/46,XY[19].nuc ish (D5S721/D5S23,CSF1R)×1[25/200]	45~47,XY,-5,inc[cp2]/46,XY[19].nuc ish (D5S721/D5S23,CSF1R)x1[25/200]	converted with warning	1	0	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0370	6	6.3.6	c	v	karyotype	3 1<2n>,XY,−1,−2,inv(3)(q21q26.2),−7,+8,−9,−9,−10,−12,−13,−14,−15,−16,−17,−18,−21,−21,−22 45,XY,inv(3)(q21q26.2),−7,+8,−9	3 1<2n>,XY,-1,-2,inv(3)(q21q26.2),-7,+8,-9,-9,-10,-12,-13,-14,-15,-16,-17,-18,-21,-21,-22 45,XY,inv(3)(q21q26.2),-7,+8,-9	not run (not a karyotype)			
+ISCN0371	6	6.3.7	f	i	karyotype	81<3n>,XXX,+X,+X,+X,+X,+X,+1,+1,+3,+3,+14,+14,+14,−15,+21[10]	81<3n>,XXX,+X,+X,+X,+X,+X,+1,+1,+3,+3,+14,+14,+14,-15,+21[10]	converted	35	0	
+ISCN0372	6	6.3.7	f	ii	karyotype	58<2n>,XY,+X,+4,+6,+8,+9,+10,+14,+14,+17,+18,+21,+21[20]	58<2n>,XY,+X,+4,+6,+8,+9,+10,+14,+14,+17,+18,+21,+21[20]	converted	12	0	
+ISCN0373	6	6.3.7	g	i	karyotype	46,XX,−5,+8[10]	46,XX,-5,+8[10]	converted	2	0	
+ISCN0374	6	6.3.7	g	ii	karyotype	69<3n>,XXY,−5,−7,+10,+17[8]	69<3n>,XXY,-5,-7,+10,+17[8]	converted	23	0	
+ISCN0375	6	6.3.7	i	i	karyotype	25,X,+Y,+21[1]/50,XY,+X,+Y,+21,+21[19]	25,X,+Y,+21[1]/50,XY,+X,+Y,+21,+21[19]	converted	27	0	
+ISCN0376	6	6.3.7	i	ii	karyotype	50(25,X,+X,+21)×2[9]/46,XX[11]	50(25,X,+X,+21)x2[9]/46,XX[11]	skipped with warning	0	0	ISCN0376_1
+ISCN0377	6	6.3.7	i	iii	karyotype	55,XX,+X,+X,+6,+10,+10,+18,+18,der(18)t(18;19)(q21;p11~12)x2,+21,+21[7]/46,XY[13]	55,XX,+X,+X,+6,+10,+10,+18,+18,der(18)t(18;19)(q21;p11~12)x2,+21,+21[7]/46,XY[13]	converted with warning	9	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0378	6	6.3.7	i	iv	karyotype	68,XY,−X[10]	68,XY,-X[10]	converted	22	0	
+ISCN0379	6	6.3.7	i	v	karyotype	26,X,+Y,t(6;14)(q13;q32),+14,+21[6]/27,idem,+18[2]/52,idem×2[9]/46,XY[4]	26,X,+Y,t(6;14)(q13;q32),+14,+21[6]/27,idem,+18[2]/52,idemx2[9]/46,XY[4]	converted	49	4	
+ISCN0380	6	6.3.7	i	vi	karyotype	32,−X,+Y,+3,+5,+7,+9,+11,+15,+18,+19,+21[16]/46,XY[14]	32,-X,+Y,+3,+5,+7,+9,+11,+15,+18,+19,+21[16]/46,XY[14]	converted	16	0	
+ISCN0381	6	6.4	f	i	karyotype	47,XXYc[5]/46,XY[15] or 47,XY,+X[5]/46,XY[15]	47,XXYc[5]/46,XY[15] or 47,XY,+X[5]/46,XY[15]	converted	2	0	
+ISCN0382	6	6.4	f	ii	karyotype	48,XX,+8,+21c[20]	48,XX,+8,+21c[20]	converted	2	0	
+ISCN0383	6	6.4	f	iii	karyotype	47,X,t(X;18)(p11.1;q11.1),+21c[20]	47,X,t(X;18)(p11.1;q11.1),+21c[20]	converted	1	2	
+ISCN0384	6	6.4	f	iv	karyotype	47,XXYc,t(9;22)(q34;q11.2)[20]	47,XXYc,t(9;22)(q34;q11.2)[20]	converted	1	2	
+ISCN0385	6	6.4	f	v	karyotype	48,XY,+8,inv(10)(p12q22)mat,+21[20]	48,XY,+8,inv(10)(p12q22)mat,+21[20]	converted	2	0	
+ISCN0386	6	6.4	f	vi	karyotype	47,XX,del(5)(q15),+mar c[20]	47,XX,del(5)(q15),+mar c[20]	converted with warning	1	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0387	6	6.4	f	vii	karyotype	48,XY,+8,+21c[3]/49,idem,+9[5]/47,XY,+21c[12]	48,XY,+8,+21c[3]/49,idem,+9[5]/47,XY,+21c[12]	converted	6	0	
+ISCN0388	6	6.4	f	viii	karyotype	47,XX,t(2;13)(q37;q14),der(14;21)(q10;q10)c,+18,+mar[3]/45,XX,der(14;21)c[17]	47,XX,t(2;13)(q37;q14),der(14;21)(q10;q10)c,+18,+mar[3]/45,XX,der(14;21)c[17]	converted with warning	3	3	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0389	6	6.4	g	i	karyotype	46,XXYc,−X[20]	46,XXYc,-X[20]	converted	0	0	
+ISCN0390	6	6.4	g	ii	karyotype	46,XX,+21c,−21[20]	46,XX,+21c,-21[20]	converted	0	0	
+ISCN0391	6	6.4	g	iii	karyotype	45,Xc,t(X;18)(p11.1;q11.1)[20]	45,Xc,t(X;18)(p11.1;q11.1)[20]	converted	0	2	
+ISCN0392	6	6.4	g	iv	karyotype	46,XX,der(9)t(9;11)(p22;q23)t(11;12)(p13;q22)c,der(11)t(9;11)t(11;12)c,der(12)t(11;12)c[20]	46,XX,der(9)t(9;11)(p22;q23)t(11;12)(p13;q22)c,der(11)t(9;11)t(11;12)c,der(12)t(11;12)c[20]	error	3	2	Error in temp[[lengthcount * 2]]: subscript out of bounds  in 4 field
+ISCN0393	6	6.4	g	v	karyotype	44,X,−Y,der(13;14)(q10;q10)c[5]/45,XY,der(11)t(11;14)(q13;q32),der(13;14)(q10;q10)c t(11;14)[5]/45,XY,der(13;14)(q10;q10)c[5]	44,X,-Y,der(13;14)(q10;q10)c[5]/45,XY,der(11)t(11;14)(q13;q32),der(13;14)(q10;q10)c t(11;14)[5]/45,XY,der(13;14)(q10;q10)c[5]	converted	9	2	
+ISCN0394	6	6.4	g	vi	karyotype	46,XY,t(2;15)(q21;q26.1)mat,der(6)t(6;17)(q23;q21),der(7;12)(p10;q10),+mar[cp3]/46,XY,t(2;15) mat[7]//46,XX,t(2;15)c[10]	46,XY,t(2;15)(q21;q26.1)mat,der(6)t(6;17)(q23;q21),der(7;12)(p10;q10),+mar[cp3]/46,XY,t(2;15) mat[7]//46,XX,t(2;15)c[10]	converted with warning	6	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected; Warning in karyotype is incorrect
+ISCN0395	7	7.2.2		i	ish	ish 17p11.2(RAI1)×2	ish 17p11.2(RAI1)x2	not run (not a karyotype)			
+ISCN0396	7	7.2.2		ii	ish	46,XX.ish X(DXZ1×2,SRY×0)	46,XX.ish X(DXZ1x2,SRYx0)	skipped with warning	0	0	Warning in fish reading
+ISCN0397	7	7.2.2		iii	ish	46,XY.ish X(DXZ1)×1,Y(SRY,DYZ3)×1	46,XY.ish X(DXZ1)x1,Y(SRY,DYZ3)x1	skipped with warning	0	0	Warning in fish reading
+ISCN0398	7	7.2.2		iv	ish	46,XY.ish 4p16.3(NSD2/D4S166)×2	46,XY.ish 4p16.3(NSD2/D4S166)x2	skipped with warning	0	0	Warning in fish reading
+ISCN0399	7	7.2.2		v	ish	46,XY.ish 22q11.2(D22S75)×2	46,XY.ish 22q11.2(D22S75)x2	skipped with warning	0	0	Warning in fish reading
+ISCN0400	7	7.2.2		vi	ish	46,XX.ish 17p11.2(RAI1)×2,21q22.13(D21S259/D21S341/D21S342)×2	46,XX.ish 17p11.2(RAI1)x2,21q22.13(D21S259/D21S341/D21S342)x2	skipped with warning	0	0	Warning in fish reading
+ISCN0401	7	7.2.2		vii	ish	46,XY.ish 13(D13Z1/D21Z1)×2,21(D13Z1/D21Z1)×2	46,XY.ish 13(D13Z1/D21Z1)x2,21(D13Z1/D21Z1)x2	skipped with warning	0	0	Warning in fish reading
+ISCN0402	7	7.2.2		viii	ish	ish 13(D13S319,LAMP1)×2[10]	ish 13(D13S319,LAMP1)x2[10]	not run (not a karyotype)			
+ISCN0403	7	7.2.2		ix	ish	46,XX[20].ish 13q14(D13S319)×2[10],14q32(IGH)×2[10],16q23(MAF)×2[10]	46,XX[20].ish 13q14(D13S319)x2[10],14q32(IGH)x2[10],16q23(MAF)x2[10]	skipped with warning	0	0	Warning in fish reading
+ISCN0404	7	7.2.3		i	ish	46,XX.ish del(7)(q11.23q11.23)(ELN–,D7S486/D7S522+)	46,XX.ish del(7)(q11.23q11.23)(ELN-,D7S486/D7S522+)	skipped with warning	0	0	Warning in fish reading
+ISCN0405	7	7.2.3		ii	ish	46,XX.ish del(22)(q11.2q11.2)(D22S75–,ARSA+)	46,XX.ish del(22)(q11.2q11.2)(D22S75-,ARSA+)	skipped with warning	0	0	Warning in fish reading
+ISCN0406	7	7.2.3		iii	ish	ish del(22)(q11.2q11.2)(N25–,ARSA+)	ish del(22)(q11.2q11.2)(N25-,ARSA+)	not run (not a karyotype)			
+ISCN0407	7	7.2.3		iv	ish	ish del(22)(q13.13q13.3 or q13.3)(D22S75+,ARSA–)	ish del(22)(q13.13q13.3 or q13.3)(D22S75+,ARSA-)	not run (not a karyotype)			
+ISCN0408	7	7.2.3		v	ish	46,XX,ins(2)(p13q21q31).ish ins(2)(wcp2+)	46,XX,ins(2)(p13q21q31).ish ins(2)(wcp2+)	skipped with warning	0	1	Warning in fish reading
+ISCN0409	7	7.2.3		vi	ish	46,XX.ish der(X)t(X;Y)(p22.?3;p11.?2)(SRY+,DXZ1+)	46,XX.ish der(X)t(X;Y)(p22.?3;p11.?2)(SRY+,DXZ1+)	skipped with warning	0	0	Warning in fish reading
+ISCN0410	7	7.2.3		vii	ish	46,XX.ish der(X)ins(X;Y)(p22.?3;p11.?2p11.?2)(SRY+,DXZ1+) or der(X)t(X;Y)(p22.?3;p11.?2)(SRY+,DXZ1+)	46,XX.ish der(X)ins(X;Y)(p22.?3;p11.?2p11.?2)(SRY+,DXZ1+) or der(X)t(X;Y)(p22.?3;p11.?2)(SRY+,DXZ1+)	skipped with warning	0	0	Warning in fish reading
+ISCN0411	7	7.2.3		viii	ish	46,XX.ish der(7)ins(7;Y)(q22;p11.?2p11.?2)(SRY+)	46,XX.ish der(7)ins(7;Y)(q22;p11.?2p11.?2)(SRY+)	skipped with warning	0	0	Warning in fish reading
+ISCN0412	7	7.2.3		ix	ish	46,XX,t(2;17)(q32;q24)[20].ish t(2;17)(q32;q24.3)(AC005181+;AC005181+)[20]	46,XX,t(2;17)(q32;q24)[20].ish t(2;17)(q32;q24.3)(AC005181+;AC005181+)[20]	skipped with warning	0	2	Warning in fish reading
+ISCN0413	7	7.2.3		x	ish	47,XY,+mar.ish der(8)(D8Z2+)	47,XY,+mar.ish der(8)(D8Z2+)	skipped with warning	0	0	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0414	7	7.2.3		xi	ish	46,XY.ish dup(17)(p11.2p11.2)(RAI1++)	46,XY.ish dup(17)(p11.2p11.2)(RAI1++)	skipped with warning	0	0	Warning in fish reading
+ISCN0415	7	7.2.3		xii	ish	46,XX[20].ish inv(21)(q11.2q22.1)(q11.2)(RUNX1+)(q22.1)(RUNX1–)[5]	46,XX[20].ish inv(21)(q11.2q22.1)(q11.2)(RUNX1+)(q22.1)(RUNX1-)[5]	skipped with warning	0	0	Warning in fish reading
+ISCN0416	7	7.2.3		xiii	ish	ish del(22)(q11.2q11.2)(D22S75–,ARSA+) ,del(22)(q11.2q11.2)(D22S75–,ARSA+)	ish del(22)(q11.2q11.2)(D22S75-,ARSA+) ,del(22)(q11.2q11.2)(D22S75-,ARSA+)	not run (not a karyotype)			
+ISCN0417	7	7.2.3		xiv	ish	47,XX,+mar.ish mar(Acro-p+)	47,XX,+mar.ish mar(Acro-p+)	skipped with warning	0	0	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0418	7	7.2.3		xv	ish	47,XY,+mar.ish mar(Acro-p+,Acro-p+)	47,XY,+mar.ish mar(Acro-p+,Acro-p+)	skipped with warning	0	0	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0419	7	7.2.3		xvi	ish	46,XY,ins(5;2)(p14;q22q32).ish ins(5;2)(wcp2+;wcp2+)	46,XY,ins(5;2)(p14;q22q32).ish ins(5;2)(wcp2+;wcp2+)	skipped with warning	0	2	Warning in fish reading
+ISCN0420	7	7.2.3		xvii	ish	46,XY,ins(5;2)(p14;q32q22).ish der(5)ins(5;2)(wcp2+)	46,XY,ins(5;2)(p14;q32q22).ish der(5)ins(5;2)(wcp2+)	skipped with warning	0	2	Warning in fish reading
+ISCN0421	7	7.2.3		xviii	ish	46,XX,add(4)(q31).ish der(4)dup(4)(q31q3?4)(wcp4+) add(4)(q3?4)(wcp4–)	46,XX,add(4)(q31).ish der(4)dup(4)(q31q3?4)(wcp4+) add(4)(q3?4)(wcp4-)	converted with warning	1	1	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0422	7	7.2.4		i	ish	46,X,+r.ish r(X)(wcpX+,DXZ1+)	46,X,+r.ish r(X)(wcpX+,DXZ1+)	converted with warning	1	0	Warning in fish reading
+ISCN0423	7	7.2.4		ii	ish	46,XX,dup(5)(p15.3p14).ish dup(5)(wcp5+,D5S721/D5S23+,D5S721/D5S23+)	46,XX,dup(5)(p15.3p14).ish dup(5)(wcp5+,D5S721/D5S23+,D5S721/D5S23+)	converted with warning	1	1	Warning in fish reading
+ISCN0424	7	7.2.4		iii	ish	46,XX,del(15)(q11.2q13).ish del(15)(SNRPN–,D15S10–)	46,XX,del(15)(q11.2q13).ish del(15)(SNRPN-,D15S10-)	converted with warning	1	1	Warning in fish reading
+ISCN0425	7	7.2.4		iv	ish	46,XY.ish del(15)(q11.2q11.2)(SNRPN–,D15S10–)	46,XY.ish del(15)(q11.2q11.2)(SNRPN-,D15S10-)	skipped with warning	0	0	Warning in fish reading
+ISCN0426	7	7.2.4		v	ish	47,XX,+mar.ish add(16)(p?)(wcp16–,D16Z2+,wcp16+)	47,XX,+mar.ish add(16)(p?)(wcp16-,D16Z2+,wcp16+)	skipped with warning	0	0	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0427	7	7.2.4		vi	ish	47,XY,+mar.ish der(17)(wcp17+,D17Z1+)	47,XY,+mar.ish der(17)(wcp17+,D17Z1+)	skipped with warning	0	0	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0428	7	7.2.4		vii	ish	46,XX[20].ish ins(15;17)(q24.1;q21q21)(PML+,RARA+;RARA+)[5]	46,XX[20].ish ins(15;17)(q24.1;q21q21)(PML+,RARA+;RARA+)[5]	skipped with warning	0	0	Warning in fish reading
+ISCN0429	7	7.2.4		viii	ish	46,XX[20].ish t(12;21)(p13.2;q22.1)(RUNX1+,ETV6+;RUNX1+,ETV6+)[5]	46,XX[20].ish t(12;21)(p13.2;q22.1)(RUNX1+,ETV6+;RUNX1+,ETV6+)[5]	skipped with warning	0	0	Warning in fish reading
+ISCN0430	7	7.2.4		ix	ish	47,XY,+der(4)t(4;11)(q21;q23),t(4;11)[20].ish der(4)(3′KMT2A+),t(4;11)(3′KMT2A+;5′KMT2A+,3′KMT2A–)[5]	47,XY,+der(4)t(4;11)(q21;q23),t(4;11)[20].ish der(4)(3'KMT2A+),t(4;11)(3'KMT2A+;5'KMT2A+,3'KMT2A-)[5]	converted with warning	2	3	Warning in fish reading
+ISCN0431	7	7.2.4		x	ish	46,XX,inv(16)(p13.1q22)[20].ish inv(16)(p13.1)(CBFB+,MYH11+)(q22)(CBFB+,MYH11+)[5]	46,XX,inv(16)(p13.1q22)[20].ish inv(16)(p13.1)(CBFB+,MYH11+)(q22)(CBFB+,MYH11+)[5]	skipped with warning	0	1	Warning in fish reading
+ISCN0432	7	7.2.4		xi	ish	46,XY,t(9;22)(q34;q11.2)[20].ish t(9;22)(ABL1−;BCR+,ABL1+)[5]	46,XY,t(9;22)(q34;q11.2)[20].ish t(9;22)(ABL1-;BCR+,ABL1+)[5]	skipped with warning	0	2	Warning in fish reading
+ISCN0433	7	7.2.4		xii	ish	47,XY,t(9;22)(q34;q11.2),+der(22)t(9;22)[20].ish t(9;22)(ABL1−;BCR+,ABL1+),der(22)(BCR+,ABL1+)[5]	47,XY,t(9;22)(q34;q11.2),+der(22)t(9;22)[20].ish t(9;22)(ABL1-;BCR+,ABL1+),der(22)(BCR+,ABL1+)[5]	converted with warning	2	3	Warning in fish reading
+ISCN0434	7	7.2.4		xiii	ish	46,XX,t(9;22)(q34;q11.2)[10].ish t(9;22)(ABL1+,BCR+;BCR+,ABL1+)[5]	46,XX,t(9;22)(q34;q11.2)[10].ish t(9;22)(ABL1+,BCR+;BCR+,ABL1+)[5]	skipped with warning	0	2	Warning in fish reading
+ISCN0435	7	7.2.4		xiv	ish	46,XX,t(9;22)(q34;q11.2)[20].ish der(9)t(9;22)del(9)(q34q34) (ABL1–,BCR+),der(22)t(9;22)(BCR+,ABL1+)[5]	46,XX,t(9;22)(q34;q11.2)[20].ish der(9)t(9;22)del(9)(q34q34) (ABL1-,BCR+),der(22)t(9;22)(BCR+,ABL1+)[5]	skipped with warning	0	2	Warning in fish reading
+ISCN0436	7	7.2.4		xv	ish	46,XX,t(9;22)(q34;q11.2)[20].ish der(9)t(9;22)del(9)(q34q34)(ASS1–,ABL1–,BCR+),der(22) t(9;22)(BCR+,ABL1+)[5]	46,XX,t(9;22)(q34;q11.2)[20].ish der(9)t(9;22)del(9)(q34q34)(ASS1-,ABL1-,BCR+),der(22) t(9;22)(BCR+,ABL1+)[5]	skipped with warning	0	2	Warning in fish reading
+ISCN0437	7	7.2.4		xvi	ish	47,XX,t(9;22;10)(q34;q11.2;q22),+der(22)t(9;22;10)[20].ish der(9)t(9;22;10)del(9)(q34q34)(ABL1–),der(10)t(9;22;10)del(22)(q11.2q11.2)(BCR–),der(22)t(9;22;10)×2(BCR+,ABL1+)[5]	47,XX,t(9;22;10)(q34;q11.2;q22),+der(22)t(9;22;10)[20].ish der(9)t(9;22;10)del(9)(q34q34)(ABL1-),der(10)t(9;22;10)del(22)(q11.2q11.2)(BCR-),der(22)t(9;22;10)x2(BCR+,ABL1+)[5]	converted with warning	2	4	Warning in fish reading
+ISCN0438	7	7.2.4		xvii	ish	46,XX,t(9;22;10)(q34;q11.2;q22)[21].ish der(9)t(9;22;10)del(9)(q34q34)(wcp9+,ABL1–,wcp10+),der(10)t(9;22;10)del(22)(q11.2q11.2)(wcp10+,BCR–,wcp22+),der(22)t(9;22;10)(wcp22+,BCR+,ABL1+,wcp9+)[10]	46,XX,t(9;22;10)(q34;q11.2;q22)[21].ish der(9)t(9;22;10)del(9)(q34q34)(wcp9+,ABL1-,wcp10+),der(10)t(9;22;10)del(22)(q11.2q11.2)(wcp10+,BCR-,wcp22+),der(22)t(9;22;10)(wcp22+,BCR+,ABL1+,wcp9+)[10]	skipped with warning	0	3	Warning in fish reading
+ISCN0439	7	7.2.4		xviii	ish	46,X,?i(Y)(p10).ish idic(Y)(q11.?21)(SRY+,DYZ3+,DYZ1–,DYZ3+,SRY+)	46,X,?i(Y)(p10).ish idic(Y)(q11.?21)(SRY+,DYZ3+,DYZ1-,DYZ3+,SRY+)	skipped with warning	0	1	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0440	7	7.2.4		xix	ish	46,XX,t(2;17)(q32;q24)[20].ish t(2;17)(q32;q24.3)(RP11–76G4+;RP11–134J16+,RP11–76G4–)[20]	46,XX,t(2;17)(q32;q24)[20].ish t(2;17)(q32;q24.3)(RP11-76G4+;RP11-134J16+,RP11-76G4-)[20]	skipped with warning	0	2	Warning in fish reading
+ISCN0441	7	7.2.4		xx	ish	45,XY,der(14;21)(q10;q10).ish dic(14;21)(p11.2;p11.2)(D14Z1/D22Z1+;D13Z1/D21Z1+)	45,XY,der(14;21)(q10;q10).ish dic(14;21)(p11.2;p11.2)(D14Z1/D22Z1+;D13Z1/D21Z1+)	converted with warning	2	1	Warning in fish reading
+ISCN0442	7	7.2.4		xxi	ish	47,XY,+mar.ish der(17)add(17)(p11.2)del(17)(q1?1.2)(wcp17–,wcp17+,CMT1A+,D17Z1+)	47,XY,+mar.ish der(17)add(17)(p11.2)del(17)(q1?1.2)(wcp17-,wcp17+,CMT1A+,D17Z1+)	skipped with warning	0	0	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0443	7	7.2.4		xxii	ish	46,XY.ish del(15)(q11.2q12)(D15S11+,SNRPN–,D15S10–,GABRB3+)	46,XY.ish del(15)(q11.2q12)(D15S11+,SNRPN-,D15S10-,GABRB3+)	skipped with warning	0	0	Warning in fish reading
+ISCN0444	7	7.2.4		xxiii	ish	46,X,r(X)(p22.3q22).ish r(X)(KAL1+,DXZ1+,XIST+,DXZ4–)	46,X,r(X)(p22.3q22).ish r(X)(KAL1+,DXZ1+,XIST+,DXZ4-)	converted with warning	1	1	Warning in fish reading
+ISCN0445	7	7.2.4		xxiv	ish	47,XX,+mar.ish der(18)t(18;19)(wcp18+,D18Z1+,wcp19+)	47,XX,+mar.ish der(18)t(18;19)(wcp18+,D18Z1+,wcp19+)	skipped with warning	0	0	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0446	7	7.2.4		xxv	ish	47,XY,+dic(15;15)(q11.1;q11.1).ish dic(15;15)(D15Z1+,D15Z4+,SNRPN–;SNRPN–,D15Z4+,D15Z1+)	47,XY,+dic(15;15)(q11.1;q11.1).ish dic(15;15)(D15Z1+,D15Z4+,SNRPN-;SNRPN-,D15Z4+,D15Z1+)	converted with warning	2	1	Warning in fish reading
+ISCN0447	7	7.2.4		xxvi	ish	46,XX,del(13)(q12q14)[20].ish 4p16.3(FGFR3)×2[10],del(13)(D13S319–)[10],14q32(IGH)×2[10]	46,XX,del(13)(q12q14)[20].ish 4p16.3(FGFR3)x2[10],del(13)(D13S319-)[10],14q32(IGH)x2[10]	converted with warning	1	1	Warning in fish reading
+ISCN0448	7	7.2.4		xxvii	ish	46,XX.ish t(4;11)(p16.3;p15)(dj908H22+,CTC-36P21–,WHS+,D4Z1+;CTC-36P21+,dj908H22–)	46,XX.ish t(4;11)(p16.3;p15)(dj908H22+,CTC-36P21-,WHS+,D4Z1+;CTC-36P21+,dj908H22-)	skipped with warning	0	0	Warning in fish reading
+ISCN0449	7	7.2.4		xxviii	ish	46,XX.ish der(4)t(4;11)(p16.3;p15)(dj908H22+,CTC-36P21–,WHS+,D4Z1+)dmat	46,XX.ish der(4)t(4;11)(p16.3;p15)(dj908H22+,CTC-36P21-,WHS+,D4Z1+)dmat	skipped with warning	0	0	Warning in fish reading
+ISCN0450	7	7.2.4		xxix	ish	46,XX,add(4)(p16.3).ish dup(4)(wcp4+,RP11–1076P8+,WHS+,RP11–1076P8+,WHS+)	46,XX,add(4)(p16.3).ish dup(4)(wcp4+,RP11-1076P8+,WHS+,RP11-1076P8+,WHS+)	converted with warning	1	1	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0451	7	7.2.4		xxx	ish	46,XX,add(4)(p16.3).ish dup(4)(wcp4+,RP11–1076P8+,WHS+,WHS+,RP11–1076P8+)	46,XX,add(4)(p16.3).ish dup(4)(wcp4+,RP11-1076P8+,WHS+,WHS+,RP11-1076P8+)	converted with warning	1	1	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0452	7	7.2.4		xxxi	ish	46,XX,t(6;11)(q23;q22).ish t(6;11)(RP4–609N19+,RP11–226I21–,RP11–469N6+;RP11–652O18+,RP11–469N6–,RP11–226I21+)	46,XX,t(6;11)(q23;q22).ish t(6;11)(RP4-609N19+,RP11-226I21-,RP11-469N6+;RP11-652O18+,RP11-469N6-,RP11-226I21+)	skipped with warning	0	2	Warning in fish reading
+ISCN0453	7	7.2.4		xxxii	ish	46,XX,t(14;18)(q32;q21)[20].ish t(14;18)(IGH+,BCL2+;BCL2+,IGH+)[20]/der(14)t(14;18) del(14)(q32)(IGH–,BCL2–),der(18)t(14;18)(BCL2+,IGH+)[10]	46,XX,t(14;18)(q32;q21)[20].ish t(14;18)(IGH+,BCL2+;BCL2+,IGH+)[20]/der(14)t(14;18) del(14)(q32)(IGH-,BCL2-),der(18)t(14;18)(BCL2+,IGH+)[10]	skipped with warning	0	2	Warning in fish reading
+ISCN0454	7	7.2.5		i	ish	46,XX.ish 17p11.2(RAI1)enh	46,XX.ish 17p11.2(RAI1)enh	skipped with warning	0	0	Warning in fish reading
+ISCN0455	7	7.2.5		ii	ish	46,X,del(X)(p11.4p11.2).ish del(X)(p11.4p11.22)(RP11–265P11,RP1–112K5)dim	46,X,del(X)(p11.4p11.2).ish del(X)(p11.4p11.22)(RP11-265P11,RP1-112K5)dim	converted with warning	1	1	Warning in fish reading
+ISCN0456	7	7.2.6.1		i	ish	ish (subtel41)×2	ish (subtel41)x2	not run (not a karyotype)			
+ISCN0457	7	7.2.6.1		ii	ish	ish 1p36.33(CEB108/T7)×2,4p16.3(GS10K2/T7)×2	ish 1p36.33(CEB108/T7)x2,4p16.3(GS10K2/T7)x2	not run (not a karyotype)			
+ISCN0458	7	7.2.6.2		i	ish	ish t(13;20)(q34;p13)(163C9–,dj1061L1+;dj1061L1–,163C9+)	ish t(13;20)(q34;p13)(163C9-,dj1061L1+;dj1061L1-,163C9+)	not run (not a karyotype)			
+ISCN0459	7	7.2.6.2		ii	ish	ish der(13)t(13;20)(q34;p13)(163C9–,dj1061L1+)	ish der(13)t(13;20)(q34;p13)(163C9-,dj1061L1+)	not run (not a karyotype)			
+ISCN0460	7	7.2.6.2		iii	ish	46,XY,rec(4)dup(4p)inv(4)(p16.1q34)dmat.ish rec(4)dup(4p)(D4S3359+,D4S2930–,D4S3359+)	46,XY,rec(4)dup(4p)inv(4)(p16.1q34)dmat.ish rec(4)dup(4p)(D4S3359+,D4S2930-,D4S3359+)	error	0	0	Warning in fish reading; Error in temp[[(lengthcount * 2):length(temp)]]: subscript out of bounds  in 3 field
+ISCN0461	7	7.2.8		i	ish	46,XX,?dup(18)(p11.3p11.2).ish dup(18)(pcp18p+)	46,XX,?dup(18)(p11.3p11.2).ish dup(18)(pcp18p+)	skipped with warning	0	1	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0462	7	7.2.8		ii	ish	46,XY,inv(8)(p21q13).ish inv(8)(pcp8p+,pcp8p+)	46,XY,inv(8)(p21q13).ish inv(8)(pcp8p+,pcp8p+)	skipped with warning	0	1	Warning in fish reading
+ISCN0463	7	7.2.8		iii	ish	46,X,r(X)(p22.1q13).ish r(X)(pcpXp+,DXZ1+,pcpXq+,XIST+)	46,X,r(X)(p22.1q13).ish r(X)(pcpXp+,DXZ1+,pcpXq+,XIST+)	converted with warning	2	1	Warning in fish reading
+ISCN0464	7	7.3.2		i	ish	nuc ish (D21S259/D21S341/D21S342)×2	nuc ish (D21S259/D21S341/D21S342)x2	not run (not a karyotype)			
+ISCN0465	7	7.3.2		ii	ish	46,XY[20].nuc ish (TP53)×2[200]	46,XY[20].nuc ish (TP53)x2[200]	skipped with warning	0	0	Warning in fish reading
+ISCN0466	7	7.3.2		iii	ish	nuc ish (ANOS1,D21S65)×2	nuc ish (ANOS1,D21S65)x2	not run (not a karyotype)			
+ISCN0467	7	7.3.2		iv	ish	nuc ish (ABL1,BCR)×2[200]	nuc ish (ABL1,BCR)x2[200]	not run (not a karyotype)			
+ISCN0468	7	7.3.2		v	ish	46,XY[20].ish 9q34(ABL1)×2 ,22q11.2(BCR)×2[20].nuc ish (ABL1,BCR)×2[100],(TP53)×2[200]	46,XY[20].ish 9q34(ABL1)x2 ,22q11.2(BCR)x2[20].nuc ish (ABL1,BCR)x2[100],(TP53)x2[200]	skipped with warning	0	0	Warning in fish reading
+ISCN0469	7	7.3.2		vi	ish	nuc ish (D17Z1,ERBB2)×2[100]	nuc ish (D17Z1,ERBB2)x2[100]	not run (not a karyotype)			
+ISCN0470	7	7.3.2		vii	ish	nuc ish (ETV6×2,RUNX1×3c)[200]	nuc ish (ETV6x2,RUNX1x3c)[200]	not run (not a karyotype)			
+ISCN0471	7	7.3.2		viii	ish	nuc ish (ATM,TP53)×2[200],(D12Z3,D13S319,LAMP1)×2[200]	nuc ish (ATM,TP53)x2[200],(D12Z3,D13S319,LAMP1)x2[200]	not run (not a karyotype)			
+ISCN0472	7	7.3.3		i	ish	nuc ish (D21S65)×3	nuc ish (D21S65)x3	not run (not a karyotype)			
+ISCN0473	7	7.3.3		ii	ish	nuc ish (DXZ1×3,SRY×0)	nuc ish (DXZ1x3,SRYx0)	not run (not a karyotype)			
+ISCN0474	7	7.3.3		iii	ish	nuc ish (D20Z1×2,D20S108×1)[100/200]	nuc ish (D20Z1x2,D20S108x1)[100/200]	not run (not a karyotype)			
+ISCN0475	7	7.3.3		iv	ish	nuc ish (D21S65,D21S64)×3	nuc ish (D21S65,D21S64)x3	not run (not a karyotype)			
+ISCN0476	7	7.3.3		v	ish	nuc ish (D13S319×0,LAMP1×2)[50/200]	nuc ish (D13S319x0,LAMP1x2)[50/200]	not run (not a karyotype)			
+ISCN0477	7	7.3.3		vi	ish	nuc ish (STS,KAL1,DXZ1)×1	nuc ish (STS,KAL1,DXZ1)x1	not run (not a karyotype)			
+ISCN0478	7	7.3.3		vii	ish	nuc ish (TP73×1,ANGPTL×2)[107/200],(ZNF443×2,GLTSCR1×1)[105/200]	nuc ish (TP73x1,ANGPTLx2)[107/200],(ZNF443x2,GLTSCR1x1)[105/200]	not run (not a karyotype)			
+ISCN0479	7	7.3.3		viii	ish	nuc ish (ATM,TP53)×2[100],(D12Z3×3,D13S319×2,LAMP1×2)[50/100]	nuc ish (ATM,TP53)x2[100],(D12Z3x3,D13S319x2,LAMP1x2)[50/100]	not run (not a karyotype)			
+ISCN0480	7	7.3.3		ix	ish	nuc ish (ATM×1,TP53×2)[100/200],(D12Z3×3,D13S319×2,LAMP1×2)[50/200]	nuc ish (ATMx1,TP53x2)[100/200],(D12Z3x3,D13S319x2,LAMP1x2)[50/200]	not run (not a karyotype)			
+ISCN0481	7	7.3.3		x	ish	nuc ish (DXZ1×1,DYZ3×1,D18Z1×2),(RB1×2,D21S259/D21S341/D21S342×3)[60/150]	nuc ish (DXZ1x1,DYZ3x1,D18Z1x2),(RB1x2,D21S259/D21S341/D21S342x3)[60/150]	not run (not a karyotype)			
+ISCN0482	7	7.3.3.1	b	i	ish	nuc ish (DXZ1×1,DYZ3×0)[12/50]/(DXZ1×1,DYZ3×2)[6/50]/(DXZ1,DYZ3)×1[32/50]	nuc ish (DXZ1x1,DYZ3x0)[12/50]/(DXZ1x1,DYZ3x2)[6/50]/(DXZ1,DYZ3)x1[32/50]	not run (not a karyotype)			
+ISCN0483	7	7.3.3.1	b	ii	ish	nuc ish (D5S630,EGR1)×1[100/200]/(D5S630×2,EGR1×1)[50/200]	nuc ish (D5S630,EGR1)x1[100/200]/(D5S630x2,EGR1x1)[50/200]	not run (not a karyotype)			
+ISCN0484	7	7.3.3.1	b	iii	ish	nuc ish (D5S630×2,EGR1×1)[150/250]/(D5S630,EGR1)×1[100/250]	nuc ish (D5S630x2,EGR1x1)[150/250]/(D5S630,EGR1)x1[100/250]	not run (not a karyotype)			
+ISCN0485	7	7.3.3.1	b	iv	ish	nuc ish (D5S630,EGR1)×1[50/200]/(D5S630×2,EGR1×1)[50/200]	nuc ish (D5S630,EGR1)x1[50/200]/(D5S630x2,EGR1x1)[50/200]	not run (not a karyotype)			
+ISCN0486	7	7.3.3.1	b	v	ish	nuc ish (D5S630×2,EGR1×3)[50/200]/(D5S630,EGR1)×1[50/200]/(D5S630×2,EGR1×1)[50/200]	nuc ish (D5S630x2,EGR1x3)[50/200]/(D5S630,EGR1)x1[50/200]/(D5S630x2,EGR1x1)[50/200]	not run (not a karyotype)			
+ISCN0487	7	7.3.3.1	b	vi	ish	nuc ish (ATM×1,TP53×2)[100/200]/(ATM×2,TP53×1)[100/200]	nuc ish (ATMx1,TP53x2)[100/200]/(ATMx2,TP53x1)[100/200]	not run (not a karyotype)			
+ISCN0488	7	7.3.3.1	b	vii	ish	nuc ish (D13S319×1,LAMP1×2)[55/200]/(D13S319×2,LAMP1×1)[55/200]	nuc ish (D13S319x1,LAMP1x2)[55/200]/(D13S319x2,LAMP1x1)[55/200]	not run (not a karyotype)			
+ISCN0489	7	7.3.3.1	b	viii	ish	nuc ish (D13S319×0,LAMP1×2)[100/200]/(D13S319×1,LAMP1×2)[50/200]	nuc ish (D13S319x0,LAMP1x2)[100/200]/(D13S319x1,LAMP1x2)[50/200]	not run (not a karyotype)			
+ISCN0490	7	7.3.3.1	b	ix	ish	nuc ish (D13S319×1,LAMP1×2)[100/200]/(D13S319×0,LAMP1×2)[100/200]	nuc ish (D13S319x1,LAMP1x2)[100/200]/(D13S319x0,LAMP1x2)[100/200]	not run (not a karyotype)			
+ISCN0491	7	7.3.4.1.1		i	ish	nuc ish (KAL1,STS)×2	nuc ish (KAL1,STS)x2	not run (not a karyotype)			
+ISCN0492	7	7.3.4.1.2		i	ish	nuc ish (KAL1,STS)×2(KAL1 sep STS)×1	nuc ish (KAL1,STS)x2(KAL1 sep STS)x1	not run (not a karyotype)			
+ISCN0493	7	7.3.4.2.2		i	ish	nuc ish (ABL1,BCR)×3(ABL1 con BCR)×2[200]	nuc ish (ABL1,BCR)x3(ABL1 con BCR)x2[200]	not run (not a karyotype)			
+ISCN0494	7	7.3.4.2.2		ii	ish	nuc ish (ABL1,BCR)×3(BCR con ABL1 con BCR)×1[100]	nuc ish (ABL1,BCR)x3(BCR con ABL1 con BCR)x1[100]	not run (not a karyotype)			
+ISCN0495	7	7.3.4.2.2		iii	ish	nuc ish (ABL1,BCR)×2(ABL1 con BCR)×1[100]	nuc ish (ABL1,BCR)x2(ABL1 con BCR)x1[100]	not run (not a karyotype)			
+ISCN0496	7	7.3.4.2.2		iv	ish	nuc ish (ABL1×2,BCR×3)(ABL1 con BCR)×1[100]	nuc ish (ABL1x2,BCRx3)(ABL1 con BCR)x1[100]	not run (not a karyotype)			
+ISCN0497	7	7.3.4.2.2		v	ish	nuc ish (ABL1,BCR)×4(ABL1 con BCR)×3[200]	nuc ish (ABL1,BCR)x4(ABL1 con BCR)x3[200]	not run (not a karyotype)			
+ISCN0498	7	7.3.4.2.2		vi	ish	nuc ish (IGH ×3,BCL2 ×2,BCL2amp)(IGH con BCL2)×1(IGH con BCL2amp)×1[200]	nuc ish (IGH x3,BCL2 x2,BCL2amp)(IGH con BCL2)x1(IGH con BCL2amp)x1[200]	not run (not a karyotype)			
+ISCN0499	7	7.3.4.2.2		vii	ish	nuc ish (IGH ×3,BCL2 ×2,BCL2amp)(IGH con BCL2)×2[180]	nuc ish (IGH x3,BCL2 x2,BCL2amp)(IGH con BCL2)x2[180]	not run (not a karyotype)			
+ISCN0500	7	7.3.4.2.2		viii	ish	nuc ish (PAX7×1,PAX7amp,FOXO1×1,FOXO1amp)(PAX7 con FOXO1)amp[100]	nuc ish (PAX7x1,PAX7amp,FOXO1x1,FOXO1amp)(PAX7 con FOXO1)amp[100]	not run (not a karyotype)			
+ISCN0501	7	7.3.4.2.2		ix	ish	nuc ish (3′BCL6×2,5′BCL6×1)(3′BCL6 con 5′BCL6)×1[77/100],(MYC)×3[80/100],(MYC×2∼3,IGH×2∼4)[100],(3′BCL2×2∼3,5′BCL2×2)(3′BCL2 con 5′BCL2)×1[78/100]	nuc ish (3'BCL6x2,5'BCL6x1)(3'BCL6 con 5'BCL6)x1[77/100],(MYC)x3[80/100],(MYCx2~3,IGHx2~4)[100],(3'BCL2x2~3,5'BCL2x2)(3'BCL2 con 5'BCL2)x1[78/100]	not run (not a karyotype)			
+ISCN0502	7	7.3.4.2.2		x	ish	nuc ish (MYH11,CBFB)×3(MYH11 con CBFB)×2[100/200]	nuc ish (MYH11,CBFB)x3(MYH11 con CBFB)x2[100/200]	not run (not a karyotype)			
+ISCN0503	7	7.3.4.2.2		xi	ish	nuc ish (ABL2)×2[200],(PDGFRB)×2[200],(ABL1,BCR)×3(ABL1 con BCR)×2[120/330]/(ABL1,BCR)×4(ABL1 con BCR)×3[120/330],(KMT2A)×2[200],(ETV6,RUNX1)×2[240],(IGH) ×3[90/200],(TCF3)×2[150]	nuc ish (ABL2)x2[200],(PDGFRB)x2[200],(ABL1,BCR)x3(ABL1 con BCR)x2[120/330]/(ABL1,BCR)x4(ABL1 con BCR)x3[120/330],(KMT2A)x2[200],(ETV6,RUNX1)x2[240],(IGH) x3[90/200],(TCF3)x2[150]	not run (not a karyotype)			
+ISCN0504	7	7.3.4.2.2		xii	ish	46,XY[20].ish 13q14(DLEU×2)[10],13q34(LAMP1×2)[10],14q32(IGH×2)[6],16q23(MAF×2)[6].nuc ish (DLEU×1,LAMP1×2)[17/200],(IGH,MAF)×3(IGH con MAF)×2[15/200]	46,XY[20].ish 13q14(DLEUx2)[10],13q34(LAMP1x2)[10],14q32(IGHx2)[6],16q23(MAFx2)[6].nuc ish (DLEUx1,LAMP1x2)[17/200],(IGH,MAF)x3(IGH con MAF)x2[15/200]	skipped with warning	0	0	Warning in fish reading
+ISCN0505	7	7.3.4.3.1		i	ish	nuc ish (KMT2A)×2[200]	nuc ish (KMT2A)x2[200]	not run (not a karyotype)			
+ISCN0506	7	7.3.4.3.1		ii	ish	nuc ish (CBFB)×2[200]	nuc ish (CBFB)x2[200]	not run (not a karyotype)			
+ISCN0507	7	7.3.4.3.2		i	ish	nuc ish (KMT2A)×2(5′KMT2A sep 3′KMT2A)×1 [200]	nuc ish (KMT2A)x2(5'KMT2A sep 3'KMT2A)x1 [200]	not run (not a karyotype)			
+ISCN0508	7	7.3.4.3.2		ii	ish	nuc ish (5′KMT2A×2,3′KMT2A×1)(5′KMT2A con 3′KMT2A)×1[180]	nuc ish (5'KMT2Ax2,3'KMT2Ax1)(5'KMT2A con 3'KMT2A)x1[180]	not run (not a karyotype)			
+ISCN0509	7	7.3.4.3.2		iii	ish	nuc ish (3′ALK×2,5′ALK×1)(3′ALK con 5′ALK)×1[65/100]	nuc ish (3'ALKx2,5'ALKx1)(3'ALK con 5'ALK)x1[65/100]	not run (not a karyotype)			
+ISCN0510	7	7.3.4.3.2		iv	ish	nuc ish (3′IGH×0,5′IGH×2)[145/200]	nuc ish (3'IGHx0,5'IGHx2)[145/200]	not run (not a karyotype)			
+ISCN0511	7	7.3.4.3.2		v	ish	nuc ish (3′DDIT3×2,5′DDIT3×1,5′DDIT3amp)(3′DDIT3 con 5′DDIT3)×1(3′DDIT3 con 5′DDIT3amp)×1[192/200]	nuc ish (3'DDIT3x2,5'DDIT3x1,5'DDIT3amp)(3'DDIT3 con 5'DDIT3)x1(3'DDIT3 con 5'DDIT3amp)x1[192/200]	not run (not a karyotype)			
+ISCN0512	7	7.3.4.3.2		vi	ish	nuc ish (3′IGH×2,5′IGH×3)(3′IGH con 5′IGH)×1[210/250]	nuc ish (3'IGHx2,5'IGHx3)(3'IGH con 5'IGH)x1[210/250]	not run (not a karyotype)			
+ISCN0513	7	7.3.4.3.2		vii	ish	nuc ish (CBFB)×2(5′CBFB sep 3′CBFB)×1[198]	nuc ish (CBFB)x2(5'CBFB sep 3'CBFB)x1[198]	not run (not a karyotype)			
+ISCN0514	7	7.3.4.3.2		viii	ish	nuc ish (CDKN2C×2,CKS1B×3)[90/100],(FGFR3×2,IGH×3)[93/100],(MYC)×2[100],(CCND1×2,IGH×3)[85/100],(ATM,TP53)×2[100],(IGH)×2(3′IGH sep 5′IGH)×1[95/100],(IGH,MAF)×3(IGH con MAF)×2[87/100],(IGH×3,MAFB×2)[91/100]	nuc ish (CDKN2Cx2,CKS1Bx3)[90/100],(FGFR3x2,IGHx3)[93/100],(MYC)x2[100],(CCND1x2,IGHx3)[85/100],(ATM,TP53)x2[100],(IGH)x2(3'IGH sep 5'IGH)x1[95/100],(IGH,MAF)x3(IGH con MAF)x2[87/100],(IGHx3,MAFBx2)[91/100]	not run (not a karyotype)			
+ISCN0515	7	7.3.4.4.1		i	ish	nuc ish (FIP1L1,CHIC2,PDGFRA)×2[200]	nuc ish (FIP1L1,CHIC2,PDGFRA)x2[200]	not run (not a karyotype)			
+ISCN0516	7	7.3.4.4.2		i	ish	nuc ish(GOLIM4×1,MECOM×2,MYNN×2)[55/200]	nuc ish(GOLIM4x1,MECOMx2,MYNNx2)[55/200]	not run (not a karyotype)			
+ISCN0517	7	7.3.4.4.2		ii	ish	nuc ish (GOLIM4×2,MECOM×3,MYNN×2)(GOLIM4/MECOM sep MECOM/MYNN)×1[35/100]	nuc ish (GOLIM4x2,MECOMx3,MYNNx2)(GOLIM4/MECOM sep MECOM/MYNN)x1[35/100]	not run (not a karyotype)			
+ISCN0518	7	7.3.4.4.2		iii	ish	nuc ish (FIP1L1×2,CHIC2×1,PDGFRA×2)(FIP1L1 con PDGFRA)×1[150/200]	nuc ish (FIP1L1x2,CHIC2x1,PDGFRAx2)(FIP1L1 con PDGFRA)x1[150/200]	not run (not a karyotype)			
+ISCN0519	7	7.3.4.4.2		iv	ish	nuc ish (FIP1L1,CHIC2,PDGFRA)×2(FIP1L1/CHIC2 sep PDGFRA)×1[150/200]	nuc ish (FIP1L1,CHIC2,PDGFRA)x2(FIP1L1/CHIC2 sep PDGFRA)x1[150/200]	not run (not a karyotype)			
+ISCN0520	7	7.3.4.4.3		i	ish	nuc ish (ASS1×2,ABL1×3,BCR×3)(ASS1/ABL1 con BCR)×1(ABL1 con BCR)×1[90/100]	nuc ish (ASS1x2,ABL1x3,BCRx3)(ASS1/ABL1 con BCR)x1(ABL1 con BCR)x1[90/100]	not run (not a karyotype)			
+ISCN0521	7	7.3.4.4.4		i	ish	nuc ish (ASS1×2,ABL1×3,BCR×3)(ASS1/ABL1 con BCR)×1[90/100]	nuc ish (ASS1x2,ABL1x3,BCRx3)(ASS1/ABL1 con BCR)x1[90/100]	not run (not a karyotype)			
+ISCN0522	7	7.3.4.4.4		ii	ish	nuc ish (D8Z2×2,MYC×3,IGH×3)(MYC con IGH)×2[100/200],(IGH×3,BCL2×2)[100/200]	nuc ish (D8Z2x2,MYCx3,IGHx3)(MYC con IGH)x2[100/200],(IGHx3,BCL2x2)[100/200]	not run (not a karyotype)			
+ISCN0523	7	7.4	c	i	ish	ish dmin(MYCN)×3~15[20]	ish dmin(MYCN)x3~15[20]	not run (not a karyotype)			
+ISCN0524	7	7.4	c	ii	ish	ish 8q24(MYC)×>25[5]/8q24(MYC)×2[10]	ish 8q24(MYC)x>25[5]/8q24(MYC)x2[10]	not run (not a karyotype)			
+ISCN0525	7	7.4	c	iii	ish	ish ider(21)(q10)dup(21)(q22q22)(RUNX1++,RUNX1++)[5]	ish ider(21)(q10)dup(21)(q22q22)(RUNX1++,RUNX1++)[5]	not run (not a karyotype)			
+ISCN0526	7	7.4	c	iv	ish	ish ider(21)(q10)add(21)(q11.2)(RUNX1amp,RUNX1amp)[3]	ish ider(21)(q10)add(21)(q11.2)(RUNX1amp,RUNX1amp)[3]	not run (not a karyotype)			
+ISCN0527	7	7.4	c	v	ish	ish der(21)(RUNX1)amp[4]	ish der(21)(RUNX1)amp[4]	not run (not a karyotype)			
+ISCN0528	7	7.4	c	vi	ish	nuc ish (MYCN)×12~>20[200]	nuc ish (MYCN)x12~>20[200]	not run (not a karyotype)			
+ISCN0529	7	7.4	c	vii	ish	nuc ish (MYCN)amp[200]	nuc ish (MYCN)amp[200]	not run (not a karyotype)			
+ISCN0530	7	7.4	c	viii	ish	nuc ish (D17Z1,ERBB2)×4~5[100/200]	nuc ish (D17Z1,ERBB2)x4~5[100/200]	not run (not a karyotype)			
+ISCN0531	7	7.4	c	ix	ish	nuc ish (D17Z1×2,ERBB2×10~20)[100/200]	nuc ish (D17Z1x2,ERBB2x10~20)[100/200]	not run (not a karyotype)			
+ISCN0532	7	7.4	c	x	ish	nuc ish (D17Z1×2~3,ERBB2amp)[100/200]/(D17Z1,ERBB2)×3[20/200]	nuc ish (D17Z1x2~3,ERBB2amp)[100/200]/(D17Z1,ERBB2)x3[20/200]	not run (not a karyotype)			
+ISCN0533	7	7.4	c	xi	ish	nuc ish (D17Z1,ERBB2)amp[156/200]/(D17Z1,ERBB2)×4[20/200]	nuc ish (D17Z1,ERBB2)amp[156/200]/(D17Z1,ERBB2)x4[20/200]	not run (not a karyotype)			
+ISCN0534	7	7.5		i	ish	ish 8(D8Z2)×3[20]/8(D8Z2)×2[30]	ish 8(D8Z2)x3[20]/8(D8Z2)x2[30]	not run (not a karyotype)			
+ISCN0535	7	7.5		ii	ish	ish 8(D8Z2)×3[25]/8(D8Z2)×2[25].nuc ish (D8Z2)×3[52/100]	ish 8(D8Z2)x3[25]/8(D8Z2)x2[25].nuc ish (D8Z2)x3[52/100]	not run (not a karyotype)			
+ISCN0536	7	7.5		iii	ish	45,X[3]/46,XY[12].ish X(DXZ1×1,SRY×0)[32]/X(DXZ1)×1,Y(SRY)×1[68]	45,X[3]/46,XY[12].ish X(DXZ1x1,SRYx0)[32]/X(DXZ1)x1,Y(SRY)x1[68]	converted with warning	1	0	Warning in fish reading
+ISCN0537	7	7.5		iv	ish	nuc ish (DXZ1×2,DYZ3×1,D18Z1×3),(RB1,D21S259/D21S341/D21S342)×3	nuc ish (DXZ1x2,DYZ3x1,D18Z1x3),(RB1,D21S259/D21S341/D21S342)x3	not run (not a karyotype)			
+ISCN0538	7	7.6		i	ish	nuc ish (DXZ1)×2[400]//	nuc ish (DXZ1)x2[400]//	not run (not a karyotype)			
+ISCN0539	7	7.6		ii	ish	//nuc ish (DXZ1,DYZ3)×1[400]	//nuc ish (DXZ1,DYZ3)x1[400]	not run (not a karyotype)			
+ISCN0540	7	7.6		iii	ish	nuc ish (DXZ1)×2[50]//(DXZ1,DYZ3)×1[350]	nuc ish (DXZ1)x2[50]//(DXZ1,DYZ3)x1[350]	not run (not a karyotype)			
+ISCN0541	7	7.6		iv	ish	nuc ish (DXZ1)×2[50]/(DXZ1×1,DYZ3×0)[10]//(DXZ1,DYZ3)×1[300] or (DXZ1)×2[50]//(DXZ1,DYZ3)×1[300]/(DXZ1×1,DYZ3×0)[10]	nuc ish (DXZ1)x2[50]/(DXZ1x1,DYZ3x0)[10]//(DXZ1,DYZ3)x1[300] or (DXZ1)x2[50]//(DXZ1,DYZ3)x1[300]/(DXZ1x1,DYZ3x0)[10]	not run (not a karyotype)			
+ISCN0542	7	7.6		v	ish	mos 46,X,+r[15]/45,X[10].ish r(X)(wcpX+,DXZ1+)[10]	mos 46,X,+r[15]/45,X[10].ish r(X)(wcpX+,DXZ1+)[10]	converted with warning	2	0	Warning in fish reading
+ISCN0543	7	7.6		vi	ish	46,X,+r.ish r(X)(wcpX+,DXZ1+)[15]/r(X)(wcpX+,DXZ1+,DXZ1+)[10]	46,X,+r.ish r(X)(wcpX+,DXZ1+)[15]/r(X)(wcpX+,DXZ1+,DXZ1+)[10]	converted with warning	1	0	Warning in fish reading
+ISCN0544	7	7.6		vii	ish	ish del(14)(q21.2q21.2)(RP11–453F20–)dn[6]/14q21.2(RP11–453F20)×2[4]	ish del(14)(q21.2q21.2)(RP11-453F20-)dn[6]/14q21.2(RP11-453F20)x2[4]	not run (not a karyotype)			
+ISCN0545	7	7.6		viii	ish	ish del(14)(q21.2q21.2)(RP11–453F20–)dn[16]/dup(14)(14q21.2q21.2)(RP11–453F20++)mat[4]	ish del(14)(q21.2q21.2)(RP11-453F20-)dn[16]/dup(14)(14q21.2q21.2)(RP11-453F20++)mat[4]	not run (not a karyotype)			
+ISCN0546	7	7.6		ix	ish	4 7,XX,+mar[10]/46,XX[20].ish der(15)(:p11.2→q11.2:)(D15S11+,SNRPN+,D15S10–,GABRB3–)[5]/15q11.2q12(D15S11,SNRPN,D15S10,GABRB3)×2[20]	4 7,XX,+mar[10]/46,XX[20].ish der(15)(:p11.2->q11.2:)(D15S11+,SNRPN+,D15S10-,GABRB3-)[5]/15q11.2q12(D15S11,SNRPN,D15S10,GABRB3)x2[20]	not run (not a karyotype)			
+ISCN0547	7	7.6		x	ish	ish 21(D21S259/D21S341/D21S342)×3[20]/21(D21S259/D21S341/D21S342)×2[30]	ish 21(D21S259/D21S341/D21S342)x3[20]/21(D21S259/D21S341/D21S342)x2[30]	not run (not a karyotype)			
+ISCN0548	7	7.6		xi	ish	nuc ish chi (DXZ1,DYZ3)×1[32/50]/(DXZ1)×2[18/50]	nuc ish chi (DXZ1,DYZ3)x1[32/50]/(DXZ1)x2[18/50]	not run (not a karyotype)			
+ISCN0549	7	7.6		xii	ish	ish chi X(DXZ1)×2[5]/X(DXZ1)×1,Y(SRY)×1[5]	ish chi X(DXZ1)x2[5]/X(DXZ1)x1,Y(SRY)x1[5]	not run (not a karyotype)			
+ISCN0550	7	7.6		xiii	ish	nuc ish (DXZ1×2,DYZ3×1,D18Z1×2)[150/200],(RB1×2,D21S270/D21S1425/D21S341×3)	nuc ish (DXZ1x2,DYZ3x1,D18Z1x2)[150/200],(RB1x2,D21S270/D21S1425/D21S341x3)	not run (not a karyotype)			
+ISCN0551	7	7.6		xiv	ish	mos 47,XY,+21[10]/46,XY[5].ish 21(D21S259/D21S341/D21S342)×3[15]/21(D21S259/D21S341/D21S342)×2[5].nuc ish (D21S259/D21S341/D21S342)×3[35/50]	mos 47,XY,+21[10]/46,XY[5].ish 21(D21S259/D21S341/D21S342)x3[15]/21(D21S259/D21S341/D21S342)x2[5].nuc ish (D21S259/D21S341/D21S342)x3[35/50]	converted with warning	1	0	Warning in fish reading
+ISCN0552	7	7.6		xv	ish	mos 45,X[7]/47,XYY[5]/46,XY[8].ish X(DXZ1×1,SRY×0)[10]/X(DXZ1)×1,Y(SRY)×2[8]/X(DXZ1)×1,Y(SRY)×1[12].nuc ish (DXZ1×1,DYZ3×0)[12/50]/(DXZ1×1,DYZ3×2)[6/50]/(DXZ1,DYZ3)×1[32/50]	mos 45,X[7]/47,XYY[5]/46,XY[8].ish X(DXZ1x1,SRYx0)[10]/X(DXZ1)x1,Y(SRY)x2[8]/X(DXZ1)x1,Y(SRY)x1[12].nuc ish (DXZ1x1,DYZ3x0)[12/50]/(DXZ1x1,DYZ3x2)[6/50]/(DXZ1,DYZ3)x1[32/50]	converted with warning	2	0	Warning in fish reading
+ISCN0553	8	8.2.1		i	microarray	arr (X,1–22)×2	arr (X,1-22)x2	not run (not a karyotype)			
+ISCN0554	8	8.2.1		ii	microarray	arr (X,Y) ×1,(1–22)×2	arr (X,Y) x1,(1-22)x2	not run (not a karyotype)			
+ISCN0555	8	8.2.1		iii	microarray	arr (1–22)×2	arr (1-22)x2	not run (not a karyotype)			
+ISCN0556	8	8.2.1		iv	microarray	46,U.arr (1–22)×2	46,U.arr (1-22)x2	converted	2	0	
+ISCN0557	8	8.2.2		i	microarray	arr (X)×2,(Y)×1	arr (X)x2,(Y)x1	not run (not a karyotype)			
+ISCN0558	8	8.2.2		ii	microarray	arr (X)×1,(Y)×2	arr (X)x1,(Y)x2	not run (not a karyotype)			
+ISCN0559	8	8.2.2		iii	microarray	arr (X)×2,(Y)×1,(1–22)×3	arr (X)x2,(Y)x1,(1-22)x3	not run (not a karyotype)			
+ISCN0560	8	8.2.2		iv	microarray	arr (X,1–22)×3	arr (X,1-22)x3	not run (not a karyotype)			
+ISCN0561	8	8.2.2		v	microarray	arr (X,18)×3	arr (X,18)x3	not run (not a karyotype)			
+ISCN0562	8	8.2.2		vi	karyotype	sseq (X,18)×3	sseq (X,18)x3	not run (not a karyotype)			
+ISCN0563	8	8.2.2		vii	microarray	arr (8,21)×3	arr (8,21)x3	not run (not a karyotype)			
+ISCN0564	8	8.2.2		viii	microarray	arr (16q)×3	arr (16q)x3	not run (not a karyotype)			
+ISCN0565	8	8.2.2		ix	microarray	arr (18)×3	arr (18)x3	not run (not a karyotype)			
+ISCN0566	8	8.2.2		x	microarray	arr (21)×3	arr (21)x3	not run (not a karyotype)			
+ISCN0567	8	8.2.2		xi	microarray	arr (X,1–19,21,22)×3	arr (X,1-19,21,22)x3	not run (not a karyotype)			
+ISCN0568	8	8.2.2		xii	microarray	arr[GRCh38] 15q11.1q13.2(20,366,669_30,226,235)×4	arr[GRCh38] 15q11.1q13.2(20,366,669_30,226,235)x4	not run (not a karyotype)			
+ISCN0569	8	8.2.2		xiii	microarray	arr[GRCh38] Xq28(155,708,407_156,005,042)×1 or Yq12(56,894,927_57,191,562)×1	arr[GRCh38] Xq28(155,708,407_156,005,042)x1 or Yq12(56,894,927_57,191,562)x1	not run (not a karyotype)			
+ISCN0570	8	8.2.2		xiv	microarray	arr[GRCh38] Xp22.33 or Yp11.31p11.2(559,968_917,321)×3	arr[GRCh38] Xp22.33 or Yp11.31p11.2(559,968_917,321)x3	not run (not a karyotype)			
+ISCN0571	8	8.2.2		xv	microarray	arr[GRCh38] (X)×2,Yp11.32p11.2(11,091_3,295,603)×1	arr[GRCh38] (X)x2,Yp11.32p11.2(11,091_3,295,603)x1	not run (not a karyotype)			
+ISCN0572	8	8.2.2		xvi	microarray	arr[GRCh38] Yq11.23(24,741,599_24,873,358)×0,20q13.2q13.33(53,224,067_63,743,732)×3	arr[GRCh38] Yq11.23(24,741,599_24,873,358)x0,20q13.2q13.33(53,224,067_63,743,732)x3	not run (not a karyotype)			
+ISCN0573	8	8.2.2		xvii	microarray	arr[GRCh38] 1p36.33p36.32(827,048_3,736,354)×3,1q41q44(221,649,655_247,175,095)×1	arr[GRCh38] 1p36.33p36.32(827,048_3,736,354)x3,1q41q44(221,649,655_247,175,095)x1	not run (not a karyotype)			
+ISCN0574	8	8.2.2		xviii	microarray	arr[GRCh38] 20q13.13q13.33(51,001,876_64,323,572)×1,22q13.32q13.33(48,533,211_ 50,776,669)×3	arr[GRCh38] 20q13.13q13.33(51,001,876_64,323,572)x1,22q13.32q13.33(48,533,211_ 50,776,669)x3	not run (not a karyotype)			
+ISCN0575	8	8.2.2		xix	microarray	arr[GRCh38] 4q32.2q35.1(163,146,681_183,022,312)×1	arr[GRCh38] 4q32.2q35.1(163,146,681_183,022,312)x1	not run (not a karyotype)			
+ISCN0576	8	8.2.2		xx	microarray	arr[GRCh38] 11p12(37,741,458_39,209,912)×3	arr[GRCh38] 11p12(37,741,458_39,209,912)x3	not run (not a karyotype)			
+ISCN0577	8	8.2.2		xxi	microarray	arr[GRCh38] 6q21q25.1(113,900,000_149,100,000)×1,(21)×3	arr[GRCh38] 6q21q25.1(113,900,000_149,100,000)x1,(21)x3	not run (not a karyotype)			
+ISCN0578	8	8.2.2		xxii	microarray	arr[GRCh38] 9p24.3p13.1(204,166_38,756,057)×1,18q21.33q22.1(63,877,984_64,683,663)×1,21q11.2q21.1(13,600,026_20,175,986)×3	arr[GRCh38] 9p24.3p13.1(204,166_38,756,057)x1,18q21.33q22.1(63,877,984_64,683,663)x1,21q11.2q21.1(13,600,026_20,175,986)x3	not run (not a karyotype)			
+ISCN0579	8	8.2.2		xxiii	microarray	arr[GRCh38] 14q31.1(82,695,844_82,855,387)×1,14q32.33(105,643,093_106,109,395)×3	arr[GRCh38] 14q31.1(82,695,844_82,855,387)x1,14q32.33(105,643,093_106,109,395)x3	not run (not a karyotype)			
+ISCN0580	8	8.2.2		xxiv	microarray	arr[GRCh38] 18p11.32p11.21(102,328_15,079,388)×1,18q22.3q23(69,172,132_79,093,443)×1	arr[GRCh38] 18p11.32p11.21(102,328_15,079,388)x1,18q22.3q23(69,172,132_79,093,443)x1	not run (not a karyotype)			
+ISCN0581	8	8.2.3		i	microarray	arr[GRCh38] Xq25(126,228,413_126,535,347)×0mat	arr[GRCh38] Xq25(126,228,413_126,535,347)x0mat	not run (not a karyotype)			
+ISCN0582	8	8.2.3		ii	microarray	arr[GRCh38] Xq25(126,228,413_126,535,347)×1mat	arr[GRCh38] Xq25(126,228,413_126,535,347)x1mat	not run (not a karyotype)			
+ISCN0583	8	8.2.3		iii	microarray	arr[GRCh38] Xp22.31(6,467,202_8,091,950)×0mat	arr[GRCh38] Xp22.31(6,467,202_8,091,950)x0mat	not run (not a karyotype)			
+ISCN0584	8	8.2.3		iv	microarray	arr[GRCh38] (Y)×1,Xp11.22(53,215,290_53,986,534)×2mat	arr[GRCh38] (Y)x1,Xp11.22(53,215,290_53,986,534)x2mat	not run (not a karyotype)			
+ISCN0585	8	8.2.3		v	microarray	arr[GRCh38] Xp11.22(53,215,290_53,986,534)×3mat	arr[GRCh38] Xp11.22(53,215,290_53,986,534)x3mat	not run (not a karyotype)			
+ISCN0586	8	8.2.3		vi	microarray	arr[GRCh38] 4q32.2q35.1(163,146,681_183,022,312)×1dn	arr[GRCh38] 4q32.2q35.1(163,146,681_183,022,312)x1dn	not run (not a karyotype)			
+ISCN0587	8	8.2.3		vii	microarray	arr[GRCh38] 17p11.2(16,512,256_20,405,113)×3dn	arr[GRCh38] 17p11.2(16,512,256_20,405,113)x3dn	not run (not a karyotype)			
+ISCN0588	8	8.2.3		viii	microarray	arr[GRCh38] 4q28.2(128,184,801_129,319,376)×3mat,16p11.2(29,581,254_30,066,186)×3pat	arr[GRCh38] 4q28.2(128,184,801_129,319,376)x3mat,16p11.2(29,581,254_30,066,186)x3pat	not run (not a karyotype)			
+ISCN0589	8	8.2.3		ix	microarray	arr[GRCh38] 9p24.3(1,310,386_1,709,409)×1mat,9p22.3p22.2(16,455,330_16,763,471)×1dn,18q21.33q22.1(62,747,805_67,920,791)×1dn	arr[GRCh38] 9p24.3(1,310,386_1,709,409)x1mat,9p22.3p22.2(16,455,330_16,763,471)x1dn,18q21.33q22.1(62,747,805_67,920,791)x1dn	not run (not a karyotype)			
+ISCN0590	8	8.2.3		x	microarray	arr[GRCh38] 16p12.1p11.2(28,475,372_29,662,636)×3pat,16p11.2(29,662,635_30,188,030)×4mat pat	arr[GRCh38] 16p12.1p11.2(28,475,372_29,662,636)x3pat,16p11.2(29,662,635_30,188,030)x4mat pat	not run (not a karyotype)			
+ISCN0591	8	8.2.3		xi	microarray	arr[GRCh38] 22q11.21(18,929,329_21,111,370)×4mat pat	arr[GRCh38] 22q11.21(18,929,329_21,111,370)x4mat pat	not run (not a karyotype)			
+ISCN0592	8	8.2.3		xii	microarray	arr[GRCh38] 22q11.21(18,929,329_21,111,370)×6dinh	arr[GRCh38] 22q11.21(18,929,329_21,111,370)x6dinh	not run (not a karyotype)			
+ISCN0593	8	8.2.3		xiii	microarray	arr[GRCh38] 10q26.13q26.3(122,454,932_133,620,799)×3dmat,14q32.12q32.33(94,042,298_ 106,874,940)×1dmat,22q11.21(20,363,826_21,107,318)×3	arr[GRCh38] 10q26.13q26.3(122,454,932_133,620,799)x3dmat,14q32.12q32.33(94,042,298_ 106,874,940)x1dmat,22q11.21(20,363,826_21,107,318)x3	not run (not a karyotype)			
+ISCN0594	8	8.2.4		i	microarray	47,XX,del(6)(q14q16),+21c[20].arr[GRCh38] 6q14.1q16.3(78,848,613_104,293,334)×1,(21)×3c	47,XX,del(6)(q14q16),+21c[20].arr[GRCh38] 6q14.1q16.3(78,848,613_104,293,334)x1,(21)x3c	converted	2	1	
+ISCN0595	8	8.2.4		ii	microarray	46,X,der(Y)t(Y;20)(q11.23;q13.2).arr[GRCh38] Yq11.23q12(24,741,599_57,191,562)×0,20q13.2q13.33(53,224,067_63,743,732)×3	46,X,der(Y)t(Y;20)(q11.23;q13.2).arr[GRCh38] Yq11.23q12(24,741,599_57,191,562)x0,20q13.2q13.33(53,224,067_63,743,732)x3	converted	2	0	
+ISCN0596	8	8.2.4		iii	microarray	46,XY,der(20) t(Y;20) (q11.23;q13.2).arr[GRCh38] Yq11.23q12(24,741,599_57,191,562)×2,20q13.2q13.33(53,224,067_63,743,732) ×1	46,XY,der(20) t(Y;20) (q11.23;q13.2).arr[GRCh38] Yq11.23q12(24,741,599_57,191,562)x2,20q13.2q13.33(53,224,067_63,743,732) x1	converted	2	0	
+ISCN0597	8	8.2.4		iv	microarray	46,XX.arr[GRCh38] Xp22.31(6,923,924_7,253,485)×3,5q14.3(88,018,766_89,063,989)×1	46,XX.arr[GRCh38] Xp22.31(6,923,924_7,253,485)x3,5q14.3(88,018,766_89,063,989)x1	converted	0	0	
+ISCN0598	8	8.2.4		v	microarray	46,XY,r(14)(p13q32).arr(X,Y)×1,(1–22)×2	46,XY,r(14)(p13q32).arr(X,Y)x1,(1-22)x2	converted	0	0	
+ISCN0599	8	8.2.4		vi	microarray	46,XY,der(8)(:p21.2→p23.1::p23.1→qter).arr[GRCh38] 8p23.3p23.1(214,984_7,149,893)×1,8p23.1p21.2(12,625,585_23,768,948)×3	46,XY,der(8)(:p21.2->p23.1::p23.1->qter).arr[GRCh38] 8p23.3p23.1(214,984_7,149,893)x1,8p23.1p21.2(12,625,585_23,768,948)x3	converted	1	0	
+ISCN0600	8	8.2.4		vii	microarray	46,XY,t(2;10)(q23;p15).ish t(2;10)(306F7+;306F7−).arr[GRCh38] 2q22.3q24.1(146,608,141_ 157,717,565)×1	46,XY,t(2;10)(q23;p15).ish t(2;10)(306F7+;306F7-).arr[GRCh38] 2q22.3q24.1(146,608,141_ 157,717,565)x1	skipped with warning	0	2	Warning in fish reading
+ISCN0601	8	8.2.4		viii	microarray	46,X,der(Y)t(X;Y)(p22.33;q11.221).arr[GRCh38] Xp22.33(10,001_15,937,465)×2,Yq11.221q11.23(14,027,925_25,031,382)×0	46,X,der(Y)t(X;Y)(p22.33;q11.221).arr[GRCh38] Xp22.33(10,001_15,937,465)x2,Yq11.221q11.23(14,027,925_25,031,382)x0	converted	2	0	
+ISCN0602	8	8.2.4		ix	microarray	ish der(X)t(X;Y)(p22.33;p11.2)(DXZ1+,SRY+).arr[GRCh38] Xp22.33(251,879_2,746,231)×1,Yp11.32p11.2(11,091_3,295,603)×1	ish der(X)t(X;Y)(p22.33;p11.2)(DXZ1+,SRY+).arr[GRCh38] Xp22.33(251,879_2,746,231)x1,Yp11.32p11.2(11,091_3,295,603)x1	not run (not a karyotype)			
+ISCN0603	8	8.2.4		x	microarray	46,XX.ish der(X)(qter→q28::p22.32→qter)(EST Cdy 16c07+,DXYS129−,SHOX−,DXZ1+,EST Cdy 16c07+).arr[GRCh38] Xp22.33p22.32(253,119_4,759,611)×1,Xq28(155,285,628_ 156,005,042)×3	46,XX.ish der(X)(qter->q28::p22.32->qter)(EST Cdy 16c07+,DXYS129-,SHOX-,DXZ1+,EST Cdy 16c07+).arr[GRCh38] Xp22.33p22.32(253,119_4,759,611)x1,Xq28(155,285,628_ 156,005,042)x3	skipped with warning	0	0	Warning in fish reading
+ISCN0604	8	8.2.4		xi	microarray	46,XY.ish der(X)(qter→q28::p22.32→qter)(EST Cdy 16c07+,DXYS129−,SHOX−,DXZ1+,EST Cdy 16c07+).arr[GRCh38] Xp22.33p22.32(253,119_4,759,611)×0mat,Xq28(155,285,628_ 156,005,042)×2mat	46,XY.ish der(X)(qter->q28::p22.32->qter)(EST Cdy 16c07+,DXYS129-,SHOX-,DXZ1+,EST Cdy 16c07+).arr[GRCh38] Xp22.33p22.32(253,119_4,759,611)x0mat,Xq28(155,285,628_ 156,005,042)x2mat	skipped with warning	0	0	Warning in fish reading
+ISCN0605	8	8.2.4		xii	microarray	47,XY,+mar.arr[GRCh38] 1p13.1p11.2(117,053,799_121,604,818)×3dn	47,XY,+mar.arr[GRCh38] 1p13.1p11.2(117,053,799_121,604,818)x3dn	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0606	8	8.2.4		xiii	microarray	47,XY,+mar dn.arr[GRCh38] 1p12p11.2(117,596,421_121,013,236)×3,15q25.1q26.3(78,932,946_100,201,136)×3	47,XY,+mar dn.arr[GRCh38] 1p12p11.2(117,596,421_121,013,236)x3,15q25.1q26.3(78,932,946_100,201,136)x3	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0607	8	8.2.4		xiv	microarray	46,XX.arr[GRCh38] 3p12.2(80,395,073_83,498,191)×3inh,12p12.1(23,543,231_23,699,047)×1dn	46,XX.arr[GRCh38] 3p12.2(80,395,073_83,498,191)x3inh,12p12.1(23,543,231_23,699,047)x1dn	converted	0	0	
+ISCN0608	8	8.2.4		xv	microarray	arr[GRCh38] 8q23.1q24.3(105,171,556_146,201,911)×3,15q26.2q26.3(96,062,102_100,201,136)×1	arr[GRCh38] 8q23.1q24.3(105,171,556_146,201,911)x3,15q26.2q26.3(96,062,102_100,201,136)x1	not run (not a karyotype)			
+ISCN0609	8	8.2.4		xvi	microarray	46,XY,rec(18)dup(18q)inv(18)(p11.32q21)dpat.arr[GRCh38] 18p11.32(102,328_2,326,882)×1,18q21.31q23(56,296,522_76,093,443)×3	46,XY,rec(18)dup(18q)inv(18)(p11.32q21)dpat.arr[GRCh38] 18p11.32(102,328_2,326,882)x1,18q21.31q23(56,296,522_76,093,443)x3	error	0	0	Error in temp[[(lengthcount * 2):length(temp)]]: subscript out of bounds  in 3 field
+ISCN0610	8	8.2.4		xvii	microarray	47,XX,+mar.arr[GRCh38] 21q11.2q21.1(13,461,349_17,308,947)×4,21q22.3(46,222,759_ 46,914,885)×3	47,XX,+mar.arr[GRCh38] 21q11.2q21.1(13,461,349_17,308,947)x4,21q22.3(46,222,759_ 46,914,885)x3	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0611	8	8.2.4		xviii	microarray	47,XX,+mar[18]/46,XX[9].arr[GRCh38] 21q11.2q22.3(13,461,349_46,914,885)×3[0.8]	47,XX,+mar[18]/46,XX[9].arr[GRCh38] 21q11.2q22.3(13,461,349_46,914,885)x3[0.8]	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0612	8	8.2.4		xix	microarray	47,XY,+mar1[12]/48,XY,+mar1,+mar2[8].ish mar1(D7Z1+)[10],mar2(D20Z1+)[5].arr[GRCh38] 7q11.21(62,510,570_65,410,986)×3[1.0],20p11.23q13.12(18,998,717_41,675,280)×3[0.4]	47,XY,+mar1[12]/48,XY,+mar1,+mar2[8].ish mar1(D7Z1+)[10],mar2(D20Z1+)[5].arr[GRCh38] 7q11.21(62,510,570_65,410,986)x3[1.0],20p11.23q13.12(18,998,717_41,675,280)x3[0.4]	skipped with warning	0	0	Warning in fish reading; Warning in ?,~, marker, unknown additional material or incomplete karyotype detected
+ISCN0613	8	8.2.4		xx	microarray	46,XX,t(14;18)(q32;q21.1)[1]/46,idem,r(7)(p13q32)[8]/46,XX[1].arr[GRCh38] 7p22.3p13(43,376_ 44,487,561)×1[0.8],7q32.3q36.3(131,973,640_159,327,017)×1[0.8]	46,XX,t(14;18)(q32;q21.1)[1]/46,idem,r(7)(p13q32)[8]/46,XX[1].arr[GRCh38] 7p22.3p13(43,376_ 44,487,561)x1[0.8],7q32.3q36.3(131,973,640_159,327,017)x1[0.8]	converted	2	3	
+ISCN0614	8	8.2.4		xxi	microarray	46,X,der(X)(Xpter→Xq27::4p16.1→4pter),der(4)(Xqter→Xq27::4p15.3→4q12::13q31→13qter),der(11)(11pter→11q25::4q13.1→4q26:),der(13)(13pter→13q31::4qter→4q27::11q25→11qter). arr[GRCh38] 4p16.1p15.32(7,143,522_16,904,765)×1,4q31.1(139,194,590_140,075,273)×1,11q22.1q22.2(101,653,515_102,364,410)×1	46,X,der(X)(Xpter->Xq27::4p16.1->4pter),der(4)(Xqter->Xq27::4p15.3->4q12::13q31->13qter),der(11)(11pter->11q25::4q13.1->4q26:),der(13)(13pter->13q31::4qter->4q27::11q25->11qter). arr[GRCh38] 4p16.1p15.32(7,143,522_16,904,765)x1,4q31.1(139,194,590_140,075,273)x1,11q22.1q22.2(101,653,515_102,364,410)x1	converted	3	2	
+ISCN0615	8	8.2.5		i	microarray	arr (X)×1[0.6]	arr (X)x1[0.6]	not run (not a karyotype)			
+ISCN0616	8	8.2.5		ii	microarray	arr (X)×1∼3	arr (X)x1~3	not run (not a karyotype)			
+ISCN0617	8	8.2.5		iii	microarray	arr (X)×1,(Y)×0[0.6]	arr (X)x1,(Y)x0[0.6]	not run (not a karyotype)			
+ISCN0618	8	8.2.5		iv	microarray	arr[GRCh38] (X)×1[0.8],Xq26.2q28(133,301,245_152,723,000)×1	arr[GRCh38] (X)x1[0.8],Xq26.2q28(133,301,245_152,723,000)x1	not run (not a karyotype)			
+ISCN0619	8	8.2.5		v	microarray	arr[GRCh38] 1p36.11p35.3(25,889,422_28,493,687)×3mat,11p12p11.12(41,444,865_49,146,935) ×1dn[0.5]	arr[GRCh38] 1p36.11p35.3(25,889,422_28,493,687)x3mat,11p12p11.12(41,444,865_49,146,935) x1dn[0.5]	not run (not a karyotype)			
+ISCN0620	8	8.2.5		vi	microarray	arr[GRCh38] Xp22.33p11.23(701_48,643,784)×1[0.8],Xp11.23q21.1(48,645,844_77,165,813)×1[0.2],Xq21.1q28(77,173,853_155,270,560)×1[0.8]	arr[GRCh38] Xp22.33p11.23(701_48,643,784)x1[0.8],Xp11.23q21.1(48,645,844_77,165,813)x1[0.2],Xq21.1q28(77,173,853_155,270,560)x1[0.8]	not run (not a karyotype)			
+ISCN0621	8	8.2.5		vii	microarray	arr[GRCh38] (X,1–7,9–12)×1,13q12.11q14.2(19,438,807_48,800,573)×1,13q14.2(48,986,461_ 49,176,936)×0,13q14.2q34(49,176,999_115,095,706)×1,(15–20,22)×1	arr[GRCh38] (X,1-7,9-12)x1,13q12.11q14.2(19,438,807_48,800,573)x1,13q14.2(48,986,461_ 49,176,936)x0,13q14.2q34(49,176,999_115,095,706)x1,(15-20,22)x1	not run (not a karyotype)			
+ISCN0622	8	8.2.5		viii	microarray	ish mos del(2)(q11.2q13)(RP11–478D22–)[10]/2q12.1(RP11–478D22)×2[20].arr[GRCh38] 2q11.2q13(100,982,729_112,106,760)×1[0.4]	ish mos del(2)(q11.2q13)(RP11-478D22-)[10]/2q12.1(RP11-478D22)x2[20].arr[GRCh38] 2q11.2q13(100,982,729_112,106,760)x1[0.4]	not run (not a karyotype)			
+ISCN0623	8	8.2.5		ix	microarray	47,XY,+mar[5]/46,XY[20].ish der(2)(p11.2q13) (RP11–478D22+)[5]/2q12.1(RP11–478D22)×2[25]. arr[GRCh38] 2p11.2q13(90,982,729_112,106,760)×3[0.2]	47,XY,+mar[5]/46,XY[20].ish der(2)(p11.2q13) (RP11-478D22+)[5]/2q12.1(RP11-478D22)x2[25]. arr[GRCh38] 2p11.2q13(90,982,729_112,106,760)x3[0.2]	skipped with warning	0	0	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0624	8	8.2.5		x	microarray	arr[GRCh38] (5,6)×3[0.3],7q34(138,904,207_140,533,785)×>2[?]	arr[GRCh38] (5,6)x3[0.3],7q34(138,904,207_140,533,785)x>2[?]	not run (not a karyotype)			
+ISCN0625	8	8.2.5		xi	microarray	arr[GRCh38] 7p11.2(54,290,345_55,087,100)amp[?]	arr[GRCh38] 7p11.2(54,290,345_55,087,100)amp[?]	not run (not a karyotype)			
+ISCN0626	8	8.2.5		xii	microarray	arr[GRCh38] 2p24.3(15,911,477_15,976,076)amp[?],(8)×3[0.8],(21)×4[0.8]	arr[GRCh38] 2p24.3(15,911,477_15,976,076)amp[?],(8)x3[0.8],(21)x4[0.8]	not run (not a karyotype)			
+ISCN0627	8	8.2.5		xiii	microarray	arr[GRCh38] 11q22.3q23.2(104,669,588_113,439,979)×1[0.3],13q14.13q14.3(46,290,874_ 51,390,298)×1[0.8]	arr[GRCh38] 11q22.3q23.2(104,669,588_113,439,979)x1[0.3],13q14.13q14.3(46,290,874_ 51,390,298)x1[0.8]	not run (not a karyotype)			
+ISCN0628	8	8.2.5		xiv	microarray	arr[GRCh38] 12p13.33p11.1(84,917_34,382,567)×2~4	arr[GRCh38] 12p13.33p11.1(84,917_34,382,567)x2~4	not run (not a karyotype)			
+ISCN0629	8	8.2.5		xv	microarray	arr[GRCh38] 13q14.2(49,913,857_49,938,728)×1[0.9],13q14.2q14.3(49,957,631_50,801,835)×0[0.9],13q14.3(50,805,629_51,137,300)×1[0.9]	arr[GRCh38] 13q14.2(49,913,857_49,938,728)x1[0.9],13q14.2q14.3(49,957,631_50,801,835)x0[0.9],13q14.3(50,805,629_51,137,300)x1[0.9]	not run (not a karyotype)			
+ISCN0630	8	8.2.5		xvi	microarray	arr[GRCh38] 9p24.3p21.3(133,828_21,975,007)×1[0.8],9p21.3(21,976,403_22,003,224)×0[0.8],9p21.3p12(22,004,154_39,158,239)×1[0.8],9q21.11q34.3(68,358,779_138,394,717)×3[0.8]	arr[GRCh38] 9p24.3p21.3(133,828_21,975,007)x1[0.8],9p21.3(21,976,403_22,003,224)x0[0.8],9p21.3p12(22,004,154_39,158,239)x1[0.8],9q21.11q34.3(68,358,779_138,394,717)x3[0.8]	not run (not a karyotype)			
+ISCN0631	8	8.2.6	c	i	microarray	arr (X,1–22)×2hmz	arr (X,1-22)x2hmz	not run (not a karyotype)			
+ISCN0632	8	8.2.6	c	ii	microarray	arr (X,1–22)×2hmz htz	arr (X,1-22)x2hmz htz	not run (not a karyotype)			
+ISCN0633	8	8.2.6	c	iii	microarray	arr (X,Y)×1,(1–22)×2hmz htz	arr (X,Y)x1,(1-22)x2hmz htz	not run (not a karyotype)			
+ISCN0634	8	8.2.6	c	iv	microarray	arr <4n>(7)×3[0.9]	arr <4n>(7)x3[0.9]	not run (not a karyotype)			
+ISCN0635	8	8.2.6	c	v	microarray	arr chi (X,1–22)×2[0.7]/(X,1–22)×2[0.3]	arr chi (X,1-22)x2[0.7]/(X,1-22)x2[0.3]	not run (not a karyotype)			
+ISCN0636	8	8.2.6	c	vi	microarray	arr chi (X,1–22)×2hmz[0.6]/(X,Y)×1,(1–22)×2[0.4]	arr chi (X,1-22)x2hmz[0.6]/(X,Y)x1,(1-22)x2[0.4]	not run (not a karyotype)			
+ISCN0637	8	8.2.6	c	vii	microarray	arr chi (X,Y)×1[0.7],(18)×3[0.7]/(X,1–22)×2[0.3]	arr chi (X,Y)x1[0.7],(18)x3[0.7]/(X,1-22)x2[0.3]	not run (not a karyotype)			
+ISCN0638	8	8.2.6	c	viii	microarray	arr (X,Y)×1(1–22)×2[0.4]//(X,1–22)×2[0.6]	arr (X,Y)x1(1-22)x2[0.4]//(X,1-22)x2[0.6]	not run (not a karyotype)			
+ISCN0639	8	8.2.6	c	ix	microarray	arr[GRCh38] 11q13.4q21(74,685,586_94,929,516)×2hmz	arr[GRCh38] 11q13.4q21(74,685,586_94,929,516)x2hmz	not run (not a karyotype)			
+ISCN0640	8	8.2.6	c	x	microarray	arr[GRCh38] 15q24.3q26.1(77,800,856_91,327,974)×2hmz upat,16p11.2(28,848,540_29,033,424) ×1mat	arr[GRCh38] 15q24.3q26.1(77,800,856_91,327,974)x2hmz upat,16p11.2(28,848,540_29,033,424) x1mat	not run (not a karyotype)			
+ISCN0641	8	8.2.6	c	xi	microarray	arr (15q,21q)×2hmz upat	arr (15q,21q)x2hmz upat	not run (not a karyotype)			
+ISCN0642	8	8.2.6	c	xii	microarray	arr (7)×2htz umat	arr (7)x2htz umat	not run (not a karyotype)			
+ISCN0643	8	8.2.6	c	xiii	microarray	arr (7)×2hmz htz umat	arr (7)x2hmz htz umat	not run (not a karyotype)			
+ISCN0644	8	8.2.6	c	xiv	microarray	arr[GRCh38] 1p33(47,231,951_47,312,561)×1,9p24.3p21.3(14,326_21,826,388)×2hmz,9p21.3(21,827,193_21,993,275)×0,9p21.3p13.2(21,994,102_36,530,622)×2hmz,(17q)×3	arr[GRCh38] 1p33(47,231,951_47,312,561)x1,9p24.3p21.3(14,326_21,826,388)x2hmz,9p21.3(21,827,193_21,993,275)x0,9p21.3p13.2(21,994,102_36,530,622)x2hmz,(17q)x3	not run (not a karyotype)			
+ISCN0645	8	8.2.6	c	xv	microarray	arr[GRCh38] 11p15.5p15.4(2,265,338_6,275,434)×2hmz c,19q13.33q13.43(49,759,500_ 58,586,384)×2hmz	arr[GRCh38] 11p15.5p15.4(2,265,338_6,275,434)x2hmz c,19q13.33q13.43(49,759,500_ 58,586,384)x2hmz	not run (not a karyotype)			
+ISCN0646	8	8.2.6	c	xvi	microarray	arr[GRCh38] 1p36.33p36.31(632,287_5,983,870)×3hmz,1p36.31p36.13(5,984,115_17,694,600)×2hmz	arr[GRCh38] 1p36.33p36.31(632,287_5,983,870)x3hmz,1p36.31p36.13(5,984,115_17,694,600)x2hmz	not run (not a karyotype)			
+ISCN0647	8	8.2.6	c	xvii	microarray	arr[GRCh38] 2q33.1q37.1(197,557,641_230,542,167)×1,(12)×3,(22)×2hmz.nuc ish(IGH,BCL2)×3(IGH con BCL2)×2[200]	arr[GRCh38] 2q33.1q37.1(197,557,641_230,542,167)x1,(12)x3,(22)x2hmz.nuc ish(IGH,BCL2)x3(IGH con BCL2)x2[200]	not run (not a karyotype)			
+ISCN0648	8	8.2.6	c	xviii	microarray	arr (X,3,7,9q,13–17,19,20,22)×1[1.0]	arr (X,3,7,9q,13-17,19,20,22)x1[1.0]	not run (not a karyotype)			
+ISCN0649	8	8.2.6	c	xix	microarray	arr (X)×2hmz,(1,2)×4,(3)×2hmz,(4–6)×4,(7)×2hmz,(8,9p)×4,(9q)×2hmz,(10–12)×4,(13–17)×2 hmz,(18)×4,(19,20)×2hmz,(21)×4,(22)×2hmz	arr (X)x2hmz,(1,2)x4,(3)x2hmz,(4-6)x4,(7)x2hmz,(8,9p)x4,(9q)x2hmz,(10-12)x4,(13-17)x2 hmz,(18)x4,(19,20)x2hmz,(21)x4,(22)x2hmz	not run (not a karyotype)			
+ISCN0650	8	8.2.6	c	xx	microarray	arr (X,Y)×1~2[0.3],(1–13)×2hmz[0.3],(14)×2~4[0.3],(16–20)×2hmz[0.3],(21)×2~4[0.3],(22)×2hmz[0.3]	arr (X,Y)x1~2[0.3],(1-13)x2hmz[0.3],(14)x2~4[0.3],(16-20)x2hmz[0.3],(21)x2~4[0.3],(22)x2hmz[0.3]	not run (not a karyotype)			
+ISCN0651	8	8.2.6	c	xxi	microarray	arr[GRCh38] 12q11~q13.13(37,482,598_51,172,567)×2hmz[0.2~0.3],12q13.13q24.33(51,172,758_ 133,201,059)×2hmz[0.3]	arr[GRCh38] 12q11~q13.13(37,482,598_51,172,567)x2hmz[0.2~0.3],12q13.13q24.33(51,172,758_ 133,201,059)x2hmz[0.3]	not run (not a karyotype)			
+ISCN0652	8	8.2.6	c	xxii	microarray	arr[GRCh38] 17p13.3~p13.1(158,756_7,281,077)×1[0.7~0.9],17p13.1p11.2(7,281,162_ 17,542,789)×1[0.9]	arr[GRCh38] 17p13.3~p13.1(158,756_7,281,077)x1[0.7~0.9],17p13.1p11.2(7,281,162_ 17,542,789)x1[0.9]	not run (not a karyotype)			
+ISCN0653	8	8.2.6	c	xxiii	microarray	arr[GRCh38] 17p13.3∼p13.1(158,756_7,281,077)×1∼2,17p13.1p11.2(7,281,162_17,542,789) ×1~2	arr[GRCh38] 17p13.3~p13.1(158,756_7,281,077)x1~2,17p13.1p11.2(7,281,162_17,542,789) x1~2	not run (not a karyotype)			
+ISCN0654	8	8.2.6	c	xxiv	microarray	arr[GRCh38] 13q14.13q14.2(45,815,660_49,850,541)×2hmz[0.4],13q14.2q14.3(49,864,100_ 51,118,038)×0[0.40],13q14.3q34(51,118,412_114,338,054)×2hmz[0.40]	arr[GRCh38] 13q14.13q14.2(45,815,660_49,850,541)x2hmz[0.4],13q14.2q14.3(49,864,100_ 51,118,038)x0[0.40],13q14.3q34(51,118,412_114,338,054)x2hmz[0.40]	not run (not a karyotype)			
+ISCN0655	8	8.2.6	c	xxv	microarray	arr[GRCh38] 13q14.13q14.2(45,815,660_49,850,541)×2hmz[?],13q14.2q14.3(49,864,100_ 51,118,038)×0∼2,13q14.3q34(51,118,412_114,338,054)×2hmz[?]	arr[GRCh38] 13q14.13q14.2(45,815,660_49,850,541)x2hmz[?],13q14.2q14.3(49,864,100_ 51,118,038)x0~2,13q14.3q34(51,118,412_114,338,054)x2hmz[?]	not run (not a karyotype)			
+ISCN0656	8	8.2.6	c	xxvi	microarray	arr[GRCh38] 1p33(47,234,490_47,297,731)×1,7p14.1(38,254,348_38,331,733)×0,9p24.3p21.3(192,128_21,816,759)×2hmz,9p21.3(21,818,110_21,993,965)×0,9p21.3p21.1(21,994,102_ 33,103,874)×2hmz,10q22.1q26.3(69,872,653_133,613,032)×2hmz	arr[GRCh38] 1p33(47,234,490_47,297,731)x1,7p14.1(38,254,348_38,331,733)x0,9p24.3p21.3(192,128_21,816,759)x2hmz,9p21.3(21,818,110_21,993,965)x0,9p21.3p21.1(21,994,102_ 33,103,874)x2hmz,10q22.1q26.3(69,872,653_133,613,032)x2hmz	not run (not a karyotype)			
+ISCN0657	8	8.2.6	c	xxvii	microarray	arr <2n>(X,4,6,8,10,11)×3[0.3],(14)×4[0.3],(17,18)×3[0.3],(21)×4[0.3]	arr <2n>(X,4,6,8,10,11)x3[0.3],(14)x4[0.3],(17,18)x3[0.3],(21)x4[0.3]	not run (not a karyotype)			
+ISCN0658	8	8.2.6	c	xxviii	microarray	arr[GRCh38] 15q11.1q14(19,794,748_38,740,478)×2htz umat,15q14q22.2(38,957,053_ 59,002,774)×2hmz umat,15q22.2q26.3(59,003,816_101,349,386)×2htz umat	arr[GRCh38] 15q11.1q14(19,794,748_38,740,478)x2htz umat,15q14q22.2(38,957,053_ 59,002,774)x2hmz umat,15q22.2q26.3(59,003,816_101,349,386)x2htz umat	not run (not a karyotype)			
+ISCN0659	8	8.2.7	b	i	microarray	arr (X,1–22)cx	arr (X,1-22)cx	not run (not a karyotype)			
+ISCN0660	8	8.2.7	b	ii	microarray	arr (1–22)cx	arr (1-22)cx	not run (not a karyotype)			
+ISCN0661	8	8.2.7	b	iii	microarray	arr (X,Y,1–22)cx	arr (X,Y,1-22)cx	not run (not a karyotype)			
+ISCN0662	8	8.2.7	b	iv	microarray	arr <4n>(X,1–22)cx	arr <4n>(X,1-22)cx	not run (not a karyotype)			
+ISCN0663	8	8.2.7	b	v	microarray	arr[GRCh38] 3p26.3q12.1(19,817_98,667,822)cx[0.5]	arr[GRCh38] 3p26.3q12.1(19,817_98,667,822)cx[0.5]	not run (not a karyotype)			
+ISCN0664	8	8.2.7	b	vi	microarray	arr[GRCh38] 1p13.3∼q44(108,110,616_244,524,345)×1cx	arr[GRCh38] 1p13.3~q44(108,110,616_244,524,345)x1cx	not run (not a karyotype)			
+ISCN0665	8	8.2.7	b	vii	microarray	arr[GRCh38] 5q23.2(122,370,756_123,372,153)×3,(7q)×5∼6,(17)cx	arr[GRCh38] 5q23.2(122,370,756_123,372,153)x3,(7q)x5~6,(17)cx	not run (not a karyotype)			
+ISCN0666	8	8.2.7	b	viii	microarray	arr[GRCh38] (3)cx,(8p)×1[0.8],11q22.3∼q24.1(103,435,986_121,769,727)×1[0.5],13q14.12q21.31(45,111,555_61,907,840)×1[0.3],17p13.3p11.2(150,208_17,289,901)×1[0.8]	arr[GRCh38] (3)cx,(8p)x1[0.8],11q22.3~q24.1(103,435,986_121,769,727)x1[0.5],13q14.12q21.31(45,111,555_61,907,840)x1[0.3],17p13.3p11.2(150,208_17,289,901)x1[0.8]	not run (not a karyotype)			
+ISCN0667	8	8.2.7	c	i	microarray	arr[GRCh38] 2p25.3p13.3(12,770_51,077,428)×2~3,6p21.1p12.1(44,186,302_57,106,710)×1~2,6q14.1q23.3(79,737,355_137,811,379)×1~2,9p22.1p21.1(19,701,167_29,655,000)×1~2,10q26.13q26.3(125,607,675_133,612,882)×2~3,11q21q24.1(93,957,093_123,939,048)×1,13q14.2q14.3(49,885,788_50,932,461)×1,22q12.1q13.33(27,370,796_50,759,338)×2~3	arr[GRCh38] 2p25.3p13.3(12,770_51,077,428)x2~3,6p21.1p12.1(44,186,302_57,106,710)x1~2,6q14.1q23.3(79,737,355_137,811,379)x1~2,9p22.1p21.1(19,701,167_29,655,000)x1~2,10q26.13q26.3(125,607,675_133,612,882)x2~3,11q21q24.1(93,957,093_123,939,048)x1,13q14.2q14.3(49,885,788_50,932,461)x1,22q12.1q13.33(27,370,796_50,759,338)x2~3	not run (not a karyotype)			
+ISCN0668	8	8.2.7.1.1		i	microarray	arr (1p)cth	arr (1p)cth	not run (not a karyotype)			
+ISCN0669	8	8.2.7.1.1		ii	microarray	arr (1,13)cth	arr (1,13)cth	not run (not a karyotype)			
+ISCN0670	8	8.2.7.1.1		iii	microarray	arr[GRCh38] (1)cth,6q25.1q27(149,100,000_170,899,992)×1,(13)cth	arr[GRCh38] (1)cth,6q25.1q27(149,100,000_170,899,992)x1,(13)cth	not run (not a karyotype)			
+ISCN0671	8	8.2.7.1.1		iv	microarray	arr[GRCh38] 2p24.3p21(13,057,600_46,159,159)cth[0.9]	arr[GRCh38] 2p24.3p21(13,057,600_46,159,159)cth[0.9]	not run (not a karyotype)			
+ISCN0672	8	8.2.7.1.1		v	microarray	arr[GRCh38] (2)cth[1.0],13q13.1(31,916,090_32,275,782)×1~2,13q14.11q14.3(39,748,868_ 53,284,167)×1[1.0],13q31.3(92,010,808_93,313,573)×1[1.0]	arr[GRCh38] (2)cth[1.0],13q13.1(31,916,090_32,275,782)x1~2,13q14.11q14.3(39,748,868_ 53,284,167)x1[1.0],13q31.3(92,010,808_93,313,573)x1[1.0]	not run (not a karyotype)			
+ISCN0673	8	8.2.7.1.1		vi	microarray	arr[GRCh38] 21q11.2q22.11(13,004,599_30,731,780)×2~4,21q22.11q22.3(30,801,359_ 42,723,271)amp[?],21q22.3(42,782,774_46,709,983)×1~2	arr[GRCh38] 21q11.2q22.11(13,004,599_30,731,780)x2~4,21q22.11q22.3(30,801,359_ 42,723,271)amp[?],21q22.3(42,782,774_46,709,983)x1~2	not run (not a karyotype)			
+ISCN0674	8	8.2.7.1.2		i	microarray	arr (6)cha	arr (6)cha	not run (not a karyotype)			
+ISCN0675	8	8.2.7.1.2		ii	microarray	arr[GRCh38] 17p13.3q11.2(1,304,173_29,909,627)cha[0.5]	arr[GRCh38] 17p13.3q11.2(1,304,173_29,909,627)cha[0.5]	not run (not a karyotype)			
+ISCN0676	8	8.3.1		i	microarray	arr cht(X,1–22)×2	arr cht(X,1-22)x2	not run (not a karyotype)			
+ISCN0677	8	8.3.1		ii	karyotype	sseq cht(X,1–22)×2	sseq cht(X,1-22)x2	not run (not a karyotype)			
+ISCN0678	8	8.3.1		i	microarray	arr cht(X,1–22)×1	arr cht(X,1-22)x1	not run (not a karyotype)			
+ISCN0679	8	8.3.1		ii	karyotype	sseq cht(X,1–22)×1	sseq cht(X,1-22)x1	not run (not a karyotype)			
+ISCN0680	8	8.3.2		i	microarray	arr cht(X)×1	arr cht(X)x1	not run (not a karyotype)			
+ISCN0681	8	8.3.2		ii	microarray	arr cht(X)×1,cht(5)×0	arr cht(X)x1,cht(5)x0	not run (not a karyotype)			
+ISCN0682	8	8.3.2		iii	microarray	arr cht(8,19)×3	arr cht(8,19)x3	not run (not a karyotype)			
+ISCN0683	8	8.3.2		iv	microarray	arr cht(4)×0,cht(17)×4,cht(18)×0,cht(22)×3	arr cht(4)x0,cht(17)x4,cht(18)x0,cht(22)x3	not run (not a karyotype)			
+ISCN0684	8	8.3.2		v	microarray	arr cht(4,14)×0,cht(17)×4,cht(22)×3	arr cht(4,14)x0,cht(17)x4,cht(22)x3	not run (not a karyotype)			
+ISCN0685	8	8.3.3		i	microarray	arr cht(X)×0	arr cht(X)x0	not run (not a karyotype)			
+ISCN0686	8	8.3.3		ii	microarray	arr cht(13)×2,cht(21)×0	arr cht(13)x2,cht(21)x0	not run (not a karyotype)			
+ISCN0687	8	8.3.3		iii	microarray	arr cht(13,18,21)×2	arr cht(13,18,21)x2	not run (not a karyotype)			
+ISCN0688	8	8.3.3		iv	microarray	arr cht(13)×2,cht(14,18)×0,cht(21)×2	arr cht(13)x2,cht(14,18)x0,cht(21)x2	not run (not a karyotype)			
+ISCN0689	8	8.3.4		i	microarray	arr[GRCh38] cht1p36.3p12(1,059,622_119,772,865)×1,cht1q12q44(143,822,876_248,903,579)×3,cht(21)×4	arr[GRCh38] cht1p36.3p12(1,059,622_119,772,865)x1,cht1q12q44(143,822,876_248,903,579)x3,cht(21)x4	not run (not a karyotype)			
+ISCN0690	8	8.3.4		ii	microarray	arr[GRCh38] cht7p22.3q33(576,616_137,975,092)×0dmat,cht13q12.11q31.1(19,238,580_ 80,007,319)×4dmat	arr[GRCh38] cht7p22.3q33(576,616_137,975,092)x0dmat,cht13q12.11q31.1(19,238,580_ 80,007,319)x4dmat	not run (not a karyotype)			
+ISCN0691	8	8.3.4		iii	microarray	arr[GRCh38] cht8p23.3q11.21(175,733_49,909,509)×3,cht(21)×0	arr[GRCh38] cht8p23.3q11.21(175,733_49,909,509)x3,cht(21)x0	not run (not a karyotype)			
+ISCN0692	8	8.3.5		i	microarray	arr[GRCh38] cht1p36.3p12(1,059,622_119,772,865)×2,cht1q12q44(143,822,876_248,903,579)×0,cht(21)×0	arr[GRCh38] cht1p36.3p12(1,059,622_119,772,865)x2,cht1q12q44(143,822,876_248,903,579)x0,cht(21)x0	not run (not a karyotype)			
+ISCN0693	8	8.3.5		ii	microarray	arr[GRCh38] cht7p22.3q33(576,616_137,975,092)×3,cht13q12.11q31.1(576,616_137,975,092)×0,cht13q31.1q34(576,616_137,975,092)×2	arr[GRCh38] cht7p22.3q33(576,616_137,975,092)x3,cht13q12.11q31.1(576,616_137,975,092)x0,cht13q31.1q34(576,616_137,975,092)x2	not run (not a karyotype)			
+ISCN0694	8	8.3.5		iii	microarray	arr[GRCh38] cht8p23.3q11.21(175,733_49,909,509)×0,cht(21)×3	arr[GRCh38] cht8p23.3q11.21(175,733_49,909,509)x0,cht(21)x3	not run (not a karyotype)			
+ISCN0695	9	9.4.1		i	ogm	ogm (X,1–22)×2	ogm (X,1-22)x2	not run (not a karyotype)			
+ISCN0696	9	9.4.1		ii	ogm	ogm (X,Y)×1,(1–22)×2	ogm (X,Y)x1,(1-22)x2	not run (not a karyotype)			
+ISCN0697	9	9.4.1		iii	ogm	ogm (1–22)×2	ogm (1-22)x2	not run (not a karyotype)			
+ISCN0698	9	9.4.1		iv	ogm	46,U.ogm (1–22)×2	46,U.ogm (1-22)x2	converted	2	0	
+ISCN0699	9	9.4.2.1		i	ogm	ogm (X)×1[0.6]	ogm (X)x1[0.6]	not run (not a karyotype)			
+ISCN0700	9	9.4.2.1		ii	ogm	ogm (X)×0[0.5],(Y)×1	ogm (X)x0[0.5],(Y)x1	not run (not a karyotype)			
+ISCN0701	9	9.4.2.1		iii	ogm	ogm (X,21)×3	ogm (X,21)x3	not run (not a karyotype)			
+ISCN0702	9	9.4.2.1		iv	ogm	ogm (21,22)×3[0.2]	ogm (21,22)x3[0.2]	not run (not a karyotype)			
+ISCN0703	9	9.4.2.1		v	ogm	ogm (X)×1	ogm (X)x1	not run (not a karyotype)			
+ISCN0704	9	9.4.2.1		vi	ogm	ogm (X)×1,(Y)×0[0.8]	ogm (X)x1,(Y)x0[0.8]	not run (not a karyotype)			
+ISCN0705	9	9.4.2.1		vii	ogm	ogm (X)×2,(Y)×1	ogm (X)x2,(Y)x1	not run (not a karyotype)			
+ISCN0706	9	9.4.2.1		viii	ogm	ogm (X)×1,(Y)×2	ogm (X)x1,(Y)x2	not run (not a karyotype)			
+ISCN0707	9	9.4.2.1		ix	ogm	ogm (X)×2[0.5],(Y)×1,(8,21)×3[0.5]	ogm (X)x2[0.5],(Y)x1,(8,21)x3[0.5]	not run (not a karyotype)			
+ISCN0708	9	9.4.2.1		x	ogm	ogm (17p)×1[0.7],(17q)×3[0.7]	ogm (17p)x1[0.7],(17q)x3[0.7]	not run (not a karyotype)			
+ISCN0709	9	9.4.2.2		i	ogm	ogm[GRCh38] 17q11.2(30,273,120_32,477,675)×1[0.5]	ogm[GRCh38] 17q11.2(30,273,120_32,477,675)x1[0.5]	not run (not a karyotype)			
+ISCN0710	9	9.4.2.2		ii	ogm	ogm[GRCh38] 11q14.1q22.3(80,488,887_108,177,359)×1	ogm[GRCh38] 11q14.1q22.3(80,488,887_108,177,359)x1	not run (not a karyotype)			
+ISCN0711	9	9.4.2.2		iii	ogm	ogm[GRCh38] 22q11.21(18,858,640_21,290,760)×1	ogm[GRCh38] 22q11.21(18,858,640_21,290,760)x1	not run (not a karyotype)			
+ISCN0712	9	9.4.2.2		iv	ogm	ogm[GRCh38] 17p13.3p13.1(66,653_8,010,821)×1[0.7]	ogm[GRCh38] 17p13.3p13.1(66,653_8,010,821)x1[0.7]	not run (not a karyotype)			
+ISCN0713	9	9.4.2.2		v	ogm	ogm[GRCh38] Xq25(126,228,413_126,535,347)×0mat	ogm[GRCh38] Xq25(126,228,413_126,535,347)x0mat	not run (not a karyotype)			
+ISCN0714	9	9.4.2.2		vi	ogm	ogm[GRCh38] 6q21q25.1(113,900,000_149,100,000)×1[0.5],(21)×3c	ogm[GRCh38] 6q21q25.1(113,900,000_149,100,000)x1[0.5],(21)x3c	not run (not a karyotype)			
+ISCN0715	9	9.4.2.2		vii	ogm	ogm[GRCh38] del(13)(q14.2q14.3)(50,121,221_52,453,910)[0.4],del(13)(q14.3q14.3)(50,502,914_51,002,914)[0.2]	ogm[GRCh38] del(13)(q14.2q14.3)(50,121,221_52,453,910)[0.4],del(13)(q14.3q14.3)(50,502,914_51,002,914)[0.2]	not run (not a karyotype)			
+ISCN0716	9	9.4.2.2		viii	ogm	ogm[GRCh38] 13q14.2q14.3(50,121,221_50,502,913)×1[0.4],13q14.3(50,502,914_51,002,914)×1[0.6],13q14.3(51,002,939_52,453,910)×1[0.4]	ogm[GRCh38] 13q14.2q14.3(50,121,221_50,502,913)x1[0.4],13q14.3(50,502,914_51,002,914)x1[0.6],13q14.3(51,002,939_52,453,910)x1[0.4]	not run (not a karyotype)			
+ISCN0717	9	9.4.2.2		ix	ogm	ogm[GRCh38] Xq24q28(118,930,414_155,233,098)×2[0.3],1p32.3(51,400,687_51,477,088)×1[0.3],(1q)×3[0.3],(5,7,9,19)×3[0.5]	ogm[GRCh38] Xq24q28(118,930,414_155,233,098)x2[0.3],1p32.3(51,400,687_51,477,088)x1[0.3],(1q)x3[0.3],(5,7,9,19)x3[0.5]	not run (not a karyotype)			
+ISCN0718	9	9.4.2.2		x	ogm	ogm[GRCh38] 5q14.3q35.1(88,421,659_170,088,529)×1[0.9],(17)×1[0.3]	ogm[GRCh38] 5q14.3q35.1(88,421,659_170,088,529)x1[0.9],(17)x1[0.3]	not run (not a karyotype)			
+ISCN0719	9	9.4.2.2		xi	ogm	ogm[GRCh38] 9p21.3(21,150,533_21,671,683)×1[0.4],9p21.3(21,671,699_22,142,918)×0[0.6],9p21.3(22,143,009_22,277,637)×1[0.4].nuc ish (CDKN2A)×0[110/200]	ogm[GRCh38] 9p21.3(21,150,533_21,671,683)x1[0.4],9p21.3(21,671,699_22,142,918)x0[0.6],9p21.3(22,143,009_22,277,637)x1[0.4].nuc ish (CDKN2A)x0[110/200]	not run (not a karyotype)			
+ISCN0720	9	9.4.2.2		xii	ogm	ogm[GRCh38] del(9)(p21.3p21.3)(21,150,533_22,277,637)[0.4],del(9)(p21.3p21.3)(21,671,684_22,142,918)[0.2].nuc ish (CDKN2A)×0[40/200]	ogm[GRCh38] del(9)(p21.3p21.3)(21,150,533_22,277,637)[0.4],del(9)(p21.3p21.3)(21,671,684_22,142,918)[0.2].nuc ish (CDKN2A)x0[40/200]	not run (not a karyotype)			
+ISCN0721	9	9.4.2.3		i	ogm	ogm[GRCh38] 6q21q25.1(113,900,000_149,100,000)×3	ogm[GRCh38] 6q21q25.1(113,900,000_149,100,000)x3	not run (not a karyotype)			
+ISCN0722	9	9.4.2.3		ii	ogm	ogm[GRCh38] der(6)(pter_q25.1::q21_qter)(pter_149,100,000::113,900,000_qter)	ogm[GRCh38] der(6)(pter_q25.1::q21_qter)(pter_149,100,000::113,900,000_qter)	not run (not a karyotype)			
+ISCN0723	9	9.4.2.3		iii	ogm	ogm[GRCh38] der(6)(pter_q25.1::q25.1_q21::q25.1_qter)(pter_149,099,000::149,100,000_ 113,900,000::149,100,001_qter)	ogm[GRCh38] der(6)(pter_q25.1::q25.1_q21::q25.1_qter)(pter_149,099,000::149,100,000_ 113,900,000::149,100,001_qter)	not run (not a karyotype)			
+ISCN0724	9	9.4.2.3		iv	ogm	ogm[GRCh38] der(6)(pter_q21::q25.1_q21::q21_qter)(pter_113,900,000::149,100,000_ 113,900,000::113,900,001_qter)	ogm[GRCh38] der(6)(pter_q21::q25.1_q21::q21_qter)(pter_113,900,000::149,100,000_ 113,900,000::113,900,001_qter)	not run (not a karyotype)			
+ISCN0725	9	9.4.2.3		v	ogm	arr[GRCh38] Xq22.2(103,757,477_103,848,705)×3,Xq22.2(103,958,437_104,059,021)×3. ogm[GRCh38] der(X)dup(X)(q22.2q22.2)(103,849,669_103,757,512)dup(X)(q22.2q22.2)(103,958,981_104,060,016)	arr[GRCh38] Xq22.2(103,757,477_103,848,705)x3,Xq22.2(103,958,437_104,059,021)x3. ogm[GRCh38] der(X)dup(X)(q22.2q22.2)(103,849,669_103,757,512)dup(X)(q22.2q22.2)(103,958,981_104,060,016)	not run (not a karyotype)			
+ISCN0726	9	9.4.2.3		vi	ogm	ogm[GRCh38] 11q23.3(118,341,120_118,349,783)×3[0.6]	ogm[GRCh38] 11q23.3(118,341,120_118,349,783)x3[0.6]	not run (not a karyotype)			
+ISCN0727	9	9.4.2.3		vii	ogm	ogm[GRCh38] 11q23.3(118,341,120_118,526,842)(KMT2A)×3[0.6]	ogm[GRCh38] 11q23.3(118,341,120_118,526,842)(KMT2A)x3[0.6]	not run (not a karyotype)			
+ISCN0728	9	9.4.2.4.1		i	ogm	ogm[GRCh38] ins(2)(p24.1p12p11.2)(19,795,841~19,799,854::80,780,708_87,576,955)	ogm[GRCh38] ins(2)(p24.1p12p11.2)(19,795,841~19,799,854::80,780,708_87,576,955)	not run (not a karyotype)			
+ISCN0729	9	9.4.2.4.1		ii	ogm	ogm[GRCh38] ins(2)(p24.1p11.2p12)(19,795,841~19,799,854::87,576,955_80,780,708)	ogm[GRCh38] ins(2)(p24.1p11.2p12)(19,795,841~19,799,854::87,576,955_80,780,708)	not run (not a karyotype)			
+ISCN0730	9	9.4.2.4.1		iii	ogm	ogm[GRCh38] der(2)(pter_p24.1::p11.2_p12::p11.2_p12::p24.1_p12::p11.2_qter)(pter_19,795,841 ~19,799,854::87,576,955_80,780,708::87,576,955_80,780,708::19,795,841~19,799,854_80,780,708::87,576,955_qter)	ogm[GRCh38] der(2)(pter_p24.1::p11.2_p12::p11.2_p12::p24.1_p12::p11.2_qter)(pter_19,795,841 ~19,799,854::87,576,955_80,780,708::87,576,955_80,780,708::19,795,841~19,799,854_80,780,708::87,576,955_qter)	not run (not a karyotype)			
+ISCN0731	9	9.4.2.4.2		i	ogm	ogm[GRCh38] der(2)ins(2;?)(q35;?)(219,823,156~219,844,642;?)	ogm[GRCh38] der(2)ins(2;?)(q35;?)(219,823,156~219,844,642;?)	not run (not a karyotype)			
+ISCN0732	9	9.4.2.4.2		ii	ogm	ogm[GRCh38] ins(18;13)(q12.2;q22.2q13.3)(37,636,503~37,640,279;77,743,263_35,366,781)	ogm[GRCh38] ins(18;13)(q12.2;q22.2q13.3)(37,636,503~37,640,279;77,743,263_35,366,781)	not run (not a karyotype)			
+ISCN0733	9	9.4.2.4.2		iii	ogm	ogm[GRCh38] ins(X;7)(p21.1;q21.11q22.3)(36,850,248~36,855,273;77,950,039_107,500,419)	ogm[GRCh38] ins(X;7)(p21.1;q21.11q22.3)(36,850,248~36,855,273;77,950,039_107,500,419)	not run (not a karyotype)			
+ISCN0734	9	9.4.2.4.2		iv	ogm	ogm[GRCh38] der(X)ins(X;7)(p21.1;q22.3q21.11)(36,850,248~36,855,273;107,500,419_ 77,950,039)	ogm[GRCh38] der(X)ins(X;7)(p21.1;q22.3q21.11)(36,850,248~36,855,273;107,500,419_ 77,950,039)	not run (not a karyotype)			
+ISCN0735	9	9.4.2.4.2		v	ogm	ogm[GRCh38] der(17)dup(17)(p13.3p13.3)(2,252,518_2,372,750)ins(17;3)(p13.3;q29q29)(2,372,750∼2,376,439;197,617,365_197,768,658)	ogm[GRCh38] der(17)dup(17)(p13.3p13.3)(2,252,518_2,372,750)ins(17;3)(p13.3;q29q29)(2,372,750~2,376,439;197,617,365_197,768,658)	not run (not a karyotype)			
+ISCN0736	9	9.4.2.4.2		vi	ogm	ogm[GRCh38] der(4)del(4)(q22.2q22.2)(93,645,428_93,651,467)ins(4;15)(q22.2q22.2;q25.1q26.3)(93,651,468∼93,652,173;80,402,705_98,589,048)	ogm[GRCh38] der(4)del(4)(q22.2q22.2)(93,645,428_93,651,467)ins(4;15)(q22.2q22.2;q25.1q26.3)(93,651,468~93,652,173;80,402,705_98,589,048)	not run (not a karyotype)			
+ISCN0737	9	9.4.2.5	e	i	ogm	ogm[GRCh38] t(6;7)(q21;q32.1)(108,985,886~108,982,237;128,310,022~128,313,239)	ogm[GRCh38] t(6;7)(q21;q32.1)(108,985,886~108,982,237;128,310,022~128,313,239)	not run (not a karyotype)			
+ISCN0738	9	9.4.2.5	e	ii	ogm	ogm[GRCh38] t(3;12)(q26.2;p13.2)(169,465,210~169,466,001;11,801,652~11,804,643)(MECOM::ETV6)[VAF0.3]	ogm[GRCh38] t(3;12)(q26.2;p13.2)(169,465,210~169,466,001;11,801,652~11,804,643)(MECOM::ETV6)[VAF0.3]	not run (not a karyotype)			
+ISCN0739	9	9.4.2.5	e	iii	ogm	ogm[GRCh38] t(3;12)(q26.2;p13.2)(169,465,210~169,466,001;11,801,652~11,804,643)(MECOM::ETV6)[VAF0.3].nuc ish (GOLIM4×2,MECOM×3,MYNN×2)(GOLIM4/MECOM sep MECOM/MYNN)×1[150/200],(ETV6)×2(5′ETV6 sep 3′ETV6)×1[145/200]	ogm[GRCh38] t(3;12)(q26.2;p13.2)(169,465,210~169,466,001;11,801,652~11,804,643)(MECOM::ETV6)[VAF0.3].nuc ish (GOLIM4x2,MECOMx3,MYNNx2)(GOLIM4/MECOM sep MECOM/MYNN)x1[150/200],(ETV6)x2(5'ETV6 sep 3'ETV6)x1[145/200]	not run (not a karyotype)			
+ISCN0740	9	9.4.2.5	e	iv	ogm	ogm[GRCh38] t(6;12;21)(q24.3;p13.2;q22.12)(146,851,704~146,853,248;11,869,907~11,870,531;34,923,303~34,925,677)(ETV6::RUNX1)[VAF0.4]	ogm[GRCh38] t(6;12;21)(q24.3;p13.2;q22.12)(146,851,704~146,853,248;11,869,907~11,870,531;34,923,303~34,925,677)(ETV6::RUNX1)[VAF0.4]	not run (not a karyotype)			
+ISCN0741	9	9.4.2.5	e	v	ogm	ogm[GRCh38] 7p12.2(50,325,186_50,390,021)×1[0.8],t(9;22)(q34.12;q11.23)(130,840,573~ 130,841,562;23,246,875~23,249,247)(BCR::ABL1)[VAF0.45]	ogm[GRCh38] 7p12.2(50,325,186_50,390,021)x1[0.8],t(9;22)(q34.12;q11.23)(130,840,573~ 130,841,562;23,246,875~23,249,247)(BCR::ABL1)[VAF0.45]	not run (not a karyotype)			
+ISCN0742	9	9.4.2.5	e	vi	ogm	ogm[GRCh38] del(6)(q21q21)(106,685,000_108,976,886),t(6;7)(q21;q32.1)(108,979,887~ 108,982,237;128,310,022~128,312,239)	ogm[GRCh38] del(6)(q21q21)(106,685,000_108,976,886),t(6;7)(q21;q32.1)(108,979,887~ 108,982,237;128,310,022~128,312,239)	not run (not a karyotype)			
+ISCN0743	9	9.4.2.5	e	vii	ogm	ogm[GRCh38] t(1;17)(p36.23;p13.3)(8,781,440~8,783,345;2,208,744~2,208,947)(RERE::SMG6)[VAF0.3],del(6)(q12q23.3)(63,771,696_135,674,891)[0.5],del(12)(p13.2)(pter_12,722,843)[0.5]	ogm[GRCh38] t(1;17)(p36.23;p13.3)(8,781,440~8,783,345;2,208,744~2,208,947)(RERE::SMG6)[VAF0.3],del(6)(q12q23.3)(63,771,696_135,674,891)[0.5],del(12)(p13.2)(pter_12,722,843)[0.5]	not run (not a karyotype)			
+ISCN0744	9	9.4.2.5	e	viii	ogm	ogm[GRCh38] inv(16)(p13.11q22.1)(15,724,261~15,727,746_67,088,684~67,091,199) or t(16;16)(p13.11;q22.1)(15,724,261~15,727,746;67,088,684~67,091,199)(CBFB::MYH11)[VAF0.35]	ogm[GRCh38] inv(16)(p13.11q22.1)(15,724,261~15,727,746_67,088,684~67,091,199) or t(16;16)(p13.11;q22.1)(15,724,261~15,727,746;67,088,684~67,091,199)(CBFB::MYH11)[VAF0.35]	not run (not a karyotype)			
+ISCN0745	9	9.4.2.5	e	ix	ogm	ogm[GRCh38] inv(13)(q12.12q14.11)(23,515,291~23,516,483_44,050,358~44,051,942) or t(13;13)(q12.12;q14.11)(23,515,291~23,516,483;44,050,358~44,051,942)	ogm[GRCh38] inv(13)(q12.12q14.11)(23,515,291~23,516,483_44,050,358~44,051,942) or t(13;13)(q12.12;q14.11)(23,515,291~23,516,483;44,050,358~44,051,942)	not run (not a karyotype)			
+ISCN0746	9	9.4.2.5	e	x	ogm	ogm[GRCh38] inv(18)(q12.1q12.2)(33,122,379~33,123,311_37,636,503~37,640,279)	ogm[GRCh38] inv(18)(q12.1q12.2)(33,122,379~33,123,311_37,636,503~37,640,279)	not run (not a karyotype)			
+ISCN0747	9	9.4.2.5	e	xi	ogm	46,XX,–12,+mar.ogm[GRCh38] der(12)del(12)(p13.1p12.2)(14,574,829_20,872,573)inv(12)(p12.2q21.31)(20,872,784_84,975,818)del(12)(q21.31q23.3)(84,976,892_105,462,170)	46,XX,-12,+mar.ogm[GRCh38] der(12)del(12)(p13.1p12.2)(14,574,829_20,872,573)inv(12)(p12.2q21.31)(20,872,784_84,975,818)del(12)(q21.31q23.3)(84,976,892_105,462,170)	converted with warning	2	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0748	9	9.4.2.5	e	xii	ogm	ogm[GRCh38] dup(12)(pterp13.2)(pter_11,752,836),der(18)(18pter_18q12.1)(18pter_33,122,379~ 33,123,311)::(18q12.2_18q12.1)(37,640,279~37,636,503_33,123,311~33,122,379)::(18q12.2::13q22.3_13q13.3)(37,636,504~37,640,279::77,743,263_35,366,781)::(18q12.2_18qter)(37,636,504~37,640,279_18qter)	ogm[GRCh38] dup(12)(pterp13.2)(pter_11,752,836),der(18)(18pter_18q12.1)(18pter_33,122,379~ 33,123,311)::(18q12.2_18q12.1)(37,640,279~37,636,503_33,123,311~33,122,379)::(18q12.2::13q22.3_13q13.3)(37,636,504~37,640,279::77,743,263_35,366,781)::(18q12.2_18qter)(37,636,504~37,640,279_18qter)	not run (not a karyotype)			
+ISCN0749	9	9.4.2.5	e	xiii	ogm	ogm[GRCh38] r(8)(p23.1q24.3)(::9,689,003_141,892,587::)	ogm[GRCh38] r(8)(p23.1q24.3)(::9,689,003_141,892,587::)	not run (not a karyotype)			
+ISCN0750	9	9.4.2.5	e	xiv	ogm	ogm[GRCh38] 8pterp23.1(pter_9,689,003)×1,8::8(p23.1::q24.3)(9,689,564::141,891,598),8q24.3qter(141,892,587_qter)×1	ogm[GRCh38] 8pterp23.1(pter_9,689,003)x1,8::8(p23.1::q24.3)(9,689,564::141,891,598),8q24.3qter(141,892,587_qter)x1	not run (not a karyotype)			
+ISCN0751	9	9.4.2.5	e	xv	ogm	ogm[GRCh38] r(18)(p11.31q23)(::3,995,832~3,993,827_77,086,852~77,089,748::)	ogm[GRCh38] r(18)(p11.31q23)(::3,995,832~3,993,827_77,086,852~77,089,748::)	not run (not a karyotype)			
+ISCN0752	9	9.4.2.5	e	xvi	ogm	ogm[GRCh38] 18pterp11.31(pter_3,995,832~3,993,827)×1,18::18(p11.31::q23)(3,995,832~3,993,827::77,086,852~77,089,748),18q23qter(77,086,852~77,089,748_qter)×1	ogm[GRCh38] 18pterp11.31(pter_3,995,832~3,993,827)x1,18::18(p11.31::q23)(3,995,832~3,993,827::77,086,852~77,089,748),18q23qter(77,086,852~77,089,748_qter)x1	not run (not a karyotype)			
+ISCN0753	9	9.4.2.6		i	ogm	ogm[GRCh38] Xq25(126,228,413_126,535,347)×0mat	ogm[GRCh38] Xq25(126,228,413_126,535,347)x0mat	not run (not a karyotype)			
+ISCN0754	9	9.4.2.6		ii	ogm	ogm[GRCh38] +der(22)t(11;22)(q23.3;q11.21)(116,696,681;17,400,001)dmat	ogm[GRCh38] +der(22)t(11;22)(q23.3;q11.21)(116,696,681;17,400,001)dmat	not run (not a karyotype)			
+ISCN0755	9	9.4.2.6		iii	ogm	ogm[GRCh38] t(11;22)(q23.3;q11.21)(116,696,681;17,400,001)	ogm[GRCh38] t(11;22)(q23.3;q11.21)(116,696,681;17,400,001)	not run (not a karyotype)			
+ISCN0756	9	9.4.2.6		iv	ogm	ogm[GRCh38] 11q23.3qter(114,600,001_qter)×1dn,(21)×3dpat	ogm[GRCh38] 11q23.3qter(114,600,001_qter)x1dn,(21)x3dpat	not run (not a karyotype)			
+ISCN0757	9	9.4.2.6		v	ogm	ogm[GRCh38] 11q23.3qter(114,600,001_qter)×1dn,(21)×3dn	ogm[GRCh38] 11q23.3qter(114,600,001_qter)x1dn,(21)x3dn	not run (not a karyotype)			
+ISCN0758	9	9.4.2.6		vi	ogm	ogm[GRCh38] der(X)ins(X;7)(p21.1;q21.11q22.3)(36,849,611~36,850,248;77,950,039_ 107,500,419)dmat	ogm[GRCh38] der(X)ins(X;7)(p21.1;q21.11q22.3)(36,849,611~36,850,248;77,950,039_ 107,500,419)dmat	not run (not a karyotype)			
+ISCN0759	9	9.4.2.7	a	i	ogm	ogm (1–22)cx	ogm (1-22)cx	not run (not a karyotype)			
+ISCN0760	9	9.4.2.7	a	ii	ogm	ogm (X,1–22)cx	ogm (X,1-22)cx	not run (not a karyotype)			
+ISCN0761	9	9.4.2.7	a	iii	ogm	ogm (X,Y,1–22)cx	ogm (X,Y,1-22)cx	not run (not a karyotype)			
+ISCN0762	9	9.4.2.7	a	iv	ogm	ogm[GRCh38] 3p26.3q12.1(61,495_98,386,666)cx[0.5]	ogm[GRCh38] 3p26.3q12.1(61,495_98,386,666)cx[0.5]	not run (not a karyotype)			
+ISCN0763	9	9.4.2.7	a	v	ogm	ogm[GRCh38] (X,8,12)cx[?],t(12;20)(p13.2;q13.33)(11,930,948;62,644,813)(ETV6::PRPF6)[VAF0.4],(19,20)cx[?]	ogm[GRCh38] (X,8,12)cx[?],t(12;20)(p13.2;q13.33)(11,930,948;62,644,813)(ETV6::PRPF6)[VAF0.4],(19,20)cx[?]	not run (not a karyotype)			
+ISCN0764	9	9.4.2.7	a	vi	ogm	ogm[GRCh38] der(9)(9pter_9q34.3)(pter_136,394,716)::(5q34_5q35.1)(168,693,009_170,930,711)::(5q22.1_5q31.1)(110,670,173_131,637,622)::(5q35.1_5q35.3)(172,659,120_180,698,801)	ogm[GRCh38] der(9)(9pter_9q34.3)(pter_136,394,716)::(5q34_5q35.1)(168,693,009_170,930,711)::(5q22.1_5q31.1)(110,670,173_131,637,622)::(5q35.1_5q35.3)(172,659,120_180,698,801)	not run (not a karyotype)			
+ISCN0765	9	9.4.2.7	a	vii	ogm	46,X,add(X)(p11.4)[16]/45,X[4].arr[GRCh38] Xp22.33p11.4(14,482_39,595,755)×1[0.2],Xp11.4q28(40,920,409_155,232,907)×1[1.0],11q12.3q25(63,578,458_134,868,407)×3[0.8].ogm[GRCh38] der(X)t(X;11)(p11.4;q12.3)(40,920,409;63,578,469)[0.8]/(X)×1[0.2]	46,X,add(X)(p11.4)[16]/45,X[4].arr[GRCh38] Xp22.33p11.4(14,482_39,595,755)x1[0.2],Xp11.4q28(40,920,409_155,232,907)x1[1.0],11q12.3q25(63,578,458_134,868,407)x3[0.8].ogm[GRCh38] der(X)t(X;11)(p11.4;q12.3)(40,920,409;63,578,469)[0.8]/(X)x1[0.2]	converted with warning	2	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected; Warning in karyotype is incorrect
+ISCN0766	9	9.4.2.7	a	viii	ogm	ogm[GRCh38] der(3)(18qter_18q22.1)(18qter_64,508,657~64,495,812)::(18q22.1_q22.1)(64,599,393_64,508,657)::(18q21.2_18q21.31)(52,655,298~52,663,250_58,108,577~58,142,571)::(6q24.1_6q22.31)(141,757,829~141,750,150_122,094,992~122,080,291)::(18q12.2_18q21.2)(37,501,271~37,515,201_52,655,298~52,663,250)::(6q24.2_6q24.1)(143,185,339~143,182,042_ 141,757,829~141,750,150)::(3p14.2_3qter)(61,475,372~61,480,748_qter),der(6)(6pter_6q22.31)(pter_122,080,291~122,094,992)::(18q22.1_18q21.31)(64,508,657~64,495,812_58,142,571~ 58,108,577)::(3p14.2_3pter)(60,003,285~60,000,939_pter),der(18)(18pter_18q12.2)(pter_ 37,501,271~37,515,201)::(3p14.2_3p14.2)(61,480,748~61,475,372_60,032,856~60,009,391)::(6q24.2_6qter)(143,182,042~143,185,339_qter)	ogm[GRCh38] der(3)(18qter_18q22.1)(18qter_64,508,657~64,495,812)::(18q22.1_q22.1)(64,599,393_64,508,657)::(18q21.2_18q21.31)(52,655,298~52,663,250_58,108,577~58,142,571)::(6q24.1_6q22.31)(141,757,829~141,750,150_122,094,992~122,080,291)::(18q12.2_18q21.2)(37,501,271~37,515,201_52,655,298~52,663,250)::(6q24.2_6q24.1)(143,185,339~143,182,042_ 141,757,829~141,750,150)::(3p14.2_3qter)(61,475,372~61,480,748_qter),der(6)(6pter_6q22.31)(pter_122,080,291~122,094,992)::(18q22.1_18q21.31)(64,508,657~64,495,812_58,142,571~ 58,108,577)::(3p14.2_3pter)(60,003,285~60,000,939_pter),der(18)(18pter_18q12.2)(pter_ 37,501,271~37,515,201)::(3p14.2_3p14.2)(61,480,748~61,475,372_60,032,856~60,009,391)::(6q24.2_6qter)(143,182,042~143,185,339_qter)	not run (not a karyotype)			
+ISCN0767	9	9.4.2.7.1.1		i	ogm	ogm (2p)cth	ogm (2p)cth	not run (not a karyotype)			
+ISCN0768	9	9.4.2.7.1.1		ii	ogm	ogm (5,8)cth[?]	ogm (5,8)cth[?]	not run (not a karyotype)			
+ISCN0769	9	9.4.2.7.1.1		iii	ogm	ogm[GRCh38] (5)cth,6q25.1q27(149,100,000_170,899,992)×1,(8)cth	ogm[GRCh38] (5)cth,6q25.1q27(149,100,000_170,899,992)x1,(8)cth	not run (not a karyotype)			
+ISCN0770	9	9.4.2.7.1.1		iv	ogm	ogm[GRCh38] 2p24.3p21(13,197,725_46,386,298)cth[0.9]	ogm[GRCh38] 2p24.3p21(13,197,725_46,386,298)cth[0.9]	not run (not a karyotype)			
+ISCN0771	9	9.4.2.7.1.2		i	ogm	ogm (3)cha	ogm (3)cha	not run (not a karyotype)			
+ISCN0772	9	9.4.2.7.1.2		ii	ogm	ogm[GRCh38] 17p13.3q11.2(1,207,467_28,236,645)cha[?]	ogm[GRCh38] 17p13.3q11.2(1,207,467_28,236,645)cha[?]	not run (not a karyotype)			
+ISCN0773	9	9.4.2.7.1.3		i	ogm	ogm (1,2,3,4)cpx	ogm (1,2,3,4)cpx	not run (not a karyotype)			
+ISCN0774	9	9.4.2.8		i	ogm	47,XY,+mar dn.ogm[GRCh38] 1p12p11.2(117,596,421_121,013,236)×3	47,XY,+mar dn.ogm[GRCh38] 1p12p11.2(117,596,421_121,013,236)x3	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0775	9	9.4.2.8		ii	ogm	47,XY,+mar dn.ish der(1)(D1Z1+).ogm[GRCh38] 1p12p11.2(117,596,421_121,013,236)×3	47,XY,+mar dn.ish der(1)(D1Z1+).ogm[GRCh38] 1p12p11.2(117,596,421_121,013,236)x3	skipped with warning	0	0	Warning in fish reading; Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0776	10	10.3.1		i	rsa	46,XX.rsa (X,13,18,21)×2	46,XX.rsa (X,13,18,21)x2	converted	1	0	
+ISCN0777	10	10.3.1		ii	rsa	rsa (X,Y)×1,(13,18,21)×2	rsa (X,Y)x1,(13,18,21)x2	not run (not a karyotype)			
+ISCN0778	10	10.3.1		iii	rsa	rsa (11,22)×2	rsa (11,22)x2	not run (not a karyotype)			
+ISCN0779	10	10.3.1		iv	rsa	rsa (5,7)×2[20]	rsa (5,7)x2[20]	not run (not a karyotype)			
+ISCN0780	10	10.3.1		v	rsa	rsa (14,21)×2	rsa (14,21)x2	not run (not a karyotype)			
+ISCN0781	10	10.3.1		vi	rsa	rsa (15,17)×2[30]	rsa (15,17)x2[30]	not run (not a karyotype)			
+ISCN0782	10	10.3.1		vii	rsa	46,XX,t(9;22)(q34;q11.2)[2]/46,XX[18].rsa (9,22)×2[30]	46,XX,t(9;22)(q34;q11.2)[2]/46,XX[18].rsa (9,22)x2[30]	converted	0	2	
+ISCN0783	10	10.3.1		viii	rsa	rsa (X,1-22)(P070-B3)×2	rsa (X,1-22)(P070-B3)x2	not run (not a karyotype)			
+ISCN0784	10	10.3.1		ix	rsa	rsa (X,Y)(P070-B3)×1,(1-22)(P070-B3)×2	rsa (X,Y)(P070-B3)x1,(1-22)(P070-B3)x2	not run (not a karyotype)			
+ISCN0785	10	10.3.2		i	rsa	rsa (21)×3	rsa (21)x3	not run (not a karyotype)			
+ISCN0786	10	10.3.2		ii	rsa	rsa (13)×3	rsa (13)x3	not run (not a karyotype)			
+ISCN0787	10	10.3.2		iii	rsa	rsa (X)×2,(Y)×1,(13)×2,(18)×3,(21)×2	rsa (X)x2,(Y)x1,(13)x2,(18)x3,(21)x2	not run (not a karyotype)			
+ISCN0788	10	10.3.2		iv	rsa	rsa (X)×2,(Y)×1,(13,18)×2,(21)×3	rsa (X)x2,(Y)x1,(13,18)x2,(21)x3	not run (not a karyotype)			
+ISCN0789	10	10.3.2		v	rsa	rsa (X)×1,(13,18,21)×2	rsa (X)x1,(13,18,21)x2	not run (not a karyotype)			
+ISCN0790	10	10.3.2		vi	rsa	rsa (X)×2,(Y)×1,(13,18,21)×3	rsa (X)x2,(Y)x1,(13,18,21)x3	not run (not a karyotype)			
+ISCN0791	10	10.3.2		vii	rsa	rsa (21)×1[0.5]	rsa (21)x1[0.5]	not run (not a karyotype)			
+ISCN0792	10	10.3.2		viii	rsa	rsa (X)×2,(Y)×1,(21)×3	rsa (X)x2,(Y)x1,(21)x3	not run (not a karyotype)			
+ISCN0793	10	10.3.2		ix	rsa	rsa (21)×3[25]/(21)×2[5]	rsa (21)x3[25]/(21)x2[5]	not run (not a karyotype)			
+ISCN0794	10	10.3.2		x	rsa	rsa (X,13,18)×2,(21)×2~3	rsa (X,13,18)x2,(21)x2~3	not run (not a karyotype)			
+ISCN0795	10	10.3.2		xi	rsa	rsa (X,13)×2,(18)×3[0.6],(21)×2	rsa (X,13)x2,(18)x3[0.6],(21)x2	not run (not a karyotype)			
+ISCN0796	10	10.3.2		xii	rsa	rsa (X,13,18,21)hmz	rsa (X,13,18,21)hmz	not run (not a karyotype)			
+ISCN0797	10	10.3.2		xiii	rsa	rsa (X,Y)×1,(13,18,21)×2htz	rsa (X,Y)x1,(13,18,21)x2htz	not run (not a karyotype)			
+ISCN0798	10	10.3.3		i	rsa	rsa der(14;21)(q10;q10)×1	rsa der(14;21)(q10;q10)x1	not run (not a karyotype)			
+ISCN0799	10	10.3.3		ii	rsa	rsa (14)×1,der(14;21)(q10;q10)×1,(21)×2	rsa (14)x1,der(14;21)(q10;q10)x1,(21)x2	not run (not a karyotype)			
+ISCN0800	10	10.3.3		iii	rsa	rsa (21)×0,i(21)(q10)×1	rsa (21)x0,i(21)(q10)x1	not run (not a karyotype)			
+ISCN0801	10	10.3.3		iv	rsa	rsa (21)×1,i(21)(q10)×1	rsa (21)x1,i(21)(q10)x1	not run (not a karyotype)			
+ISCN0802	10	10.3.3		v	rsa	rsa inv(8)(p22q12.1)×1	rsa inv(8)(p22q12.1)x1	not run (not a karyotype)			
+ISCN0803	10	10.3.3		vi	rsa	rsa t(9;22)(q34;q11.2)×1[10]/(9,22)×2[20]	rsa t(9;22)(q34;q11.2)x1[10]/(9,22)x2[20]	not run (not a karyotype)			
+ISCN0804	10	10.3.3		vii	rsa	rsa t(6;16)(p22.1;q22.1)×1mat	rsa t(6;16)(p22.1;q22.1)x1mat	not run (not a karyotype)			
+ISCN0805	10	10.4.1		i	rsa	rsa (kit name with version)×2	rsa (kit name with version)x2	not run (not a karyotype)			
+ISCN0806	10	10.4.1		ii	rsa	rsa 22q11.2(kit name with version or nucleotides)×2	rsa 22q11.2(kit name with version or nucleotides)x2	not run (not a karyotype)			
+ISCN0807	10	10.4.1		iii	rsa	rsa (22q11.2)×2	rsa (22q11.2)x2	not run (not a karyotype)			
+ISCN0808	10	10.4.1		iv	rsa	rsa[GRCh38] 22q11.21(18,891,533_21,111,169)×2	rsa[GRCh38] 22q11.21(18,891,533_21,111,169)x2	not run (not a karyotype)			
+ISCN0809	10	10.4.2		i	rsa	rsa 22q11.2(kit name with version)×1	rsa 22q11.2(kit name with version)x1	not run (not a karyotype)			
+ISCN0810	10	10.4.2		ii	rsa	rsa (22q11.2)×1	rsa (22q11.2)x1	not run (not a karyotype)			
+ISCN0811	10	10.4.2		iii	rsa	rsa[GRCh38] Xp21.1(32,448,538_32,472,228)×1	rsa[GRCh38] Xp21.1(32,448,538_32,472,228)x1	not run (not a karyotype)			
+ISCN0812	10	10.4.2		iv	rsa	rsa[GRCh38] Xp21.2p21.1(31,037,731_33,457,670)×1	rsa[GRCh38] Xp21.2p21.1(31,037,731_33,457,670)x1	not run (not a karyotype)			
+ISCN0813	10	10.4.2		v	rsa	rsa[GRCh38] 1p36.33p36.32(849,466_2,432,509)×1	rsa[GRCh38] 1p36.33p36.32(849,466_2,432,509)x1	not run (not a karyotype)			
+ISCN0814	10	10.4.2		vi	rsa	rsa 20q13.3(P070-B3)×1,22q13.3(P070-B3)×1	rsa 20q13.3(P070-B3)x1,22q13.3(P070-B3)x1	not run (not a karyotype)			
+ISCN0815	10	10.4.2		vii	microarray	arr[GRCh38] 8p23.1(8,479,797_11,897,580)×1.rsa[GRCh38] 8p23.1(11,676,959_11,760,002)×1	arr[GRCh38] 8p23.1(8,479,797_11,897,580)x1.rsa[GRCh38] 8p23.1(11,676,959_11,760,002)x1	not run (not a karyotype)			
+ISCN0816	10	10.4.2		viii	rsa	rsa[GRCh38] 4q32.2q35.1(163,146,681_183,022,312)×1	rsa[GRCh38] 4q32.2q35.1(163,146,681_183,022,312)x1	not run (not a karyotype)			
+ISCN0817	10	10.4.2		ix	rsa	rsa 13q14.2(RB1,DLEU2)×1,13q34(LAMP1)×3	rsa 13q14.2(RB1,DLEU2)x1,13q34(LAMP1)x3	not run (not a karyotype)			
+ISCN0818	10	10.4.2		x	rsa	rsa 13q14.2(RB1×1,DLEU2×3),13q34(LAMP1)×2	rsa 13q14.2(RB1x1,DLEU2x3),13q34(LAMP1)x2	not run (not a karyotype)			
+ISCN0819	10	10.4.2		xi	rsa	rsa 13q14.2(D13S319)×1,13q34(LAMP1)×1,17p13.1(TP53)×1	rsa 13q14.2(D13S319)x1,13q34(LAMP1)x1,17p13.1(TP53)x1	not run (not a karyotype)			
+ISCN0820	10	10.4.2		xii	rsa	rsa 15q12(GABRB3)×1,16p11.2(LAT)×3	rsa 15q12(GABRB3)x1,16p11.2(LAT)x3	not run (not a karyotype)			
+ISCN0821	10	10.4.2		xiii	rsa	rsa 15q11.2(UBE3A)×1,15q12(GABRB3)×3	rsa 15q11.2(UBE3A)x1,15q12(GABRB3)x3	not run (not a karyotype)			
+ISCN0822	10	10.4.2		xiv	rsa	rsa 22q11.2(P250-B2)×1	rsa 22q11.2(P250-B2)x1	not run (not a karyotype)			
+ISCN0823	10	10.4.2		xv	rsa	rsa 22q11.21(HIRA)×1mat	rsa 22q11.21(HIRA)x1mat	not run (not a karyotype)			
+ISCN0824	10	10.4.2		xvi	rsa	rsa 22q11.21(MICAL3x1,HIRAx1,MED15×2,HIC2×1),22q13.33(ARSA)×1	rsa 22q11.21(MICAL3x1,HIRAx1,MED15x2,HIC2x1),22q13.33(ARSA)x1	not run (not a karyotype)			
+ISCN0825	10	10.4.2		xvii	rsa	rsa 22q11.21(MICAL3,HIRA,MED15,HIC2)×1,22q13.33(ARSA)×1	rsa 22q11.21(MICAL3,HIRA,MED15,HIC2)x1,22q13.33(ARSA)x1	not run (not a karyotype)			
+ISCN0826	10	10.4.2		xviii	rsa	rsa 22q11.21(CLDN5,GP1BB)×1,22q11.21(SNAP29,PPIL2)×2,22q11.22q11.23(RTDR1)×1	rsa 22q11.21(CLDN5,GP1BB)x1,22q11.21(SNAP29,PPIL2)x2,22q11.22q11.23(RTDR1)x1	not run (not a karyotype)			
+ISCN0827	10	10.5.1		i	rsa	rsa (FIP1L1,CHIC2,PDGFRA,PDGFRB,PCM1,FGFR1,JAK2,ETV6)×2	rsa (FIP1L1,CHIC2,PDGFRA,PDGFRB,PCM1,FGFR1,JAK2,ETV6)x2	not run (not a karyotype)			
+ISCN0828	10	10.5.1		ii	rsa	rsa (ABL1,BCR)×2	rsa (ABL1,BCR)x2	not run (not a karyotype)			
+ISCN0829	10	10.5.2		i	rsa	rsa (BCR::ABL1)×1	rsa (BCR::ABL1)x1	not run (not a karyotype)			
+ISCN0830	10	10.5.2		ii	rsa	rsa (IGH::MMSET)×1[0.45],(IGH::FGFR3)×1[0.45]	rsa (IGH::MMSET)x1[0.45],(IGH::FGFR3)x1[0.45]	not run (not a karyotype)			
+ISCN0831	10	10.5.2		iii	rsa	rsa (BCR::ABL1)×2[0.9]	rsa (BCR::ABL1)x2[0.9]	not run (not a karyotype)			
+ISCN0832	10	10.5.2		iv	rsa	rsa (ETV6::PDGFRB)×1[0.30]	rsa (ETV6::PDGFRB)x1[0.30]	not run (not a karyotype)			
+ISCN0833	10	10.5.2		v	rsa	rsa (KMT2A::AFF1)×1[0.75]	rsa (KMT2A::AFF1)x1[0.75]	not run (not a karyotype)			
+ISCN0834	10	10.5.2		vi	microarray	arr[GRCh38] (8)×3,9q34.12(130,700,664_130,806,532)×1.rsa (CBFB::MYH11)×1,(BCR::ABL1)×1	arr[GRCh38] (8)x3,9q34.12(130,700,664_130,806,532)x1.rsa (CBFB::MYH11)x1,(BCR::ABL1)x1	not run (not a karyotype)			
+ISCN0835	10	10.6.1		i	rsa	rsa (4q35)×2	rsa (4q35)x2	not run (not a karyotype)			
+ISCN0836	10	10.6.2		i	rsa	rsa del(4)(q35)(D4Z4)×5,4qA	rsa del(4)(q35)(D4Z4)x5,4qA	not run (not a karyotype)			
+ISCN0837	10	10.6.2		ii	rsa	rsa del(4)(q35)(D4Z4)×4[?],4qA	rsa del(4)(q35)(D4Z4)x4[?],4qA	not run (not a karyotype)			
+ISCN0838	10	10.6.2		iii	rsa	rsa Xq27.3(FMR1-CGG)×~550	rsa Xq27.3(FMR1-CGG)x~550	not run (not a karyotype)			
+ISCN0839	10	10.6.2		iv	rsa	rsa 19q13.32(DMPK-CTG)×~1,000	rsa 19q13.32(DMPK-CTG)x~1,000	not run (not a karyotype)			
+ISCN0840	10	10.7.1		i	rsa	rsa-ms (ME034)×2(ME034)met	rsa-ms (ME034)x2(ME034)met	not run (not a karyotype)			
+ISCN0841	10	10.7.1		ii	rsa	rsa-ms 7p12.2(ME032)×2(GRB10:alt-TSS-DMR)met,7q32.2(ME032)×2(MEST:alt-TSS-DMR)met	rsa-ms 7p12.2(ME032)x2(GRB10:alt-TSS-DMR)met,7q32.2(ME032)x2(MEST:alt-TSS-DMR)met	not run (not a karyotype)			
+ISCN0842	10	10.7.1		iii	rsa	rsa-ms 14q32.2(ME032)×2(MEG3:TSS-DMR)met	rsa-ms 14q32.2(ME032)x2(MEG3:TSS-DMR)met	not run (not a karyotype)			
+ISCN0843	10	10.7.1		iv	rsa	rsa-ms 7p12.2(ME032)×2(GRB10:alt-TSS-DMR)met,7q32.2(ME032)×2(MEST:alt-TSS-DMR)met,14q32.2(ME032)×2(MEG3:TSS-DMR)met	rsa-ms 7p12.2(ME032)x2(GRB10:alt-TSS-DMR)met,7q32.2(ME032)x2(MEST:alt-TSS-DMR)met,14q32.2(ME032)x2(MEG3:TSS-DMR)met	not run (not a karyotype)			
+ISCN0844	10	10.7.1		v	rsa	rsa-ms 11p15.5p15.4(ME030)×2(KCNQ1OT1:TSS-DMR,H19/IGF2:IG-DMR)met	rsa-ms 11p15.5p15.4(ME030)x2(KCNQ1OT1:TSS-DMR,H19/IGF2:IG-DMR)met	not run (not a karyotype)			
+ISCN0845	10	10.7.1		vi	rsa	rsa-ms 15q11.2q13.1(ME028)×2(MAGEL2:TSS-DMR,SNURF:TSS-DMR)met	rsa-ms 15q11.2q13.1(ME028)x2(MAGEL2:TSS-DMR,SNURF:TSS-DMR)met	not run (not a karyotype)			
+ISCN0846	10	10.7.2		i	rsa	rsa-ms 11p15.5p15.4(ME030)×2(KCNQ1OT1:TSS-DMR)met,(H19/IGF2:IG-DMR)|gom	rsa-ms 11p15.5p15.4(ME030)x2(KCNQ1OT1:TSS-DMR)met,(H19/IGF2:IG-DMR)|gom	not run (not a karyotype)			
+ISCN0847	10	10.7.2		ii	rsa	rsa-ms 11p15.5p15.4(ME030)×2(KCNQ1OT1:TSS-DMR)|lom,(H19/IGF2:IG-DMR)met	rsa-ms 11p15.5p15.4(ME030)x2(KCNQ1OT1:TSS-DMR)|lom,(H19/IGF2:IG-DMR)met	not run (not a karyotype)			
+ISCN0848	10	10.7.2		iii	rsa	rsa-ms 11p15.5p15.4(ME030)×2(KCNQ1OT1:TSS-DMR)|lom,(H19/IGF2:IG-DMR)|gom	rsa-ms 11p15.5p15.4(ME030)x2(KCNQ1OT1:TSS-DMR)|lom,(H19/IGF2:IG-DMR)|gom	not run (not a karyotype)			
+ISCN0849	10	10.7.2		iv	rsa	rsa-ms[GRCh38] 11p15.5(1,995,605_2,004,583)×3(KCNQ1OT1:TSS-DMR)met,(H19/IGF2:IG-DMR)|gom	rsa-ms[GRCh38] 11p15.5(1,995,605_2,004,583)x3(KCNQ1OT1:TSS-DMR)met,(H19/IGF2:IG-DMR)|gom	not run (not a karyotype)			
+ISCN0850	10	10.7.2		v	rsa	rsa-ms[GRCh38] 15q11.2q13.1(23,566,578_28,032,024)×1(MAGEL2:TSS-DMR,SNURF:TSS-DMR)|lom	rsa-ms[GRCh38] 15q11.2q13.1(23,566,578_28,032,024)x1(MAGEL2:TSS-DMR,SNURF:TSS-DMR)|lom	not run (not a karyotype)			
+ISCN0851	10	10.7.2		vi	rsa	rsa-ms 15q11.2q13.1(ME028)×2(MAGEL2:TSS-DMR,SNURF:TSS-DMR)|gom	rsa-ms 15q11.2q13.1(ME028)x2(MAGEL2:TSS-DMR,SNURF:TSS-DMR)|gom	not run (not a karyotype)			
+ISCN0852	10	10.7.2		vii	rsa	rsa-ms 15q11.2q13.1(ME028)×2(MAGEL2:TSS-DMR,SNURF:TSS-DMR)|lom	rsa-ms 15q11.2q13.1(ME028)x2(MAGEL2:TSS-DMR,SNURF:TSS-DMR)|lom	not run (not a karyotype)			
+ISCN0853	10	10.7.2		viii	rsa	rsa-ms 7p12.2(ME032)×2(GRB10:alt-TSS-DMR)|gom,7q32.2(ME032)×2(MEST:alt-TSS-DMR)|gom	rsa-ms 7p12.2(ME032)x2(GRB10:alt-TSS-DMR)|gom,7q32.2(ME032)x2(MEST:alt-TSS-DMR)|gom	not run (not a karyotype)			
+ISCN0854	10	10.7.2		ix	rsa	rsa-ms 7p12.2(ME032)×2(GRB10:alt-TSS-DMR)|gom,7q32.2(ME032)×2(MEST:alt-TSS-DMR)|gom,14q32.2(ME032)x2(MEG3:TSS-DMR)met	rsa-ms 7p12.2(ME032)x2(GRB10:alt-TSS-DMR)|gom,7q32.2(ME032)x2(MEST:alt-TSS-DMR)|gom,14q32.2(ME032)x2(MEG3:TSS-DMR)met	not run (not a karyotype)			
+ISCN0855	10	10.7.2		x	rsa	rsa-ms 11p15.5(ME034)×2(H19/IGF2:IG-DMR)|lom,14q32.2(ME034)×2(MEG3:TSS-DMR)|lom	rsa-ms 11p15.5(ME034)x2(H19/IGF2:IG-DMR)|lom,14q32.2(ME034)x2(MEG3:TSS-DMR)|lom	not run (not a karyotype)			
+ISCN0856	11	11.3		i	sequencing	seq (X,1–22)×2	seq (X,1-22)x2	not run (not a karyotype)			
+ISCN0857	11	11.3		ii	sequencing	seq (X,Y)×1,(1–22)×2	seq (X,Y)x1,(1-22)x2	not run (not a karyotype)			
+ISCN0858	11	11.3		iii	sequencing	seq (1–22)×2	seq (1-22)x2	not run (not a karyotype)			
+ISCN0859	11	11.4.1		i	sequencing	seq (X)×1	seq (X)x1	not run (not a karyotype)			
+ISCN0860	11	11.4.1		ii	sequencing	seq (13)×3	seq (13)x3	not run (not a karyotype)			
+ISCN0861	11	11.4.1		iii	karyotype	47,XY,+13.seq (13)×3	47,XY,+13.seq (13)x3	converted	0	0	
+ISCN0862	11	11.4.1		iv	sequencing	seq[GRCh38] 18p11.32p11.21(158,684_14,853,925)×4	seq[GRCh38] 18p11.32p11.21(158,684_14,853,925)x4	not run (not a karyotype)			
+ISCN0863	11	11.4.1		v	sequencing	seq (X)×3	seq (X)x3	not run (not a karyotype)			
+ISCN0864	11	11.4.1		vi	karyotype	47,XXX.seq (X)×3	47,XXX.seq (X)x3	converted	4	0	
+ISCN0865	11	11.4.1		vii	sequencing	seq (X)×2,(Y)×1	seq (X)x2,(Y)x1	not run (not a karyotype)			
+ISCN0866	11	11.4.1		viii	sequencing	seq (X)×1,(Y)×2	seq (X)x1,(Y)x2	not run (not a karyotype)			
+ISCN0867	11	11.4.1		ix	sequencing	seq (X)×1[0.6]	seq (X)x1[0.6]	not run (not a karyotype)			
+ISCN0868	11	11.4.2.1		i	sequencing	seq[GRCh38] del(10)(p15.3)dn NC_000010.11:g.(pter)_2944337del	seq[GRCh38] del(10)(p15.3)dn NC_000010.11:g.(pter)_2944337del	not run (not a karyotype)			
+ISCN0869	11	11.4.2.1		ii	sequencing	seq[GRCh38] 10p15.3(46,696_1,737,263)×1dn	seq[GRCh38] 10p15.3(46,696_1,737,263)x1dn	not run (not a karyotype)			
+ISCN0870	11	11.4.2.1		iii	sequencing	seq[GRCh38] 10p15.3(46696_1737263×1,3067438×2)dn	seq[GRCh38] 10p15.3(46696_1737263x1,3067438x2)dn	not run (not a karyotype)			
+ISCN0871	11	11.4.2.1		iv	sequencing	seq[GRCh38] 22q11.21(18,891,533_21,111,169)×1pat	seq[GRCh38] 22q11.21(18,891,533_21,111,169)x1pat	not run (not a karyotype)			
+ISCN0872	11	11.4.2.1		v	sequencing	seq[GRCh38] 22q11.21(18164049×2,18891533_21111169×1,21443266×2)pat	seq[GRCh38] 22q11.21(18164049x2,18891533_21111169x1,21443266x2)pat	not run (not a karyotype)			
+ISCN0873	11	11.4.2.1		vi	sequencing	seq[GRCh38] X,del(X)(q21.31q22.1) NC_000023.11:g.89555676_100352080del	seq[GRCh38] X,del(X)(q21.31q22.1) NC_000023.11:g.89555676_100352080del	not run (not a karyotype)			
+ISCN0874	11	11.4.2.1		vii	sequencing	seq[GRCh38] Xq21.31q22.1(91,435,563_100,342,090)×1	seq[GRCh38] Xq21.31q22.1(91,435,563_100,342,090)x1	not run (not a karyotype)			
+ISCN0875	11	11.4.2.1		viii	sequencing	seq[GRCh38] Xq21.31q22.1(88754300×2,91435563_100342090×1,100402866×2)	seq[GRCh38] Xq21.31q22.1(88754300x2,91435563_100342090x1,100402866x2)	not run (not a karyotype)			
+ISCN0876	11	11.4.2.1		ix	sequencing	seq[GRCh38] Y,del(X)(q21.31q22.1) NC_000023.11:g.89555676_100352080del	seq[GRCh38] Y,del(X)(q21.31q22.1) NC_000023.11:g.89555676_100352080del	not run (not a karyotype)			
+ISCN0877	11	11.4.2.1		x	sequencing	seq[GRCh38] (Y)×1,Xq21.31q22.1(91,435,563_100,342,090)×0	seq[GRCh38] (Y)x1,Xq21.31q22.1(91,435,563_100,342,090)x0	not run (not a karyotype)			
+ISCN0878	11	11.4.2.1		xi	sequencing	seq[GRCh38] (Y)×1,Xq21.31q22.1(88754300×1,91435563_100342090×0,100402866×1)	seq[GRCh38] (Y)x1,Xq21.31q22.1(88754300x1,91435563_100342090x0,100402866x1)	not run (not a karyotype)			
+ISCN0879	11	11.4.2.1		xii	sequencing	seq[GRCh38] del(X)(q21.31q22.1),del(X)(q21.31q22.1) NC_000023.11:g.[89555676_100352080del];[89555676_100352080del]	seq[GRCh38] del(X)(q21.31q22.1),del(X)(q21.31q22.1) NC_000023.11:g.[89555676_100352080del];[89555676_100352080del]	not run (not a karyotype)			
+ISCN0880	11	11.4.2.1		xiii	sequencing	seq[GRCh38] Xq21.31q22.1(88754300×2,91435563_100342090×0,100402866×2)	seq[GRCh38] Xq21.31q22.1(88754300x2,91435563_100342090x0,100402866x2)	not run (not a karyotype)			
+ISCN0881	11	11.4.2.1		xiv	sequencing	seq[GRCh38] del(X)(q21.31q22.1),del(X)(q21.31q22.1) NC_000023.11:g.[89555674_100352088del];[90111276_99878726del]	seq[GRCh38] del(X)(q21.31q22.1),del(X)(q21.31q22.1) NC_000023.11:g.[89555674_100352088del];[90111276_99878726del]	not run (not a karyotype)			
+ISCN0882	11	11.4.2.1		xv	sequencing	seq[GRCh38] del(X)(p22.3p22.3) or del(Y)(p11.31p11.2) NC_000023.11:g.320651_666265del^NC_000024.10:g.320651_666265del	seq[GRCh38] del(X)(p22.3p22.3) or del(Y)(p11.31p11.2) NC_000023.11:g.320651_666265del^NC_000024.10:g.320651_666265del	not run (not a karyotype)			
+ISCN0883	11	11.4.2.1		xvi	sequencing	seq[GRCh38] 12q21.32(88,534,851_88,545,966)×0mat pat	seq[GRCh38] 12q21.32(88,534,851_88,545,966)x0mat pat	not run (not a karyotype)			
+ISCN0884	11	11.4.2.1		xvii	sequencing	seq[GRCh38] 12q21.32(88530089×2,88534851_88545966×0,88580216×2)mat pat	seq[GRCh38] 12q21.32(88530089x2,88534851_88545966x0,88580216x2)mat pat	not run (not a karyotype)			
+ISCN0885	11	11.4.2.1		xviii	sequencing	seq[GRCh38] 1p22.3(86092388×2,86112508_86915211×1,86993002×2)dn,1q31.3q32.1(193249904×2,196228171_200650737×1,200658989×2)dn,2q33.1q34(201145490×2,201148901_208572138×1,209653108×2)dn	seq[GRCh38] 1p22.3(86092388x2,86112508_86915211x1,86993002x2)dn,1q31.3q32.1(193249904x2,196228171_200650737x1,200658989x2)dn,2q33.1q34(201145490x2,201148901_208572138x1,209653108x2)dn	not run (not a karyotype)			
+ISCN0886	11	11.4.2.2		i	sequencing	seq[GRCh38] dup(18)(q23q23) NC_000018.10:g.79670244_79724961dup	seq[GRCh38] dup(18)(q23q23) NC_000018.10:g.79670244_79724961dup	not run (not a karyotype)			
+ISCN0887	11	11.4.2.2		ii	sequencing	seq[GRCh38] dup(18)(q23q23) NC_000018.10:g.79670243_79670244ins79670244_79724961inv	seq[GRCh38] dup(18)(q23q23) NC_000018.10:g.79670243_79670244ins79670244_79724961inv	not run (not a karyotype)			
+ISCN0888	11	11.4.2.2		iii	sequencing	seq[GRCh38] dup(18)(q23q23) NC_000018.10:g.79724961_79724962ins79670244_79724961inv	seq[GRCh38] dup(18)(q23q23) NC_000018.10:g.79724961_79724962ins79670244_79724961inv	not run (not a karyotype)			
+ISCN0889	11	11.4.2.2		iv	sequencing	seq[GRCh38] 18q23(79,679,933_79,718,031)×3	seq[GRCh38] 18q23(79,679,933_79,718,031)x3	not run (not a karyotype)			
+ISCN0890	11	11.4.2.2		v	sequencing	seq[GRCh38] 18q23(79527592×2,79679933_79718031×3,79728892×2)	seq[GRCh38] 18q23(79527592x2,79679933_79718031x3,79728892x2)	not run (not a karyotype)			
+ISCN0891	11	11.4.2.2		vi	sequencing	seq[GRCh38] 16p11.2(29,604,826_30,188,489)×3	seq[GRCh38] 16p11.2(29,604,826_30,188,489)x3	not run (not a karyotype)			
+ISCN0892	11	11.4.2.2		vii	sequencing	seq[GRCh38] 16p11.2(29410365×2,29604826_30188489×3,30335398×2)	seq[GRCh38] 16p11.2(29410365x2,29604826_30188489x3,30335398x2)	not run (not a karyotype)			
+ISCN0893	11	11.4.2.2		viii	sequencing	47,XY,+dic(15;15)(q13;q13).seq[GRCh38] 15q11.2q13.1(22572598_28318712×4,28724458×2)	47,XY,+dic(15;15)(q13;q13).seq[GRCh38] 15q11.2q13.1(22572598_28318712x4,28724458x2)	converted	2	0	
+ISCN0894	11	11.4.2.2		ix	sequencing	seq[GRCh38] der(11)(pter→q22.3::q22.3→q14.3::q14.3→qter) NC_000011.10:g.106009182_106009183ins[91466078_106007033inv;91448961_106009182]	seq[GRCh38] der(11)(pter->q22.3::q22.3->q14.3::q14.3->qter) NC_000011.10:g.106009182_106009183ins[91466078_106007033inv;91448961_106009182]	not run (not a karyotype)			
+ISCN0895	11	11.4.2.2		x	sequencing	seq[GRCh38] 11q14.3(91,448,700_91,465,000)×3,11q14.3q22.3(91,465,500_106,007,000)×4,11q22.3(106,008,600_106,019,700)×3	seq[GRCh38] 11q14.3(91,448,700_91,465,000)x3,11q14.3q22.3(91,465,500_106,007,000)x4,11q22.3(106,008,600_106,019,700)x3	not run (not a karyotype)			
+ISCN0896	11	11.4.2.3		i	sequencing	seq[GRCh38] der(2)t(2;11)(p25.1;p15.2) NC_000002.12:g.pter_8247756delins[NC_000011.10:g.pter_15825272]	seq[GRCh38] der(2)t(2;11)(p25.1;p15.2) NC_000002.12:g.pter_8247756delins[NC_000011.10:g.pter_15825272]	not run (not a karyotype)			
+ISCN0897	11	11.4.2.3		ii	sequencing	seq[GRCh38] 2p25.3p25.1(45,440_7,044,179)×1,11p15.5p15.2(197,297_15,247,208)×3	seq[GRCh38] 2p25.3p25.1(45,440_7,044,179)x1,11p15.5p15.2(197,297_15,247,208)x3	not run (not a karyotype)			
+ISCN0898	11	11.4.2.3		iii	sequencing	seq[GRCh38] der(5)t(5;10)(p13.3;q21.3) NC_000005.10:g.pter_29658442delins[NC_000010.11:g.67539995_qterinv]	seq[GRCh38] der(5)t(5;10)(p13.3;q21.3) NC_000005.10:g.pter_29658442delins[NC_000010.11:g.67539995_qterinv]	not run (not a karyotype)			
+ISCN0899	11	11.4.2.3		iv	sequencing	seq[GRCh38] der(2)t(2;13)(q37.2;q31.1) NC_000002.12:g.235100310_qterdelins[NC_000013.11:g.85862019_qter]	seq[GRCh38] der(2)t(2;13)(q37.2;q31.1) NC_000002.12:g.235100310_qterdelins[NC_000013.11:g.85862019_qter]	not run (not a karyotype)			
+ISCN0900	11	11.4.2.3		v	sequencing	seq[GRCh38] der(9)t(9;10)(q34.3;p15.3) NC_000009.12:g.137175878_qterdelins[NC_000010.11:g.pter_2944334inv]	seq[GRCh38] der(9)t(9;10)(q34.3;p15.3) NC_000009.12:g.137175878_qterdelins[NC_000010.11:g.pter_2944334inv]	not run (not a karyotype)			
+ISCN0901	11	11.4.2.3		vi	sequencing	seq[GRCh38] der(3)(3pter→3q25.32::8q24.21→8qter) NC_000003.12:g.158573187_qterdelins[NC_000008.11:g.(128534000_128546000)_qter]	seq[GRCh38] der(3)(3pter->3q25.32::8q24.21->8qter) NC_000003.12:g.158573187_qterdelins[NC_000008.11:g.(128534000_128546000)_qter]	not run (not a karyotype)			
+ISCN0902	11	11.4.2.3		vii	sequencing	seq[GRCh38] XX,der(4)ins(4;X)(q28.3;q22.1q21.31) NC_000004.12:g.134850793_134850794ins[NC_000023.11:g.(89555676_89556012)_(100351998_100352080)inv]	seq[GRCh38] XX,der(4)ins(4;X)(q28.3;q22.1q21.31) NC_000004.12:g.134850793_134850794ins[NC_000023.11:g.(89555676_89556012)_(100351998_100352080)inv]	not run (not a karyotype)			
+ISCN0903	11	11.4.2.3		viii	sequencing	seq[GRCh38] der(6)(6pter→6q14.1::21q22.12→21qter),der(12)(6qter→6q23.2::12p13.2→12qter),der(21)(21pter→21q22.12::12p13.2→12pter) NC_000006.11:g.78952474_qterdelins[NC_000021.8:g.35039585_qter] NC_000012.11:g.pter_11878386delins[NC_000006.11:g.132514527_qterinv] NC_000021.8:g.35042090_qterdelins[NC_000012.11:g.pter_11878495inv]	seq[GRCh38] der(6)(6pter->6q14.1::21q22.12->21qter),der(12)(6qter->6q23.2::12p13.2->12qter),der(21)(21pter->21q22.12::12p13.2->12pter) NC_000006.11:g.78952474_qterdelins[NC_000021.8:g.35039585_qter] NC_000012.11:g.pter_11878386delins[NC_000006.11:g.132514527_qterinv] NC_000021.8:g.35042090_qterdelins[NC_000012.11:g.pter_11878495inv]	not run (not a karyotype)			
+ISCN0904	11	11.4.2.3		ix	sequencing	seq[GRCh38] der(6)t(6;13)(q14.3;q31.1),der(13)t(6;13)(q14.3;q31.1)inv(6)(q14.3q14.3)del(6)(q14.3q14.3)del(6)(q14.3q16.1) NC_000006.12:g.85897871_qterdelins[A;NC_000013.11:g.80659609_qter] NC_000013.11:g.80659607_qterdelins[NC_000006.12:g.[85897899_85900540inv;85900541_ 86488291;93909933_qter]]	seq[GRCh38] der(6)t(6;13)(q14.3;q31.1),der(13)t(6;13)(q14.3;q31.1)inv(6)(q14.3q14.3)del(6)(q14.3q14.3)del(6)(q14.3q16.1) NC_000006.12:g.85897871_qterdelins[A;NC_000013.11:g.80659609_qter] NC_000013.11:g.80659607_qterdelins[NC_000006.12:g.[85897899_85900540inv;85900541_ 86488291;93909933_qter]]	not run (not a karyotype)			
+ISCN0905	11	11.4.2.3		x	sequencing	seq[GRCh38] der(5)ins(5;?)(q22.1;?) NC_00005.10:g.112173754_112173755insN[696]	seq[GRCh38] der(5)ins(5;?)(q22.1;?) NC_00005.10:g.112173754_112173755insN[696]	not run (not a karyotype)			
+ISCN0906	11	11.4.2.3		xi	sequencing	seq[GRCh38] Xp22.33p22.31(276,356_6,383,977)×1,Xp22.31q28(7,050,341_156,010,409)×2,Yp11.32p11.2(276,356_9,547,294)×1,Yp11.2q12(10,266,944_56,961,317)×0	seq[GRCh38] Xp22.33p22.31(276,356_6,383,977)x1,Xp22.31q28(7,050,341_156,010,409)x2,Yp11.32p11.2(276,356_9,547,294)x1,Yp11.2q12(10,266,944_56,961,317)x0	not run (not a karyotype)			
+ISCN0907	11	11.4.2.3		xii	sequencing	seq[GRCh38] 14q31.3q32.33(82692819×2,85528649_104180813×3,104244199×2),14q32.33(105771415×2,105837032_106881350×1)	seq[GRCh38] 14q31.3q32.33(82692819x2,85528649_104180813x3,104244199x2),14q32.33(105771415x2,105837032_106881350x1)	not run (not a karyotype)			
+ISCN0908	11	11.4.2.4		i	sequencing	seq[GRCh38] r(8)(p23.2q24.3) NC_000008.11:g.(pter)_3300105del::139535561_(qter)del	seq[GRCh38] r(8)(p23.2q24.3) NC_000008.11:g.(pter)_3300105del::139535561_(qter)del	not run (not a karyotype)			
+ISCN0909	11	11.4.2.4		ii	sequencing	47,XY,+mar.seq[GRCh38] +r(8)(p23.2q24.3) NC_000008.11:g.3300106::139535560sup	47,XY,+mar.seq[GRCh38] +r(8)(p23.2q24.3) NC_000008.11:g.3300106::139535560sup	converted with warning	1	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0910	11	11.4.2.5		i	sequencing	seq[GRCh38] X,ins(4;X)(q28.3;q21.31q22.1) NC_000023.11:g.89555676_100352080del NC_000004.12:g.134850793_134850794ins[NC_000023.11:g.89555676_100352080]	seq[GRCh38] X,ins(4;X)(q28.3;q21.31q22.1) NC_000023.11:g.89555676_100352080del NC_000004.12:g.134850793_134850794ins[NC_000023.11:g.89555676_100352080]	not run (not a karyotype)			
+ISCN0911	11	11.4.2.5		ii	sequencing	seq[GRCh38] X,ins(4;X)(q28.3;q22.1q21.31) NC_000023.11:g.89555676_100352080del NC_000004.12:g.134850793_134850794ins[NC_000023.11:g.89555676_100352080inv]	seq[GRCh38] X,ins(4;X)(q28.3;q22.1q21.31) NC_000023.11:g.89555676_100352080del NC_000004.12:g.134850793_134850794ins[NC_000023.11:g.89555676_100352080inv]	not run (not a karyotype)			
+ISCN0912	11	11.4.2.5		iii	sequencing	seq[GRCh38] ins(3)(pter→q23::q24→q26.32::q24→q23::q26.32→qter) NC_000003.10:g.[139122717_146206645del;177128243_177128245delins[139122717_ 146206645inv;AA]]	seq[GRCh38] ins(3)(pter->q23::q24->q26.32::q24->q23::q26.32->qter) NC_000003.10:g.[139122717_146206645del;177128243_177128245delins[139122717_ 146206645inv;AA]]	not run (not a karyotype)			
+ISCN0913	11	11.4.2.6		i	sequencing	seq[GRCh38] inv(6)(pter→p25.3::q16.1→p25.3::q16.1→qter) NC_000006.12:g.[776788_93191545inv;93191546T>C]	seq[GRCh38] inv(6)(pter->p25.3::q16.1->p25.3::q16.1->qter) NC_000006.12:g.[776788_93191545inv;93191546T>C]	not run (not a karyotype)			
+ISCN0914	11	11.4.2.6		ii	sequencing	seq[GRCh38] inv(2)(pter→p22.3::q31.1→p22.3::q31.1→qter)dn NC_000002.12:g.[32310435_32310710del;32310711_171827243inv;171827243_ 171827244insG]	seq[GRCh38] inv(2)(pter->p22.3::q31.1->p22.3::q31.1->qter)dn NC_000002.12:g.[32310435_32310710del;32310711_171827243inv;171827243_ 171827244insG]	not run (not a karyotype)			
+ISCN0915	11	11.4.2.6		iii	sequencing	seq[GRCh38] inv(2)(p22.3q31.1)mat NC_000002.12:g.[32310435_32310710delinsG;32310711_171827243inv]	seq[GRCh38] inv(2)(p22.3q31.1)mat NC_000002.12:g.[32310435_32310710delinsG;32310711_171827243inv]	not run (not a karyotype)			
+ISCN0916	11	11.4.2.6		iv	sequencing	seq[GRCh38] inv(6)(p22.3p21.2) NC_000006.12:g.[20271801_39524349inv;39524350A>C]	seq[GRCh38] inv(6)(p22.3p21.2) NC_000006.12:g.[20271801_39524349inv;39524350A>C]	not run (not a karyotype)			
+ISCN0917	11	11.4.2.7		i	sequencing	46,XX,t(2;11)(p24;p15).seq[GRCh38] t(2;11)(p25.1;p15.2) NC_000002.12:g.pter_8247756delins[NC_000011.10:g.pter_15825272] NC_000011.10:g.pter_15825272delins[NC_000002.12:g.pter_8247756]	46,XX,t(2;11)(p24;p15).seq[GRCh38] t(2;11)(p25.1;p15.2) NC_000002.12:g.pter_8247756delins[NC_000011.10:g.pter_15825272] NC_000011.10:g.pter_15825272delins[NC_000002.12:g.pter_8247756]	converted	0	0	
+ISCN0918	11	11.4.2.7		ii	sequencing	seq[GRCh38] t(2;11)(q31.1;q22.3) NC_000002.12:g.174500009_qterdelins[NC_000011.10:g.108111987_qter] NC_000011.10:g.108111982_qterdelins[NC_000002.12:g.174500009_qter]	seq[GRCh38] t(2;11)(q31.1;q22.3) NC_000002.12:g.174500009_qterdelins[NC_000011.10:g.108111987_qter] NC_000011.10:g.108111982_qterdelins[NC_000002.12:g.174500009_qter]	not run (not a karyotype)			
+ISCN0919	11	11.4.2.7		iii	sequencing	seq[GRCh38] t(12;21)(p13.2;q22.12) NC_000012.12:g.pter_11874853delins[NC_000021.9:g.34953708_qterinv] NC_000021.9:g.34953108_qterdelins[NC_000012.12:g.pter_11873172inv]	seq[GRCh38] t(12;21)(p13.2;q22.12) NC_000012.12:g.pter_11874853delins[NC_000021.9:g.34953708_qterinv] NC_000021.9:g.34953108_qterdelins[NC_000012.12:g.pter_11873172inv]	not run (not a karyotype)			
+ISCN0920	11	11.4.2.7		iv	sequencing	seq[GRCh38] t(3;14)(14qter→14q12::3p22.2→3qter;14pter→14q12::3p22.2→3pter) NC_000003.12:g.pter_36969141delins[NC_000014.9:g.29745314_qterinv;CATTTGTTCAAATT TAGTTCAAATGA][NC_000003.12:g.pter_36969141inv]	seq[GRCh38] t(3;14)(14qter->14q12::3p22.2->3qter;14pter->14q12::3p22.2->3pter) NC_000003.12:g.pter_36969141delins[NC_000014.9:g.29745314_qterinv;CATTTGTTCAAATT TAGTTCAAATGA][NC_000003.12:g.pter_36969141inv]	not run (not a karyotype)			
+ISCN0921	11	11.4.2.7		v	sequencing	seq[GRCh38] t(9;9)(9qter→9q31.1::9p21.2→9qter;9pter→9q31.1::9p21.2→9qter) NC_000009.12:g.[pter_26393001delins102425452_qterinv];[102425452_qterdelinspter_ 26393001inv]	seq[GRCh38] t(9;9)(9qter->9q31.1::9p21.2->9qter;9pter->9q31.1::9p21.2->9qter) NC_000009.12:g.[pter_26393001delins102425452_qterinv];[102425452_qterdelinspter_ 26393001inv]	not run (not a karyotype)			
+ISCN0922	12	12.1.2	e	i	karyotype	chtg(4)(q25)	chtg(4)(q25)	not run (not a karyotype)			
+ISCN0923	12	12.1.2	e	ii	karyotype	chtb(4)(q25)	chtb(4)(q25)	not run (not a karyotype)			
+ISCN0924	12	12.1.2	e	iii	karyotype	chte(4;10)(q25;q22)	chte(4;10)(q25;q22)	not run (not a karyotype)			
+ISCN0925	12	12.1.2	e	iv	karyotype	cht del(1)(q12q25)	cht del(1)(q12q25)	not run (not a karyotype)			
+ISCN0926	12	12.1.2	e	v	karyotype	cht inv(1)(q12q25)	cht inv(1)(q12q25)	not run (not a karyotype)			
+ISCN0927	12	12.1.2	e	vi	karyotype	sce(4)(q25q33)	sce(4)(q25q33)	not run (not a karyotype)			
+ISCN0928	4	4.2.1		inline	karyotype	47,XXX,t(11;22)(q23;q11.2)[10]/46,XX,t(11;22)[10]	47,XXX,t(11;22)(q23;q11.2)[10]/46,XX,t(11;22)[10]	converted	1	2	
+ISCN0929	4	4.2.1		inline	karyotype	46,XX,t(9;22)(q34;q11.2)[10]/47,XX,t(9;22),+der(22)[10]	46,XX,t(9;22)(q34;q11.2)[10]/47,XX,t(9;22),+der(22)[10]	converted	0	4	
+ISCN0930	4	4.2.1		inline	karyotype	46,XX,t(5;6)(q34;q23)inh	46,XX,t(5;6)(q34;q23)inh	converted	0	0	
+ISCN0931	4	4.2.1		inline	karyotype	46,XX,t(5;6)(q34;q23)mat,inv(14)(q12q31)pat	46,XX,t(5;6)(q34;q23)mat,inv(14)(q12q31)pat	converted	0	0	
+ISCN0932	4	4.2.1		inline	karyotype	46,XX,der(5)t(5;6)(q34;q23)dmat,inv(14)(q12q31)pat	46,XX,der(5)t(5;6)(q34;q23)dmat,inv(14)(q12q31)pat	converted	2	0	
+ISCN0933	4	4.2.1		inline	karyotype	46,XY,t(5;6)(q34;q23)mat,inv(14)(q12q31)dn	46,XY,t(5;6)(q34;q23)mat,inv(14)(q12q31)dn	converted	0	0	
+ISCN0934	4	4.3		inline	karyotype	47,X,inv(X)(p21q26),+inv(3)(q21q26.2),–7,+10,–20,del(20)(q11.2q13.1),+21[10]	47,X,inv(X)(p21q26),+inv(3)(q21q26.2),-7,+10,-20,del(20)(q11.2q13.1),+21[10]	converted	6	3	
+ISCN0935	4	4.3		inline	karyotype	46,XX,der(8)(8pter→8p23::?::8p23→8q22:)	46,XX,der(8)(8pter->8p23::?::8p23->8q22:)	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0936	4	4.5.3		inline	karyotype	mos 45,X[10]/46,XX[10]	mos 45,X[10]/46,XX[10]	converted	1	0	
+ISCN0937	4	4.5.3		inline	karyotype	chi 46,XX[10]/46,XY[10]	chi 46,XX[10]/46,XY[10]	converted	0	0	
+ISCN0938	4	4.5.3		inline	karyotype	47,XXX[25]/47,XX,+21[25]/46,XX[10]	47,XXX[25]/47,XX,+21[25]/46,XX[10]	converted	2	0	
+ISCN0939	4	4.5.3		inline	karyotype	47,XX,+8[25]/47,XX,+21[25]	47,XX,+8[25]/47,XX,+21[25]	converted	2	0	
+ISCN0940	4	4.5.3		inline	karyotype	45,XY,–5,t(7;11)(p15;p15)[10]/45,XY,–7,t(7;11)(p15;p15)[15]	45,XY,-5,t(7;11)(p15;p15)[10]/45,XY,-7,t(7;11)(p15;p15)[15]	converted	2	2	
+ISCN0941	4	4.5.3		inline	karyotype	45,X[25]/46,X,i(X)(q10)[25]/46,XX[25]	45,X[25]/46,X,i(X)(q10)[25]/46,XX[25]	converted	3	1	
+ISCN0942	4	4.5.3		inline	karyotype	47,XY,+5[25]/46,XY,del(5)(q13q33)[25]/46,XY[10]	47,XY,+5[25]/46,XY,del(5)(q13q33)[25]/46,XY[10]	converted	2	1	
+ISCN0943	4	4.5.3		inline	karyotype	47,XX,t(9;22)(q34;q11.2),+19[5]/45,XX,t(9;22),–19[10]	47,XX,t(9;22)(q34;q11.2),+19[5]/45,XX,t(9;22),-19[10]	converted	2	2	
+ISCN0944	4	4.5.3		inline	karyotype	46,X,del(X)(q13)[25]/46,X,i(X)(q10)[25]/46,XX[25]	46,X,del(X)(q13)[25]/46,X,i(X)(q10)[25]/46,XX[25]	converted	3	1	
+ISCN0945	4	4.5.3		inline	karyotype	46,XX,add(7)(q34)[10]/46,XX,del(7)(q22)[10]	46,XX,add(7)(q34)[10]/46,XX,del(7)(q22)[10]	converted with warning	2	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN0946	4	4.5.3		inline	karyotype	46,XX,del(7)(q22),+8[10]/46,XX,i(7)(q10),+8[12]	46,XX,del(7)(q22),+8[10]/46,XX,i(7)(q10),+8[12]	converted	5	1	
+ISCN0947	4	4.5.3		inline	karyotype	46,XY,del(5)(p15.31)[10]/46,XY,del(5)(p15.2)[10]	46,XY,del(5)(p15.31)[10]/46,XY,del(5)(p15.2)[10]	converted	2	1	
+ISCN0948	4	4.5.3		inline	karyotype	46,XX,del(13)(q13q14)[10]/46,XX,del(13)(q14q22)[10]/46,XX[2]	46,XX,del(13)(q13q14)[10]/46,XX,del(13)(q14q22)[10]/46,XX[2]	converted	2	1	
+ISCN0949	4	4.5.3		inline	karyotype	46,XY,del(5)(q13q31),–7[3]/46,XY,del(5)(q13),–7[17]	46,XY,del(5)(q13q31),-7[3]/46,XY,del(5)(q13),-7[17]	converted	4	1	
+ISCN0950	4	4.7		inline	karyotype	46,XY,del(12)(q22q22)	46,XY,del(12)(q22q22)	converted	1	1	
+ISCN0951	4	4.7		inline	sequencing	seq[GRCh38] del(12)(q22q22)	seq[GRCh38] del(12)(q22q22)	not run (not a karyotype)			
+ISCN0952	4	4.7		inline	sequencing	seq[GRCh38] 12q22(93,201,112_95,156,540)×1	seq[GRCh38] 12q22(93,201,112_95,156,540)x1	not run (not a karyotype)			
+ISCN0953	4	4.7		inline	ogm	ogm[GRCh38] del(12)(q22q22)(93,201,112_95,156,540)	ogm[GRCh38] del(12)(q22q22)(93,201,112_95,156,540)	not run (not a karyotype)			
+ISCN0954	4	4.7		inline	ogm	ogm[GRCh38] 12q22(93,201,112_95,156,540)×1	ogm[GRCh38] 12q22(93,201,112_95,156,540)x1	not run (not a karyotype)			
+ISCN0955	4	4.7		inline	sequencing	seq[GRCh38] inv(12)(q22q22)	seq[GRCh38] inv(12)(q22q22)	not run (not a karyotype)			
+ISCN0956	4	4.7		inline	ogm	ogm[GRCh38] inv(12)(q22q22)(93,201,112_95,156,540)	ogm[GRCh38] inv(12)(q22q22)(93,201,112_95,156,540)	not run (not a karyotype)			
+ISCN0957	4	4.7.1		inline	ish	ish 7(D7Z1)×1[20]/7(D7Z1)×2[15]	ish 7(D7Z1)x1[20]/7(D7Z1)x2[15]	not run (not a karyotype)			
+ISCN0958	4	4.7.1		inline	rsa	rsa (21)×3[25]/(21)×2[5]	rsa (21)x3[25]/(21)x2[5]	not run (not a karyotype)			
+ISCN0959	4	4.7.1		inline	karyotype	46,XX,del(5)(q13)	46,XX,del(5)(q13)	converted	1	1	
+ISCN0960	4	4.7.1		inline	ish	ish del(15)(q11.2q11.2)(SNRPN–,D15S10–)	ish del(15)(q11.2q11.2)(SNRPN-,D15S10-)	not run (not a karyotype)			
+ISCN0961	4	4.7.1		inline	ogm	ogm[GRCh38] del(17)(q11.2q11.2)(29,069,481_30,273,120)[0.5]	ogm[GRCh38] del(17)(q11.2q11.2)(29,069,481_30,273,120)[0.5]	not run (not a karyotype)			
+ISCN0962	4	4.7.1		inline	karyotype	46,XX,del(5)(pter→q13:)	46,XX,del(5)(pter->q13:)	converted	1	0	
+ISCN0963	4	4.7.1		inline	ish	46,XX.ish	46,XX.ish	skipped with warning	0	0	Warning in fish reading
+ISCN0964	4	4.7.1		inline	ish	nuc ish (KMT2A)x2(5′KMT2A sep 3′KMT2A)×1[200]	nuc ish (KMT2A)x2(5'KMT2A sep 3'KMT2A)x1[200]	not run (not a karyotype)			
+ISCN0965	4	4.7.1		inline	ogm	ogm[GRCh38] der(2)(pter_p24.1::p12_p11.2::p24.1_p12::p11.2_qter)(pter_19,795,841∼19,799,854::80,780,708_87,576,955::19,795,841∼19,799,854_80,780,709::87,576,956_qter)	ogm[GRCh38] der(2)(pter_p24.1::p12_p11.2::p24.1_p12::p11.2_qter)(pter_19,795,841~19,799,854::80,780,708_87,576,955::19,795,841~19,799,854_80,780,709::87,576,956_qter)	not run (not a karyotype)			
+ISCN0966	4	4.7.2		inline	microarray	arr (X,1–22)×3	arr (X,1-22)x3	not run (not a karyotype)			
+ISCN0967	4	4.7.2		inline	ogm	ogm (X,21)×3	ogm (X,21)x3	not run (not a karyotype)			
+ISCN0968	4	4.7.2		inline	sequencing	seq (13)×3	seq (13)x3	not run (not a karyotype)			
+ISCN0969	4	4.7.2		inline	microarray	arr[GRCh38] 22q11.21(18,730,698_21,689,521)×1	arr[GRCh38] 22q11.21(18,730,698_21,689,521)x1	not run (not a karyotype)			
+ISCN0970	4	4.7.2		inline	ogm	ogm[GRCh38] 22q11.21(18,730,698_21,689,521)×1	ogm[GRCh38] 22q11.21(18,730,698_21,689,521)x1	not run (not a karyotype)			
+ISCN0971	4	4.7.2		inline	sequencing	seq[GRCh38] 10p15.3(49,086_2,944,634)×1dn	seq[GRCh38] 10p15.3(49,086_2,944,634)x1dn	not run (not a karyotype)			
+ISCN0972	4	4.7.2		inline	microarray	arr[GRCh38] 22q11.21(18889117×2,18929329_21111370×1,21116218×2)	arr[GRCh38] 22q11.21(18889117x2,18929329_21111370x1,21116218x2)	not run (not a karyotype)			
+ISCN0973	4	4.7.2		inline	ogm	ogm[GRCh38] 22q11.21(18855621×2,18858640_21290760×1,21294586×2)	ogm[GRCh38] 22q11.21(18855621x2,18858640_21290760x1,21294586x2)	not run (not a karyotype)			
+ISCN0974	4	4.7.2		inline	sequencing	seq[GRCh38] 10p15.3(46696_1737263×1,3067438×2)dn	seq[GRCh38] 10p15.3(46696_1737263x1,3067438x2)dn	not run (not a karyotype)			
+ISCN0975	5	5.1		inline	karyotype	48,XY,+18,+21	48,XY,+18,+21	converted	2	0	
+ISCN0976	5	5.1		inline	karyotype	45,X[15]/47,XXX[10]/46,XX[23]	45,X[15]/47,XXX[10]/46,XX[23]	converted	2	0	
+ISCN0977	5	5.1		inline	karyotype	47,XX,+X[25]/47,XX,+21[25]	47,XX,+X[25]/47,XX,+21[25]	converted	2	0	
+ISCN0978	5	5.1		inline	karyotype	chi 46,XY[25]/46,XX[10]	chi 46,XY[25]/46,XX[10]	converted	0	0	
+ISCN0979	5	5.1		inline	karyotype	chi 46,XX[10]/46,XY[10]	chi 46,XX[10]/46,XY[10]	converted	0	0	
+ISCN0980	5	5.3.1.1		inline	karyotype	47,XXX	47,XXX	converted	1	0	
+ISCN0981	5	5.4.1		inline	karyotype	46,XX,–3,+inv(3)(q21q26.2)[15]	46,XX,-3,+inv(3)(q21q26.2)[15]	converted	0	1	
+ISCN0982	5	5.4.3.1		inline	karyotype	46,XX,t(2;5)(q21;q31)	46,XX,t(2;5)(q21;q31)	converted	0	2	
+ISCN0983	5	5.4.3.1		inline	karyotype	46,XX,der(5)t(2;5)dmat	46,XX,der(5)t(2;5)dmat	error	0	0	Error in .subset2(x, i, exact = exact): subscript out of bounds  in 3 field
+ISCN0984	5	5.4.3.1		inline	karyotype	46,XX,der(5)t(2;5)(q21;q31)dmat	46,XX,der(5)t(2;5)(q21;q31)dmat	converted	2	0	
+ISCN0985	5	5.4.3.1		inline	karyotype	46,XX,der(2)t(2;5)(q21;q31)dmat	46,XX,der(2)t(2;5)(q21;q31)dmat	converted	2	0	
+ISCN0986	5	5.4.3.1		inline	karyotype	46,XX,+der(2)t(2;5)(q21;q31)dmat,–5	46,XX,+der(2)t(2;5)(q21;q31)dmat,-5	converted	2	0	
+ISCN0987	5	5.4.3.1		inline	karyotype	46,XX,–2,+der(5)t(2;5)(q21;q31)dmat	46,XX,-2,+der(5)t(2;5)(q21;q31)dmat	converted	2	0	
+ISCN0988	5	5.4.3.1		inline	karyotype	46,XX,+2,–5	46,XX,+2,-5	converted	2	0	
+ISCN0989	5	5.4.3.1		inline	karyotype	46,XX,der(2)t(2;5)(q21;q31)dmat,+der(2)t(2;5),–5	46,XX,der(2)t(2;5)(q21;q31)dmat,+der(2)t(2;5),-5	converted	4	1	
+ISCN0990	5	5.4.3.1		inline	karyotype	46,XX,–2,der(5)t(2;5)(q21;q31)dmat,+der(5)t(2;5)	46,XX,-2,der(5)t(2;5)(q21;q31)dmat,+der(5)t(2;5)	converted	4	1	
+ISCN0991	5	5.4.3.1		inline	karyotype	46,XX,–2,+5	46,XX,-2,+5	converted	2	0	
+ISCN0992	5	5.4.3.1		inline	karyotype	47,XX,+der(5)t(2;5)(q21;q31)dmat	47,XX,+der(5)t(2;5)(q21;q31)dmat	converted	2	0	
+ISCN0993	5	5.4.3.1		inline	karyotype	45,XX,der(2)t(2;5)(q21;q31)dmat,–5	45,XX,der(2)t(2;5)(q21;q31)dmat,-5	converted	2	0	
+ISCN0994	5	5.4.3.1		inline	karyotype	47,XX,t(2;5)(q21;q31)mat,+5	47,XX,t(2;5)(q21;q31)mat,+5	converted	1	0	
+ISCN0995	5	5.4.3.1		inline	karyotype	45,XX,–5	45,XX,-5	converted	1	0	
+ISCN0996	5	5.4.3.1		inline	karyotype	47,XX,+der(2)t(2;5)(q21;q31)dmat	47,XX,+der(2)t(2;5)(q21;q31)dmat	converted	2	0	
+ISCN0997	5	5.4.3.1		inline	karyotype	45,XX,–2,der(5)t(2;5)(q21;q31)dmat	45,XX,-2,der(5)t(2;5)(q21;q31)dmat	converted	2	0	
+ISCN0998	5	5.4.3.1		inline	karyotype	47,XX,+2,t(2;5)(q21;q31)mat	47,XX,+2,t(2;5)(q21;q31)mat	converted	1	0	
+ISCN0999	5	5.4.3.1		inline	karyotype	45,XX,–2	45,XX,-2	converted	1	0	
+ISCN1000	5	5.4.3.2		inline	karyotype	46,XX,inv(2)(p21q31)	46,XX,inv(2)(p21q31)	converted	0	1	
+ISCN1001	5	5.5.3		inline	karyotype	46,XY,del(3)(p21p13)dmat	46,XY,del(3)(p21p13)dmat	converted	1	0	
+ISCN1002	5	5.5.3		inline	karyotype	50,XX,+X,+der(?)t(?;9)(?;q22),+r,+mar,>20dmin[20]	50,XX,+X,+der(?)t(?;9)(?;q22),+r,+mar,>20dmin[20]	converted with warning	1	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1003	5	5.5.4		inline	karyotype	47,XY,+idic(15)(q12)	47,XY,+idic(15)(q12)	converted	2	1	
+ISCN1004	5	5.5.4		inline	karyotype	47,XY,+idic(15)(pter→q12::q12→pter)	47,XY,+idic(15)(pter->q12::q12->pter)	converted	2	0	
+ISCN1005	5	5.5.4		inline	karyotype	45,XX,psu	45,XX,psu	converted	0	0	
+ISCN1006	5	5.5.13		inline	karyotype	47,XX,+der(3)(:q28→neoqter)	47,XX,+der(3)(:q28->neoqter)	converted	2	0	
+ISCN1007	5	5.5.16		inline	karyotype	47,XX,+r(3)(p25q29)	47,XX,+r(3)(p25q29)	converted	1	1	
+ISCN1008	5	5.5.16		inline	karyotype	47,XX,+r(3)	47,XX,+r(3)	converted	0	0	
+ISCN1009	5	5.5.16		inline	karyotype	47,XY,+r	47,XY,+r	converted	0	0	
+ISCN1010	5	5.5.16.2		inline	karyotype	49,XX,+1,+3,r(7),+8	49,XX,+1,+3,r(7),+8	converted	3	0	
+ISCN1011	5	5.5.16.2		inline	karyotype	50,XX,+1,+3,+8,+r	50,XX,+1,+3,+8,+r	converted	3	0	
+ISCN1012	5	5.5.16.2		inline	karyotype	50,XX,+1,+3,+8,+r+mar	50,XX,+1,+3,+8,+r+mar	converted with warning	3	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1013	5	5.5.18.1.1		inline	karyotype	46,X,t(X;13)	46,X,t(X;13)	converted	0	0	
+ISCN1014	5	5.5.18.1.1		inline	karyotype	46,XX,t(X;13)	46,XX,t(X;13)	converted	1	0	
+ISCN1015	5	5.5.18.1.1		inline	karyotype	46,Y,t(X;13)	46,Y,t(X;13)	converted	0	0	
+ISCN1016	5	5.5.18.1.1		inline	karyotype	46,XY,t(X;13)	46,XY,t(X;13)	converted	1	0	
+ISCN1017	6	6.3.4		inline	karyotype	46,XY,t(1;6)	46,XY,t(1;6)	converted	0	0	
+ISCN1018	6	6.3.4		inline	karyotype	47,XX,inv(6)(p21q25),+12,del(13)(q12q14)[17]/47,XX,−6,+12,del(13)(q12q14),+mar[11]	47,XX,inv(6)(p21q25),+12,del(13)(q12q14)[17]/47,XX,-6,+12,del(13)(q12q14),+mar[11]	converted with warning	4	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1019	6	6.3.4		inline	karyotype	47,XX,inv(6)(p21q25),+12,del(13)	47,XX,inv(6)(p21q25),+12,del(13)	converted	1	1	
+ISCN1020	6	6.3.4		inline	karyotype	12,del(13)(q12q14),+mar[11]	12,del(13)(q12q14),+mar[11]	converted with warning	25	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected; ISCN1014_1
+ISCN1021	6	6.3.4		inline	karyotype	46,XY,−2,−9,add(10)(q26),del(20)(q11.2q13.3),+mar1,+mar2[15]/44,XY,−2,add(3)(p12),−5,+8,−9,−10	46,XY,-2,-9,add(10)(q26),del(20)(q11.2q13.3),+mar1,+mar2[15]/44,XY,-2,add(3)(p12),-5,+8,-9,-10	converted with warning	10	2	Warning in ?,~, marker, unknown additional material or incomplete karyotype detected
+ISCN1022	6	6.3.4		inline	karyotype	46,XY,t(9;22)(q34;q11.2)	46,XY,t(9;22)(q34;q11.2)	converted	0	2	
+ISCN1023	6	6.3.4		inline	karyotype	45,X,−Y,t(9;22)	45,X,-Y,t(9;22)	converted	1	0	
+ISCN1024	6	6.3.4		inline	karyotype	47,XY,+8,t(9;22)	47,XY,+8,t(9;22)	converted	1	0	
+ISCN1025	6	6.3.4		inline	karyotype	44,X,−Y	44,X,-Y	converted	1	0	
+ISCN1026	6	6.3.4		inline	karyotype	45,X,−Y,t(9;22),i(17)(q10)	45,X,-Y,t(9;22),i(17)(q10)	converted	3	1	
+ISCN1027	6	6.3.4		inline	karyotype	48,XY,+8,t(9;22),+19	48,XY,+8,t(9;22),+19	converted	2	0	
+ISCN1028	6	6.3.4		inline	karyotype	48,XY,+8,t(9;22),+21	48,XY,+8,t(9;22),+21	converted	2	0	
+ISCN1029	6	6.3.4		inline	karyotype	45,X,−Y	45,X,-Y	converted	1	0	
+ISCN1030	6	6.3.4		inline	karyotype	46,X,−Y	46,X,-Y	converted	1	0	
+ISCN1031	6	6.3.4		inline	karyotype	45,X,−Y	45,X,-Y	converted	1	0	
+ISCN1032	6	6.3.4		inline	karyotype	45,X,−Y	45,X,-Y	converted	1	0	
+ISCN1033	6	6.3.4		inline	karyotype	49,XY,t(9;22),+8,+19,+21	49,XY,t(9;22),+8,+19,+21	converted	3	0	
+ISCN1034	6	6.3.4		inline	karyotype	45,X,−Y,t(9;22)	45,X,-Y,t(9;22)	converted	1	0	
+ISCN1035	6	6.3.4		inline	karyotype	47,XY,+8,t(9;22)	47,XY,+8,t(9;22)	converted	1	0	
+ISCN1036	6	6.3.4		inline	karyotype	44,X,−Y,−7,t(9;22)	44,X,-Y,-7,t(9;22)	converted	2	0	
+ISCN1037	6	6.3.4		inline	karyotype	45,X,−Y,t(9;22),i(17)(q10)	45,X,-Y,t(9;22),i(17)(q10)	converted	3	1	
+ISCN1038	6	6.3.4		inline	karyotype	45,X,−Y,−7,t(9;22),+11	45,X,-Y,-7,t(9;22),+11	converted	3	0	
+ISCN1039	6	6.3.4		inline	karyotype	45,X,−Y,−7,t(9;22),+21	45,X,-Y,-7,t(9;22),+21	converted	3	0	
+ISCN1040	6	6.3.4		inline	karyotype	45,X,−Y,−7,t(9;22),+der(22)t(9;22)	45,X,-Y,-7,t(9;22),+der(22)t(9;22)	converted	4	0	
+ISCN1041	6	6.3.4		inline	karyotype	46,X,−Y,t(9;22),i(17),+21	46,X,-Y,t(9;22),i(17),+21	converted	2	0	
+ISCN1042	6	6.3.4		inline	karyotype	48,XY,+8,t(9;22),+19	48,XY,+8,t(9;22),+19	converted	2	0	
+ISCN1043	6	6.3.4		inline	karyotype	48,XY,+8,t(9;22),+21	48,XY,+8,t(9;22),+21	converted	2	0	
+ISCN1044	6	6.3.4		inline	karyotype	46,XY,t(8;21)(q22;q22)	46,XY,t(8;21)(q22;q22)	converted	0	2	
+ISCN1045	6	6.3.4		inline	karyotype	47,XY,+8	47,XY,+8	converted	1	0	
+ISCN1046	6	6.3.4		inline	karyotype	47,XY,t(8;21),+9	47,XY,t(8;21),+9	converted	1	0	
+ISCN1047	6	6.3.4		inline	karyotype	47,XY,t(8;21),+21	47,XY,t(8;21),+21	converted	1	0	
+ISCN1048	6	6.3.4		inline	karyotype	46,X,−Y,+8	46,X,-Y,+8	converted	2	0	
+ISCN1049	6	6.3.4		inline	karyotype	46,XY	46,XY	converted	0	0	
+ISCN1050	6	6.3.4		inline	karyotype	46,XY	46,XY	converted	0	0	
+ISCN1051	6	6.3.4		inline	karyotype	45,X,−Y,−5,+8	45,X,-Y,-5,+8	converted	3	0	
+ISCN1052	6	6.3.4		inline	karyotype	46,X,−Y,+8,del(9)(q22)	46,X,-Y,+8,del(9)(q22)	converted	3	1	
+ISCN1053	6	6.3.4		inline	karyotype	46,XY	46,XY	converted	0	0	
+ISCN1054	6	6.3.4		inline	karyotype	47,XY	47,XY	converted	0	0	
+ISCN1055	6	6.3.4		inline	karyotype	45,XY,−5,−7,t(8;21),+9	45,XY,-5,-7,t(8;21),+9	converted	3	0	
+ISCN1056	6	6.3.5		inline	karyotype	48,XX,+7,+9,+11,+13[cp5]	48,XX,+7,+9,+11,+13[cp5]	converted	4	0	
+ISCN1057	6	6.3.5		inline	karyotype	43~46,XX,−7,+8[cp4]	43~46,XX,-7,+8[cp4]	converted with warning	2	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1058	6	6.3.5		inline	karyotype	46,XY,t(9;22)(q34;q11.2)[5]/51∼52,sl,+1,+5,−7,+8,+11,+13,+19,+der(22)t(9;22)[cp4]	46,XY,t(9;22)(q34;q11.2)[5]/51~52,sl,+1,+5,-7,+8,+11,+13,+19,+der(22)t(9;22)[cp4]	converted with warning	9	3	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1059	6	6.3.5		inline	karyotype	44∼47,XY,inv(3)(q21q26.2),−7,+8,+14[cp10]	44~47,XY,inv(3)(q21q26.2),-7,+8,+14[cp10]	converted with warning	3	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1060	6	6.3.5		inline	karyotype	47∼48,XX,i(X)(q10),+8,+9,del(17)(p13)[cp6]	47~48,XX,i(X)(q10),+8,+9,del(17)(p13)[cp6]	converted with warning	5	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1061	6	6.3.5		inline	karyotype	44∼46,X,−X,del(16)(q24),+21[cp5]/46,XX[1]	44~46,X,-X,del(16)(q24),+21[cp5]/46,XX[1]	converted with warning	3	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1062	6	6.3.5		inline	karyotype	44,X,−X,−7	44,X,-X,-7	converted	2	0	
+ISCN1063	6	6.3.5		inline	karyotype	45∼48,XX,+7,+12,+15,−15,del(17)(p11.3)[cp6]	45~48,XX,+7,+12,+15,-15,del(17)(p11.3)[cp6]	error	2	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected; Error in `[.data.frame`(coord, , 4): undefined columns selected  in 7 field
+ISCN1064	6	6.3.6		inline	karyotype	45,XY,−5	45,XY,-5	converted	1	0	
+ISCN1065	6	6.3.6		inline	karyotype	47,XY,−5,+17,+18	47,XY,-5,+17,+18	converted	3	0	
+ISCN1066	6	6.3.6		inline	karyotype	31~45,XY,inv(3)(q21q26.2),−7,+8,–9,inc[cp2]	31~45,XY,inv(3)(q21q26.2),-7,+8,-9,inc[cp2]	converted with warning	3	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1067	6	6.3.7		inline	karyotype	58<2n>,XX,+X,+8,+11,+14,+17	58<2n>,XX,+X,+8,+11,+14,+17	converted	5	0	
+ISCN1068	6	6.4		inline	karyotype	46,X,t(X;18)(p11.1;q11.1)[20]	46,X,t(X;18)(p11.1;q11.1)[20]	converted	0	2	
+ISCN1069	6	6.5		inline	karyotype	47,XX,+8[20]	47,XX,+8[20]	converted	1	0	
+ISCN1070	6	6.5		inline	karyotype	45,XX,−7[10]/46,XX[10]	45,XX,-7[10]/46,XX[10]	converted	1	0	
+ISCN1071	6	6.5		inline	karyotype	46,XY,t(8;21)(q22;q22)[18]/46,XY[2]	46,XY,t(8;21)(q22;q22)[18]/46,XY[2]	converted	0	2	
+ISCN1072	6	6.5		inline	karyotype	46,XY,t(9;22;17)(q34;q11.2;p11.2)[20]	46,XY,t(9;22;17)(q34;q11.2;p11.2)[20]	converted	0	3	
+ISCN1073	6	6.5		inline	karyotype	46,XY,inv(16)(p13.1q22)[20]	46,XY,inv(16)(p13.1q22)[20]	converted	0	1	
+ISCN1074	6	6.5		inline	karyotype	46,XX,ins(5;2)(p14;q22q32)[7]/46,XX[13]	46,XX,ins(5;2)(p14;q22q32)[7]/46,XX[13]	converted	0	2	
+ISCN1075	6	6.5		inline	karyotype	46,XY,i(17)(q10)[8]/46,XY[12]	46,XY,i(17)(q10)[8]/46,XY[12]	converted	2	1	
+ISCN1076	6	6.5		inline	karyotype	46,XY,del(7)(q22q32)[20]	46,XY,del(7)(q22q32)[20]	converted	1	1	
+ISCN1077	6	6.5		inline	karyotype	46,XY,der(7)del(7)(p15)del(7)(q32)[20]	46,XY,der(7)del(7)(p15)del(7)(q32)[20]	converted	2	1	
+ISCN1078	6	6.5		inline	karyotype	46,XY,dup(1)(q21q32)[20]	46,XY,dup(1)(q21q32)[20]	converted	1	1	
+ISCN1079	6	6.5		inline	karyotype	46,XY,r(7)(p22q21)[5]/46,XY[15]	46,XY,r(7)(p22q21)[5]/46,XY[15]	converted	1	1	
+ISCN1080	6	6.5		inline	karyotype	46,XX,add(11)(p15)[20]	46,XX,add(11)(p15)[20]	converted with warning	1	1	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1081	6	6.5		inline	karyotype	46,XX,idic(7)(q11.2)[9]/46,XX[24]	46,XX,idic(7)(q11.2)[9]/46,XX[24]	converted	2	1	
+ISCN1082	6	6.5		inline	karyotype	46,XX,hsr(4)(q25)[15]/46,XX[5]	46,XX,hsr(4)(q25)[15]/46,XX[5]	converted	0	1	
+ISCN1083	6	6.5		inline	karyotype	46,XY,5~20dmin[13]/46,XY[7]	46,XY,5~20dmin[13]/46,XY[7]	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1084	6	6.5		inline	karyotype	47,XY,+mar[4]/46,XY[16]	47,XY,+mar[4]/46,XY[16]	skipped with warning	0	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1085	6	6.5		inline	karyotype	48,XX,+8,+8[20]	48,XX,+8,+8[20]	converted	2	0	
+ISCN1086	6	6.5		inline	karyotype	46,XX,trp(1)(q21q32)[20]	46,XX,trp(1)(q21q32)[20]	converted	2	1	
+ISCN1087	6	6.5		inline	karyotype	46,XY,ider(20)(q10)del(20)(q11.2q13.1)[17]/46,XY[3]	46,XY,ider(20)(q10)del(20)(q11.2q13.1)[17]/46,XY[3]	converted	3	1	
+ISCN1088	6	6.5		inline	karyotype	46,XX,der(19)t(1;19)(q23;p13.3)[11]/46,XX[9]	46,XX,der(19)t(1;19)(q23;p13.3)[11]/46,XX[9]	converted	2	1	
+ISCN1089	6	6.5		inline	karyotype	46,XY,der(22)ins(22;9)(q11.2;q34q34)del(22)(q13)[20]	46,XY,der(22)ins(22;9)(q11.2;q34q34)del(22)(q13)[20]	converted	2	1	
+ISCN1090	6	6.5		inline	karyotype	46,XX,der(5)t(5;7)(q14;q11.2)t(7;18)(q22;q21.1)t(18;21)(q23;q11.2)[20]	46,XX,der(5)t(5;7)(q14;q11.2)t(7;18)(q22;q21.1)t(18;21)(q23;q11.2)[20]	converted	4	1	
+ISCN1091	6	6.5		inline	karyotype	45,XX,der(1)r(1;3)(p34q23;q21q27),−7,del(12)(p13p11.2)[12]/46,XX[8]	45,XX,der(1)r(1;3)(p34q23;q21q27),-7,del(12)(p13p11.2)[12]/46,XX[8]	converted	7	0	
+ISCN1092	6	6.5		inline	karyotype	46,XX,ider(9)(q10)t(9;22)(q34;q11.2)[16]/46,XX[11]	46,XX,ider(9)(q10)t(9;22)(q34;q11.2)[16]/46,XX[11]	converted	4	1	
+ISCN1093	6	6.5		inline	karyotype	92,XXYY[19]/46,XY[1]	92,XXYY[19]/46,XY[1]	converted	46	0	
+ISCN1094	6	6.5		inline	karyotype	46,XX,+1,der(1;7)(q10;p10)[20]	46,XX,+1,der(1;7)(q10;p10)[20]	converted	2	1	
+ISCN1095	6	6.5		inline	karyotype	46,XY,+1,der(1;7)(q10;p10)[11]/46,idem,add(3)(q12)[6]/46,XY[3]	46,XY,+1,der(1;7)(q10;p10)[11]/46,idem,add(3)(q12)[6]/46,XY[3]	converted with warning	5	2	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1096	6	6.5		inline	karyotype	49,XY,+Y,+1,der(1;7)(q10;q10),+8,+14,del(20)(q11.2q13.3)[15]/46,XY[5]	49,XY,+Y,+1,der(1;7)(q10;q10),+8,+14,del(20)(q11.2q13.3)[15]/46,XY[5]	converted	7	2	
+ISCN1097	6	6.5		inline	karyotype	46,XX,der(5)t(5;7)(q14;q11.2)t(7;18)(q22;q21.1)t(18;21)(q23;q11.2),hsr(11)	46,XX,der(5)t(5;7)(q14;q11.2)t(7;18)(q22;q21.1)t(18;21)(q23;q11.2),hsr(11)	converted	4	1	
+ISCN1098	6	6.5		inline	karyotype	47,XX,del(3)(q21),del(5)(q13q34),del(7)(q22),+8,+8,der(10;15)	47,XX,del(3)(q21),del(5)(q13q34),del(7)(q22),+8,+8,der(10;15)	converted	5	3	
+ISCN1099	6	6.5		inline	karyotype	47,XY,del(5)(q14q34),del(7)(q21q36),+8[3]/47,idem,del(20)(q11.2q13.1)	47,XY,del(5)(q14q34),del(7)(q21q36),+8[3]/47,idem,del(20)(q11.2q13.1)	converted	7	3	
+ISCN1100	6	6.5		inline	karyotype	48,XY,+8,+19[5]/46,XY,i(17)(q10),del(20)(q11q13)[3]/46,XY[12]	48,XY,+8,+19[5]/46,XY,i(17)(q10),del(20)(q11q13)[3]/46,XY[12]	converted	6	2	
+ISCN1101	6	6.5		inline	karyotype	46,XX,del(7)(q22q36)[8]/47,XX,del(5)(q14q34),+8,del(17)(p13p11.2)	46,XX,del(7)(q22q36)[8]/47,XX,del(5)(q14q34),+8,del(17)(p13p11.2)	converted	4	2	
+ISCN1102	6	6.5		inline	karyotype	47~49,XX,+7,+9,+11,+13[cp5]	47~49,XX,+7,+9,+11,+13[cp5]	converted with warning	4	0	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1103	6	6.5		inline	karyotype	54,XX,+X,+6,+10,+14,+17,+18,+21,+21[20]	54,XX,+X,+6,+10,+14,+17,+18,+21,+21[20]	converted	8	0	
+ISCN1104	6	6.5		inline	karyotype	55,XX,+X,dup(1)(q42.1q21.3),+4,+6,+10,+14,+17,+18,+21,+21[17]/46,XX[3]	55,XX,+X,dup(1)(q42.1q21.3),+4,+6,+10,+14,+17,+18,+21,+21[17]/46,XX[3]	converted	10	1	
+ISCN1105	6	6.5		inline	karyotype	60<2n>,XY,+X,+Y,+4,+5,+6,+8,+8,der(9)t(9;11)(q34;q13),+del(10)(q24)	60<2n>,XY,+X,+Y,+4,+5,+6,+8,+8,der(9)t(9;11)(q34;q13),+del(10)(q24)	converted	10	2	
+ISCN1106	6	6.5		inline	karyotype	11,+12,+14,+18,+21,+21[18]/46,XY[2]	11,+12,+14,+18,+21,+21[18]/46,XY[2]	converted with warning	21	0	ISCN1100_1
+ISCN1107	6	6.5		inline	karyotype	46,XX,der(2)add(2)(p23)t(2;11)(q31;p15),t(4;11)(q21;q23),der(11)t(2;11)	46,XX,der(2)add(2)(p23)t(2;11)(q31;p15),t(4;11)(q21;q23),der(11)t(2;11)	converted with warning	1	4	Warning in ?,~,marker, unknown additional material or incomplete karyotype detected
+ISCN1108	6	6.5		inline	karyotype	47,XX,+21c[20]	47,XX,+21c[20]	converted	1	0	
+ISCN1109	7	7.2.1		inline	ish	47,XX,+12[20].ish	47,XX,+12[20].ish	converted with warning	1	0	Warning in fish reading
+ISCN1110	7	7.5		inline	karyotype	45,X	45,X	converted	1	0	
+ISCN1111	7	7.5		inline	karyotype	46,XY	46,XY	converted	0	0	
+ISCN1112	7	7.5		inline	karyotype	69,XXY	69,XXY	converted	23	0	
+ISCN1113	7	7.6		inline	karyotype	45,X	45,X	converted	1	0	
+ISCN1114	7	7.6		inline	karyotype	45,X	45,X	converted	1	0	
+ISCN1115	8	8.2.2		inline	karyotype	69,XXY	69,XXY	converted	23	0	
+ISCN1116	8	8.2.2		inline	karyotype	69,XXX	69,XXX	converted	23	0	
+ISCN1117	8	8.2.4		inline	karyotype	47,XX,del(6)(q14q16),+21c[20].arr[GRCh38]	47,XX,del(6)(q14q16),+21c[20].arr[GRCh38]	converted	2	1	
+ISCN1118	8	8.2.4		inline	karyotype	47,XY,+r.arr[GRCh38]	47,XY,+r.arr[GRCh38]	converted	0	0	
+ISCN1119	8	8.2.4		inline	karyotype	46,XY,der(15)t(8;15)(q23.1;q26.2)dmat.arr[GRCh38]	46,XY,der(15)t(8;15)(q23.1;q26.2)dmat.arr[GRCh38]	converted	2	0	
+ISCN1120	8	8.2.5		inline	karyotype	45,X/46,XX	45,X/46,XX	converted	1	0	
+ISCN1121	8	8.2.5		inline	karyotype	45,X/47,XXX	45,X/47,XXX	converted	2	0	
+ISCN1122	8	8.2.5		inline	karyotype	45,X/46,XY	45,X/46,XY	converted	1	0	
+ISCN1123	8	8.2.5		inline	karyotype	45,X/47,XYY	45,X/47,XYY	converted	2	0	
+ISCN1124	8	8.2.5		inline	karyotype	45,X	45,X	converted	1	0	
+ISCN1125	8	8.2.5		inline	karyotype	46,XX	46,XX	converted	0	0	
+ISCN1126	8	8.2.6		inline	microarray	arr[GRCh38] (15q11.2q26.3(23,123,715_101,888,908),21q11.21q22.3(14,595,263_48,084,819))×2hmz upat	arr[GRCh38] (15q11.2q26.3(23,123,715_101,888,908),21q11.21q22.3(14,595,263_48,084,819))x2hmz upat	not run (not a karyotype)			
+ISCN1127	8	8.2.6		inline	karyotype	58<2n>,XX,+X,+4,+6,+8,+10,+11,+14,+14,+17,+18,+21,+21[5]/46,XX[15]	58<2n>,XX,+X,+4,+6,+8,+10,+11,+14,+14,+17,+18,+21,+21[5]/46,XX[15]	converted	12	0	
+ISCN1128	8	8.3.4		inline	karyotype	46,XX,t(7;13)(q33;q31.1)	46,XX,t(7;13)(q33;q31.1)	converted	0	2	
+ISCN1129	9	9.4.2.1		inline	karyotype	45,X	45,X	converted	1	0	
+ISCN1130	9	9.4.2.2		inline	ogm	ogm[GRCh38] 17q11.2(30,273,120_32,477,675)(NF1)×1[0.5]	ogm[GRCh38] 17q11.2(30,273,120_32,477,675)(NF1)x1[0.5]	not run (not a karyotype)			
+ISCN1131	10	10.2.1		inline	karyotype	46,XX,t(9;22)(q34;q11.2)[4]/46,XX[18]	46,XX,t(9;22)(q34;q11.2)[4]/46,XX[18]	converted	0	2	
+ISCN1132	10	10.2.3		inline	rsa	rsa-ms 11p15.5p15.4(ME030)×2(KCNQ1OT1:TSS-DMR)|lom,(H19/IGF2:IG-DMR)met	rsa-ms 11p15.5p15.4(ME030)x2(KCNQ1OT1:TSS-DMR)|lom,(H19/IGF2:IG-DMR)met	not run (not a karyotype)			
+ISCN1133	10	10.2.3		inline	rsa	rsa-ms[GRCh38] 11p15.5(1,995,605_2,004,583)×3(KCNQ1OT1:TSS-DMR)met,(H19/IGF2:IG-DMR)|gom	rsa-ms[GRCh38] 11p15.5(1,995,605_2,004,583)x3(KCNQ1OT1:TSS-DMR)met,(H19/IGF2:IG-DMR)|gom	not run (not a karyotype)			
+ISCN1134	10	10.4.2		inline	microarray	arr[GRCh38] 8p23.1(8,479,797_11,897,580)×1	arr[GRCh38] 8p23.1(8,479,797_11,897,580)x1	not run (not a karyotype)			
+ISCN1135	10	10.4.2		inline	rsa	rsa[GRCh38] 8p23.1(11,676,959_11,760,002)×1	rsa[GRCh38] 8p23.1(11,676,959_11,760,002)x1	not run (not a karyotype)			
+ISCN1136	11	11.2.3.2		inline	sequencing	seq[GRCh38] t(2;18)(p25.3;p11.32)	seq[GRCh38] t(2;18)(p25.3;p11.32)	not run (not a karyotype)			
+ISCN1137	11	11.4.1		inline	karyotype	47,XXX	47,XXX	converted	1	0	
+ISCN1138	11	11.4.2.1		inline	karyotype	45,X	45,X	converted	1	0	
+ISCN1139	11	11.4.2.3		inline	karyotype	46,X,der(X)t(X;Y)(p22.31;p11.2)	46,X,der(X)t(X;Y)(p22.31;p11.2)	converted	2	1	
