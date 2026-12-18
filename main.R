@@ -92,6 +92,14 @@ option_list = list(
         metavar="auto|yes|no"
     ),
     optparse::make_option(
+        c("-r", "--band-range"),
+        type="character",
+        default="first",
+        dest="band_range",
+        help="Band ranges written with a dash inside an abnormality, e.g. del(5)(q21-32q34): first (default) reads q21-32 as q21, second reads it as q32. Each range read is logged as a warning naming the band used.",
+        metavar="first|second"
+    ),
+    optparse::make_option(
         c("-l", "--log"),
         type="character",
         default=NULL,
@@ -134,7 +142,8 @@ input_m <- if (is.null(opt$input)) {
 # These defaults work well for most cancer cytogenetics datasets
 result <- mod_cytoconverter$CytoConverter(
     input_m, build=opt$build, constitutional=F, guess=T, count_fusions=opt$fusions,
-    mixed_methods=yes_no_auto(opt$mixed), segments=yes_no_auto(opt$segments)
+    mixed_methods=yes_no_auto(opt$mixed), segments=yes_no_auto(opt$segments),
+    band_range=opt$band_range
 )
 
 # Write output files

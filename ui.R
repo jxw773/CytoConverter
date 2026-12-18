@@ -90,6 +90,11 @@ tabPanel("Main Page",
                      choices = list("auto (when detected)" = "auto", "yes" = "yes", "no" = "no"), 
                      selected = "auto"),
         
+        ##which band of a range such as q21-32 to use
+        radioButtons("radio10", label = h3("Band ranges (e.g. q21-32)"),
+                     choices = list("first band (q21)" = "first", "second band (q32)" = "second"),
+                     selected = "first"),
+        
         ##buttons for displaying normal values in graphs
         radioButtons("radio5", label = h3("Display Normal Karyotypes in Graph (BETA)"),
                      choices = list("yes" = T, "no" = F), 

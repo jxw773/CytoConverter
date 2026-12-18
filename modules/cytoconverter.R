@@ -1131,8 +1131,10 @@ CytoConverter <- function(
         count_fusions = F,
         include_normals_graph = F,
         mixed_methods = "auto",
-        segments = "auto"
+        segments = "auto",
+        band_range = "first"
 ) {
+    band_range <- match.arg(tolower(band_range), c("first", "second"))
     core <- function(m) CytoConverter_core(m, build, constitutional, guess, guess_q, guess_by_first_val,
                                            forMtn, orOption, sexstimate, allow_Shorthand, count_fusions,
                                            include_normals_graph)
@@ -1155,19 +1157,18 @@ CytoConverter <- function(
     notes <- list()
     note <- function(id, k, msg) notes[[length(notes) + 1]] <<- c(id, k, msg)
     sex_of <- vapply(new_k, function(k) { s <- mod_methods$karyotype_sex(k); if (is.na(s)) "" else s }, character(1))
-    if (seg_on) {
-        # band ranges (q21-32) and sub-bands finer than the band table (17p11.3)
+    # band ranges (q21-32) and sub-bands finer than the band table (17p11.3)
     bt_norm <- tryCatch(mod_methods$band_table(build), error = function(e) NULL)
     if (!is.null(bt_norm)) {
         for (i in seq_along(new_k)) {
             new_k[i] <- mod_methods$prefix_detailed(new_k[i])
-            nb <- mod_methods$normalize_bands(new_k[i], bt_norm)
+            nb <- mod_methods$normalize_bands(new_k[i], bt_norm, band_range)
             for (msg in nb$notes) note(ids[i], new_k[i], msg)
             new_k[i] <- nb$k
         }
     }
-
-    for (i in seq_along(new_k)) {
+    if (seg_on) {
+        for (i in seq_along(new_k)) {
             if (mod_methods$is_segment(new_k[i])) {
                 note(ids[i], new_k[i], "Note: abnormality-only segment, run as the changes of a 46,XX complement")
                 new_k[i] <- mod_methods$segment_karyotype(new_k[i], "XX")

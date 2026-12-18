@@ -58,7 +58,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       # input$radio = build selection, input$radio2 = constitutional mode
       # input$radio3 = guess mode, input$radio4 = guess_q mode  
       # input$radio5 = include normals, input$radio6 = count fusions
-      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"))
+      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10)
       })
     
     #' Process Uploaded File Karyotypes
@@ -83,7 +83,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       }
       
       # Apply same parameter configuration as text input processing
-      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"))
+      CytoConverter(cyto,input$radio,input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10)
     })
     
     ##return booleaen on length of error log

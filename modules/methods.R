@@ -345,7 +345,8 @@ rsa_structural_segment <- function(s) {
 #    that level (17p11.3 when the table has p11.1/p11.2), as its main band
 #    (17p11), when the main band exists.
 # Returns list(k = new karyotype, notes = character vector of what changed).
-normalize_bands <- function(k, bt) {
+normalize_bands <- function(k, bt, band_range = "first") {
+    use_second <- identical(band_range, "second")
     notes <- character(0)
     m <- gregexpr("[a-z]+\\(([0-9XY]+(;[0-9XY]+)*)\\)\\([^()]*\\)", k, perl = TRUE)
     pieces <- regmatches(k, m)[[1]]
@@ -362,10 +363,26 @@ normalize_bands <- function(k, bt) {
         for (i in seq_along(parts)) {
             ch <- if (length(chrs) == length(parts)) chrs[i] else chrs[1]
             p0 <- parts[i]
-            # the engine places a range at its first band where it copes with
-            # it at all (add(3)(q27-29) -> 3q27), so use that everywhere
-            p1 <- gsub("([pq][0-9]+(?:\\.[0-9]+)?)-[pq]?[0-9]+(?:\\.[0-9]+)?", "\\1", p0, perl = TRUE)
-            if (p1 != p0) notes <<- c(notes, paste0("Note in ", pc, ": band range ", ch, p0, " read as ", ch, p1, " (first band of the range)"))
+            # a range q21-32 is read as one of its two bands, chosen by
+            # band_range: first (q21, the default, which matches how the
+            # engine already places add(3)(q27-29)) or second (q32). The
+            # second band takes the first band's arm when it has none.
+            rng <- "([pq])([0-9]+(?:\\.[0-9]+)?)-([pq]?)([0-9]+(?:\\.[0-9]+)?)"
+            p1 <- if (use_second) {
+                gsub(rng, "\\3\\4", gsub("([pq])([0-9]+(?:\\.[0-9]+)?)-([0-9])", "\\1\\2-\\1\\3", p0, perl = TRUE), perl = TRUE)
+            } else gsub(rng, "\\1\\2", p0, perl = TRUE)
+            if (p1 != p0) {
+                ranges <- regmatches(p0, gregexpr("[pq][0-9]+(?:\\.[0-9]+)?-[pq]?[0-9]+(?:\\.[0-9]+)?", p0, perl = TRUE))[[1]]
+                used <- vapply(ranges, function(r) {
+                    ab <- strsplit(r, "-", fixed = TRUE)[[1]]
+                    if (use_second) { if (grepl("^[pq]", ab[2])) ab[2] else paste0(substr(ab[1], 1, 1), ab[2]) } else ab[1]
+                }, character(1))
+                notes <<- c(notes, paste0("Warning in ", pc, ": band range ", ch, ranges, " read as ", ch, used,
+                                          " (", band_range, " band of the range used; set the band range option to '",
+                                          if (use_second) "first" else "second", "' for ", ch,
+                                          vapply(ranges, function(r) { ab <- strsplit(r, "-", fixed = TRUE)[[1]]
+                                              if (use_second) ab[1] else if (grepl("^[pq]", ab[2])) ab[2] else paste0(substr(ab[1], 1, 1), ab[2]) }, character(1)), ")"))
+            }
             toks <- regmatches(p1, gregexpr("[pq][0-9]+\\.[0-9]+", p1))[[1]]
             for (t in unique(toks)) {
                 if (has_band(ch, t)) next
