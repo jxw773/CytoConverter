@@ -8,70 +8,73 @@
 #' @details
 #' The interface includes:
 #' \itemize{
-#'   \item Input options (text entry and file upload)
-#'   \item Parameter configuration (reference genome, analysis options)
-#'   \item Results display (tables and visualizations)  
-#'   \item Help documentation and examples
+#'   \item a sidebar with the basic options, the downloads and a collapsed
+#'     "Advanced options" menu; every part of it can be collapsed
+#'   \item results (tables and graphs), each in a section that can be collapsed
+#'   \item Getting Started, Error Log, FISH and About pages
 #' }
+
+# a section that can be collapsed and opened again by clicking its title
+# (an HTML details element: its inputs and outputs keep working while closed)
+collapsible <- function(title, ..., open = TRUE, level = 1) {
+  tags$details(open = if (open) NA else NULL, class = paste0("cc-section cc-level", level),
+               tags$summary(title), div(class = "cc-body", ...))
+}
+repo_url <- "https://github.com/jxw773/CytoConverter"
 
 navbarPage( "CytoConverter : Cytogenetic Nomenclature to Genomic Coordinate Translator",
 tabPanel("Main Page",
   fluidPage(
   tags$head(
       # Custom CSS styling for visual elements
-      tags$style(HTML("hr {border-top: 1px solid #000000;}"))
+      tags$style(HTML("
+        hr {border-top: 1px solid #000000;}
+        details.cc-section {margin: 6px 0 10px 0;}
+        details.cc-section > summary {cursor: pointer; font-weight: 600; padding: 4px 0;}
+        details.cc-section > summary {display: block; list-style: none;}
+        details.cc-section > summary::-webkit-details-marker {display: none;}
+        details.cc-section > summary::before {content: '\\25B8'; display: inline-block; width: 1.1em; color: #555555;}
+        details.cc-section[open] > summary::before {content: '\\25BE';}
+        details.cc-level1 > summary {font-size: 20px; border-bottom: 1px solid #bbbbbb;}
+        details.cc-level2 > summary {font-size: 16px;}
+        details.cc-output > summary {font-size: 24px;}
+        details.cc-section > .cc-body {padding: 6px 0 0 6px;}
+        .cc-sidebar h3 {font-size: 16px; margin-top: 12px;}
+        .cc-sidebar h4 {font-size: 14px;}
+      ")),
+      # graphs drawn while a section was closed are redrawn when it opens
+      tags$script(HTML("
+        document.addEventListener('toggle', function (e) {
+          if (e.target.tagName === 'DETAILS' && e.target.open && window.jQuery) {
+            jQuery(e.target).trigger('shown');
+            jQuery(window).trigger('resize');
+          }
+        }, true);
+      "))
     ),
     # Main application layout with sidebar and main content area
     sidebarLayout(
       
       # Sidebar panel for user inputs and parameter configuration
-      sidebarPanel(
+      sidebarPanel(class = "cc-sidebar",
+      
+      #### ---- basic options --------------------------------------------------
+      collapsible("Basics", open = TRUE,
         # Display mode selector - choose what to show in results
         selectInput("dataset", "Display:",
                     choices = c("Both","Text","File")),
   
         # Text input field for direct karyotype entry
-        # Users can type karyotypes directly for quick analysis
         textInput("text", label = h3("Text input"), value = ""),
   
         # File upload widget for batch processing
         # Accepts tab-delimited files with sample names and karyotypes
         fileInput("file", label = h3("File input"),accept=""),
-       
         
         # Reference genome build selection
-        # Different builds have different cytoband coordinates
         radioButtons("radio", label = h3("Reference Build"),
                      choices = list("GRCh38" = "GRCh38", "hg19" = "hg19", "hg18" = "hg18"), 
                      selected = "GRCh38"),
-        
-        ##your own build, gene list and probe list (this session only)
-        fileInput("buildfile", "Or your own build (cytoBand file: chrom, start, end, band, stain)"),
-        fileInput("genelist", "FISH gene list (symbol, chr, start, end; optional band, aliases)"),
-        radioButtons("genelistmode", label = NULL, inline = TRUE,
-                     choices = list("append to the default list" = "append", "replace it" = "replace"), selected = "append"),
-        fileInput("probelist", "FISH probe list (probe, kind, target, note)"),
-        radioButtons("probelistmode", label = NULL, inline = TRUE,
-                     choices = list("append to the default list" = "append", "replace it" = "replace"), selected = "append"),
-        actionButton("resetlists", "Back to default build and lists"),
-        
-        # Constitutional analysis mode toggle
-        # Affects how chromosomal aberrations are interpreted
-        radioButtons("radio2", label = h3("Include Constitutional Changes"),
-                     choices = list("yes" = T, "no" = F), 
-                     selected = T),
-        
-        # Ploidy estimation option
-        # Enables automatic detection of ploidy levels from karyotype
-        radioButtons("radio3", label = h3("Estimate Ploidy"),
-                     choices = list("yes" = T, "no" = F), 
-                     selected = T),
-        
-        # Uncertainty handling for ambiguous notation
-        # Determines how to handle ? marks in karyotype descriptions
-        radioButtons("radio4", label = h3("Estimate ? Uncertainties"),
-                     choices = list("yes" = T, "no" = F), 
-                     selected = F),
         
         ##buttons for choosing fusions
         radioButtons("radio6", label = h3("Calculate fusions (BETA)"),
@@ -95,20 +98,127 @@ tabPanel("Main Page",
                        selected = "involved")
         ),
         
-        ##mixed methods (karyotype.ish.arr) and microarray-format input
-        radioButtons("radio8", label = h3("Mixed Methods: karyotype, FISH, microarray (BETA)"),
-                     choices = list("auto (when detected)" = "auto", "yes" = "yes", "no" = "no"), 
-                     selected = "auto"),
-        
-        ##table of the new chromosome breakpoints made by each karyotype
-        radioButtons("radio11", label = h3("Breakpoint table (BETA)"),
-                     choices = list("yes" = T, "no" = F),
-                     selected = F),
-        
-        ##fusion tags: the user's own rules, colour by a tag key, lookup document
+        ##highlight the altered parts of the rebuilt chromosomes (default)
+        radioButtons("highlight", label = h3("Highlight altered parts of rebuilt chromosomes"),
+                     choices = list("yes, by part (translocated, foreign, deleted ...)" = "part",
+                                    "yes, by part group (translocated, inserted, rearranged, multiplied, deleted)" = "part_group",
+                                    "no, colour whole chromosomes" = "none"),
+                     selected = "part"),
+        ##which altered parts to highlight (the others are drawn as original material)
         conditionalPanel(
-          condition = "input.radio6 == 'TRUE' || input.radio7 == 'TRUE' || input.radio11 == 'TRUE'",
-          h3("Fusion tags (BETA)"),
+          condition = "input.highlight != 'none'",
+          selectInput("highlightpreset", label = "Highlight filter",
+                      choices = list("every altered part" = "all",
+                                     "translocations (balanced and unbalanced)" = "translocations",
+                                     "balanced translocations" = "balanced",
+                                     "unbalanced changes (material gained or lost)" = "unbalanced",
+                                     "copy number changes (deleted and multiplied)" = "copy_number",
+                                     "deletions" = "deletions",
+                                     "duplications, triplications, isochromosomes" = "multiplied",
+                                     "material from other chromosomes" = "foreign",
+                                     "insertions" = "insertions",
+                                     "inversions" = "inversions",
+                                     "my own choice (tick boxes)" = "custom"),
+                      selected = "all"),
+          conditionalPanel(
+            condition = "input.highlightpreset == 'custom'",
+            checkboxGroupInput("highlightparts", label = "Parts to highlight (the rest of the chromosome is drawn in grey; not used for breakpoints)",
+                               choices = list("translocated, balanced translocation" = "translocated_balanced",
+                                              "translocated, unbalanced translocation" = "translocated_unbalanced",
+                                              "other foreign material (insertion, dicentric ...)" = "foreign",
+                                              "deleted material" = "deleted",
+                                              "unknown material" = "unknown",
+                                              "inverted" = "inverted",
+                                              "duplicated" = "duplicated", "triplicated" = "triplicated",
+                                              "quadruplicated" = "quadruplicated", "amplified (5+ copies)" = "amplified"),
+                               selected = c("translocated_balanced", "translocated_unbalanced", "foreign", "deleted", "unknown", "inverted",
+                                            "duplicated", "triplicated", "quadruplicated", "amplified"))
+          )
+        ),
+        fluidRow(column(3, verbatimTextOutput("value")))
+      ),
+      
+      #### ---- downloads ------------------------------------------------------
+      collapsible("Downloads", open = TRUE,
+        downloadButton("downloadData", "Download Results"),
+        br(), br(),
+        downloadButton("downloadErrorLog", "Download Error Log"),
+        br(), br(),
+        downloadButton("downloadFusionData", "Download Fusion Results"),
+        br(), br(),
+        downloadButton("downloadAlterations", "Download Altered Parts"),
+        br(), br(),
+        downloadButton("downloadFusionErrorLog", "Download Fusion Error Log"),
+        br(), br(),
+        downloadButton("downloadIdeograms", "Download Ideograms (PDF)"),
+        br(), br(),
+        downloadButton("downloadBreakpoints", "Download Breakpoints"),
+        br(), br(),
+        downloadButton("downloadFishData", "Download FISH Results"),
+        br(), br(),
+        radioButtons("cohortfusions", label = h4("Cohort ideogram fusions"),
+                     choices = list("altered parts or breakpoints (follows highlighting)" = "auto",
+                                    "breakpoints" = "breakpoints", "whole sections (segments)" = "segments"),
+                     selected = "auto"),
+        downloadButton("downloadCohortIdeogram", "Download Cohort Ideogram (gains, losses, fusions)")
+      ),
+      
+      #### ---- advanced options (collapsed) ------------------------------------
+      collapsible("Advanced options", open = FALSE,
+        
+        collapsible("Analysis", open = TRUE, level = 2,
+          # Constitutional analysis mode toggle
+          radioButtons("radio2", label = h3("Include Constitutional Changes"),
+                       choices = list("yes" = T, "no" = F), 
+                       selected = T),
+          # Ploidy estimation option
+          radioButtons("radio3", label = h3("Estimate Ploidy"),
+                       choices = list("yes" = T, "no" = F), 
+                       selected = T),
+          # Uncertainty handling for ambiguous notation
+          radioButtons("radio4", label = h3("Estimate ? Uncertainties"),
+                       choices = list("yes" = T, "no" = F), 
+                       selected = F),
+          ##mixed methods (karyotype.ish.arr) and microarray-format input
+          radioButtons("radio8", label = h3("Mixed Methods: karyotype, FISH, microarray (BETA)"),
+                       choices = list("auto (when detected)" = "auto", "yes" = "yes", "no" = "no"), 
+                       selected = "auto"),
+          ##which band of a range such as q21-32 to use
+          radioButtons("radio10", label = h3("Band ranges (e.g. q21-32)"),
+                       choices = list("first band (q21)" = "first", "second band (q32)" = "second"),
+                       selected = "first"),
+          ##table of the new chromosome breakpoints made by each karyotype
+          radioButtons("radio11", label = h3("Breakpoint table (BETA)"),
+                       choices = list("yes" = T, "no" = F),
+                       selected = F)
+        ),
+        
+        collapsible("Graphs", open = FALSE, level = 2,
+          ##buttons for displaying normal values in graphs
+          radioButtons("radio5", label = h3("Display Normal Karyotypes in Graph (BETA)"),
+                       choices = list("yes" = T, "no" = F), 
+                       selected = F),
+          ##banded chromosome pictures along the graph axes
+          radioButtons("chrompics", label = h3("Chromosome Pictures on Graphs"),
+                       choices = list("yes" = T, "no" = F),
+                       selected = F)
+        ),
+        
+        collapsible("Your own build and FISH lists", open = FALSE, level = 2,
+          ##your own build, gene list and probe list (this session only)
+          fileInput("buildfile", "Your own build (cytoBand file: chrom, start, end, band, stain)"),
+          fileInput("genelist", "FISH gene list (symbol, chr, start, end; optional band, aliases)"),
+          radioButtons("genelistmode", label = NULL, inline = TRUE,
+                       choices = list("append to the default list" = "append", "replace it" = "replace"), selected = "append"),
+          fileInput("probelist", "FISH probe list (probe, kind, target, note)"),
+          radioButtons("probelistmode", label = NULL, inline = TRUE,
+                       choices = list("append to the default list" = "append", "replace it" = "replace"), selected = "append"),
+          actionButton("resetlists", "Back to default build and lists")
+        ),
+        
+        collapsible("Fusion tags (BETA)", open = FALSE, level = 2,
+          ##fusion tags: the user's own rules, colour by a tag key, lookup document
+          p("Used when fusions, ideograms or the breakpoint table are on."),
           fileInput("tagrules", "Add your own tag rules (TSV: rule, match, key, value, description)",
                     accept = c(".tsv", ".txt", "text/tab-separated-values")),
           fileInput("tagcolors", "Graph colours (TSV: key, value, color)",
@@ -119,134 +229,41 @@ tabPanel("Main Page",
           downloadButton("downloadTagDoc", "Download Tag Lookup Document"),
           br(), br(),
           downloadButton("downloadTagRules", "Download Tag Rules in Use")
-        ),
-        
-        ##which band of a range such as q21-32 to use
-        radioButtons("radio10", label = h3("Band ranges (e.g. q21-32)"),
-                     choices = list("first band (q21)" = "first", "second band (q32)" = "second"),
-                     selected = "first"),
-        
-        ##buttons for displaying normal values in graphs
-        radioButtons("radio5", label = h3("Display Normal Karyotypes in Graph (BETA)"),
-                     choices = list("yes" = T, "no" = F), 
-                     selected = F),
-        
-        ##highlight the altered parts of the rebuilt chromosomes (default)
-        radioButtons("highlight", label = h3("Highlight altered parts of rebuilt chromosomes"),
-                     choices = list("yes, by part (translocated, foreign, deleted ...)" = "part",
-                                    "yes, by part group (translocated, inserted, rearranged, multiplied, deleted)" = "part_group",
-                                    "no, colour whole chromosomes" = "none"),
-                     selected = "part"),
-        ##which altered parts to highlight (the others are drawn as original material)
-        selectInput("highlightpreset", label = "Highlight filter",
-                    choices = list("every altered part" = "all",
-                                   "translocations (balanced and unbalanced)" = "translocations",
-                                   "balanced translocations" = "balanced",
-                                   "unbalanced changes (material gained or lost)" = "unbalanced",
-                                   "copy number changes (deleted and multiplied)" = "copy_number",
-                                   "deletions" = "deletions",
-                                   "duplications, triplications, isochromosomes" = "multiplied",
-                                   "material from other chromosomes" = "foreign",
-                                   "insertions" = "insertions",
-                                   "inversions" = "inversions",
-                                   "my own choice (tick boxes below)" = "custom"),
-                    selected = "all"),
-        checkboxGroupInput("highlightparts", label = "Parts to highlight with my own choice (the rest of the chromosome is drawn in grey; not used for breakpoints)",
-                           choices = list("translocated, balanced translocation" = "translocated_balanced",
-                                          "translocated, unbalanced translocation" = "translocated_unbalanced",
-                                          "other foreign material (insertion, dicentric ...)" = "foreign",
-                                          "deleted material" = "deleted",
-                                          "unknown material" = "unknown",
-                                          "inverted" = "inverted",
-                                          "duplicated" = "duplicated", "triplicated" = "triplicated",
-                                          "quadruplicated" = "quadruplicated", "amplified (5+ copies)" = "amplified"),
-                           selected = c("translocated_balanced", "translocated_unbalanced", "foreign", "deleted", "unknown", "inverted",
-                                        "duplicated", "triplicated", "quadruplicated", "amplified")),
-
-        ##banded chromosome pictures along the graph axes
-        radioButtons("chrompics", label = h3("Chromosome Pictures on Graphs"),
-                     choices = list("yes" = T, "no" = F),
-                     selected = F),
-        hr(),
-        fluidRow(column(3, verbatimTextOutput("value"))),
-  
-        ##download data button
-       
-        downloadButton("downloadData", "Download Results"),
-       br(),
-       br(),
-        downloadButton("downloadErrorLog", "Download Error Log"),
-       br(),
-       br(),
- 
-       downloadButton("downloadFusionData", "Download Fusion Results"),
-       br(),
-       br(),
-       downloadButton("downloadAlterations", "Download Altered Parts"),
-       br(),
-       br(),
-       downloadButton("downloadFusionErrorLog", "Download Fusion Error Log"),
-       br(),
-       br(),
-       downloadButton("downloadIdeograms", "Download Ideograms (PDF)"),
-       br(),
-       br(),
-       downloadButton("downloadBreakpoints", "Download Breakpoints"),
-       br(),
-       br(),
-       radioButtons("cohortfusions", label = h4("Cohort ideogram fusions"),
-                    choices = list("altered parts or breakpoints (follows highlighting)" = "auto",
-                                   "breakpoints" = "breakpoints", "whole sections (segments)" = "segments"),
-                    selected = "auto"),
-       downloadButton("downloadCohortIdeogram", "Download Cohort Ideogram (gains, losses, fusions)"),
-       downloadButton("downloadFishData", "Download FISH Results"),
-       br(),
-       br(),
-       
-       hr(),
-       h3("Instructions"),
+        )
+      ),
+      
+      #### ---- instructions (collapsed) ----------------------------------------
+      collapsible("Instructions", open = FALSE,
        "1. Program accepts a single karyotype in the 'Text input' box or a tab-delimited UTF-8 encoded text file with sample name in column 1 and karyotype in column 2 in the 'File input' box. An example of a file input and output, in UTF-8 encoding, is shown below:",
-       
-       br(),
-       br(),
+       br(), br(),
        "ABC\t46,XY,der(1;19)(q10;p10)",
        br(),
        "DEF\t47,XX,+der(10)t(10;21)(p13;q21)",
        br(),
        "P10\t47,X,+X[30]/48,XX,+7,+9[50]",
-       
-       br(),
-       br(),
+       br(), br(),
        downloadButton("downloadExample", "Download File Input Example"),
        downloadButton("downloadResultExample", "Download File Output Example"),
-       br(),
-       br(),
+       br(), br(),
        "2. Program returns a text tab-delimited file that can be downloaded using the 'Download Results' button, and an error log that can be viewed under the tab 'Error Log' and downloaded using the 'Download Error Log' button. The results are presented in a table with the sample name (adding '_n' to the sample name for gains/losses present in the nth clone in the karyotype), beginning coordinate, ending coordinate, whether the region was lost or gained, and number of cells present of a clone out of the total number of cells in a sample with that gain or loss, if that information is provided in the input karyotype. The sample name is given as 'sample' if the sample name is not provided. The error log contains the sample name_n, karyotype, and the issue or warning encountered while parsing the karyotype." ,
-       
-       br(),
-       br(),
+       br(), br(),
        "3. Please be patient with results generated from large input files-it may take while after file is uploaded for table to be generated.",
-       br(),
-       br(),
+       br(), br(),
        "4. Check error log after table has been generated.",
-       br(),
-       br(),
+       br(), br(),
        "5. Application will disconnect if inactive for a period of time.",
-       br(),
-       br(),
-       "6. If the user wishes to download the script for use on their own machine, the download link for the program is provided",
-       a("here.",href="https://github.com/jxw773/CytoConverter")
-       
-
-       ),
+       br(), br(),
+       "6. To run CytoConverter on your own machine, see the ",
+       a("Getting Started guide on GitHub.", href = paste0(repo_url, "#running-cytoconverter"), target = "_blank")
+      )
+      ),
       
       mainPanel (
 
         ##text output
         conditionalPanel(
         condition = "(input.dataset == 'Text'||input.dataset == 'Both') && input.text != ''",
-        headerPanel("Text Result"),
-        br(),
+        tags$details(open = NA, class = "cc-section cc-output", tags$summary("Text Result"), div(class = "cc-body",
         ##indicates error in text output
         conditionalPanel(
           condition = "output.nonemptyerrorlogstring",
@@ -254,46 +271,40 @@ tabPanel("Main Page",
           p("Please Check Error Log",style="color:red"),
           br()
         ),
-        
-        tableOutput("table"),
-       
+        collapsible("Table", open = TRUE, level = 2, tableOutput("table")),
+        collapsible("Graph", open = TRUE, level = 2,
         plotOutput("singleplot", height="500px",width="1200px",
                                click = "plot_click",  # Equiv, to click=clickOpts(id="plot_click")
                                hover = hoverOpts(id = "plot_hover", delayType = "throttle"),
-                               brush = brushOpts(id = "plot_brush"))
-        
-        
+                               brush = brushOpts(id = "plot_brush")))
+        ))
         ),
-    
-        
 
         ##table output
         conditionalPanel(
         condition = "(input.dataset == 'File'||input.dataset == 'Both') && output.fileUploaded",
-        
-        headerPanel("File Result"),
-        
+        tags$details(open = NA, class = "cc-section cc-output", tags$summary("File Result"), div(class = "cc-body",
         ##indicates error in table output
-       conditionalPanel(
+        conditionalPanel(
           condition = "output.nonemptyerrorlogfile" ,
           br(),
           p("Please Check Error Log",style="color:red"),
           br()
         ),
-        
-        tableOutput("filetable"),
+        collapsible("Table", open = TRUE, level = 2, tableOutput("filetable")),
+        collapsible("Graph", open = TRUE, level = 2,
         plotOutput("tableplot", height="800px",width="1200px",
                    click = "plot_click",  # Equiv, to click=clickOpts(id="plot_click")
                    hover = hoverOpts(id = "plot_hover", delayType = "throttle"),
-                   brush = brushOpts(id = "plot_brush")),
+                   brush = brushOpts(id = "plot_brush")))
+        )),
         value="File Result"
         ),
         
        ##text output fusions
        conditionalPanel(
          condition = "(input.dataset == 'Text'||input.dataset == 'Both') && input.text != '' && input.radio6 == 'TRUE'",
-         headerPanel("Text Result Fusion"),
-         br(),
+         tags$details(open = NA, class = "cc-section cc-output", tags$summary("Text Result Fusion"), div(class = "cc-body",
          ##indicates error in text output
          conditionalPanel(
            condition = "output.nonemptyerrorlogstring",
@@ -301,23 +312,19 @@ tabPanel("Main Page",
            p("Please Check Error Log",style="color:red"),
            br()
          ),
-         
-         tableOutput("fusiontable"),
-         
+         collapsible("Table", open = TRUE, level = 2, tableOutput("fusiontable")),
+         collapsible("Graph", open = TRUE, level = 2,
          plotOutput("singleplot_fus", height="500px",width="1200px",
                     click = "plot_click",  # Equiv, to click=clickOpts(id="plot_click")
                     hover = hoverOpts(id = "plot_hover", delayType = "throttle"),
-                    brush = brushOpts(id = "plot_brush"))
-         
-         
+                    brush = brushOpts(id = "plot_brush")))
+         ))
        ),
        
        ##table output fusions
        conditionalPanel(
          condition = "(input.dataset == 'File'||input.dataset == 'Both') && output.fileUploaded && input.radio6 == 'TRUE'",
-         
-         headerPanel("File Result Fusion"),
-         
+         tags$details(open = NA, class = "cc-section cc-output", tags$summary("File Result Fusion"), div(class = "cc-body",
          ##indicates error in table output
          conditionalPanel(
            condition = "output.nonemptyerrorlogfile" ,
@@ -325,128 +332,130 @@ tabPanel("Main Page",
            p("Please Check Error Log",style="color:red"),
            br()
          ),
-         
-         tableOutput("fusionfiletable"),
+         collapsible("Table", open = TRUE, level = 2, tableOutput("fusionfiletable")),
+         collapsible("Graph", open = TRUE, level = 2,
          plotOutput("tableplot_fus", height="800px",width="1200px",
                     click = "plot_click",  # Equiv, to click=clickOpts(id="plot_click")
                     hover = hoverOpts(id = "plot_hover", delayType = "throttle"),
-                    brush = brushOpts(id = "plot_brush")),
+                    brush = brushOpts(id = "plot_brush")))
+         )),
          value="File Result"
        ),
        
        ##breakpoint table
        conditionalPanel(
          condition = "input.radio11 == 'TRUE' && ((input.dataset != 'File' && input.text != '') || ((input.dataset == 'File' || input.dataset == 'Both') && output.fileUploaded))",
-         headerPanel("New Chromosome Breakpoints"),
-         br(),
-         tableOutput("breakpointtable")
+         tags$details(open = NA, class = "cc-section cc-output", tags$summary("New Chromosome Breakpoints"),
+                      div(class = "cc-body", tableOutput("breakpointtable")))
        ),
        
        ##text output ideograms
        conditionalPanel(
          condition = "(input.dataset == 'Text'||input.dataset == 'Both') && input.text != '' && input.radio7 == 'TRUE'",
-         headerPanel("Text Result Ideograms"),
-         br(),
+         tags$details(open = NA, class = "cc-section cc-output", tags$summary("Text Result Ideograms"), div(class = "cc-body",
          uiOutput("ideogram_pick_text"),
          plotOutput("ideogram_text", height="760px", width="100%")
+         ))
        ),
        
        ##file output ideograms
        conditionalPanel(
          condition = "(input.dataset == 'File'||input.dataset == 'Both') && output.fileUploaded && input.radio7 == 'TRUE'",
-         headerPanel("File Result Ideograms"),
-         br(),
+         tags$details(open = NA, class = "cc-section cc-output", tags$summary("File Result Ideograms"), div(class = "cc-body",
          uiOutput("ideogram_pick_file"),
          plotOutput("ideogram_file", height="760px", width="100%")
+         ))
        )
       
       )
       )
-    
-    
-      
     )
   ),
-##something about here is messing code up 
+##getting started: a short summary, the full guide is on GitHub
+tabPanel("Getting Started",
+         mainPanel(
+           h3("Using this web app"),
+           tags$ol(
+             tags$li("Type one karyotype in 'Text input', or upload a tab-delimited UTF-8 file with the sample name in column 1 and the karyotype in column 2 in 'File input'."),
+             tags$li("Choose the reference build. The gains and losses table and graph appear on the Main Page."),
+             tags$li("Turn on 'Calculate fusions' to rebuild the abnormal chromosomes, and 'Display Ideograms' to draw them. The altered parts (translocated, deleted, duplicated ... material) are highlighted by default; the highlight filter chooses which."),
+             tags$li("Other settings (constitutional changes, ploidy, mixed methods, your own build or FISH lists, fusion tags) are under 'Advanced options'. Click any section title to open or close it."),
+             tags$li("Check the Error Log tab, then use the download buttons.")
+           ),
+           h3("Running CytoConverter on your own machine"),
+           p("The command line tool, the R functions and every option are described on GitHub:"),
+           tags$ul(
+             tags$li(a("Getting started (installation and quick start)", href = paste0(repo_url, "#running-cytoconverter"), target = "_blank")),
+             tags$li(a("Command line options", href = paste0(repo_url, "#command-line-usage"), target = "_blank")),
+             tags$li(a("Fusion analysis and tags", href = paste0(repo_url, "#fusion-capabilities"), target = "_blank")),
+             tags$li(a("Source code repository", href = repo_url, target = "_blank"))
+           )
+         )
+),
 ##error log
 tabPanel("Error Log",
 
            mainPanel(
              conditionalPanel(
                condition = "(input.dataset == 'Text'||input.dataset == 'Both') && input.text != ''",
-               headerPanel("Text Error Log"),
-               tableOutput("tablelog")
+               collapsible("Text Error Log", open = TRUE, tableOutput("tablelog"))
              ),
              
              conditionalPanel(
                condition = "(input.dataset == 'File'||input.dataset == 'Both') && output.fileUploaded",
-               headerPanel("File Error Log"),
-               tableOutput("filetablelog")
+               collapsible("File Error Log", open = TRUE, tableOutput("filetablelog"))
              ),
              
              ##for fusions
              conditionalPanel(
                condition = "(input.dataset == 'Text'||input.dataset == 'Both') && input.text != ''",
-               headerPanel("Text Fusion Error Log"),
-               tableOutput("fusiontablelog")
+               collapsible("Text Fusion Error Log", open = TRUE, tableOutput("fusiontablelog"))
              ),
              
              conditionalPanel(
                condition = "(input.dataset == 'File'||input.dataset == 'Both') && output.fileUploaded",
-               headerPanel("File Fusion Error Log"),
-               tableOutput("fusionfiletablelog")
+               collapsible("File Fusion Error Log", open = TRUE, tableOutput("fusionfiletablelog"))
              )
-             ##,
-             
-             ## conditionalPanel(
-              ## condition ="true",
-              ##  textOutput("fileUploaded"),
-              ##  textOutput("nonemptyerrorlogfile"),
-              ##  textOutput("nonemptyerrorlogstring")
-              ##)
-             
            )
-
-         
 ),
-##help page
 ##FISH (ish) results decoded from probe and gene names
 tabPanel("FISH",
            mainPanel(
              p("Each FISH probe signal from the ish or nuc ish part of a karyotype, with the probe resolved to a gene and to coordinates in the selected reference build."),
              conditionalPanel(
                condition = "(input.dataset == 'Text'||input.dataset == 'Both') && input.text != ''",
-               headerPanel("Text FISH Results"),
-               tableOutput("fishtable")
+               collapsible("Text FISH Results", open = TRUE, tableOutput("fishtable"))
              ),
              conditionalPanel(
                condition = "(input.dataset == 'File'||input.dataset == 'Both') && output.fileUploaded",
-               headerPanel("File FISH Results"),
-               tableOutput("fishfiletable")
+               collapsible("File FISH Results", open = TRUE, tableOutput("fishfiletable"))
              )
            )
 ),
 tabPanel("About",
          mainPanel(
            h3("Description"),
-           "Program extracts net gain and loss of material relative to a normal karyotype from cytogenetic nomenclature into genomic coordinates. Nomenclature must conform to the ISCN 2016. Genomic coordinates output is according to build Gchr38. ",
-           h3("Instructions"), 
-           "Paste karyotype into text input",
-           br(),
-           "or",
-           br(),
-           "Upload a tab delimited table with 2 columns: one with sample name and one with the associated karyotype into file input. If file returns an error, try changing encoding of file to UTF-8",
-           br(),
-           h3("Known Issues"),
-           "Program does not parse chromosome abberations containing question marks. The counting of sex chromosomes is sometimes buggy. FISH (ish) results are decoded on the FISH tab; probe names that cannot be resolved are listed in the error log.	Derivative chromosomes involving translocations of the same chromosome number (or sex chromosome) will generate error. In the ISCN 2016, the relevant chromosome is denoted by underlining; however, underlining is not supported in plain text files or in the R. 
-          The counting of chromosomes does not work well when question marks are present in the karyotypes or the karyotypes do not follow the ISCN. Haploidy or polyploidy is to be interpreted with caution under such circumstances.
-           CytoConverter will not processes karyotypes such as 48,XX, del(8)(p11),dup(8)(q20)x2 properly because an overall count of aberrations per chromosomes is not kept as of now. Please input the karyotype as 48,XX, +del(8)(p11),dup(8)(q20)x2 instead 
-           Program allows for some deviations from the ISCN 2016 to be processed correctly but please don't push it (e.g. 46XX, +7, using - in place of ~, is not case sensitive, errors in spacing are allowed). 
-           ",
+           p("CytoConverter translates cytogenetic nomenclature (ISCN karyotypes) into genomic coordinates. It reports the net gain and loss of material relative to a normal karyotype for each clone, in the reference build you choose (GRCh38 by default, or hg19, hg18 or your own cytoBand file)."),
+           p("Beyond gains and losses it can rebuild each abnormal chromosome segment by segment (fusions), tag and highlight what changed in it (translocated, inserted, inverted, duplicated or deleted material), draw karyotype ideograms and cohort summaries, decode FISH (ish) probe results, and read mixed results that combine a karyotype with FISH or microarray findings."),
+           p("Read about the method in ",
+             a("CytoConverter: a web-based tool to convert karyotypes to genomic coordinates (BMC Bioinformatics, 2019).",
+               href = "https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-019-3062-4", target = "_blank")),
+           h3("Getting started"),
+           p("See the Getting Started tab for this web app, or the ",
+             a("Getting Started guide on GitHub", href = paste0(repo_url, "#running-cytoconverter"), target = "_blank"),
+             " to run CytoConverter on your own machine."),
+           h3("Known issues"),
+           tags$ul(
+             tags$li("Karyotypes should follow the ISCN. Some deviations are accepted (e.g. 46XX, +7; ~ written as -; any letter case; extra spaces), but results can be wrong when the nomenclature departs far from it."),
+             tags$li("Counting of chromosomes, and so ploidy, is less reliable when the karyotype has question marks or does not follow the ISCN; read haploidy or polyploidy with caution."),
+             tags$li("Derivative chromosomes from rearrangements between two copies of the same chromosome are marked by underlining in the ISCN, which plain text cannot show; these may give errors."),
+             tags$li("An overall count of abnormalities per chromosome is not kept, so write 48,XX,+del(8)(p11),dup(8)(q20)x2 rather than 48,XX,del(8)(p11),dup(8)(q20)x2."),
+             tags$li("Fusion analysis, ideograms, tags and mixed methods are in beta. FISH probe names that cannot be resolved are listed in the error log.")
+           ),
            h3("Contact Information"),
            "cytoconverter@gmail.com",
-           h3("Download Script"),
-          a("Script Repository",href="https://github.com/jxw773/CytoConverter")
+           h3("Source code"),
+           a("CytoConverter on GitHub", href = repo_url, target = "_blank")
            )
          )
 
