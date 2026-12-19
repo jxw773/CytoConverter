@@ -20,6 +20,7 @@ source("plot_cyto_graph_fusion.R")
 source("chromosome_strip.R")
 source("plot_cohort_ideogram.R")
 source("plot_breakpoints.R")
+source("cluster_cytoconverter.R")
 source("plot_ideogram_fusion.R")
 mod_fusiontags <- modules::use("modules/fusiontags.R")
 example_table<-read.delim(file="cyto_example.txt",sep='\t',header=F)
@@ -164,16 +165,91 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         write.table(draw_chromosome_frequency(f), file, quote = F, sep = '\t', row.names = F)
       }
     )
-    output$chromfreq <- renderImage({
+    # cohort summaries drawn on screen, with a hover readout: each drawing
+    # keeps its hover rectangles (plot coordinates 0 to 1) here
+    hover_env <- new.env()
+    no_summary <- function() {
+      graphics::plot.new(); graphics::text(0.5, 0.5, "No gains, losses or fusions to summarise yet", cex = 1.2, col = "#666666")
+      NULL
+    }
+    output$chromfreq <- renderPlot({
+      t <- tryCatch(draw_chromosome_frequency(NULL), error = function(e) no_summary())
+      hover_env$freq <- attr(t, "hover")
+    }, height = 800, width = 1200)
+    output$cohortideogram <- renderPlot({
+      x <- tryCatch(draw_cohort_ideogram(NULL), error = function(e) no_summary())
+      hover_env$coh <- x$hover
+    }, height = 920, width = 1300)
+    # a small box next to the pointer
+    tip_box <- function(h, html) {
+      div(style = sprintf(paste0("position:absolute; left:%dpx; top:%dpx; z-index:100; pointer-events:none;",
+                                 "background:rgba(255,255,255,0.96); border:1px solid #bbbbbb; border-radius:4px;",
+                                 "padding:6px 9px; font-size:13px; line-height:1.35; box-shadow:0 1px 4px rgba(0,0,0,0.15);"),
+                          round(h$coords_css$x) + 14, round(h$coords_css$y) + 14), HTML(html))
+    }
+    hit_of <- function(r, h) {
+      if (is.null(r) || is.null(h)) return(NULL)
+      w <- which(h$x >= r$x0 & h$x <= r$x1 & h$y >= pmin(r$y0, r$y1) & h$y <= pmax(r$y0, r$y1))
+      if (length(w)) r[w[1], , drop = FALSE] else NULL
+    }
+    output$chromfreq_tip <- renderUI({
+      h <- input$chromfreq_hover; r <- hit_of(hover_env$freq, h)
+      if (is.null(r)) return(NULL)
+      tip_box(h, paste0("<b>Chromosome ", sub("^chr", "", r$Chr), "</b><br>",
+                        "Gain: ", r$Gain_pct, "% (", r$Gain_n, ")<br>",
+                        "Loss: ", r$Loss_pct, "% (", r$Loss_n, ")<br>",
+                        "Fusion: ", r$Fusion_pct, "% (", r$Fusion_n, ")<br>",
+                        "Breakpoint: ", r$Breakpoint_pct, "% (", r$Breakpoint_n, ")"))
+    })
+    output$cohort_tip <- renderUI({
+      h <- input$cohort_hover; r <- hit_of(hover_env$coh, h)
+      if (is.null(r)) return(NULL)
+      tip_box(h, paste0("<b>", r$band, "</b> (chr", r$chr, ": ", format(r$start / 1e6, nsmall = 0), "-",
+                        format(round(r$end / 1e6, 1), nsmall = 0), " Mb)<br>",
+                        "Loss: ", r$loss_pct, "% of samples<br>Gain: ", r$gain_pct, "% of samples",
+                        if (!is.na(r$fusion_pct)) paste0("<br>Fusion: ", r$fusion_pct, "% of samples",
+                                                         if (nzchar(r$fusion_detail)) paste0("<br><span style='color:#666666'>", r$fusion_detail, "</span>") else "")
+                        else ""))
+    })
+    
+    # clustering, only when asked (it may use a lot of memory)
+    cluster_result <- eventReactive(input$runcluster, {
+      runs <- shown_runs()
+      gl <- do.call(rbind, lapply(runs, function(r) as.data.frame(r$Result, check.names = FALSE)))
+      ft <- do.call(rbind, lapply(runs, function(r) r$Fusion_table))
+      feats <- if (length(input$clusterfeatures)) input$clusterfeatures else "gainloss"
+      if (NROW(ft) == 0) feats <- setdiff(feats, "fusion_table")
+      if (!length(feats)) feats <- "gainloss"
       f <- tempfile(fileext = ".png")
-      safe_draw(draw_chromosome_frequency, f)
-      list(src = f, contentType = "image/png", width = "100%", alt = "Changes per chromosome")
-    }, deleteFile = TRUE)
-    output$cohortideogram <- renderImage({
-      f <- tempfile(fileext = ".png")
-      safe_draw(draw_cohort_ideogram, f)
-      list(src = f, contentType = "image/png", width = "100%", alt = "Cohort ideogram")
-    }, deleteFile = TRUE)
+      res <- withProgress(message = "Clustering the samples", value = 0.3, {
+        session_colors()
+        tryCatch(cluster_cytoconverter(gl, fusion_table = if (NROW(ft)) ft else NULL, features = feats,
+                                       ref_list = build_in_use(), bin_size = max(1, input$clusterbin) * 1e6,
+                                       algorithm = input$clusteralgo, k = max(2, round(input$clusterk)),
+                                       file = f, title = "CytoConverter cohort clustering"),
+                 error = function(e) { showNotification(paste("Clustering failed:", conditionMessage(e)), type = "error"); NULL })
+      })
+      list(res = res, png = f)
+    })
+    cluster_table <- function() {
+      x <- cluster_result()$res
+      if (is.null(x) || is.null(x$all_clusters)) return(data.frame())
+      data.frame(Sample = names(x$all_clusters), Cluster = unname(x$all_clusters), stringsAsFactors = FALSE)
+    }
+    output$clusterheatmap <- renderImage({
+      p <- cluster_result()$png
+      if (!file.exists(p)) { p <- tempfile(fileext = ".png"); grDevices::png(p, 900, 150); no_summary(); grDevices::dev.off() }
+      list(src = p, contentType = "image/png", width = "100%", alt = "Cluster heatmap")
+    }, deleteFile = FALSE)
+    output$clustertable <- renderTable(cluster_table())
+    output$downloadClusters <- downloadHandler(
+      filename = function() { "CytoConverter_clusters.txt" },
+      content = function(file) write.table(cluster_table(), file, quote = F, sep = '\t', row.names = F)
+    )
+    output$downloadClusterHeatmap <- downloadHandler(
+      filename = function() { "CytoConverter_cluster_heatmap.png" },
+      content = function(file) file.copy(cluster_result()$png, file, overwrite = TRUE)
+    )
     output$downloadCohortIdeogram <- downloadHandler(
       filename = function() { "CytoConverter_cohort_ideogram.png" },
       content = function(file) draw_cohort_ideogram(file)

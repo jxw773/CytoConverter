@@ -38,7 +38,10 @@
 #' @param width,height size of the PNG in pixels (PDF: pixels / 150 inches)
 #' @return invisibly, a list: gain and loss (per-bin share of samples with a
 #'   gain and with a loss), fusions (per-bin share with a fusion, by tag
-#'   value; NULL without fusion data) and n_samples
+#'   value; NULL without fusion data), n_samples and hover (one rectangle per
+#'   bin in plot coordinates, 0 to 1, with the chromosome, band and the
+#'   percentages of samples with a loss, gain and fusion there, for a hover
+#'   readout in the web app)
 #' @examples
 #' \dontrun{
 #' res <- CytoConverter(x, count_fusions = TRUE)
@@ -167,6 +170,12 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
     yscale <- (0.9 - bottom - 0.06) / sum(row_len)
     top <- c(0.9, 0.9 - row_len[1] * yscale - 0.06); cw <- 0.98 / 12
     iw <- cw * 0.13; lw <- cw * 0.22; gw <- cw * 0.22; fw <- cw * 0.22
+    hover <- list()   # one rectangle per gain/loss bin, for a hover readout
+    full_cat <- if (length(cats)) stats::setNames(generate_fusion_legend_data(cmap)$display_name, cats) else character(0)
+    band_at_pos <- function(c, p) {
+        b <- bands[bands[, 1] == c & bands[, 2] <= p & bands[, 3] > p, 4]
+        if (length(b)) paste0(sub("^chr", "", c), b[1]) else sub("^chr", "", c)
+    }
     for (r in 1:2) for (i in seq_along(rows[[r]])) {
         c <- rows[[r]][i]
         x0 <- 0.01 + (i - 1) * cw + lw + cw * 0.04       # left edge of the ideogram
@@ -190,7 +199,23 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
             }
         }
         graphics::text(x0 + iw / 2, top[r] + 0.015, sub("^chr", "", c), cex = 0.95, col = ink)
+        # hover regions: the whole column of the chromosome, bin by bin
+        bs <- (seq_len(nb[c]) - 1) * bin_size; be <- pmin(seq_len(nb[c]) * bin_size, clen[c])
+        fb <- pmin(floor((bs + be) / 2 / fusion_bin_size) + 1, fnb[c])
+        fu <- if (is.null(fus)) rep("", nb[c]) else vapply(fb, function(k) {
+            v <- fus[[c]][k, ] / n_samples
+            v <- v[v > 0]
+            if (!length(v)) "" else paste0(full_cat[names(v)], " ", round(100 * v, 1), "%", collapse = "; ")
+        }, "")
+        ftot <- if (is.null(fus)) rep(NA, nb[c]) else round(100 * rowSums(fus[[c]])[fb] / n_samples, 1)
+        hover[[length(hover) + 1]] <- data.frame(
+            x0 = x0 - lw - 0.004, x1 = x0 + iw + 0.006 + gw + (if (is.null(fus)) 0 else fw), y0 = ye, y1 = ys,
+            chr = sub("^chr", "", c), start = bs, end = be,
+            band = vapply((bs + be) / 2, function(p) band_at_pos(c, p), ""),
+            loss_pct = round(100 * loss[[c]] / n_samples, 1), gain_pct = round(100 * gain[[c]] / n_samples, 1),
+            fusion_pct = ftot, fusion_detail = fu, stringsAsFactors = FALSE)
     }
+    hover <- do.call(rbind, hover)
     # scales and legend
     sy <- bottom - 0.03
     graphics::rect(0.01, sy, 0.01 + lw, sy + 0.012, col = lcol, border = NA)
@@ -207,5 +232,5 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
             graphics::text(cx + 0.016, cy, lab[j], adj = c(0, 0.5), cex = 0.62, col = ink)
         }
     }
-    invisible(list(gain = gain, loss = loss, fusions = fus, n_samples = n_samples))
+    invisible(list(gain = gain, loss = loss, fusions = fus, n_samples = n_samples, hover = hover))
 }

@@ -140,7 +140,9 @@ chromosome_frequency_table <- function(gainloss, fusion_table = NULL, breakpoint
 #' @param title plot title
 #' @param file PNG or PDF to draw into (NULL draws on the open device)
 #' @param width,height size of the PNG in pixels (PDF: pixels / 150 inches)
-#' @return invisibly, the frequency table
+#' @return invisibly, the frequency table; its "hover" attribute has one
+#'   rectangle per chromosome in plot coordinates (0 to 1) with the counts and
+#'   percentages, for a hover readout in the web app
 #' @examples
 #' \dontrun{
 #' res <- CytoConverter(x, count_fusions = TRUE)
@@ -168,31 +170,37 @@ plot_chromosome_frequency <- function(gainloss, fusion_table = NULL, breakpoints
     }
     ink <- "#191919"; ink2 <- "#666666"; grid <- "#e6e6e6"
     top <- max(5, ceiling(max(unlist(tab[paste0(vapply(panels, `[[`, "", 1), "_pct")])) / 10) * 10)
-    op <- graphics::par(mfrow = c(length(panels), 1), mar = c(2.2, 4.2, 2.2, 1), oma = c(1, 0, 3, 0), las = 1)
-    on.exit(graphics::par(op), add = TRUE)
+    # one coordinate system (0 to 1) for all panels, so a hover position maps
+    # straight to a chromosome
+    op <- graphics::par(mar = c(0, 0, 0, 0), las = 1); on.exit(graphics::par(op), add = TRUE)
+    graphics::plot.new(); graphics::plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
+    graphics::text(0.01, 0.975, title, adj = c(0, 0.5), cex = 1.1, col = ink)
+    graphics::text(0.01, 0.945, paste0("share of ", n, " samples with at least one change on the chromosome (clones of a sample count once)"),
+                   adj = c(0, 0.5), cex = 0.8, col = ink2)
     chr_lab <- sub("^chr", "", tab$Chr)
-    for (p in panels) {
-        v <- tab[[paste0(p[[1]], "_pct")]]
-        k <- tab[[paste0(p[[1]], "_n")]]
-        x <- seq_along(v)
-        graphics::plot.new()
-        graphics::plot.window(c(0.4, length(v) + 0.6), c(0, top), xaxs = "i", yaxs = "i")
-        ticks <- pretty(c(0, top), n = 4)
-        ticks <- ticks[ticks <= top]
-        graphics::abline(h = ticks, col = grid, lwd = 1)
-        graphics::rect(x - 0.32, 0, x + 0.32, v, col = p[[3]], border = NA)
-        graphics::axis(2, at = ticks, labels = paste0(ticks, "%"), col = NA, col.axis = ink2, cex.axis = 0.9)
-        graphics::axis(1, at = x, labels = chr_lab, col = NA, col.axis = ink2, cex.axis = 0.9, line = -0.6)
-        graphics::segments(0.4, 0, length(v) + 0.6, 0, col = "#999999")
-        # label the highest bars only
+    nchr <- length(chr_lab)
+    xl <- 0.06; xr <- 0.99; cwid <- (xr - xl) / nchr
+    xc <- xl + (seq_len(nchr) - 0.5) * cwid
+    ptop <- 0.91; pbot <- 0.03; gap <- 0.045
+    ph <- (ptop - pbot - gap * (length(panels) - 1)) / length(panels)
+    ticks <- pretty(c(0, top), n = 4); ticks <- ticks[ticks <= top]
+    for (j in seq_along(panels)) {
+        p <- panels[[j]]
+        v <- tab[[paste0(p[[1]], "_pct")]]; k <- tab[[paste0(p[[1]], "_n")]]
+        y1 <- ptop - (j - 1) * (ph + gap); y0 <- y1 - ph + 0.03   # 0.03 for the chromosome names
+        yv <- function(x) y0 + x / top * (y1 - 0.03 - y0)
+        graphics::segments(xl, yv(ticks), xr, yv(ticks), col = grid)
+        graphics::text(xl - 0.005, yv(ticks), paste0(ticks, "%"), adj = c(1, 0.5), cex = 0.75, col = ink2)
+        graphics::rect(xc - cwid * 0.32, y0, xc + cwid * 0.32, yv(v), col = p[[3]], border = NA)
+        graphics::segments(xl, y0, xr, y0, col = "#999999")
+        graphics::text(xc, y0 - 0.012, chr_lab, cex = 0.75, col = ink2)
         hi <- which(v > 0 & v >= sort(v, decreasing = TRUE)[min(3, length(v))])
-        if (length(hi)) graphics::text(x[hi], v[hi], paste0(v[hi], "% (", k[hi], ")"), pos = 3, cex = 0.75,
-                                       col = ink, xpd = NA, offset = 0.25)
-        graphics::mtext(p[[2]], side = 3, adj = 0, line = 0.5, cex = 0.85, font = 2, col = ink)
+        if (length(hi)) graphics::text(xc[hi], yv(v[hi]) + 0.008, paste0(v[hi], "% (", k[hi], ")"), cex = 0.65, col = ink)
+        graphics::text(xl, y1, p[[2]], adj = c(0, 0), cex = 0.85, font = 2, col = ink)
     }
-    graphics::mtext(title, side = 3, outer = TRUE, adj = 0.01, line = 1.4, cex = 1.1, col = ink)
-    graphics::mtext(paste0("share of ", n, " samples with at least one change on the chromosome (clones of a sample count once)"),
-                    side = 3, outer = TRUE, adj = 0.01, line = 0.2, cex = 0.8, col = ink2)
+    hover <- data.frame(x0 = xc - cwid / 2, x1 = xc + cwid / 2, y0 = pbot - 0.03, y1 = ptop + 0.03,
+                        tab, stringsAsFactors = FALSE, check.names = FALSE)
+    attr(tab, "hover") <- hover
     invisible(tab)
 }
 

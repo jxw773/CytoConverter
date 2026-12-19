@@ -203,6 +203,27 @@ tabPanel("Main Page",
           actionButton("resetlists", "Back to default build and lists")
         ),
         
+        collapsible("Clustering (BETA)", open = FALSE, level = 2,
+          ##cluster the samples on their gains, losses and rebuilt chromosomes
+          p(strong("Warning: clustering may use a lot of memory and time with many samples."),
+            "For large cohorts run it on your own machine (run_cluster_example() or cluster_example.R, see GitHub).",
+            style = "color:#a33a1a"),
+          checkboxGroupInput("clusterfeatures", "Cluster on",
+                             choices = list("gains and losses" = "gainloss",
+                                            "rebuilt chromosomes (needs fusions)" = "fusion_table"),
+                             selected = "gainloss"),
+          radioButtons("clusteralgo", "Algorithm",
+                       choices = list("hierarchical (Ward)" = "hierarchical", "k-means" = "kmeans", "PAM (k-medoids)" = "pam"),
+                       selected = "hierarchical"),
+          numericInput("clusterk", "Number of clusters", value = 3, min = 2, max = 30, step = 1),
+          numericInput("clusterbin", "Bin size (Mb)", value = 5, min = 1, max = 50, step = 1),
+          actionButton("runcluster", "Run clustering"),
+          br(), br(),
+          downloadButton("downloadClusters", "Download Cluster Assignments"),
+          br(), br(),
+          downloadButton("downloadClusterHeatmap", "Download Cluster Heatmap")
+        ),
+        
         collapsible("Fusion tags (BETA)", open = FALSE, level = 2,
           ##fusion tags: the user's own rules, colour by a tag key, lookup document
           p("Used when fusions, ideograms or the breakpoint table are on."),
@@ -369,9 +390,26 @@ tabPanel("Main Page",
          condition = "input.cohortsummary == 'TRUE' && ((input.dataset != 'File' && input.text != '') || ((input.dataset == 'File' || input.dataset == 'Both') && output.fileUploaded))",
          tags$details(open = NA, class = "cc-section cc-output", tags$summary("Cohort Summary"), div(class = "cc-body",
            collapsible("Changes per chromosome (gains, losses, fusions, breakpoints)", open = TRUE, level = 2,
-                       imageOutput("chromfreq", height = "auto")),
+                       p("Hover over a chromosome for its percentages.", style = "color:#666666"),
+                       div(style = "position:relative",
+                           plotOutput("chromfreq", height = "800px", width = "1200px",
+                                      hover = hoverOpts("chromfreq_hover", delay = 60, delayType = "throttle")),
+                           uiOutput("chromfreq_tip"))),
            collapsible("Cohort ideogram", open = TRUE, level = 2,
-                       imageOutput("cohortideogram", height = "auto"))
+                       p("Hover over a chromosome for the band and the percentages of samples altered there.", style = "color:#666666"),
+                       div(style = "position:relative",
+                           plotOutput("cohortideogram", height = "920px", width = "1300px",
+                                      hover = hoverOpts("cohort_hover", delay = 60, delayType = "throttle")),
+                           uiOutput("cohort_tip")))
+         ))
+       ),
+       
+       ##clustering (runs only when asked, from Advanced options)
+       conditionalPanel(
+         condition = "input.runcluster > 0",
+         tags$details(open = NA, class = "cc-section cc-output", tags$summary("Clustering"), div(class = "cc-body",
+           collapsible("Heatmap", open = TRUE, level = 2, imageOutput("clusterheatmap", height = "auto")),
+           collapsible("Cluster assignments", open = FALSE, level = 2, tableOutput("clustertable"))
          ))
        ),
        
