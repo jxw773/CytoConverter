@@ -20,6 +20,7 @@ source("plot_cyto_graph_fusion.R")
 source("chromosome_strip.R")
 source("plot_cohort_ideogram.R")
 source("plot_breakpoints.R")
+source("plot_genome_profile.R")
 source("cluster_cytoconverter.R")
 source("plot_ideogram_fusion.R")
 mod_fusiontags <- modules::use("modules/fusiontags.R")
@@ -145,25 +146,31 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         grDevices::dev.off()
       })
     }
-    # changes per chromosome (gains, losses, fusions, breakpoints) into a file
-    draw_chromosome_frequency <- function(file) {
+    # which shares the cohort summaries show, and their chromosome colours
+    cohort_lanes <- function() {
+      l <- input$cohortlanes
+      if (is.null(l) || !length(l)) c("loss", "gain", "fusion") else intersect(c("loss", "gain", "fusion"), l)
+    }
+    colored_chrs <- function() is.null(input$coloredchrs) || as.logical(input$coloredchrs)
+    # gains, losses and fusions along the whole genome into a file
+    # (NULL draws on screen)
+    draw_genome_profile <- function(file, width = 2400, height = 1500) {
       runs <- shown_runs()
       gl <- do.call(rbind, lapply(runs, function(r) as.data.frame(r$Result, check.names = FALSE)))
       bp <- do.call(rbind, lapply(runs, function(r) r$Breakpoint_table))
       ft <- do.call(rbind, lapply(runs, function(r) r$Fusion_table))
-      plot_chromosome_frequency(gl, ft, bp, ref_list = build_in_use(), file = file,
-                                title = "CytoConverter cohort: changes per chromosome")
+      session_colors()
+      key <- if (is.null(input$colorby) || !nzchar(input$colorby) || input$colorby == "detail") "group" else input$colorby
+      l <- cohort_lanes()
+      plot_genome_profile(gl, ft, bp, fusions = if (NROW(ft) > 0) "segments" else "breakpoints",
+                          color_key = key, ref_list = build_in_use(), file = file,
+                          panels = c(if (any(c("loss", "gain") %in% l)) "gainloss", if ("fusion" %in% l) "fusion"),
+                          colored_chromosomes = colored_chrs(), width = width, height = height,
+                          title = "CytoConverter cohort: gains, losses and fusions across the genome")
     }
-    output$downloadChromFreq <- downloadHandler(
-      filename = function() { "CytoConverter_changes_per_chromosome.png" },
-      content = function(file) draw_chromosome_frequency(file)
-    )
-    output$downloadChromFreqTable <- downloadHandler(
-      filename = function() { "CytoConverter_changes_per_chromosome.txt" },
-      content = function(file) {
-        f <- tempfile(fileext = ".png"); on.exit(unlink(f))
-        write.table(draw_chromosome_frequency(f), file, quote = F, sep = '\t', row.names = F)
-      }
+    output$downloadGenomeProfile <- downloadHandler(
+      filename = function() { "CytoConverter_genome_profile.png" },
+      content = function(file) draw_genome_profile(file)
     )
     # cohort summaries drawn on screen, with a hover readout: each drawing
     # keeps its hover rectangles (plot coordinates 0 to 1) here
@@ -172,10 +179,10 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       graphics::plot.new(); graphics::text(0.5, 0.5, "No gains, losses or fusions to summarise yet", cex = 1.2, col = "#666666")
       NULL
     }
-    output$chromfreq <- renderPlot({
-      t <- tryCatch(draw_chromosome_frequency(NULL), error = function(e) no_summary())
-      hover_env$freq <- attr(t, "hover")
-    }, height = 800, width = 1200)
+    output$genomeprofile <- renderPlot({
+      x <- tryCatch(draw_genome_profile(NULL), error = function(e) no_summary())
+      hover_env$prof <- x$hover
+    }, height = 820, width = 1300)
     output$cohortideogram <- renderPlot({
       x <- tryCatch(draw_cohort_ideogram(NULL), error = function(e) no_summary())
       hover_env$coh <- x$hover
@@ -192,14 +199,14 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       w <- which(h$x >= r$x0 & h$x <= r$x1 & h$y >= pmin(r$y0, r$y1) & h$y <= pmax(r$y0, r$y1))
       if (length(w)) r[w[1], , drop = FALSE] else NULL
     }
-    output$chromfreq_tip <- renderUI({
-      h <- input$chromfreq_hover; r <- hit_of(hover_env$freq, h)
+    output$profile_tip <- renderUI({
+      h <- input$profile_hover; r <- hit_of(hover_env$prof, h)
       if (is.null(r)) return(NULL)
-      tip_box(h, paste0("<b>Chromosome ", sub("^chr", "", r$Chr), "</b><br>",
-                        "Gain: ", r$Gain_pct, "% (", r$Gain_n, ")<br>",
-                        "Loss: ", r$Loss_pct, "% (", r$Loss_n, ")<br>",
-                        "Fusion: ", r$Fusion_pct, "% (", r$Fusion_n, ")<br>",
-                        "Breakpoint: ", r$Breakpoint_pct, "% (", r$Breakpoint_n, ")"))
+      head <- paste0("<b>", r$band, "</b> (chr", r$chr, ": ", round(r$start / 1e6), "-", round(r$end / 1e6), " Mb)<br>")
+      tip_box(h, if (r$panel == "gainloss")
+        paste0(head, "Gain: ", r$gain_pct, "% (", r$gain_n, " samples)<br>Loss: ", r$loss_pct, "% (", r$loss_n, " samples)")
+      else paste0(head, "Fusion: ", r$gain_pct, "% of samples",
+                  if (nzchar(r$detail)) paste0("<br><span style='color:#666666'>", r$detail, "</span>") else ""))
     })
     output$cohort_tip <- renderUI({
       h <- input$cohort_hover; r <- hit_of(hover_env$coh, h)
@@ -274,6 +281,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
                              alterations = if (hl_on && mode == "segments") at else NULL,
                              highlight = if (hl_on && mode == "segments") hk else "none",
                              highlight_filter = highlight_filter(),
+                             lanes = cohort_lanes(), colored_chromosomes = colored_chrs(),
                              title = paste0("CytoConverter cohort: gains, losses and ",
                                             if (mode == "breakpoints") "fusion breakpoints"
                                             else if (hl_on) "altered parts of rebuilt chromosomes" else "rebuilt chromosomes"))

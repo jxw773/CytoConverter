@@ -96,7 +96,8 @@ option, run `main.R` directly (`Rscript main.R --help` lists them all):
 | `-f`, `--fusions` | rebuild the abnormal chromosomes and write the fusion tables |
 | `-k`, `--breakpoints` | also write `<output>_breakpoints.tsv` (every new chromosome breakpoint) |
 | `-g`, `--graph` | gain/loss graph `<output>_gainloss.png`, plus `<output>_fusion.png` with `-f` and the breakpoint graph `<output>_breakpoint_graph.png` with `-k` |
-| `--chromosome-frequency` | `<output>_chromosome_frequency.png` and `.tsv`: the share of samples with a gain, loss, fusion and new breakpoint on each chromosome |
+| `--genome-profile` | `<output>_genome_profile.png`: the share of samples with a gain or loss along the whole genome, and below it, taller, the share with a fusion (stacked by `--color-by`, default group) |
+| `--cohort-lanes`, `--plain-chromosomes` | which shares the cohort ideogram and genome profile show (`loss,gain,fusion`), and grey chromosomes instead of each in its own colour |
 | `-d`, `--ideogram`, `-v`, `--view` | ideograms of each clone `<output>_ideograms.pdf` (views involved, derivatives, full) |
 | `--highlight`, `--highlight-filter` | part (default), part_group or none, and which parts (default: every altered part): colour the fusion graph, ideograms and cohort ideogram by the altered parts of each rebuilt chromosome (see [Highlighting Altered Parts](#highlighting-altered-parts)) |
 | `--cohort-ideogram`, `--cohort-fusions`, `--chromosome-pictures` | cohort ideogram and chromosome pictures (see [Fusion Tags](#fusion-tags)) |
@@ -198,7 +199,8 @@ The code is split into "modules" (loaded with `modules::use`) and stand-alone sc
   along the graph axis.
 - **plot_ideogram_fusion.R**: ideograms of each clone with its rebuilt chromosomes.
 - **plot_cohort_ideogram.R**: cohort ideogram of gains, losses and fusions.
-- **plot_breakpoints.R**: breakpoint graph (`plot_breakpoint_graph()`) and changes per chromosome (`plot_chromosome_frequency()`, `chromosome_frequency_table()`).
+- **plot_breakpoints.R**: breakpoint graph (`plot_breakpoint_graph()`).
+- **plot_genome_profile.R**: genome-wide profile of gains, losses and fusions across a cohort (`plot_genome_profile()`).
 - **cluster_cytoconverter.R**: cohort clustering; **cluster_example.R**: `run_cluster_example()`, the whole cohort
   pipeline in one call.
 
@@ -263,7 +265,8 @@ The code is split into "modules" (loaded with `modules::use`) and stand-alone sc
       │      (fusion_colors.R colours, chromosome_strip.R chromosome pictures)
       ├──► plot_ideogram_fusion.R                           ideograms of each clone
       ├──► plot_cohort_ideogram.R                           cohort ideogram
-      ├──► plot_breakpoints.R                               breakpoint graph, changes per chromosome
+      ├──► plot_breakpoints.R                               breakpoint graph
+      ├──► plot_genome_profile.R                            gains, losses, fusions across the genome
       └──► cluster_cytoconverter.R, cluster_example.R       cohort clustering
 ```
 
@@ -394,7 +397,7 @@ event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;arms=segment
 | Keep your colours for every run | `--save-colors my_colors.tsv` | `set_fusion_colors("my_colors.tsv", save = TRUE)` |
 | Back to the original colours (saved colours are lost) | `--reset-colors --confirm` | `reset_fusion_colors(confirm = TRUE)` |
 
-Legends show the full name of each tag value (its vocabulary description). `--chromosome-pictures` adds banded chromosome pictures along the axis of the gain/loss and fusion graphs, and `--cohort-ideogram` draws `<output>_cohort_ideogram.png`: every chromosome as a banded ideogram with the share of samples with a loss (left), a gain (right) and a fusion breakpoint (stacked by tag; `--cohort-fusions segments` counts every section of the rebuilt chromosomes instead of the junction ends; the default `auto` counts the altered parts while highlighting, else the junction ends), as in the Mitelman database cohort summaries (`plot_cohort_ideogram()` in `plot_cohort_ideogram.R`). `--chromosome-frequency` draws the share of samples with a gain, a loss, a fusion and a new breakpoint on each chromosome as four small bar charts on one scale (`plot_chromosome_frequency()` in `plot_breakpoints.R`), and `-g -k` draws the breakpoint graph, one row per clone with a tick at every new breakpoint coloured by `--color-by` (`plot_breakpoint_graph()`; breakpoints are never coloured by the highlighted parts). The web app shows both cohort summaries with "Display Cohort Summaries", the breakpoint graph under the breakpoint table, and the FISH results on the main page.
+Legends show the full name of each tag value (its vocabulary description). `--chromosome-pictures` adds banded chromosome pictures along the axis of the gain/loss and fusion graphs, and `--cohort-ideogram` draws `<output>_cohort_ideogram.png`: every chromosome as a banded ideogram, each in its own colour (`--plain-chromosomes` for grey bands), with the share of samples with a loss, a gain and a fusion breakpoint drawn to its right (`--cohort-lanes` picks which and in what order) (stacked by tag; `--cohort-fusions segments` counts every section of the rebuilt chromosomes instead of the junction ends; the default `auto` counts the altered parts while highlighting, else the junction ends), as in the Mitelman database cohort summaries (`plot_cohort_ideogram()` in `plot_cohort_ideogram.R`). `--genome-profile` draws the share of samples with a gain (up) and a loss (down) along the whole genome, and below it, taller, the share with a fusion stacked by tag, over coloured chromosome pictures (`plot_genome_profile()` in `plot_genome_profile.R`), and `-g -k` draws the breakpoint graph, one row per clone with a tick at every new breakpoint coloured by `--color-by` (`plot_breakpoint_graph()`; breakpoints are never coloured by the highlighted parts). The web app shows both cohort summaries with "Display Cohort Summaries", the breakpoint graph under the breakpoint table, and the FISH results on the main page.
 
 Without `--confirm` the reset options only print a warning and change nothing. Rule files have the columns `rule, match, key, value, description`; colour files have `key, value, color`. The web app has the same options under "Fusion tags": rules and colours uploaded there apply to that session only. `cluster_cytoconverter()` takes `category_key` (cluster on a tag key) and `color_key` (default `detail` when the fusion table has Tags).
 

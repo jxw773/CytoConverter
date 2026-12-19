@@ -177,11 +177,26 @@ option_list = list(
         metavar="key"
     ),
     optparse::make_option(
-        c("--chromosome-frequency"),
+        c("--genome-profile"),
         action="store_true",
-        dest="chromosome_frequency",
+        dest="genome_profile",
         default=FALSE,
-        help="Draw <output>_chromosome_frequency.png and write <output>_chromosome_frequency.tsv: the share of samples with a gain, a loss, a fusion and a new breakpoint on each chromosome. Turns on --breakpoints."
+        help="Draw <output>_genome_profile.png: the share of samples with a gain (up) or a loss (down) along the whole genome, and below it, taller, the share with a fusion, stacked by the --color-by tag (default group). Turns on --breakpoints."
+    ),
+    optparse::make_option(
+        c("--cohort-lanes"),
+        type="character",
+        dest="cohort_lanes",
+        default="loss,gain,fusion",
+        help="Which shares the cohort ideogram and genome profile show, comma separated, in this order to the right of each chromosome: loss, gain, fusion [default %default]",
+        metavar="lanes"
+    ),
+    optparse::make_option(
+        c("--plain-chromosomes"),
+        action="store_true",
+        dest="plain_chromosomes",
+        default=FALSE,
+        help="Draw the chromosomes of the cohort ideogram and genome profile as grey G-bands instead of each in its own colour."
     ),
     optparse::make_option(
         c("--cohort-ideogram"),
@@ -285,7 +300,7 @@ opt = optparse::parse_args(opt_parser)
 if (opt$quiet) options(cytoconverter.debug = FALSE)
 opt$view <- match.arg(tolower(opt$view), c("involved", "derivatives", "full"))
 if (opt$view != "involved") opt$ideogram <- TRUE
-if (opt$cohort_ideogram || opt$chromosome_frequency) opt$breakpoints <- TRUE
+if (opt$cohort_ideogram || opt$genome_profile) opt$breakpoints <- TRUE
 if (opt$ideogram || opt$breakpoints || !is.null(opt$tag_rules) || !is.null(opt$tag_doc)) opt$fusions <- TRUE
 
 # Tag rule maintenance: reset, save, lookup document (on their own, these run and stop)
@@ -478,14 +493,19 @@ if (opt$graph && opt$breakpoints && NROW(result$Breakpoint_table) > 0) {
     grDevices::dev.off()
 }
 
-# frequency of gains, losses, fusions and breakpoints per chromosome
-if (opt$chromosome_frequency && nrow(as.data.frame(result$Result)) > 0) {
-    source("plot_breakpoints.R")
-    freq <- plot_chromosome_frequency(result$Result, result$Fusion_table, result$Breakpoint_table,
-                                      ref_list = opt$build, n_samples = length(unique(input_m[, 1])),
-                                      title = paste0(basename(stem), ": changes per chromosome"),
-                                      file = paste0(stem, "_chromosome_frequency.png"))
-    write_tsv(freq, "_chromosome_frequency.tsv")
+cohort_lanes <- intersect(trimws(strsplit(opt$cohort_lanes, ",")[[1]]), c("loss", "gain", "fusion"))
+if (!length(cohort_lanes)) cohort_lanes <- c("loss", "gain", "fusion")
+
+# gains, losses and fusions along the whole genome
+if (opt$genome_profile && nrow(as.data.frame(result$Result)) > 0) {
+    source("plot_genome_profile.R")
+    panels <- c(if (any(c("loss", "gain") %in% cohort_lanes)) "gainloss", if ("fusion" %in% cohort_lanes) "fusion")
+    plot_genome_profile(result$Result, result$Fusion_table, result$Breakpoint_table,
+                        color_key = if (is.null(opt$color_by)) "group" else opt$color_by,
+                        ref_list = opt$build, n_samples = length(unique(input_m[, 1])),
+                        colored_chromosomes = !opt$plain_chromosomes, panels = panels,
+                        title = paste0(basename(stem), ": gains, losses and fusions across the genome"),
+                        file = paste0(stem, "_genome_profile.png"))
 }
 
 if (opt$cohort_ideogram && nrow(as.data.frame(result$Result)) > 0) {
@@ -501,6 +521,7 @@ if (opt$cohort_ideogram && nrow(as.data.frame(result$Result)) > 0) {
                          alterations = if (highlighting && cohort_mode == "segments") result$Alteration_table else NULL,
                          highlight = if (cohort_mode == "segments") opt$highlight else "none",
                          highlight_filter = highlight_filter,
+                         lanes = cohort_lanes, colored_chromosomes = !opt$plain_chromosomes,
                          title = paste0(basename(stem), ": gains, losses and ",
                                         if (cohort_mode == "breakpoints") "fusion breakpoints"
                                         else if (highlighting) "altered parts of rebuilt chromosomes" else "rebuilt chromosomes"),

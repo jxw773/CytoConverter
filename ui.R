@@ -188,7 +188,13 @@ tabPanel("Main Page",
           radioButtons("cohortfusions", label = h4("Cohort ideogram fusions"),
                        choices = list("altered parts or breakpoints (follows highlighting)" = "auto",
                                       "breakpoints" = "breakpoints", "whole sections (segments)" = "segments"),
-                       selected = "auto")
+                       selected = "auto"),
+          checkboxGroupInput("cohortlanes", label = h4("Cohort summaries show"),
+                             choices = list("losses" = "loss", "gains" = "gain", "fusions" = "fusion"),
+                             selected = c("loss", "gain", "fusion"), inline = TRUE),
+          radioButtons("coloredchrs", label = h4("Chromosomes in cohort summaries"),
+                       choices = list("each in its own colour" = T, "grey bands" = F),
+                       selected = T, inline = TRUE)
         ),
         
         collapsible("Your own build and FISH lists", open = FALSE, level = 2,
@@ -260,9 +266,7 @@ tabPanel("Main Page",
         br(), br(),
         downloadButton("downloadCohortIdeogram", "Download Cohort Ideogram (gains, losses, fusions)"),
         br(), br(),
-        downloadButton("downloadChromFreq", "Download Changes per Chromosome (graph)"),
-        br(), br(),
-        downloadButton("downloadChromFreqTable", "Download Changes per Chromosome (table)")
+        downloadButton("downloadGenomeProfile", "Download Genome Profile (gains, losses, fusions)")
       ),
       
       #### ---- instructions (collapsed) ----------------------------------------
@@ -389,12 +393,12 @@ tabPanel("Main Page",
        conditionalPanel(
          condition = "input.cohortsummary == 'TRUE' && ((input.dataset != 'File' && input.text != '') || ((input.dataset == 'File' || input.dataset == 'Both') && output.fileUploaded))",
          tags$details(open = NA, class = "cc-section cc-output", tags$summary("Cohort Summary"), div(class = "cc-body",
-           collapsible("Changes per chromosome (gains, losses, fusions, breakpoints)", open = TRUE, level = 2,
-                       p("Hover over a chromosome for its percentages.", style = "color:#666666"),
+           collapsible("Gains, losses and fusions across the genome", open = TRUE, level = 2,
+                       p("Hover over the graph for the band and the percentages of samples altered there.", style = "color:#666666"),
                        div(style = "position:relative",
-                           plotOutput("chromfreq", height = "800px", width = "1200px",
-                                      hover = hoverOpts("chromfreq_hover", delay = 60, delayType = "throttle")),
-                           uiOutput("chromfreq_tip"))),
+                           plotOutput("genomeprofile", height = "820px", width = "1300px",
+                                      hover = hoverOpts("profile_hover", delay = 60, delayType = "throttle")),
+                           uiOutput("profile_tip"))),
            collapsible("Cohort ideogram", open = TRUE, level = 2,
                        p("Hover over a chromosome for the band and the percentages of samples altered there.", style = "color:#666666"),
                        div(style = "position:relative",
