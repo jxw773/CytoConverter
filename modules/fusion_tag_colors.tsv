@@ -60,9 +60,18 @@ part	triplicated	#ee6a3c	part: triplicated segment
 part	quadruplicated	#d0488a	part: quadruplicated segment
 part	amplified	#6b4fa0	part: amplified segment
 part	deleted	#4a4a4a	part: deleted material
+part	ring	#9b5de5	part: whole ring chromosome
+part	dicentric	#00a3a3	part: whole dicentric chromosome
+part	tricentric	#00727a	part: whole tricentric chromosome
+part	isochromosome	#e86fb0	part: whole isochromosome
+part	fragment	#8d6e63	part: whole acentric fragment
+part	neocentromere	#a4b52a	part: whole chromosome with a neocentromere
+part	derivative	#5c6bc0	part: whole derivative chromosome
+part	rearranged_chromosome	#78909c	part: whole chromosome rearranged in place
 part_group	original	#cdcdcd	part group: original material
 part_group	translocated	#4f6cf0	part group: translocated material
 part_group	inserted	#2fae6e	part group: inserted material
 part_group	rearranged	#1196c2	part group: rearranged material
 part_group	multiplied	#ee6a3c	part group: multiplied material
 part_group	deleted	#4a4a4a	part group: deleted material
+part_group	whole_chromosome	#9b5de5	part group: whole chromosome

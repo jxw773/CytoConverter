@@ -188,7 +188,7 @@ option_list = list(
         type="character",
         dest="cohort_lanes",
         default="loss,gain,fusion",
-        help="Which shares the cohort ideogram and genome profile show, comma separated, in this order to the right of each chromosome: loss, gain, fusion [default %default]",
+        help="Which shares the cohort ideogram and genome profile show, comma separated, in this order to the right of each chromosome: loss, gain, fusion, breakpoint (every new breakpoint) [default %default]",
         metavar="lanes"
     ),
     optparse::make_option(
@@ -226,7 +226,7 @@ option_list = list(
         type="character",
         dest="highlight_filter",
         default="default",
-        help="Which altered parts to highlight: default or all (every altered part), a ready-made filter (translocations, balanced, unbalanced, copy_number, deletions, multiplied, foreign, insertions, inversions), key=value tags, or several of these separated by commas, e.g. translocations,deletions or copy_number,part=inverted. Parts left out are drawn as original material.",
+        help="Which altered parts to highlight: default or all (every altered part), a ready-made filter (translocations, balanced, unbalanced, copy_number, deletions, multiplied, foreign, insertions, inversions; for whole chromosomes qualitative, rings, dicentrics, isochromosomes, fragments, neocentromeres), key=value tags (part and part_group pick parts; any other tag such as shape=ring or centromeres=2 picks whole chromosomes), or several of these separated by commas, e.g. translocations,deletions or copy_number,part=inverted. Parts left out are drawn as original material.",
         metavar="default|preset|key=value,..."
     ),
     optparse::make_option(
@@ -493,13 +493,14 @@ if (opt$graph && opt$breakpoints && NROW(result$Breakpoint_table) > 0) {
     grDevices::dev.off()
 }
 
-cohort_lanes <- intersect(trimws(strsplit(opt$cohort_lanes, ",")[[1]]), c("loss", "gain", "fusion"))
+cohort_lanes <- intersect(trimws(strsplit(opt$cohort_lanes, ",")[[1]]), c("loss", "gain", "fusion", "breakpoint"))
 if (!length(cohort_lanes)) cohort_lanes <- c("loss", "gain", "fusion")
 
 # gains, losses and fusions along the whole genome
 if (opt$genome_profile && nrow(as.data.frame(result$Result)) > 0) {
     source("plot_genome_profile.R")
-    panels <- c(if (any(c("loss", "gain") %in% cohort_lanes)) "gainloss", if ("fusion" %in% cohort_lanes) "fusion")
+    panels <- c(if (any(c("loss", "gain") %in% cohort_lanes)) "gainloss", if ("breakpoint" %in% cohort_lanes) "breakpoint",
+                if ("fusion" %in% cohort_lanes) "fusion")
     plot_genome_profile(result$Result, result$Fusion_table, result$Breakpoint_table,
                         color_key = if (is.null(opt$color_by)) "group" else opt$color_by,
                         ref_list = opt$build, n_samples = length(unique(input_m[, 1])),

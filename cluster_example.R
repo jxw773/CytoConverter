@@ -30,7 +30,8 @@ source("cluster_cytoconverter.R")
 #' @param label annotation column that the clusters are compared with
 #'   (adjusted Rand index and the cluster-by-label table); default the second
 #'   column of the annotation
-#' @param features any of "gainloss", "fusion_table", "fusion" (breakpoints)
+#' @param features any of "gainloss", "fusion_table", "fusion" (or
+#'   "breakpoints": every new breakpoint of the Breakpoint_table)
 #' @param algorithm "hierarchical", "kmeans" or "pam"
 #' @param clones "merge" sums the clones of a case into one profile, "stemline"
 #'   keeps only the first clone (id_1), "separate" keeps each clone as a row
@@ -61,7 +62,7 @@ run_cluster_example <- function(input = NULL, annotation = NULL, out_dir = "clus
                                 label = NULL, features = c("gainloss", "fusion_table", "fusion"),
                                 algorithm = c("hierarchical", "kmeans", "pam"),
                                 clones = c("merge", "stemline", "separate"), build = "GRCh38",
-                                gainloss = NULL, fusion_table = NULL, cytoconverter_args = list(),
+                                gainloss = NULL, fusion_table = NULL, breakpoints = NULL, cytoconverter_args = list(),
                                 top_n = 10, compare = FALSE, frequencies = TRUE, all_samples = TRUE,
                                 prefix = "cohort", title = NULL, ...) {
     algorithm <- match.arg(algorithm); clones <- match.arg(clones)
@@ -94,23 +95,27 @@ run_cluster_example <- function(input = NULL, annotation = NULL, out_dir = "clus
         cc <- modules::use("modules/cytoconverter.R")
         res <- do.call(cc$CytoConverter, c(list(kar, build = build, constitutional = FALSE, guess = TRUE,
                                                 count_fusions = TRUE), cytoconverter_args))
-        gainloss <- res[[1]]; fusion_table <- res$Fusion_table
+        gainloss <- res[[1]]; fusion_table <- res$Fusion_table; breakpoints <- res$Breakpoint_table
         if (!is.null(out_dir)) {
             utils::write.table(gainloss, out(".tsv"), sep = "\t", quote = FALSE, row.names = FALSE, col.names = FALSE)
             files <- c(files, out(".tsv"))
             write_tsv(if (is.null(fusion_table)) data.frame() else fusion_table, "_fusion_table.tsv")
+            if (NROW(breakpoints)) write_tsv(breakpoints, "_breakpoints.tsv")
             write_tsv(res[[2]], "_log.tsv", col.names = FALSE)
         }
     } else {
         if (is.null(gainloss)) stop("give input (karyotypes) or gainloss (a CytoConverter run)")
         gainloss <- read_tab(gainloss, header = FALSE)
         fusion_table <- read_tab(fusion_table, header = TRUE)
+        breakpoints <- read_tab(breakpoints, header = TRUE)
     }
+    if (!is.null(breakpoints) && nrow(breakpoints) == 0) breakpoints <- NULL
     if (!is.null(fusion_table) && nrow(fusion_table) == 0) fusion_table <- NULL
     gainloss <- as.data.frame(gainloss, stringsAsFactors = FALSE)
     if (clones == "stemline") {
         gainloss <- gainloss[grepl("_1$", gainloss[[1]]), , drop = FALSE]
         if (!is.null(fusion_table)) fusion_table <- fusion_table[grepl("_1$", fusion_table[[1]]), , drop = FALSE]
+        if (!is.null(breakpoints)) breakpoints <- breakpoints[grepl("_1$", breakpoints[[1]]), , drop = FALSE]
     }
 
     # ---- 2. annotation and number of clusters
@@ -136,7 +141,7 @@ run_cluster_example <- function(input = NULL, annotation = NULL, out_dir = "clus
     # ---- 3. cluster
     args <- c(list(gainloss, fusion_table, ann, features = features, algorithm = algorithm, k = k,
                    ref_list = build, merge_clones = clones != "separate", title = title,
-                   file = out("_clusters.png")))
+                   file = out("_clusters.png"), breakpoints = breakpoints))
     args <- utils::modifyList(args, dots, keep.null = TRUE)
     t0 <- Sys.time()
     cl <- do.call(cluster_cytoconverter, args)
@@ -220,13 +225,15 @@ if (sys.nframe() == 0L) {
         optparse::make_option(c("-g", "--gainloss"), help = "Instead of --input: a CytoConverter output (main.R -o)"),
         optparse::make_option(c("-f", "--fusion-table"), dest = "fusion_table",
                               help = "With --gainloss: its fusion table (main.R -f writes <output>_fusion_table.tsv)"),
+        optparse::make_option("--breakpoints", dest = "breakpoints",
+                              help = "With --gainloss: its breakpoint table (main.R -k writes <output>_breakpoints.tsv); the breakpoints feature then counts every new breakpoint"),
         optparse::make_option(c("-a", "--annotation"), help = "Sample variables: tab-delimited with a header, sample id first"),
         optparse::make_option(c("-o", "--out-dir"), dest = "out_dir", default = "cluster_results", help = "Output folder [%default]"),
         optparse::make_option(c("-k", "--clusters"), dest = "k", type = "integer",
                               help = "Number of clusters (default: number of values of --label, or 8)"),
         optparse::make_option(c("-l", "--label"), help = "Annotation column to compare clusters with (default the second)"),
         optparse::make_option("--features", default = "gainloss,fusion_table,fusion",
-                              help = "Comma-separated: gainloss, fusion_table, fusion [%default]"),
+                              help = "Comma-separated: gainloss, fusion_table, fusion (or breakpoints) [%default]"),
         optparse::make_option("--algorithm", default = "hierarchical", help = "hierarchical, kmeans or pam [%default]"),
         optparse::make_option("--method", default = "ward.D2", help = "hclust linkage [%default]"),
         optparse::make_option("--distance", default = "cosine", help = "cosine or a dist() method [%default]"),
@@ -268,7 +275,8 @@ if (sys.nframe() == 0L) {
     run_cluster_example(input = g("input"), annotation = g("annotation"), out_dir = g("out_dir"), k = g("k"),
                         label = g("label"), features = strsplit(g("features"), ",")[[1]],
                         algorithm = g("algorithm"), clones = g("clones"), build = g("build"),
-                        gainloss = g("gainloss"), fusion_table = g("fusion_table"), cytoconverter_args = cc_args,
+                        gainloss = g("gainloss"), fusion_table = g("fusion_table"), breakpoints = g("breakpoints"),
+                        cytoconverter_args = cc_args,
                         top_n = g("top_n"), compare = g("compare"), prefix = g("prefix"), title = g("title"),
                         method = g("method"), distance = g("distance"), bin_size = g("bin_size"),
                         max_rows = g("max_rows"), nstart = g("nstart"), cluster_regions = g("cluster_regions"),

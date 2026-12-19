@@ -178,7 +178,7 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
             if (seg_labels) {
                 lab <- gsub("^chr", "", x$Chr[s])
                 text(cx + w + 0.03, y - h / 2, paste0(lab, if (x$Strand[s] == "-") " rev" else ""),
-                     cex = 0.65, adj = 0, font = 2, col = chromosome_label_color(x$Chr[s], chr_col))
+                     cex = 0.8, adj = 0, font = 2, col = chromosome_label_color(x$Chr[s], chr_col))
             }
             if (s > 1) segments(cx - w * 0.19, y, cx + w * 1.19, y, lwd = 1.5, col = "black")
             neo <- if ("Neocentromere" %in% names(x)) x$Neocentromere[s] else ""
@@ -233,23 +233,23 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
             x <- d[d$Fusion_ID == f, , drop = FALSE]
             rect(x0, yk - 0.012, x0 + 0.15, yk + 0.012, col = color_of(x$Type[1]), border = NA)
             text(x0 + 0.2, yk, paste0(der_name(x), "  ", x$Abnormality[1], "   ", x$Rebuilt[1]),
-                 adj = 0, cex = 0.62, family = "mono")
-            yk <- yk - 0.035
-            if (yk < ymin) { text(x0 + 0.2, yk, "...", adj = 0, cex = 0.62); break }
+                 adj = 0, cex = 0.8, family = "mono")
+            yk <- yk - 0.045
+            if (yk < ymin) { text(x0 + 0.2, yk, "...", adj = 0, cex = 0.8); break }
         }
         if (!is.null(alterations)) {
             av <- rbind(alterations, deleted_parts)
             used <- unique(av$hl[paste(av[["Sample ID"]], av$Fusion_ID) %in% paste(d[["Sample ID"]], d$Fusion_ID)])
             used <- names(hl_col)[names(hl_col) %in% used]
             if (length(used) > 0)
-                legend("bottom", legend = hl_name[match(used, names(hl_col))], fill = hl_col[used], cex = 0.65,
+                legend("bottomleft", legend = hl_name[match(used, names(hl_col))], fill = hl_col[used], cex = 0.9,
                        title = paste0("Parts (tag: ", highlight, ")"), bty = "o", inset = 0.005)
         }
         types <- unique(sapply(unique(d$Type), type_of))
         if (length(types) > 0) {
             lg <- generate_fusion_legend_data(color_mapping[names(color_mapping) %in% types])
             if (nrow(lg) > 0) {
-                legend("bottomright", legend = lg$display_name, fill = lg$color, cex = 0.65,
+                legend("bottomright", legend = lg$display_name, fill = lg$color, cex = 0.9,
                        title = fusion_legend_title(lg$fusion_type, "Fusion types"), bty = "o", inset = 0.005)
             }
         }
@@ -257,7 +257,7 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
     page_title <- function(id, note = "") {
         kt <- if (!is.null(karyotypes) && id %in% names(karyotypes)) karyotypes[[id]] else NA
         title(main = paste0(id, if (!is.na(kt)) paste0("    ", kt) else ""),
-              cex.main = 0.9, font.main = 1, adj = 0)
+              cex.main = 1.05, font.main = 1, adj = 0)
         if (nchar(note) > 0) mtext(note, side = 3, line = 0.1, adj = 0, cex = 0.7, col = "grey30")
     }
 
@@ -283,7 +283,7 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
         for (k in seq_along(normals)) {
             cx <- k - 0.5 - w / 2
             draw_segment(cx, w, y_top, normals[k], 0, chr_len[[normals[k]]], "+", scale)
-            text(k - 0.5, y_top + 0.03, gsub("^chr", "", normals[k]), cex = 0.85, font = 2,
+            text(k - 0.5, y_top + 0.03, gsub("^chr", "", normals[k]), cex = 1.2, font = 2,
                  col = chromosome_label_color(normals[k], chr_col))
             # material deleted from a derivative of this clone, marked on the
             # normal homolog it is missing from
@@ -300,7 +300,7 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
         }
         off <- 0
         if (show_normals) {
-            text(length(normals) / 2, -0.02, "normal homologs", cex = 0.75, col = "grey30")
+            text(length(normals) / 2, -0.02, "normal homologs", cex = 0.95, col = "grey30")
             abline(v = length(normals) + 0.5, col = "grey80", lty = 3)
             off <- length(normals) + 1
         }
@@ -308,9 +308,9 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
             x <- d[d$Fusion_ID == fids[k], , drop = FALSE]
             slot <- off + k - 0.5
             draw_derivative(x, slot - w / 2, w, y_top, scale)
-            text(slot, y_top + 0.03, der_name(x), cex = 0.75, col = color_of(x$Type[1]), font = 2)
+            text(slot, y_top + 0.03, der_name(x), cex = 1.05, col = color_of(x$Type[1]), font = 2)
         }
-        text(off + length(fids) / 2, -0.02, "derivative chromosomes", cex = 0.75, col = "grey30")
+        text(off + length(fids) / 2, -0.02, "derivative chromosomes", cex = 0.95, col = "grey30")
         draw_key(d, fids)
     }
 
@@ -384,11 +384,11 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
                     } else {
                         x <- d[d$Fusion_ID == e$fid, , drop = FALSE]
                         draw_derivative(x, cx, w, y_top, scale, seg_labels = FALSE, lwd = 1.8)
-                        text(cx + w / 2, y_top + 0.022, der_name(x), cex = 0.5, col = color_of(x$Type[1]), font = 2)
+                        text(cx + w / 2, y_top + 0.022, der_name(x), cex = 0.7, col = color_of(x$Type[1]), font = 2)
                     }
                 }
                 lab <- if (ch == "mar") "mar" else gsub("^chr", "", ch)
-                text(xpos + n_it / 2, y_top - row_h - 0.035, lab, cex = 0.75, font = 2,
+                text(xpos + n_it / 2, y_top - row_h - 0.035, lab, cex = 1.05, font = 2,
                      col = if (ch == "mar") "grey20" else chromosome_label_color(ch, chr_col))
                 xpos <- xpos + n_it + gap
             }

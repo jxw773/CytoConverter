@@ -37,6 +37,7 @@ tabPanel("Main Page",
         details.cc-section[open] > summary::before {content: '\\25BE';}
         details.cc-level1 > summary {font-size: 20px; border-bottom: 1px solid #bbbbbb;}
         details.cc-level2 > summary {font-size: 16px;}
+        details.cc-level3 > summary {font-size: 14px; font-weight: normal;}
         details.cc-output > summary {font-size: 24px;}
         details.cc-section > .cc-body {padding: 6px 0 0 6px;}
         .cc-sidebar h3 {font-size: 16px; margin-top: 12px;}
@@ -99,7 +100,7 @@ tabPanel("Main Page",
         ),
         
         ##cohort summaries: cohort ideogram and changes per chromosome
-        radioButtons("cohortsummary", label = h3("Display Cohort Summaries (cohort ideogram, changes per chromosome)"),
+        radioButtons("cohortsummary", label = h3("Display Cohort Summaries (genome profile, cohort ideogram)"),
                      choices = list("yes" = T, "no" = F),
                      selected = F),
         
@@ -115,38 +116,56 @@ tabPanel("Main Page",
       #### ---- advanced options (collapsed) ------------------------------------
       collapsible("Advanced options", open = FALSE,
         
-        collapsible("Highlight filter", open = TRUE, level = 2,
-          ##which altered parts to highlight (the others are drawn as original material)
+        collapsible("Fusion tags and highlight filter", open = TRUE, level = 2,
+          ##fusion tags (rules, colours) and the highlight filter in one place:
+          ##the tag rules decide which filter options there are
+          p("The tag rules name every alteration; the highlight filter picks which tagged parts and chromosomes the graphs and ideograms highlight (the rest is drawn in grey; breakpoints are never highlighted).",
+            style = "color:#666666"),
+          collapsible("Tag rules and colours (BETA)", open = FALSE, level = 3,
+            fileInput("tagrules", "Add your own tag rules (TSV: rule, match, key, value, description)",
+                      accept = c(".tsv", ".txt", "text/tab-separated-values")),
+            fileInput("tagcolors", "Graph colours (TSV: key, value, color)",
+                      accept = c(".tsv", ".txt", "text/tab-separated-values")),
+            actionButton("resettags", "Reset to default rules and colours"),
+            br(), br()
+          ),
+          uiOutput("colorby_ui"),
           conditionalPanel(
             condition = "input.highlight != 'none'",
-            selectInput("highlightpreset", label = "Parts to highlight",
-                        choices = list("every altered part" = "all",
-                                       "translocations (balanced and unbalanced)" = "translocations",
-                                       "balanced translocations" = "balanced",
-                                       "unbalanced changes (material gained or lost)" = "unbalanced",
-                                       "copy number changes (deleted and multiplied)" = "copy_number",
-                                       "deletions" = "deletions",
-                                       "duplications, triplications, isochromosomes" = "multiplied",
-                                       "material from other chromosomes" = "foreign",
-                                       "insertions" = "insertions",
-                                       "inversions" = "inversions",
-                                       "my own choice (tick boxes)" = "custom"),
+            selectInput("highlightpreset", label = "Highlight",
+                        choices = list("Altered parts" = list(
+                                         "every altered part" = "all",
+                                         "translocations (balanced and unbalanced)" = "translocations",
+                                         "balanced translocations" = "balanced",
+                                         "unbalanced changes (material gained or lost)" = "unbalanced",
+                                         "copy number changes (deleted and multiplied)" = "copy_number",
+                                         "deletions" = "deletions",
+                                         "duplications, triplications, isochromosomes" = "multiplied",
+                                         "material from other chromosomes" = "foreign",
+                                         "insertions" = "insertions",
+                                         "inversions" = "inversions"),
+                                       "Whole chromosomes (qualitative changes)" = list(
+                                         "rings, dicentric, tricentric, isochromosomes, fragments, neocentromeres" = "qualitative",
+                                         "ring chromosomes" = "rings",
+                                         "dicentric and tricentric chromosomes" = "dicentrics",
+                                         "isochromosomes" = "isochromosomes",
+                                         "acentric fragments" = "fragments",
+                                         "neocentromeres" = "neocentromeres"),
+                                       "Other" = list("my own choice (every tag in the rules)" = "custom")),
                         selected = "all"),
             conditionalPanel(
               condition = "input.highlightpreset == 'custom'",
-              checkboxGroupInput("highlightparts", label = "Parts to highlight (the rest of the chromosome is drawn in grey; not used for breakpoints)",
-                                 choices = list("translocated, balanced translocation" = "translocated_balanced",
-                                                "translocated, unbalanced translocation" = "translocated_unbalanced",
-                                                "other foreign material (insertion, dicentric ...)" = "foreign",
-                                                "deleted material" = "deleted",
-                                                "unknown material" = "unknown",
-                                                "inverted" = "inverted",
-                                                "duplicated" = "duplicated", "triplicated" = "triplicated",
-                                                "quadruplicated" = "quadruplicated", "amplified (5+ copies)" = "amplified"),
-                                 selected = c("translocated_balanced", "translocated_unbalanced", "foreign", "deleted", "unknown", "inverted",
-                                              "duplicated", "triplicated", "quadruplicated", "amplified"))
-            )
-          )
+              uiOutput("highlightchoices_ui")
+            ),
+            h5("Filter in use"),
+            uiOutput("filter_summary")
+          ),
+          br(),
+          downloadButton("downloadTagDoc", "Download Tag Lookup Document"),
+          br(), br(),
+          downloadButton("downloadTagRules", "Download Tag Rules in Use"),
+          br(), br(),
+          downloadButton("downloadFilteredParts", "Download Highlighted Parts")
         ),
         
         collapsible("Analysis", open = TRUE, level = 2,
@@ -190,7 +209,7 @@ tabPanel("Main Page",
                                       "breakpoints" = "breakpoints", "whole sections (segments)" = "segments"),
                        selected = "auto"),
           checkboxGroupInput("cohortlanes", label = h4("Cohort summaries show"),
-                             choices = list("losses" = "loss", "gains" = "gain", "fusions" = "fusion"),
+                             choices = list("losses" = "loss", "gains" = "gain", "fusions" = "fusion", "breakpoints" = "breakpoint"),
                              selected = c("loss", "gain", "fusion"), inline = TRUE),
           radioButtons("coloredchrs", label = h4("Chromosomes in cohort summaries"),
                        choices = list("each in its own colour" = T, "grey bands" = F),
@@ -216,33 +235,23 @@ tabPanel("Main Page",
             style = "color:#a33a1a"),
           checkboxGroupInput("clusterfeatures", "Cluster on",
                              choices = list("gains and losses" = "gainloss",
-                                            "rebuilt chromosomes (needs fusions)" = "fusion_table"),
+                                            "rebuilt chromosomes (needs fusions)" = "fusion_table",
+                                            "breakpoints (every new breakpoint; needs fusions)" = "fusion"),
                              selected = "gainloss"),
           radioButtons("clusteralgo", "Algorithm",
                        choices = list("hierarchical (Ward)" = "hierarchical", "k-means" = "kmeans", "PAM (k-medoids)" = "pam"),
                        selected = "hierarchical"),
           numericInput("clusterk", "Number of clusters", value = 3, min = 2, max = 30, step = 1),
           numericInput("clusterbin", "Bin size (Mb)", value = 5, min = 1, max = 50, step = 1),
+          fileInput("clustergroups", "Sample groups (optional TSV with a header: sample id, then one or more group columns, e.g. cancer type)",
+                    accept = c(".tsv", ".txt", "text/tab-separated-values")),
+          p("Groups are drawn as colour strips beside the heatmap and compared with the clusters (first group column).",
+            style = "color:#666666; font-size:12px"),
           actionButton("runcluster", "Run clustering"),
           br(), br(),
           downloadButton("downloadClusters", "Download Cluster Assignments"),
           br(), br(),
           downloadButton("downloadClusterHeatmap", "Download Cluster Heatmap")
-        ),
-        
-        collapsible("Fusion tags (BETA)", open = FALSE, level = 2,
-          ##fusion tags: the user's own rules, colour by a tag key, lookup document
-          p("Used when fusions, ideograms or the breakpoint table are on."),
-          fileInput("tagrules", "Add your own tag rules (TSV: rule, match, key, value, description)",
-                    accept = c(".tsv", ".txt", "text/tab-separated-values")),
-          fileInput("tagcolors", "Graph colours (TSV: key, value, color)",
-                    accept = c(".tsv", ".txt", "text/tab-separated-values")),
-          actionButton("resettags", "Reset to default rules and colours"),
-          br(), br(),
-          uiOutput("colorby_ui"),
-          downloadButton("downloadTagDoc", "Download Tag Lookup Document"),
-          br(), br(),
-          downloadButton("downloadTagRules", "Download Tag Rules in Use")
         )
       ),
       
@@ -413,6 +422,8 @@ tabPanel("Main Page",
          condition = "input.runcluster > 0",
          tags$details(open = NA, class = "cc-section cc-output", tags$summary("Clustering"), div(class = "cc-body",
            collapsible("Heatmap", open = TRUE, level = 2, imageOutput("clusterheatmap", height = "auto")),
+           collapsible("Clusters by group", open = TRUE, level = 2,
+                       uiOutput("clustergroupnote"), tableOutput("clustergrouptable")),
            collapsible("Cluster assignments", open = FALSE, level = 2, tableOutput("clustertable"))
          ))
        ),

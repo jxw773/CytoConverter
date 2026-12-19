@@ -25,7 +25,9 @@
 #' @param chromosome_pictures draw the banded chromosome pictures (default TRUE)
 #' @param colored_chromosomes colour each chromosome picture in its own colour
 #'   (default TRUE); FALSE draws grey G-bands
-#' @param panels which panels to draw: "gainloss", "fusion" or both
+#' @param panels which panels to draw: "gainloss", "breakpoint" (share of
+#'   samples with a new breakpoint, from \code{breakpoints}: every kind, also
+#'   deletions and added material) and "fusion", drawn in this order
 #' @param title plot title
 #' @param file PNG or PDF to draw into (NULL draws on the open device)
 #' @param width,height size of the PNG in pixels (PDF: pixels / 150 inches)
@@ -114,6 +116,17 @@ plot_genome_profile <- function(gainloss, fusion_table = NULL, breakpoints = NUL
         labs <- if (identical(color_key, "type")) cats else tag_full_names(color_key, cats)
     }
     show_gl <- "gainloss" %in% panels; show_fu <- "fusion" %in% panels && length(cats) > 0
+    # every new breakpoint (any kind) per fusion bin
+    brk <- NULL
+    if ("breakpoint" %in% panels && NROW(breakpoints) > 0) {
+        b <- as.data.frame(breakpoints, stringsAsFactors = FALSE, check.names = FALSE)
+        p <- as.numeric(b$Position)
+        b <- data.frame(sid = base_id(b[["Sample ID"]]), chr = norm_chr(b$Chr), s = p, e = p + 1, stringsAsFactors = FALSE)
+        b <- b[b$chr %in% chrs & !is.na(b$s), ]
+        brk <- bin_sets(b, fusion_bin_size, fnb)
+    }
+    show_bk <- !is.null(brk)
+    n_pan <- show_gl + show_bk + show_fu
 
     # ---- layout (one coordinate system, 0 to 1) ---------------------------------
     if (!is.null(file)) {
@@ -122,7 +135,7 @@ plot_genome_profile <- function(gainloss, fusion_table = NULL, breakpoints = NUL
         on.exit(grDevices::dev.off(), add = TRUE)
     }
     ink <- "#191919"; ink2 <- "#666666"; grid <- "#e7e7e7"; shade <- "#f5f5f5"
-    gcol <- "#e8505b"; lcol <- "#3c8ce7"
+    gcol <- "#e8505b"; lcol <- "#3c8ce7"; bkcol <- "#7b5cd6"
     op <- graphics::par(mar = c(0, 0, 0, 0), family = "sans"); on.exit(graphics::par(op), add = TRUE)
     graphics::plot.new(); graphics::plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
     xl <- 0.07; xr <- 0.99
@@ -132,13 +145,14 @@ plot_genome_profile <- function(gainloss, fusion_table = NULL, breakpoints = NUL
     strip_h <- if (chromosome_pictures) 0.022 else 0
     lab_h <- 0.028
     top <- 0.92; bottom <- 0.02 + leg_h
-    avail <- top - bottom - (strip_h + lab_h) * (show_gl + show_fu) - (if (show_gl && show_fu) 0.06 else 0)
-    h1 <- if (show_gl && show_fu) avail * 0.42 else if (show_gl) avail else 0
-    h2 <- if (show_gl && show_fu) avail * 0.58 else if (show_fu) avail else 0
+    avail <- top - bottom - (strip_h + lab_h) * n_pan - 0.06 * max(0, n_pan - 1)
+    wts <- c(gl = 0.42, bk = 0.24, fu = 0.58) * c(show_gl, show_bk, show_fu)   # the fusion panel is the tallest
+    h1 <- avail * wts[["gl"]] / sum(wts); hb <- avail * wts[["bk"]] / sum(wts); h2 <- avail * wts[["fu"]] / sum(wts)
     graphics::text(0.01, 0.975, title, adj = c(0, 0.5), cex = 1.15, col = ink)
     sub_txt <- paste0(n_samples, " samples; share with the change in ", bin_size / 1e6, " Mb bins",
                       if (show_fu) paste0("; fusions: ", if (fusions == "segments") "every section of the rebuilt chromosomes" else "junction ends",
-                                          ", ", fusion_bin_size / 1e6, " Mb bins, stacked by tag ", color_key) else "")
+                                          ", ", fusion_bin_size / 1e6, " Mb bins, stacked by tag ", color_key) else "",
+                      if (show_bk) paste0("; breakpoints: every new breakpoint, ", fusion_bin_size / 1e6, " Mb bins") else "")
     graphics::text(0.01, 0.948, sub_txt, adj = c(0, 0.5), cex = 0.75, col = ink2)
 
     draw_strip <- function(y0, y1) {
@@ -197,6 +211,30 @@ plot_genome_profile <- function(gainloss, fusion_table = NULL, breakpoints = NUL
                                  stringsAsFactors = FALSE)
         y <- y0
         if (chromosome_pictures) { draw_strip(y - strip_h * 0.9, y - strip_h * 0.15); y <- y - strip_h }
+        draw_chr_labels(y - lab_h / 2); y <- y - lab_h - (if (show_fu || show_bk) 0.06 else 0)
+    }
+    if (show_bk) {
+        y1 <- y; y0 <- y - hb
+        m <- max(1, brk) / n_samples; top_pct <- ceiling(100 * m / 5) * 5
+        yv <- function(v) y0 + v / (top_pct / 100) * (y1 - y0) * 0.95
+        shade_cols(y0, y1)
+        tk <- pretty(c(0, top_pct), n = 3); tk <- tk[tk <= top_pct]
+        graphics::segments(xl, yv(tk / 100), xr, yv(tk / 100), col = grid, lwd = 0.6)
+        graphics::text(xl - 0.004, yv(tk / 100), paste0(tk, "%"), adj = c(1, 0.5), cex = 0.7, col = ink2)
+        fs <- (seq_len(fnb) - 1) * fusion_bin_size
+        x0 <- gx(fs); x1 <- gx(pmin(fs + fusion_bin_size, G))
+        run_rect(x0, x1, rep(yv(0), fnb), yv(brk / n_samples), brk > 0, bkcol)
+        graphics::segments(xl, y0, xr, y0, col = "#bbbbbb", lwd = 0.8)
+        graphics::text(xl + 0.004, y1 - 0.012, "Breakpoints", adj = c(0, 0.5), cex = 0.8, font = 2, col = ink)
+        graphics::text(0.012, (y0 + y1) / 2, "share of samples", srt = 90, cex = 0.75, col = ink2)
+        kchr <- chrs[findInterval(fs, off)]
+        hover[[length(hover) + 1]] <- data.frame(panel = "breakpoint", x0 = x0, x1 = x1, y0 = y0, y1 = y1, chr = sub("^chr", "", kchr),
+                                                 start = fs - off[kchr], end = pmin(fs + fusion_bin_size, G) - off[kchr],
+                                                 band = mapply(band_of, kchr, fs + fusion_bin_size / 2 - off[kchr]),
+                                                 gain_n = brk, gain_pct = round(100 * brk / n_samples, 1), loss_n = NA, loss_pct = NA,
+                                                 detail = "", stringsAsFactors = FALSE)
+        y <- y0
+        if (chromosome_pictures) { draw_strip(y - strip_h * 0.9, y - strip_h * 0.15); y <- y - strip_h }
         draw_chr_labels(y - lab_h / 2); y <- y - lab_h - (if (show_fu) 0.06 else 0)
     }
     if (show_fu) {
@@ -242,5 +280,5 @@ plot_genome_profile <- function(gainloss, fusion_table = NULL, breakpoints = NUL
             graphics::text(cx + 0.02, cy, paste0(labs[j], " (", cat_n[j], ")"), adj = c(0, 0.5), cex = 0.8, col = ink)
         }
     }
-    invisible(list(hover = do.call(rbind, hover), gain = gain, loss = loss, fusions = fus, n_samples = n_samples))
+    invisible(list(hover = do.call(rbind, hover), gain = gain, loss = loss, fusions = fus, breakpoints = brk, n_samples = n_samples))
 }

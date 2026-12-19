@@ -230,6 +230,14 @@ part of a rebuilt chromosome, compared with the normal chromosome it is built on
 | `quadruplicated` | quadruplicated segment (4 copies) | default |
 | `amplified` | amplified segment (5 or more copies) | default |
 | `deleted` | deleted material (missing from the main chromosome) | default |
+| `ring` | whole ring chromosome (qualitative change) | default |
+| `dicentric` | whole dicentric chromosome (qualitative change) | default |
+| `tricentric` | whole tricentric chromosome (qualitative change) | default |
+| `isochromosome` | whole isochromosome (qualitative change) | default |
+| `fragment` | whole acentric fragment (qualitative change) | default |
+| `neocentromere` | whole chromosome with a neocentromere (qualitative change) | default |
+| `derivative` | whole derivative chromosome | default |
+| `rearranged_chromosome` | whole chromosome rearranged in place | default |
 
 ### part_group
 
@@ -243,6 +251,7 @@ supergroup of the part
 | `rearranged` | rearranged material (inverted) | default |
 | `multiplied` | multiplied material (duplicated, triplicated or more) | default |
 | `deleted` | deleted material | default |
+| `whole_chromosome` | whole chromosome picked by its kind (ring, dicentric ...) | default |
 
 ## Descriptor rules
 
@@ -376,12 +385,21 @@ intrachromosomal green, copy change yellow, centromere red and orange, unidentif
 | part | `quadruplicated` | `#d0488a` | default |
 | part | `amplified` | `#6b4fa0` | default |
 | part | `deleted` | `#4a4a4a` | default |
+| part | `ring` | `#9b5de5` | default |
+| part | `dicentric` | `#00a3a3` | default |
+| part | `tricentric` | `#00727a` | default |
+| part | `isochromosome` | `#e86fb0` | default |
+| part | `fragment` | `#8d6e63` | default |
+| part | `neocentromere` | `#a4b52a` | default |
+| part | `derivative` | `#5c6bc0` | default |
+| part | `rearranged_chromosome` | `#78909c` | default |
 | part_group | `original` | `#cdcdcd` | default |
 | part_group | `translocated` | `#4f6cf0` | default |
 | part_group | `inserted` | `#2fae6e` | default |
 | part_group | `rearranged` | `#1196c2` | default |
 | part_group | `multiplied` | `#ee6a3c` | default |
 | part_group | `deleted` | `#4a4a4a` | default |
+| part_group | `whole_chromosome` | `#9b5de5` | default |
 
 Values without a colour take the palette in the order the vocabulary declares them, so a value
 keeps its colour in every cohort; a chromosome without the key is grey (`none`).

@@ -381,6 +381,14 @@ vocabulary		part	triplicated	triplicated segment (3 copies)
 vocabulary		part	quadruplicated	quadruplicated segment (4 copies)
 vocabulary		part	amplified	amplified segment (5 or more copies)
 vocabulary		part	deleted	deleted material (missing from the main chromosome)
+vocabulary		part	ring	whole ring chromosome (qualitative change)
+vocabulary		part	dicentric	whole dicentric chromosome (qualitative change)
+vocabulary		part	tricentric	whole tricentric chromosome (qualitative change)
+vocabulary		part	isochromosome	whole isochromosome (qualitative change)
+vocabulary		part	fragment	whole acentric fragment (qualitative change)
+vocabulary		part	neocentromere	whole chromosome with a neocentromere (qualitative change)
+vocabulary		part	derivative	whole derivative chromosome
+vocabulary		part	rearranged_chromosome	whole chromosome rearranged in place
 vocabulary		part_group		supergroup of the part
 vocabulary		part_group	original	original chromosome material
 vocabulary		part_group	translocated	translocated material (balanced or unbalanced translocation)
@@ -388,6 +396,7 @@ vocabulary		part_group	inserted	inserted material (foreign or unknown)
 vocabulary		part_group	rearranged	rearranged material (inverted)
 vocabulary		part_group	multiplied	multiplied material (duplicated, triplicated or more)
 vocabulary		part_group	deleted	deleted material
+vocabulary		part_group	whole_chromosome	whole chromosome picked by its kind (ring, dicentric ...)
 descriptor	translocation_balanced	detail	t_balanced	
 descriptor	derivative_chrom::translocation	detail	der_t	
 descriptor	derivative_chrom::whole_arm_translocation	detail	der_t_whole_arm	

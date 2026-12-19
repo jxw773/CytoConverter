@@ -10,9 +10,10 @@
 #' Profile of a sample, one value per bin:
 #'   - gain/loss block: net copies gained (+) or lost (-) over the bin, weighted
 #'     by how much of the bin each row covers, capped at +/- `cap`
-#'   - fusion block: 1 when a rebuilt chromosome has a breakpoint in the bin
-#'     (an inner segment end of the fusion table, i.e. a junction), else 0,
-#'     multiplied by `fusion_weight`
+#'   - fusion (breakpoint) block: 1 when the sample has a new breakpoint in
+#'     the bin, else 0, multiplied by `fusion_weight`: every breakpoint of the
+#'     Breakpoint_table when `breakpoints` is given, else the inner segment
+#'     ends of the fusion table (junctions)
 #'
 #' Usage:
 #'   source("cluster_cytoconverter.R")
@@ -31,14 +32,19 @@
 #'   are the cohort: samples with no gain/loss or fusion rows (normal or
 #'   balanced results) still take part, with a flat profile. NULL uses the
 #'   samples present in the tables, with no side colour key.
-#' @param features any of "gainloss", "fusion_table" and "fusion":
+#' @param features any of "gainloss", "fusion_table" and "fusion" (or
+#'   "breakpoints", the same feature):
 #'   gainloss is the net copy change; fusion_table is every segment of the
 #'   fusion table (the reference pieces that make up each rebuilt chromosome),
 #'   by rearrangement type (translocation, deletion, inversion, isochromosome,
 #'   insertion, duplication/amplification, dicentric/ring, other), compared by
 #'   type in the distance and drawn in the type's colour; fusion is the
-#'   breakpoints alone
+#'   breakpoints alone (from \code{breakpoints} when given)
 #' @param ref_list reference build of the run (GRCh38, hg19, hg18)
+#' @param breakpoints CytoConverter Breakpoint_table (Sample ID, Chr,
+#'   Position ...; main.R -k writes <x>_breakpoints.tsv): the breakpoints of
+#'   the fusion feature are taken from it (every new breakpoint, also of
+#'   deletions and added material). NULL takes them from the fusion table.
 #' @param bin_size bin width in bp
 #' @param cap absolute cap on the net copy change of a bin
 #' @param fusion_weight weight of a fusion breakpoint relative to one copy
@@ -106,12 +112,15 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
                                   title = "CytoConverter cohort clustering", seed = 1,
                                   max_rows = NULL, nstart = 25, clusters = NULL,
                                   rows = c("samples", "binned"), n_rows = 1500,
-                                  category_key = NULL, color_key = "auto") {
+                                  category_key = NULL, color_key = "auto", breakpoints = NULL) {
     rows <- match.arg(rows)
     algorithm <- match.arg(algorithm); combine <- match.arg(combine)
     mods <- c("gainloss", "fusion_table", "fusion")
-    features <- match.arg(features, mods, several.ok = TRUE)
-    if (is.null(fusion_table)) features <- setdiff(features, c("fusion", "fusion_table"))
+    features[features == "breakpoints"] <- "fusion"   # "breakpoints" names the fusion feature too
+    if (!is.null(show)) show[show == "breakpoints"] <- "fusion"
+    features <- match.arg(unique(features), mods, several.ok = TRUE)
+    if (!is.null(breakpoints) && NROW(breakpoints) == 0) breakpoints <- NULL
+    if (is.null(fusion_table)) features <- setdiff(features, c(if (is.null(breakpoints)) "fusion", "fusion_table"))
     if (length(features) == 0) stop("no features to cluster on")
     if (combine == "separate" && length(features) > 1) {
         # one clustering per modality, each with its own heatmap
@@ -125,13 +134,14 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
                 combine = "joint", method = method, distance = distance, k = k,
                 show = if (is.null(show)) f else show, merge_clones = merge_clones, file = ff, width = width,
                 height = height, title = paste0(title, " (", .modality_label[[f]], ")"), seed = seed,
-                max_rows = max_rows, nstart = nstart, clusters = clusters, rows = rows, n_rows = n_rows)
+                max_rows = max_rows, nstart = nstart, clusters = clusters, rows = rows, n_rows = n_rows,
+                category_key = category_key, color_key = color_key, breakpoints = breakpoints)
             if (is.null(file) && f != features[length(features)]) grDevices::dev.flush()
         }
         return(invisible(out))
     }
     show <- if (is.null(show)) features else match.arg(show, mods, several.ok = TRUE)
-    if (is.null(fusion_table)) show <- setdiff(show, c("fusion", "fusion_table"))
+    if (is.null(fusion_table)) show <- setdiff(show, c(if (is.null(breakpoints)) "fusion", "fusion_table"))
     if (length(show) == 0) show <- features
     build <- union(features, show)
 
@@ -178,15 +188,25 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
     base_id <- function(x) if (merge_clones) sub("_[0-9]+$", "", x) else x
     gl$sid <- base_id(gl$id)
     if (!is.null(fu)) fu$sid <- base_id(fu$id)
+    bk <- NULL
+    if (!is.null(breakpoints) && "fusion" %in% build) {
+        b <- as.data.frame(breakpoints, stringsAsFactors = FALSE, check.names = FALSE)
+        pc <- match("Position", colnames(b)); cc <- match("Chr", colnames(b))
+        if (is.na(pc) || is.na(cc)) stop("breakpoints needs the Sample ID, Chr and Position columns of the Breakpoint_table")
+        bk <- data.frame(sid = base_id(as.character(b[[1]])), chr = as.character(b[[cc]]),
+                         pos = suppressWarnings(as.numeric(b[[pc]])), stringsAsFactors = FALSE)
+        bk$chr <- ifelse(grepl("^chr", bk$chr), bk$chr, paste0("chr", bk$chr))
+        bk <- bk[!is.na(bk$pos) & bk$chr %in% chrs, , drop = FALSE]
+    }
 
     samples <- if (!is.null(annotation)) {
         a <- as.character(annotation[[1]])
         if (!merge_clones) {
             # clone rows: keep every clone of the annotated samples
-            seen <- unique(c(gl$sid, fu$sid))
+            seen <- unique(c(gl$sid, fu$sid, bk$sid))
             unique(c(seen[sub("_[0-9]+$", "", seen) %in% a | seen %in% a]))
         } else a
-    } else unique(c(gl$sid, fu$sid))
+    } else unique(c(gl$sid, fu$sid, bk$sid))
     samples <- unique(samples)
     if (length(samples) < 2) stop("need at least two samples")
 
@@ -250,12 +270,18 @@ cluster_cytoconverter <- function(gainloss, fusion_table = NULL, annotation = NU
     }
     if ("fusion" %in% build) {
         f <- matrix(0, nrow = length(samples), ncol = nrow(bins), dimnames = list(samples, bins$id))
-        if (!is.null(fu) && nrow(fu) > 0) {
+        ends <- NULL
+        if (!is.null(bk)) {
+            # every new breakpoint of the Breakpoint_table
+            ends <- bk
+        } else if (!is.null(fu) && nrow(fu) > 0) {
             # breakpoints: segment ends of a rebuilt chromosome that are not
             # telomeres (the reference coordinates joined at a junction)
             ends <- rbind(data.frame(sid = fu$sid, chr = fu$chr, pos = fu$start),
                           data.frame(sid = fu$sid, chr = fu$chr, pos = fu$end))
             ends <- ends[ends$pos > 0 & ends$pos < clen[ends$chr], , drop = FALSE]
+        }
+        if (!is.null(ends) && nrow(ends) > 0) {
             for (j in seq_len(nrow(ends))) {
                 si <- match(ends$sid[j], samples); if (is.na(si)) next
                 bj <- which(bins$chr == ends$chr[j] & bins$start <= ends$pos[j] & bins$end > ends$pos[j])
@@ -614,7 +640,7 @@ draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, 
         j <- range(which(block == b))
         if (j[1] > 1) graphics::segments(xr(j[1]), y_heat[1], xr(j[1]), y_heat[2] + 0.03, col = ink, lwd = 1.6)
         graphics::text((xr(j[1]) + xr(j[2] + 1)) / 2, y_top + 0.022,
-                       switch(b, fusion = "Fusion breakpoints", fusion_table = "Fusion table", "Gains and losses"),
+                       switch(b, fusion = "Breakpoints", fusion_table = "Fusion table", "Gains and losses"),
                        cex = 0.9, col = ink, font = 2)
         if (!regions_clustered) {
             cc <- bins$chr[j[1]:j[2]]
@@ -714,7 +740,7 @@ draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, 
         ly <- ly - 0.02 * sc
     }
     if (any(block == "fusion")) {
-        text(lx, ly, "Fusion breakpoint", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03 * sc
+        text(lx, ly, "Breakpoint", adj = c(0, 0.5), cex = 0.75, font = 2, col = ink); ly <- ly - 0.03 * sc
         sw(ly, "#3d3d3d", "breakpoint in bin"); ly <- ly - 0.044 * sc
     }
     for (L in legends) {
@@ -752,7 +778,7 @@ draw_cluster_heatmap <- function(M, bins, block, s_tree, r_tree, ann, clusters, 
     stats::as.dist(D)
 }
 
-.modality_label <- list(gainloss = "gains and losses", fusion_table = "fusion table", fusion = "fusion breakpoints")
+.modality_label <- list(gainloss = "gains and losses", fusion_table = "fusion table", fusion = "breakpoints")
 
 #' Adjusted Rand index between two labelings
 #'
@@ -854,7 +880,7 @@ plot_cluster_frequencies <- function(res, label_by = NULL, file = NULL, width = 
     # key
     ky <- bottom - 45 / height; kx <- x0
     for (e in list(c(gl_gain, "Gain"), c(gl_loss, "Hemizygous loss"), c(gl_double, "Homozygous loss"),
-                   if (!is.null(Fb)) c("#3d3d3d", "Fusion breakpoint"))) {
+                   if (!is.null(Fb)) c("#3d3d3d", "Breakpoint"))) {
         if (is.null(e)) next
         graphics::rect(kx, ky - 8 / height, kx + 0.012, ky + 8 / height, col = e[1], border = NA)
         graphics::text(kx + 0.016, ky, e[2], adj = c(0, 0.5), cex = 0.7, col = ink); kx <- kx + 0.13

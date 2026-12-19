@@ -38,7 +38,9 @@
 #'   the ideograms and chromosome pictures (default TRUE); FALSE draws grey
 #'   G-bands
 #' @param lanes which shares to draw to the right of each chromosome, in this
-#'   order: any of "loss", "gain" and "fusion" (default all three)
+#'   order: any of "loss", "gain", "fusion" (default these three) and
+#'   "breakpoint" (share of samples with a new breakpoint of any kind, from
+#'   \code{breakpoints}, never highlighted)
 #' @param title plot title
 #' @param file PNG or PDF to draw into (NULL draws on the open device)
 #' @param width,height size of the PNG in pixels (PDF: pixels / 150 inches)
@@ -60,7 +62,7 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
                                  width = 2400, height = 1700, alterations = NULL, highlight = "part",
                                  highlight_filter = "default", colored_chromosomes = TRUE,
                                  lanes = c("loss", "gain", "fusion")) {
-    lanes <- intersect(lanes, c("loss", "gain", "fusion"))
+    lanes <- intersect(lanes, c("loss", "gain", "fusion", "breakpoint"))
     if (!length(lanes)) lanes <- c("loss", "gain", "fusion")
     if (!exists("create_fusion_color_mapping", mode = "function")) source("modules/fusion_colors.R")
     bands <- utils::read.delim(if (file.exists(ref_list)) ref_list else file.path("Builds", paste0("cytoBand_", ref_list, ".txt")), header = FALSE,
@@ -155,6 +157,18 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
             m
         }); names(fus) <- chrs
     }
+    # every new breakpoint (any kind) per fusion bin, for the breakpoint lane
+    brk <- NULL
+    if ("breakpoint" %in% lanes && NROW(breakpoints) > 0) {
+        b <- as.data.frame(breakpoints, stringsAsFactors = FALSE, check.names = FALSE)
+        b <- data.frame(sid = base_id(b[["Sample ID"]]), chr = ifelse(grepl("^chr", b$Chr), b$Chr, paste0("chr", b$Chr)),
+                        pos = as.numeric(b$Position), stringsAsFactors = FALSE)
+        b <- b[b$chr %in% chrs & !is.na(b$pos), ]
+        k <- unique(data.frame(sid = b$sid, chr = b$chr, bin = floor(b$pos / fusion_bin_size) + 1, stringsAsFactors = FALSE))
+        k$bin <- pmin(k$bin, fnb[k$chr])
+        brk <- lapply(chrs, function(c) tabulate(k$bin[k$chr == c], fnb[c])); names(brk) <- chrs
+    }
+    bmax <- if (is.null(brk)) 1 else max(1, unlist(brk)) / n_samples
     gmax <- max(1, unlist(gain), unlist(loss)) / n_samples
     fmax <- if (is.null(fus)) 1 else max(1, unlist(lapply(fus, rowSums))) / n_samples
 
@@ -163,7 +177,7 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
         else grDevices::png(file, width = width, height = height, res = 150)
         on.exit(grDevices::dev.off(), add = TRUE)
     }
-    ink <- "#191919"; ink2 <- "#666666"; gcol <- "#e8505b"; lcol <- "#3c8ce7"
+    ink <- "#191919"; ink2 <- "#666666"; gcol <- "#e8505b"; lcol <- "#3c8ce7"; bkcol <- "#7b5cd6"
     stain <- c(gneg = "#ffffff", gpos25 = "#c8c8c8", gpos50 = "#999999", gpos75 = "#666666",
                gpos100 = "#000000", gvar = "#dcdcdc", stalk = "#b4b4b4", acen = "#c0392b")
     op <- graphics::par(mar = c(0, 0, 0, 0), family = "sans"); on.exit(graphics::par(op), add = TRUE)
@@ -171,8 +185,9 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
     graphics::text(0.01, 0.975, title, adj = c(0, 0.5), cex = 1.25, col = ink)
     lane_words <- c(loss = "a loss", gain = "a gain",
                     fusion = if (fusions == "segments" && color_key %in% c("part", "part_group")) "an altered part of a rebuilt chromosome"
-                             else if (fusions == "segments") "a fusion segment (any section of a rebuilt chromosome)" else "a fusion breakpoint")
-    lanes_drawn <- intersect(lanes, c("loss", "gain", if (!is.null(fus)) "fusion"))
+                             else if (fusions == "segments") "a fusion segment (any section of a rebuilt chromosome)" else "a fusion breakpoint",
+                    breakpoint = "a new breakpoint (any kind)")
+    lanes_drawn <- intersect(lanes, c("loss", "gain", if (!is.null(fus)) "fusion", if (!is.null(brk)) "breakpoint"))
     graphics::text(0.01, 0.945, paste0(n_samples, " samples; right of each chromosome, in this order: share with ",
                                        paste(lane_words[lanes_drawn], collapse = ", then with ")),
                    adj = c(0, 0.5), cex = 0.8, col = ink2)
@@ -184,7 +199,7 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
     top <- c(0.9, 0.9 - row_len[1] * yscale - 0.06); cw <- 0.98 / 12
     # every lane to the right of its chromosome, in the order asked for
     show_fus <- "fusion" %in% lanes && !is.null(fus)
-    lane_set <- intersect(lanes, c("loss", "gain", if (show_fus) "fusion"))
+    lane_set <- intersect(lanes, c("loss", "gain", if (show_fus) "fusion", if (!is.null(brk)) "breakpoint"))
     iw <- cw * 0.13; lane_w <- min(cw * 0.26, cw * 0.74 / max(1, length(lane_set)))
     lw <- gw <- fw <- lane_w
     cc_env <- new.env(); sys.source("plot_ideogram_fusion.R", envir = cc_env)
@@ -210,6 +225,11 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
         for (ln in lane_set) graphics::segments(lane_x[ln], y(0), lane_x[ln], y(clen[c]), col = "#e4e4e4", lwd = 0.5)
         if ("loss" %in% lane_set) { w <- l > 0; if (any(w)) graphics::rect(lane_x["loss"], ye[w], lane_x["loss"] + l[w] / gmax * lw, ys[w], col = lcol, border = NA) }
         if ("gain" %in% lane_set) { w <- g > 0; if (any(w)) graphics::rect(lane_x["gain"], ye[w], lane_x["gain"] + g[w] / gmax * gw, ys[w], col = gcol, border = NA) }
+        if ("breakpoint" %in% lane_set) {
+            v <- brk[[c]] / n_samples; w <- v > 0
+            bys <- y((seq_len(fnb[c]) - 1) * fusion_bin_size); bye <- y(pmin(seq_len(fnb[c]) * fusion_bin_size, clen[c]))
+            if (any(w)) graphics::rect(lane_x["breakpoint"], bye[w], lane_x["breakpoint"] + v[w] / bmax * lane_w, bys[w], col = bkcol, border = NA)
+        }
         if (show_fus) {
             fx <- lane_x["fusion"]; left <- rep(fx, fnb[c])
             fys <- y((seq_len(fnb[c]) - 1) * fusion_bin_size); fye <- y(pmin(seq_len(fnb[c]) * fusion_bin_size, clen[c]))
@@ -235,7 +255,8 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
             chr = sub("^chr", "", c), start = bs, end = be,
             band = vapply((bs + be) / 2, function(p) band_at_pos(c, p), ""),
             loss_pct = round(100 * loss[[c]] / n_samples, 1), gain_pct = round(100 * gain[[c]] / n_samples, 1),
-            fusion_pct = ftot, fusion_detail = fu, stringsAsFactors = FALSE)
+            fusion_pct = ftot, fusion_detail = fu,
+            breakpoint_pct = if (is.null(brk)) NA else round(100 * brk[[c]][fb] / n_samples, 1), stringsAsFactors = FALSE)
     }
     hover <- do.call(rbind, hover)
     # scales and legend
@@ -248,6 +269,10 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
         graphics::rect(0.17, sy, 0.17 + gw, sy + 0.012, col = gcol, border = NA)
         graphics::text(0.17 + gw + 0.004, sy + 0.006, paste0("gain: full width = ", round(100 * gmax), "% of samples"), adj = c(0, 0.5), cex = 0.7, col = ink2)
     }
+    if ("breakpoint" %in% lane_set) {
+        graphics::rect(0.75, sy, 0.75 + lane_w, sy + 0.012, col = bkcol, border = NA)
+        graphics::text(0.75 + lane_w + 0.004, sy + 0.006, paste0("breakpoints (", fusion_bin_size / 1e6, " Mb bins): full width = ", round(100 * bmax, 1), "% of samples"), adj = c(0, 0.5), cex = 0.7, col = ink2)
+    }
     if (show_fus) {
         graphics::text(0.33, sy + 0.006, paste0(if (fusions == "segments" && color_key %in% c("part", "part_group")) "altered parts" else if (fusions == "segments") "fusion segments" else "fusion breakpoints", " (", fusion_bin_size / 1e6, " Mb bins, stacked by ", color_key, "): full width = ", round(100 * fmax, 1), "% of samples"),
                        adj = c(0, 0.5), cex = 0.7, col = ink2)
@@ -258,5 +283,5 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
             graphics::text(cx + 0.016, cy, lab[j], adj = c(0, 0.5), cex = 0.62, col = ink)
         }
     }
-    invisible(list(gain = gain, loss = loss, fusions = fus, n_samples = n_samples, hover = hover))
+    invisible(list(gain = gain, loss = loss, fusions = fus, breakpoints = brk, n_samples = n_samples, hover = hover))
 }

@@ -124,8 +124,71 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
     highlight_filter <- function() {
       p <- if (is.null(input$highlightpreset)) "all" else input$highlightpreset
       if (p != "custom") return(mod_fusiontags$highlight_filter(p))
-      if (is.null(input$highlightparts)) character(0) else paste0("part=", input$highlightparts)
+      out <- if (is.null(input$highlightparts)) character(0) else paste0("part=", input$highlightparts)
+      for (k in filter_keys()) {
+        v <- input[[paste0("hl_", k)]]
+        if (length(v)) out <- c(out, paste0(k, "=", v))
+      }
+      out
     }
+    # the filter options come from the tag rules in use: altered parts, and
+    # every other tag of the rebuilt chromosomes (picks whole chromosomes)
+    tag_vocabulary <- function() {
+      r <- tag_rules_in_use()
+      v <- r[r$rule == "vocabulary", , drop = FALSE]
+      v$value[is.na(v$value)] <- ""
+      v$description[is.na(v$description)] <- ""
+      v
+    }
+    filter_keys <- function() {
+      v <- tag_vocabulary()
+      setdiff(unique(v$key[nzchar(v$value)]), c("part", "part_group"))
+    }
+    output$highlightchoices_ui <- renderUI({
+      v <- tag_vocabulary()
+      parts <- v[v$key == "part" & nzchar(v$value) & v$value != "original" & !grepl("^whole ", v$description), ]
+      keydesc <- function(k) { d <- v$description[v$key == k & !nzchar(v$value)]; if (length(d) && nzchar(d[1])) d[1] else k }
+      tagList(
+        checkboxGroupInput("highlightparts", label = "Altered parts (part)",
+                           choices = setNames(parts$value, ifelse(nzchar(parts$description), parts$description, parts$value)),
+                           selected = intersect(parts$value, sub("^part=", "", mod_fusiontags$highlight_presets()$all))),
+        p("Whole chromosomes: pick tags of the rebuilt chromosome (any one matches). Its parts are highlighted as the kind of chromosome (ring, dicentric ...).",
+          style = "color:#666666"),
+        lapply(filter_keys(), function(k) {
+          w <- v[v$key == k & nzchar(v$value), ]
+          selectizeInput(paste0("hl_", k), label = paste0(k, ": ", keydesc(k)), multiple = TRUE,
+                         choices = setNames(w$value, paste0(w$value, if (any(nzchar(w$description))) paste0(" (", w$description, ")") else "")),
+                         selected = isolate(input[[paste0("hl_", k)]]),
+                         options = list(placeholder = "any"))
+        })
+      )
+    })
+    # all altered parts of the runs on display, as the filter shows them
+    filtered_parts <- function() {
+      at <- do.call(rbind, lapply(shown_runs(), function(r) r$Alteration_table))
+      if (NROW(at) == 0) return(NULL)
+      mod_fusiontags$filter_parts(at, highlight_filter())
+    }
+    output$filter_summary <- renderUI({
+      f <- highlight_filter()
+      txt <- if (length(f)) paste(f, collapse = ", ") else "nothing (every part in grey)"
+      at <- tryCatch(filtered_parts(), error = function(e) NULL)
+      n <- if (is.null(at)) "" else {
+        hl <- at[at$Part != "original", , drop = FALSE]
+        tab <- sort(table(hl$Part), decreasing = TRUE)
+        paste0("<br>Highlighted in these results: ", length(unique(hl$`Sample ID`)), " clones, ",
+               if (length(tab)) paste0(names(tab), " (", tab, ")", collapse = ", ") else "no parts")
+      }
+      div(style = "font-size:12px; color:#444444; background:#f6f6f6; padding:6px 8px; border-radius:4px;",
+          HTML(paste0(htmltools::htmlEscape(txt), n)))
+    })
+    output$downloadFilteredParts <- downloadHandler(
+      filename = function() { "CytoConverter_Highlighted_Parts.txt" },
+      content = function(file) {
+        at <- tryCatch(filtered_parts(), error = function(e) NULL)
+        write.table(if (is.null(at)) data.frame() else at, file, quote = F, sep = '\t', row.names = F)
+      }
+    )
     alterations_for <- function(res) if (is.null(highlight_key())) NULL else res$Alteration_table
     # this session's colours, for one drawing only (other sessions keep theirs)
     session_colors <- function(env = parent.frame()) {
@@ -149,7 +212,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
     # which shares the cohort summaries show, and their chromosome colours
     cohort_lanes <- function() {
       l <- input$cohortlanes
-      if (is.null(l) || !length(l)) c("loss", "gain", "fusion") else intersect(c("loss", "gain", "fusion"), l)
+      if (is.null(l) || !length(l)) c("loss", "gain", "fusion") else intersect(c("loss", "gain", "fusion", "breakpoint"), l)
     }
     colored_chrs <- function() is.null(input$coloredchrs) || as.logical(input$coloredchrs)
     # gains, losses and fusions along the whole genome into a file
@@ -164,7 +227,8 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       l <- cohort_lanes()
       plot_genome_profile(gl, ft, bp, fusions = if (NROW(ft) > 0) "segments" else "breakpoints",
                           color_key = key, ref_list = build_in_use(), file = file,
-                          panels = c(if (any(c("loss", "gain") %in% l)) "gainloss", if ("fusion" %in% l) "fusion"),
+                          panels = c(if (any(c("loss", "gain") %in% l)) "gainloss", if ("breakpoint" %in% l) "breakpoint",
+                                     if ("fusion" %in% l) "fusion"),
                           colored_chromosomes = colored_chrs(), width = width, height = height,
                           title = "CytoConverter cohort: gains, losses and fusions across the genome")
     }
@@ -205,6 +269,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       head <- paste0("<b>", r$band, "</b> (chr", r$chr, ": ", round(r$start / 1e6), "-", round(r$end / 1e6), " Mb)<br>")
       tip_box(h, if (r$panel == "gainloss")
         paste0(head, "Gain: ", r$gain_pct, "% (", r$gain_n, " samples)<br>Loss: ", r$loss_pct, "% (", r$loss_n, " samples)")
+      else if (r$panel == "breakpoint") paste0(head, "Breakpoints: ", r$gain_pct, "% (", r$gain_n, " samples)")
       else paste0(head, "Fusion: ", r$gain_pct, "% of samples",
                   if (nzchar(r$detail)) paste0("<br><span style='color:#666666'>", r$detail, "</span>") else ""))
     })
@@ -216,7 +281,8 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
                         "Loss: ", r$loss_pct, "% of samples<br>Gain: ", r$gain_pct, "% of samples",
                         if (!is.na(r$fusion_pct)) paste0("<br>Fusion: ", r$fusion_pct, "% of samples",
                                                          if (nzchar(r$fusion_detail)) paste0("<br><span style='color:#666666'>", r$fusion_detail, "</span>") else "")
-                        else ""))
+                        else "",
+                        if (!is.null(r$breakpoint_pct) && !is.na(r$breakpoint_pct)) paste0("<br>Breakpoints: ", r$breakpoint_pct, "% of samples") else ""))
     })
     
     # clustering, only when asked (it may use a lot of memory)
@@ -224,24 +290,68 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       runs <- shown_runs()
       gl <- do.call(rbind, lapply(runs, function(r) as.data.frame(r$Result, check.names = FALSE)))
       ft <- do.call(rbind, lapply(runs, function(r) r$Fusion_table))
+      bp <- do.call(rbind, lapply(runs, function(r) r$Breakpoint_table))
       feats <- if (length(input$clusterfeatures)) input$clusterfeatures else "gainloss"
       if (NROW(ft) == 0) feats <- setdiff(feats, "fusion_table")
+      if (NROW(bp) == 0 && NROW(ft) == 0) feats <- setdiff(feats, "fusion")
       if (!length(feats)) feats <- "gainloss"
+      # sample groups (optional): every sample of the results takes part,
+      # samples missing from the file are "not given"
+      ann <- NULL
+      if (!is.null(input$clustergroups)) {
+        ann <- tryCatch(utils::read.delim(input$clustergroups$datapath, stringsAsFactors = FALSE, check.names = FALSE,
+                                          quote = "", colClasses = "character", encoding = "UTF-8"),
+                        error = function(e) { showNotification(paste("Could not read the groups file:", conditionMessage(e)), type = "error"); NULL })
+        if (!is.null(ann) && ncol(ann) < 2) { showNotification("The groups file needs a sample id column and at least one group column", type = "error"); ann <- NULL }
+        if (!is.null(ann)) {
+          ids <- unique(sub("_[0-9]+$", "", c(as.character(gl[[1]]), if (NROW(ft)) as.character(ft[[1]]), if (NROW(bp)) as.character(bp[[1]]))))
+          ids <- ids[ids != "Sample ID"]
+          ann[[1]] <- sub("_[0-9]+$", "", trimws(ann[[1]]))
+          ann <- ann[!duplicated(ann[[1]]), , drop = FALSE]
+          full <- data.frame(id = ids, stringsAsFactors = FALSE); colnames(full) <- colnames(ann)[1]
+          full <- merge(full, ann, by = 1, all.x = TRUE, sort = FALSE)
+          for (j in 2:ncol(full)) full[[j]][is.na(full[[j]]) | !nzchar(full[[j]])] <- "not given"
+          if (!any(ids %in% ann[[1]])) showNotification("None of the sample ids in the groups file match the results", type = "warning")
+          ann <- full
+        }
+      }
       f <- tempfile(fileext = ".png")
       res <- withProgress(message = "Clustering the samples", value = 0.3, {
         session_colors()
         tryCatch(cluster_cytoconverter(gl, fusion_table = if (NROW(ft)) ft else NULL, features = feats,
+                                       breakpoints = if (NROW(bp)) bp else NULL, annotation = ann,
                                        ref_list = build_in_use(), bin_size = max(1, input$clusterbin) * 1e6,
                                        algorithm = input$clusteralgo, k = max(2, round(input$clusterk)),
                                        file = f, title = "CytoConverter cohort clustering"),
                  error = function(e) { showNotification(paste("Clustering failed:", conditionMessage(e)), type = "error"); NULL })
       })
-      list(res = res, png = f)
+      list(res = res, png = f, ann = ann)
+    })
+    # clusters against the first group column
+    cluster_groups <- function() {
+      cr <- cluster_result(); x <- cr$res; ann <- cr$ann
+      if (is.null(x) || is.null(x$all_clusters) || is.null(ann)) return(NULL)
+      g <- ann[[2]][match(sub("_[0-9]+$", "", names(x$all_clusters)), ann[[1]])]
+      list(table = as.data.frame.matrix(table(Cluster = x$all_clusters, g)), label = colnames(ann)[2],
+           ari = round(adjusted_rand_index(x$all_clusters, g), 3))
+    }
+    output$clustergroupnote <- renderUI({
+      cg <- cluster_groups()
+      if (is.null(cg)) return(p("Upload a groups file under Advanced options > Clustering to compare the clusters with your groups.", style = "color:#666666"))
+      p(paste0("Samples in each cluster by ", cg$label, "; adjusted Rand index ", cg$ari,
+               " (1 = clusters match the groups, 0 = no better than chance)."), style = "color:#444444")
+    })
+    output$clustergrouptable <- renderTable({
+      cg <- cluster_groups(); if (is.null(cg)) return(NULL)
+      cbind(Cluster = rownames(cg$table), cg$table)
     })
     cluster_table <- function() {
       x <- cluster_result()$res
       if (is.null(x) || is.null(x$all_clusters)) return(data.frame())
-      data.frame(Sample = names(x$all_clusters), Cluster = unname(x$all_clusters), stringsAsFactors = FALSE)
+      out <- data.frame(Sample = names(x$all_clusters), Cluster = unname(x$all_clusters), stringsAsFactors = FALSE)
+      ann <- cluster_result()$ann
+      if (!is.null(ann)) out <- cbind(out, ann[match(sub("_[0-9]+$", "", out$Sample), ann[[1]]), -1, drop = FALSE])
+      out
     }
     output$clusterheatmap <- renderImage({
       p <- cluster_result()$png

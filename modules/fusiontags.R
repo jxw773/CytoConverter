@@ -478,7 +478,16 @@ default_highlight_filter <- function() {
 #'     (translocated, inserted, dicentric partner) and unknown material
 #'   \item \code{insertions}: inserted (foreign and unknown) material
 #'   \item \code{inversions}: inverted segments
+#'   \item \code{qualitative}: whole chromosomes changed in kind: rings,
+#'     dicentric, tricentric, isochromosomes, acentric fragments and
+#'     neocentromeres
+#'   \item \code{rings}, \code{dicentrics} (dicentric and tricentric),
+#'     \code{isochromosomes}, \code{fragments}, \code{neocentromeres}: one
+#'     of these kinds each
 #' }
+#' Tags other than part and part_group (shape=ring, product=dicentric,
+#' centromeres=2, detail=idic, event=r ...) pick whole chromosomes: see
+#' filter_parts().
 #'
 #' @return named list of "key=value" filters
 #' @examples
@@ -497,7 +506,14 @@ highlight_presets <- function() {
          multiplied = "part_group=multiplied",
          foreign = c("part_group=translocated", "part_group=inserted"),
          insertions = "part_group=inserted",
-         inversions = "part=inverted")
+         inversions = "part=inverted",
+         qualitative = c("shape=ring", "product=dicentric", "product=tricentric", "product=isochromosome",
+                         "product=fragment", "neocentromere=yes"),
+         rings = "shape=ring",
+         dicentrics = c("product=dicentric", "product=tricentric"),
+         isochromosomes = "product=isochromosome",
+         fragments = "product=fragment",
+         neocentromeres = "neocentromere=yes")
 }
 
 #' Build a highlight filter from preset names and tags
@@ -536,6 +552,15 @@ highlight_filter <- function(x = "default") {
 #' place on the chromosome in grey. Deleted parts that do not pass are dropped,
 #' since they are not on the chromosome.
 #'
+#' part and part_group tags pick parts. Any other tag of the rebuilt
+#' chromosome (shape=ring, product=dicentric, centromeres=2, detail=idic ...)
+#' picks whole chromosomes, for qualitative changes that alter no part: on a
+#' chromosome that matches, every part on the chromosome that the part tags
+#' do not pick is highlighted as the kind of chromosome (part = ring,
+#' dicentric, tricentric, isochromosome, fragment, neocentromere ...; for
+#' other tags key_value; part_group = whole_chromosome). Its deleted parts
+#' are highlighted only when the part tags pick them.
+#'
 #' @param alterations Alteration_table
 #' @param filter "key=value" strings or named list (filter_tags()); values of
 #'   one key are alternatives, and a part passes if it matches any key (so
@@ -559,17 +584,61 @@ filter_parts <- function(alterations, filter = default_highlight_filter()) {
             split(vapply(kv, `[`, "", 2), vapply(kv, `[`, "", 1))
         } else list()
     }
+    part_keys <- intersect(names(filter), c("part", "part_group"))
+    chrom_keys <- setdiff(names(filter), part_keys)
     passes <- function(tags) {
         p <- rep(FALSE, length(tags))
-        for (k in names(filter)) p <- p | has_tag(tags, k, filter[[k]])
+        for (k in part_keys) p <- p | has_tag(tags, k, filter[[k]])
         p
     }
-    a <- a[!(a$Part == "deleted" & !passes(a$Tags)), , drop = FALSE]
-    off <- a$Part != "original" & !passes(a$Tags)
-    a$Part[off] <- "original"; a$Part_group[off] <- "original"
-    a$Tags[off] <- sub("(^|;)part_group=[^;]*", "\\1part_group=original", sub("(^|;)part=[^;]*", "\\1part=original", a$Tags[off]))
+    # the kind of chromosome that a whole-chromosome tag picked (NA: none)
+    kind <- rep(NA_character_, nrow(a))
+    for (k in chrom_keys) {
+        v <- tag_value(a$Tags, k)
+        hit <- is.na(kind) & !is.na(v) & v %in% filter[[k]]
+        kind[hit] <- chromosome_kind(k, v[hit])
+    }
+    keep <- !(a$Part == "deleted" & !passes(a$Tags))
+    a <- a[keep, , drop = FALSE]; kind <- kind[keep]
+    p <- passes(a$Tags)
+    whole <- !is.na(kind) & !p
+    off <- a$Part != "original" & !p & !whole
+    set_part <- function(a, w, part, group) {
+        a$Part[w] <- part; a$Part_group[w] <- group
+        a$Tags[w] <- mapply(function(t, pt, g) sub("(^|;)part_group=[^;]*", paste0("\\1part_group=", g),
+                                                   sub("(^|;)part=[^;]*", paste0("\\1part=", pt), t)),
+                            a$Tags[w], part, group, USE.NAMES = FALSE)
+        a
+    }
+    if (any(off)) a <- set_part(a, off, "original", "original")
+    if (any(whole)) a <- set_part(a, whole, kind[whole], "whole_chromosome")
     rownames(a) <- NULL
     a
+}
+
+#' Part name for a whole chromosome picked by a tag
+#'
+#' @param key,value the tag that picked the chromosome
+#' @return ring, dicentric, tricentric, isochromosome, fragment,
+#'   neocentromere, derivative, rearranged_chromosome, or key_value
+#' @examples
+#' chromosome_kind("shape", "ring")
+#' chromosome_kind("centromeres", "2")
+chromosome_kind <- function(key, value) {
+    known <- c(shape.ring = "ring", product.ring = "ring", product.dicentric = "dicentric",
+               product.tricentric = "tricentric", product.isochromosome = "isochromosome",
+               product.fragment = "fragment", product.derivative = "derivative",
+               product.rearranged = "rearranged_chromosome", neocentromere.yes = "neocentromere",
+               centromeres.0 = "fragment", centromeres.2 = "dicentric", centromeres.3 = "tricentric",
+               detail.r = "ring", detail.dicr = "ring", detail.trcr = "ring", detail.dic = "dicentric",
+               detail.idic = "dicentric", detail.trc = "tricentric", detail.i = "isochromosome",
+               detail.der_i = "isochromosome", detail.ider = "isochromosome", detail.neo = "neocentromere",
+               event.r = "ring", event.dicr = "ring", event.trcr = "ring", event.dic = "dicentric",
+               event.idic = "dicentric", event.trc = "tricentric", event.i = "isochromosome",
+               event.ider = "isochromosome", event.neo = "neocentromere")
+    k <- paste(key, value, sep = ".")
+    out <- unname(known[k])
+    ifelse(is.na(out), paste(key, value, sep = "_"), out)
 }
 
 #' Table of altered parts for the fusion graph

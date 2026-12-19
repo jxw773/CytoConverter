@@ -97,7 +97,7 @@ option, run `main.R` directly (`Rscript main.R --help` lists them all):
 | `-k`, `--breakpoints` | also write `<output>_breakpoints.tsv` (every new chromosome breakpoint) |
 | `-g`, `--graph` | gain/loss graph `<output>_gainloss.png`, plus `<output>_fusion.png` with `-f` and the breakpoint graph `<output>_breakpoint_graph.png` with `-k` |
 | `--genome-profile` | `<output>_genome_profile.png`: the share of samples with a gain or loss along the whole genome, and below it, taller, the share with a fusion (stacked by `--color-by`, default group) |
-| `--cohort-lanes`, `--plain-chromosomes` | which shares the cohort ideogram and genome profile show (`loss,gain,fusion`), and grey chromosomes instead of each in its own colour |
+| `--cohort-lanes`, `--plain-chromosomes` | which shares the cohort ideogram and genome profile show (`loss,gain,fusion`, add `breakpoint` for every new breakpoint), and grey chromosomes instead of each in its own colour |
 | `-d`, `--ideogram`, `-v`, `--view` | ideograms of each clone `<output>_ideograms.pdf` (views involved, derivatives, full) |
 | `--highlight`, `--highlight-filter` | part (default), part_group or none, and which parts (default: every altered part): colour the fusion graph, ideograms and cohort ideogram by the altered parts of each rebuilt chromosome (see [Highlighting Altered Parts](#highlighting-altered-parts)) |
 | `--cohort-ideogram`, `--cohort-fusions`, `--chromosome-pictures` | cohort ideogram and chromosome pictures (see [Fusion Tags](#fusion-tags)) |
@@ -399,7 +399,7 @@ event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;arms=segment
 
 Legends show the full name of each tag value (its vocabulary description). `--chromosome-pictures` adds banded chromosome pictures along the axis of the gain/loss and fusion graphs, and `--cohort-ideogram` draws `<output>_cohort_ideogram.png`: every chromosome as a banded ideogram, each in its own colour (`--plain-chromosomes` for grey bands), with the share of samples with a loss, a gain and a fusion breakpoint drawn to its right (`--cohort-lanes` picks which and in what order) (stacked by tag; `--cohort-fusions segments` counts every section of the rebuilt chromosomes instead of the junction ends; the default `auto` counts the altered parts while highlighting, else the junction ends), as in the Mitelman database cohort summaries (`plot_cohort_ideogram()` in `plot_cohort_ideogram.R`). `--genome-profile` draws the share of samples with a gain (up) and a loss (down) along the whole genome, and below it, taller, the share with a fusion stacked by tag, over coloured chromosome pictures (`plot_genome_profile()` in `plot_genome_profile.R`), and `-g -k` draws the breakpoint graph, one row per clone with a tick at every new breakpoint coloured by `--color-by` (`plot_breakpoint_graph()`; breakpoints are never coloured by the highlighted parts). The web app shows both cohort summaries with "Display Cohort Summaries", the breakpoint graph under the breakpoint table, and the FISH results on the main page.
 
-Without `--confirm` the reset options only print a warning and change nothing. Rule files have the columns `rule, match, key, value, description`; colour files have `key, value, color`. The web app has the same options under "Fusion tags": rules and colours uploaded there apply to that session only. `cluster_cytoconverter()` takes `category_key` (cluster on a tag key) and `color_key` (default `detail` when the fusion table has Tags).
+Without `--confirm` the reset options only print a warning and change nothing. Rule files have the columns `rule, match, key, value, description`; colour files have `key, value, color`. The web app has the same options under "Fusion tags and highlight filter": rules and colours uploaded there apply to that session only. `cluster_cytoconverter()` takes `category_key` (cluster on a tag key) and `color_key` (default `detail` when the fusion table has Tags).
 
 ### Highlighting Altered Parts
 
@@ -431,6 +431,7 @@ ideogram (`--cohort-fusions breakpoints`) is never highlighted.
 |---|---|---|
 | Use a ready-made filter (see below), or combine them | `--highlight-filter translocations,deletions` | `highlight_table(at, "part", filter = highlight_filter("translocations,deletions"))` |
 | Choose the parts to highlight by tag | `--highlight-filter part=foreign,part=deleted,part_group=multiplied` | `highlight_table(at, "part", filter = c("part=foreign", "part_group=multiplied"))` |
+| Highlight whole chromosomes changed in kind (rings, dicentric, tricentric ...) | `--highlight-filter qualitative` or `--highlight-filter shape=ring,centromeres=2` | `filter = c("shape=ring", "product=dicentric")` |
 | Highlight only some parts, e.g. translocations and deletions | `--highlight-filter part_group=translocated,part=deleted` | `filter = c("part_group=translocated", "part=deleted")` |
 | Change the default for a session | | `options(cytoconverter.highlight_filter = c("part_group=translocated", "part=deleted"))` |
 | Filter any table by its tags | | `filter_tags(result$Fusion_table, include = "group=exchange", exclude = "balance=balanced")` |
@@ -441,15 +442,29 @@ Ready-made filters (`highlight_presets()`): `all` (every altered part, the defau
 (balanced and unbalanced), `balanced`, `unbalanced` (material gained or lost: unbalanced translocated, deleted,
 multiplied and unknown material), `copy_number` (deleted and multiplied material), `deletions`, `multiplied`
 (dup, trp, qdp, isochromosomes, amplification), `foreign` (all material from other chromosomes),
-`insertions` and `inversions`. Names and `key=value` tags can be mixed, e.g. `copy_number,part=inverted`.
+`insertions` and `inversions`; and for whole chromosomes changed in kind, `qualitative` (rings, dicentric,
+tricentric, isochromosomes, acentric fragments, neocentromeres), `rings`, `dicentrics` (dicentric and tricentric),
+`isochromosomes`, `fragments` and `neocentromeres`. Names and `key=value` tags can be mixed, e.g. `copy_number,part=inverted`.
+
+`part` and `part_group` tags pick parts; any other tag of the rebuilt chromosome (`shape=ring`, `product=dicentric`,
+`centromeres=2`, `detail=idic`, `event=r` ...) picks whole chromosomes, so qualitative changes that alter no part can
+be highlighted: the parts of a matching chromosome are drawn as the kind of chromosome (part `ring`, `dicentric`,
+`tricentric`, `isochromosome`, `fragment`, `neocentromere` ..., part_group `whole_chromosome`; `chromosome_kind()`).
 
 The filter functions are in `modules/fusiontags.R` (`filter_tags()`, `filter_parts()`, `highlight_filter()`,
 `highlight_presets()`, `default_highlight_filter()`); `plot_ideogram_fusion()` and `plot_cohort_ideogram()` take `alterations`,
-`highlight` and `highlight_filter`. The web app has the same choices under "Highlight" (the ready-made filters, or a tick box
-for each part) and a download of the alteration table. The part colours are in
+`highlight` and `highlight_filter`. The web app has the same choices under Advanced options > "Fusion tags and highlight filter",
+next to the tag rules and colours they depend on: the ready-made filters, or "my own choice" with a tick box for
+each part and a list of values for every other tag key in the rules in use (your own rules add their own options).
+It shows the filter in use and what it highlights in the current results, and downloads the highlighted parts. The part colours are in
 `modules/fusion_tag_colors.tsv` and change like any other tag colour.
 
 To cluster your own cohort in one step (CytoConverter, clustering, tables and figures), use `run_cluster_example()` in `cluster_example.R`, or `Rscript cluster_example.R -i karyotypes.tsv -a annotation.tsv -o out_dir` (see `tests/cluster_example/README.md`).
+The `breakpoints` feature (also called `fusion`) adds every new breakpoint to the clustering: from the Breakpoint_table
+when it is given (`cluster_cytoconverter(..., breakpoints = result$Breakpoint_table)`, `cluster_example.R --breakpoints`,
+and the web app's "breakpoints" tick box), else from the junctions of the fusion table. In the web app a sample-groups
+TSV (header; sample id, then group columns such as cancer type) adds colour strips beside the heatmap, the groups
+to the cluster assignments, and a clusters-by-group table with the adjusted Rand index (the `annotation` argument).
 
 ### Fusion Visualization
 
