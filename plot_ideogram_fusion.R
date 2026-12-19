@@ -47,8 +47,9 @@
 #' @param highlight_filter which altered parts to highlight (filter_parts() in
 #'   modules/fusiontags.R); the others are drawn as original material.
 #'   "default" uses default_highlight_filter() (every altered part), NULL
-#'   also highlights every part. Deleted parts are not on
-#'   the rebuilt chromosome and are not drawn on the ideograms.
+#'   also highlights every part. Deleted parts are not on the rebuilt
+#'   chromosome: the involved view marks them on the normal homolog the
+#'   material is missing from.
 #' @return invisibly NULL; draws one page per clone on the open device
 #'
 #' @examples
@@ -72,8 +73,9 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
         if (identical(highlight_filter, "default")) highlight_filter <- mod_tags$default_highlight_filter()
         alterations <- mod_tags$filter_parts(as.data.frame(alterations, stringsAsFactors = FALSE, check.names = FALSE),
                                              highlight_filter)
-        # deleted parts are not on the rebuilt chromosome, so not drawn here
-        alterations <- alterations[!is.na(alterations$Segment) & nzchar(as.character(alterations$Segment)), , drop = FALSE]
+        # deleted parts are not on the rebuilt chromosome: they are marked on
+        # the normal homolog instead (involved view)
+        on_der <- !is.na(alterations$Segment) & nzchar(as.character(alterations$Segment))
         alterations$Start <- as.numeric(alterations$Start); alterations$End <- as.numeric(alterations$End)
         hl_value <- if (highlight == "part_group") alterations$Part_group else alterations$Part
         alterations$hl <- hl_value
@@ -84,7 +86,10 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
         hl_col <- stats::setNames(ctab$color[match(hl_vals, ctab$value)], hl_vals)
         hl_col[is.na(hl_col)] <- "#888888"
         hl_name <- tag_full_names(highlight, hl_vals)
+        deleted_parts <- alterations[!on_der & alterations$Part == "deleted", , drop = FALSE]
+        alterations <- alterations[on_der, , drop = FALSE]
     }
+    if (is.null(alterations)) deleted_parts <- NULL
 
     no_der <- is.null(derivative_table) || nrow(derivative_table) == 0
     if (no_der && !(view == "full" && length(karyotypes) > 0)) {
@@ -233,9 +238,8 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
             if (yk < ymin) { text(x0 + 0.2, yk, "...", adj = 0, cex = 0.62); break }
         }
         if (!is.null(alterations)) {
-            used <- unique(alterations$hl[alterations[["Sample ID"]] %in% d[["Sample ID"]] &
-                                          paste(alterations[["Sample ID"]], alterations$Fusion_ID) %in%
-                                          paste(d[["Sample ID"]], d$Fusion_ID)])
+            av <- rbind(alterations, deleted_parts)
+            used <- unique(av$hl[paste(av[["Sample ID"]], av$Fusion_ID) %in% paste(d[["Sample ID"]], d$Fusion_ID)])
             used <- names(hl_col)[names(hl_col) %in% used]
             if (length(used) > 0)
                 legend("bottom", legend = hl_name[match(used, names(hl_col))], fill = hl_col[used], cex = 0.65,
@@ -281,6 +285,18 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
             draw_segment(cx, w, y_top, normals[k], 0, chr_len[[normals[k]]], "+", scale)
             text(k - 0.5, y_top + 0.03, gsub("^chr", "", normals[k]), cex = 0.85, font = 2,
                  col = chromosome_label_color(normals[k], chr_col))
+            # material deleted from a derivative of this clone, marked on the
+            # normal homolog it is missing from
+            dl <- if (is.null(deleted_parts)) NULL else
+                deleted_parts[deleted_parts$Chr == normals[k] &
+                              paste(deleted_parts[["Sample ID"]], deleted_parts$Fusion_ID) %in%
+                              paste(d[["Sample ID"]], d$Fusion_ID), , drop = FALSE]
+            for (j in seq_len(NROW(dl))) {
+                pc <- hl_col[[dl$hl[j]]]
+                t1 <- y_top - dl$Start[j] * scale; t2 <- y_top - dl$End[j] * scale
+                rect(cx - w * 0.32, t2, cx - w * 0.12, t1, col = pc, border = NA)
+                rect(cx - w * 0.02, t2, cx + w * 1.02, t1, col = NA, border = pc, lwd = 2.2)
+            }
         }
         off <- 0
         if (show_normals) {

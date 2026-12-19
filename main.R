@@ -204,8 +204,8 @@ option_list = list(
         type="character",
         dest="highlight_filter",
         default="default",
-        help="Which altered parts to highlight: default or all (every altered part: translocated material of balanced and unbalanced translocations, other foreign, deleted, unknown, inverted, duplicated, triplicated ... material), or tags separated by commas, e.g. part=foreign,part=deleted,part_group=multiplied. Parts left out are drawn as original material.",
-        metavar="default|all|key=value,..."
+        help="Which altered parts to highlight: default or all (every altered part), a ready-made filter (translocations, balanced, unbalanced, copy_number, deletions, multiplied, foreign, insertions, inversions), key=value tags, or several of these separated by commas, e.g. translocations,deletions or copy_number,part=inverted. Parts left out are drawn as original material.",
+        metavar="default|preset|key=value,..."
     ),
     optparse::make_option(
         c("--chromosome-pictures"),
@@ -433,10 +433,8 @@ opt$highlight <- match.arg(tolower(opt$highlight), c("part", "part_group", "none
 ideo_fusion_table <- plot_fusion_table   # the ideograms' chromosome colours stay by --color-by
 highlighting <- opt$highlight != "none" && !is.null(result$Alteration_table) && NROW(result$Alteration_table) > 0
 # which altered parts are highlighted (filter_parts() in modules/fusiontags.R)
-highlight_filter <- switch(tolower(opt$highlight_filter),
-                           default = "default", all = NULL,
-                           trimws(strsplit(opt$highlight_filter, ",", fixed = TRUE)[[1]]))
-if (identical(highlight_filter, "default")) highlight_filter <- modules::use('modules/fusiontags.R')$default_highlight_filter()
+# (preset names such as translocations, copy_number ... and key=value tags)
+highlight_filter <- modules::use('modules/fusiontags.R')$highlight_filter(opt$highlight_filter)
 if (highlighting) {
     mod_fusiontags <- modules::use('modules/fusiontags.R')
     hl <- mod_fusiontags$highlight_table(result$Alteration_table, opt$highlight, filter = highlight_filter)

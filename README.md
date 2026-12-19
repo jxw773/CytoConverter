@@ -417,23 +417,30 @@ A filter chooses which altered parts are highlighted; by default every altered p
 deleted, unknown, inverted and multiplied material). Parts outside the filter are drawn as
 original material, in grey. The fusion graph is coloured by `part` (the original parts drawn first so altered
 parts sit on top, and deleted parts where the material is missing), the ideograms draw the parts in their
-colours beside each rebuilt chromosome and box the altered parts (deleted parts are not on the chromosome, so
-are not drawn there), and the cohort ideogram counts the highlighted parts. The breakpoint lane of the cohort
+colours beside each rebuilt chromosome and box the altered parts (deleted parts, which are not on the rebuilt
+chromosome, are marked on the normal homolog the material is missing from), and the cohort ideogram counts the highlighted parts. The breakpoint lane of the cohort
 ideogram (`--cohort-fusions breakpoints`) is never highlighted.
 
 | Task | Command line | R |
 |---|---|---|
-| Choose the parts to highlight | `--highlight-filter part=foreign,part=deleted,part_group=multiplied` | `highlight_table(at, "part", filter = c("part=foreign", "part_group=multiplied"))` |
+| Use a ready-made filter (see below), or combine them | `--highlight-filter translocations,deletions` | `highlight_table(at, "part", filter = highlight_filter("translocations,deletions"))` |
+| Choose the parts to highlight by tag | `--highlight-filter part=foreign,part=deleted,part_group=multiplied` | `highlight_table(at, "part", filter = c("part=foreign", "part_group=multiplied"))` |
 | Highlight only some parts, e.g. translocations and deletions | `--highlight-filter part_group=translocated,part=deleted` | `filter = c("part_group=translocated", "part=deleted")` |
 | Change the default for a session | | `options(cytoconverter.highlight_filter = c("part_group=translocated", "part=deleted"))` |
 | Filter any table by its tags | | `filter_tags(result$Fusion_table, include = "group=exchange", exclude = "balance=balanced")` |
 | Colour by the supergroups | `--highlight part_group` | `highlight_table(at, "part_group")` |
 | Colour whole chromosomes instead | `--highlight none` (colours by `--color-by`) | `retype_by_tag(result$Fusion_table, "detail")` |
 
-The filter functions are in `modules/fusiontags.R` (`filter_tags()`, `filter_parts()`,
-`default_highlight_filter()`); `plot_ideogram_fusion()` and `plot_cohort_ideogram()` take `alterations`,
-`highlight` and `highlight_filter`. The web app has the same choices under "Highlight" (a tick box for each
-part) and a download of the alteration table. The part colours are in
+Ready-made filters (`highlight_presets()`): `all` (every altered part, the default), `translocations`
+(balanced and unbalanced), `balanced`, `unbalanced` (material gained or lost: unbalanced translocated, deleted,
+multiplied and unknown material), `copy_number` (deleted and multiplied material), `deletions`, `multiplied`
+(dup, trp, qdp, isochromosomes, amplification), `foreign` (all material from other chromosomes),
+`insertions` and `inversions`. Names and `key=value` tags can be mixed, e.g. `copy_number,part=inverted`.
+
+The filter functions are in `modules/fusiontags.R` (`filter_tags()`, `filter_parts()`, `highlight_filter()`,
+`highlight_presets()`, `default_highlight_filter()`); `plot_ideogram_fusion()` and `plot_cohort_ideogram()` take `alterations`,
+`highlight` and `highlight_filter`. The web app has the same choices under "Highlight" (the ready-made filters, or a tick box
+for each part) and a download of the alteration table. The part colours are in
 `modules/fusion_tag_colors.tsv` and change like any other tag colour.
 
 To cluster your own cohort in one step (CytoConverter, clustering, tables and figures), use `run_cluster_example()` in `cluster_example.R`, or `Rscript cluster_example.R -i karyotypes.tsv -a annotation.tsv -o out_dir` (see `tests/cluster_example/README.md`).

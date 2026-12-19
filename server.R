@@ -119,6 +119,8 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
     }
     # which altered parts to highlight (the others are drawn as original material)
     highlight_filter <- function() {
+      p <- if (is.null(input$highlightpreset)) "all" else input$highlightpreset
+      if (p != "custom") return(mod_fusiontags$highlight_filter(p))
       if (is.null(input$highlightparts)) character(0) else paste0("part=", input$highlightparts)
     }
     alterations_for <- function(res) if (is.null(highlight_key())) NULL else res$Alteration_table

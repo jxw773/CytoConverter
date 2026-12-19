@@ -456,8 +456,77 @@ filter_tags <- function(x, include = NULL, exclude = NULL, keep = FALSE) {
 default_highlight_filter <- function() {
     f <- getOption("cytoconverter.highlight_filter")
     if (!is.null(f)) return(f)
-    c("part=translocated_balanced", "part=translocated_unbalanced", "part=foreign", "part=deleted",
-      "part=unknown", "part=inverted", "part=duplicated", "part=triplicated", "part=quadruplicated", "part=amplified")
+    highlight_presets()$all
+}
+
+#' Ready-made highlight filters
+#'
+#' Named filters for the highlighted parts, for \code{--highlight-filter},
+#' the web app and \code{highlight_filter()}:
+#' \itemize{
+#'   \item \code{all}: every altered part (the default)
+#'   \item \code{translocations}: translocated material, balanced and unbalanced
+#'   \item \code{balanced}: translocated material of balanced translocations
+#'   \item \code{unbalanced}: material gained or lost: unbalanced translocated,
+#'     deleted, multiplied and unknown material
+#'   \item \code{copy_number}: material lost or repeated on the chromosome
+#'     (deleted and multiplied: dup, trp, qdp, isochromosomes, amplification)
+#'   \item \code{deletions}: deleted material
+#'   \item \code{multiplied}: duplicated, triplicated, quadruplicated and
+#'     amplified material (dup, trp, qdp, i(), idic)
+#'   \item \code{foreign}: all material from another chromosome
+#'     (translocated, inserted, dicentric partner) and unknown material
+#'   \item \code{insertions}: inserted (foreign and unknown) material
+#'   \item \code{inversions}: inverted segments
+#' }
+#'
+#' @return named list of "key=value" filters
+#' @examples
+#' names(highlight_presets())
+#' highlight_presets()$copy_number
+highlight_presets <- function() {
+    all <- c("part=translocated_balanced", "part=translocated_unbalanced", "part=foreign", "part=deleted",
+             "part=unknown", "part=inverted", "part=duplicated", "part=triplicated", "part=quadruplicated",
+             "part=amplified")
+    list(all = all,
+         translocations = "part_group=translocated",
+         balanced = "part=translocated_balanced",
+         unbalanced = c("part=translocated_unbalanced", "part=deleted", "part_group=multiplied", "part=unknown"),
+         copy_number = c("part=deleted", "part_group=multiplied"),
+         deletions = "part=deleted",
+         multiplied = "part_group=multiplied",
+         foreign = c("part_group=translocated", "part_group=inserted"),
+         insertions = "part_group=inserted",
+         inversions = "part=inverted")
+}
+
+#' Build a highlight filter from preset names and tags
+#'
+#' @param x preset names (highlight_presets()) and "key=value" tags, in one
+#'   vector or one string separated by commas or "+", e.g.
+#'   "translocations,deletions" or "copy_number+part=inverted". "default"
+#'   is default_highlight_filter(); "all" alone means every altered part and
+#'   "none" no part.
+#' @return "key=value" strings for filter_parts() (an empty vector for
+#'   "none")
+#' @examples
+#' highlight_filter("translocations,deletions")
+#' highlight_filter("copy_number+part=inverted")
+highlight_filter <- function(x = "default") {
+    x <- trimws(unlist(strsplit(as.character(x), "[,+]")))
+    x <- x[nzchar(x)]
+    if (length(x) == 0 || identical(tolower(x), "default")) return(default_highlight_filter())
+    if (identical(tolower(x), "none")) return(character(0))
+    p <- highlight_presets()
+    out <- character(0)
+    for (v in x) {
+        if (tolower(v) == "default") out <- c(out, default_highlight_filter())
+        else if (tolower(v) %in% names(p)) out <- c(out, p[[tolower(v)]])
+        else if (grepl("=", v, fixed = TRUE)) out <- c(out, v)
+        else stop("unknown highlight filter '", v, "': use ", paste(c("default", "none", names(p)), collapse = ", "),
+                  " or key=value tags")
+    }
+    unique(out)
 }
 
 #' Apply a highlight filter to the altered parts
