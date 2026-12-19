@@ -1402,6 +1402,22 @@ CytoConverter <- function(
             res$Fusion_table <- mod_fusiontags$tags_for_fusion_table(as.data.frame(res$Fusion_table, check.names = FALSE,
                                                                                    stringsAsFactors = FALSE), res$Derivative_table)
     }
+    # altered parts of each rebuilt chromosome (foreign, inverted, duplicated ...),
+    # tagged part=...;part_group=... after the chromosome's own tags
+    if (count_fusions && !is.null(res$Derivative_table) && NROW(res$Derivative_table) > 0) {
+        bt <- tryCatch(mod_methods$band_table(build), error = function(e) NULL)
+        bidx <- if (is.null(bt)) NULL else mod_fusionpaths$make_band_index(bt)
+        at <- tryCatch(mod_fusionpaths$alteration_parts(res$Derivative_table, bidx), error = function(e) NULL)
+        if (!is.null(at) && NROW(at) > 0) {
+            pt <- paste0("part=", at$Part, ";part_group=", at$Part_group)
+            if ("Tags" %in% colnames(res$Derivative_table)) {
+                dk <- paste(res$Derivative_table[["Sample ID"]], res$Derivative_table$Fusion_ID)
+                tg <- res$Derivative_table$Tags[match(paste(at[["Sample ID"]], at$Fusion_ID), dk)]
+                at$Tags <- ifelse(is.na(tg) | !nzchar(tg), pt, paste0(tg, ";", pt))
+            } else at$Tags <- pt
+        }
+        res$Alteration_table <- at
+    }
     res$Tag_rules <- tag_set
     res
 }

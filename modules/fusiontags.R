@@ -400,6 +400,33 @@ retype_by_tag <- function(x, key) {
     x
 }
 
+#' Table of altered parts for the fusion graph
+#'
+#' Turns the Alteration_table into a fusion-graph table whose Type is
+#' "#<key>=<value>|chrom_N", so the graph colours each part by its tag: the
+#' altered parts (foreign, inverted, duplicated ...) in their own colours and
+#' the original material of the main chromosome in light grey, drawn first so
+#' the altered parts lie on top. Unknown material has no coordinates and is
+#' left out.
+#'
+#' @param alterations Alteration_table (with Tags)
+#' @param key "part" (default) or "part_group"
+#' @param original keep the original material (grey context); FALSE draws only
+#'   the altered parts
+#' @return data frame (Sample ID, Chr, Start, End, Type, Tags), or NULL when
+#'   there are no parts
+highlight_table <- function(alterations, key = "part", original = TRUE) {
+    if (is.null(alterations) || NROW(alterations) == 0) return(NULL)
+    a <- as.data.frame(alterations, stringsAsFactors = FALSE, check.names = FALSE)
+    a <- a[a$Chr != "?", , drop = FALSE]
+    if (!original) a <- a[a$Part != "original", , drop = FALSE]
+    if (nrow(a) == 0) return(NULL)
+    a <- a[order(a$Part != "original"), , drop = FALSE]
+    out <- retype_by_tag(a[, c("Sample ID", "Chr", "Start", "End", "Type", "Tags")], key)
+    rownames(out) <- NULL
+    out
+}
+
 #' Copy the tags of the rebuilt chromosomes onto a fusion table
 #'
 #' Rows are matched by Sample ID and the chromosome label of Type ("|chrom_N"

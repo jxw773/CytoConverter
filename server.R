@@ -105,6 +105,19 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       key <- if (is.null(input$colorby) || !nzchar(input$colorby)) "detail" else input$colorby
       mod_fusiontags$retype_by_tag(x, key)
     }
+    # highlighting of the altered parts (default part); NULL when off
+    highlight_key <- function() {
+      h <- if (is.null(input$highlight)) "part" else input$highlight
+      if (identical(h, "none")) NULL else h
+    }
+    # fusion graph table: the altered parts when highlighting, else the
+    # fusion table coloured by the chosen tag key
+    fusion_graph_table <- function(res) {
+      h <- highlight_key()
+      hl <- if (is.null(h)) NULL else mod_fusiontags$highlight_table(res$Alteration_table, h)
+      if (is.null(hl)) colour_by(res[[3]]) else hl
+    }
+    alterations_for <- function(res) if (is.null(highlight_key())) NULL else res$Alteration_table
     # this session's colours, for one drawing only (other sessions keep theirs)
     session_colors <- function(env = parent.frame()) {
       op <- options(cytoconverter.fusion_colors = tag_state$colors)
@@ -118,12 +131,21 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         gl <- do.call(rbind, lapply(runs, function(r) as.data.frame(r$Result, check.names = FALSE)))
         bp <- do.call(rbind, lapply(runs, function(r) r$Breakpoint_table))
         ft <- do.call(rbind, lapply(runs, function(r) r$Fusion_table))
-        mode <- if (identical(input$cohortfusions, "segments") && NROW(ft) > 0) "segments" else "breakpoints"
+        at <- do.call(rbind, lapply(runs, function(r) r$Alteration_table))
+        hk <- highlight_key()
+        hl_on <- !is.null(hk) && NROW(at) > 0
+        mode <- switch(if (is.null(input$cohortfusions)) "auto" else input$cohortfusions,
+                       auto = if (hl_on) "segments" else "breakpoints",
+                       segments = if (NROW(ft) > 0) "segments" else "breakpoints",
+                       "breakpoints")
         session_colors()
         key <- if (is.null(input$colorby) || !nzchar(input$colorby)) "detail" else input$colorby
         plot_cohort_ideogram(gl, bp, ref_list = build_in_use(), color_key = key, file = file,
                              fusions = mode, fusion_table = ft,
-                             title = "CytoConverter cohort: gains, losses and fusion breakpoints")
+                             alterations = if (hl_on) at else NULL, highlight = if (hl_on) hk else "none",
+                             title = paste0("CytoConverter cohort: gains, losses and ",
+                                            if (mode == "breakpoints") "fusion breakpoints"
+                                            else if (hl_on) "altered parts of rebuilt chromosomes" else "rebuilt chromosomes"))
       }
     )
     output$downloadTagDoc <- downloadHandler(
@@ -267,6 +289,19 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         }
       )
       
+      # altered parts of the rebuilt chromosomes (foreign, inverted, duplicated ...)
+      output$downloadAlterations <- downloadHandler(
+        filename = function() { "CytoConverter_Altered_Parts.txt" },
+        content = function(file) {
+          a <- switch(input$dataset,
+                      "Both" = rbind(CytotableString()$Alteration_table, CytotableFile()$Alteration_table),
+                      "Text" = CytotableString()$Alteration_table,
+                      "File" = CytotableFile()$Alteration_table)
+          if (is.null(a)) a <- data.frame()
+          write.table(a, file, quote = F, sep = '\t', row.names = F)
+        }
+      )
+
       output$downloadFishData <- downloadHandler(
         filename = function() {
           paste('CytoConverter_FISH_Results', '.txt', sep='')
@@ -504,7 +539,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
           
           # Use the new plot_cyto_graph_fusion function with automatic color assignment
           session_colors()
-          plot_cyto_graph_fusion(cyto_list=colour_by(CytotableString()[[3]]),
+          plot_cyto_graph_fusion(cyto_list=fusion_graph_table(CytotableString()),
                                  ref_list=build_in_use(),
                                  include_normals_graph=input$radio5,
                                  chromosome_pictures=isTRUE(input$chrompics == "TRUE"),
@@ -524,7 +559,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
           
           # Use the new plot_cyto_graph_fusion function with automatic color assignment
           session_colors()
-          plot_cyto_graph_fusion(cyto_list=colour_by(CytotableFile()[[3]]),
+          plot_cyto_graph_fusion(cyto_list=fusion_graph_table(CytotableFile()),
                                  ref_list=build_in_use(),
                                  include_normals_graph=input$radio5,
                                  chromosome_pictures=isTRUE(input$chrompics == "TRUE"),
@@ -572,7 +607,8 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         session_colors()
         plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = build_in_use(),
                              samples = input$ideogram_clone_text,
-                             karyotypes = kary, view = ideogram_view())
+                             karyotypes = kary, view = ideogram_view(),
+                             alterations = alterations_for(res), highlight = if (is.null(highlight_key())) "none" else highlight_key())
       }, height = 760, width = "auto")
       
       output$ideogram_file <- renderPlot({
@@ -582,7 +618,8 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         session_colors()
         plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = build_in_use(),
                              samples = input$ideogram_clone_file,
-                             karyotypes = kary, view = ideogram_view())
+                             karyotypes = kary, view = ideogram_view(),
+                             alterations = alterations_for(res), highlight = if (is.null(highlight_key())) "none" else highlight_key())
       }, height = 760, width = "auto")
       
       output$downloadIdeograms <- downloadHandler(
@@ -598,7 +635,8 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
             if (length(ideogram_clones(res, kary)) > 0) {
               session_colors()
               plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = build_in_use(),
-                                   karyotypes = kary, view = ideogram_view())
+                                   karyotypes = kary, view = ideogram_view(),
+                                   alterations = alterations_for(res), highlight = if (is.null(highlight_key())) "none" else highlight_key())
             }
           }
           grDevices::dev.off()

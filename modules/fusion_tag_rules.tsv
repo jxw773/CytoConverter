@@ -369,6 +369,20 @@ vocabulary		detail	fis	centric fission
 vocabulary		detail	neo	neocentric chromosome
 vocabulary		detail	add	additional material of unknown origin
 vocabulary		detail	der	derivative chromosome (several changes)
+vocabulary		part		part of a rebuilt chromosome, compared with the normal chromosome it is built on
+vocabulary		part	original	original material of the main chromosome
+vocabulary		part	foreign	foreign material inserted from another chromosome
+vocabulary		part	unknown	inserted material of unknown origin
+vocabulary		part	inverted	inverted segment
+vocabulary		part	duplicated	duplicated segment (2 copies on the chromosome)
+vocabulary		part	triplicated	triplicated segment (3 copies)
+vocabulary		part	quadruplicated	quadruplicated segment (4 copies)
+vocabulary		part	amplified	amplified segment (5 or more copies)
+vocabulary		part_group		supergroup of the part
+vocabulary		part_group	original	original chromosome material
+vocabulary		part_group	inserted	inserted material (foreign or unknown)
+vocabulary		part_group	rearranged	rearranged material (inverted)
+vocabulary		part_group	multiplied	multiplied material (duplicated, triplicated or more)
 descriptor	translocation_balanced	detail	t_balanced	
 descriptor	derivative_chrom::translocation	detail	der_t	
 descriptor	derivative_chrom::whole_arm_translocation	detail	der_t_whole_arm	

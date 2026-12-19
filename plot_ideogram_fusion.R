@@ -36,6 +36,14 @@
 #'   that clone, printed under the title; needed for the "full" view (see
 #'   clone_karyotypes() to build it from sample-level karyotypes)
 #' @param view "involved", "derivatives" or "full"
+#' @param alterations result$Alteration_table: the parts of each rebuilt
+#'   chromosome (original, foreign, inverted, duplicated ...). With it, the
+#'   altered parts are highlighted: the bar left of each derivative is drawn
+#'   part by part in the colour of its tag value, and each altered part is
+#'   boxed in that colour on the chromosome. NULL draws the bar in the colour
+#'   of the whole chromosome, as before.
+#' @param highlight tag key of the parts to colour: "part" (default) or
+#'   "part_group"; "none" turns the highlighting off
 #' @return invisibly NULL; draws one page per clone on the open device
 #'
 #' @examples
@@ -48,9 +56,25 @@
 #' }
 plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list = "GRCh38",
                                  samples = NULL, karyotypes = NULL,
-                                 view = c("involved", "derivatives", "full")) {
+                                 view = c("involved", "derivatives", "full"),
+                                 alterations = NULL, highlight = "part") {
     source("modules/fusion_colors.R", local = TRUE)
     view <- match.arg(view)
+    if (is.null(highlight) || identical(highlight, "none") || is.null(alterations) || NROW(alterations) == 0) {
+        alterations <- NULL
+    } else {
+        alterations <- as.data.frame(alterations, stringsAsFactors = FALSE, check.names = FALSE)
+        alterations$Start <- as.numeric(alterations$Start); alterations$End <- as.numeric(alterations$End)
+        hl_value <- if (highlight == "part_group") alterations$Part_group else alterations$Part
+        alterations$hl <- hl_value
+        ctab <- fusion_color_table()
+        ctab <- ctab[ctab$key == highlight, , drop = FALSE]
+        hl_vals <- intersect(ctab$value, unique(hl_value))
+        hl_vals <- c(hl_vals, setdiff(unique(hl_value), hl_vals))
+        hl_col <- stats::setNames(ctab$color[match(hl_vals, ctab$value)], hl_vals)
+        hl_col[is.na(hl_col)] <- "#888888"
+        hl_name <- tag_full_names(highlight, hl_vals)
+    }
 
     no_der <- is.null(derivative_table) || nrow(derivative_table) == 0
     if (no_der && !(view == "full" && length(karyotypes) > 0)) {
@@ -132,8 +156,10 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
         x <- x[order(as.numeric(x$Segment)), , drop = FALSE]
         col <- color_of(x$Type[1])
         y <- y_top
+        seg_top <- numeric(nrow(x)); seg_h <- numeric(nrow(x))
         for (s in seq_len(nrow(x))) {
             h <- draw_segment(cx, w, y, x$Chr[s], x$Start[s], x$End[s], x$Strand[s], scale)
+            seg_top[s] <- y; seg_h[s] <- h
             if (seg_labels) {
                 lab <- gsub("^chr", "", x$Chr[s])
                 text(cx + w + 0.03, y - h / 2, paste0(lab, if (x$Strand[s] == "-") " rev" else ""),
@@ -156,7 +182,27 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
         }
         pad <- w * 0.06
         rect(cx - pad, y - 0.004, cx + w + pad, y_top + 0.004, border = col, lwd = lwd)
-        rect(cx - w * 0.28, y, cx - w * 0.16, y_top, col = col, border = NA)
+        parts <- if (is.null(alterations)) NULL else
+            alterations[alterations[["Sample ID"]] == x[["Sample ID"]][1] & alterations$Fusion_ID == x$Fusion_ID[1], , drop = FALSE]
+        if (is.null(parts) || nrow(parts) == 0) {
+            rect(cx - w * 0.28, y, cx - w * 0.16, y_top, col = col, border = NA)
+        } else {
+            # the bar left of the chromosome, part by part, in the colour of the
+            # part's tag value; altered parts are also boxed on the chromosome
+            for (k in seq_len(nrow(parts))) {
+                s <- match(as.character(parts$Segment[k]), as.character(x$Segment))
+                if (is.na(s)) next
+                if (x$Chr[s] == "?") { t1 <- seg_top[s]; t2 <- seg_top[s] - seg_h[s] } else {
+                    off1 <- if (x$Strand[s] == "+") parts$Start[k] - x$Start[s] else x$End[s] - parts$End[k]
+                    off2 <- if (x$Strand[s] == "+") parts$End[k] - x$Start[s] else x$End[s] - parts$Start[k]
+                    t1 <- seg_top[s] - off1 * scale; t2 <- seg_top[s] - off2 * scale
+                }
+                pc <- hl_col[[parts$hl[k]]]
+                rect(cx - w * 0.32, t2, cx - w * 0.12, t1, col = pc, border = NA)
+                if (parts$Part[k] != "original")
+                    rect(cx - w * 0.02, t2, cx + w * 1.02, t1, col = NA, border = pc, lwd = 2.2)
+            }
+        }
         if (grepl("ring", x$Rebuilt[1])) {
             arrows(cx + w + w * 0.37, y, cx + w + w * 0.37, y_top, code = 3, length = 0.04, col = col, lwd = 1.2)
         }
@@ -175,6 +221,15 @@ plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list
                  adj = 0, cex = 0.62, family = "mono")
             yk <- yk - 0.035
             if (yk < ymin) { text(x0 + 0.2, yk, "...", adj = 0, cex = 0.62); break }
+        }
+        if (!is.null(alterations)) {
+            used <- unique(alterations$hl[alterations[["Sample ID"]] %in% d[["Sample ID"]] &
+                                          paste(alterations[["Sample ID"]], alterations$Fusion_ID) %in%
+                                          paste(d[["Sample ID"]], d$Fusion_ID)])
+            used <- names(hl_col)[names(hl_col) %in% used]
+            if (length(used) > 0)
+                legend("bottom", legend = hl_name[match(used, names(hl_col))], fill = hl_col[used], cex = 0.65,
+                       title = paste0("Parts (tag: ", highlight, ")"), bty = "o", inset = 0.005)
         }
         types <- unique(sapply(unique(d$Type), type_of))
         if (length(types) > 0) {

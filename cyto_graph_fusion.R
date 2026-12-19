@@ -202,7 +202,10 @@ cyto_graph_fusion<-function(cyto_list,ref_list="GRCh38",include_normals_graph=F,
   ##calculate x coords and y coords according to y_coord_list by resorting cytolist
   if(length(y_coordlist)>0 && nrow(cyto_list)>1 )
   {
-    cyto_list<-cyto_list[order(cyto_list[,1],y_coordlist[,1]),]
+    # rows in the order of y_coordlist (grouped by sample, in input order), so
+    # each row is drawn on its own sample's line (sorting by name here put rows
+    # on the wrong line when the ids were not in alphabetical order)
+    cyto_list<-cyto_list[y_coordlist[,1],]
     
   }
   

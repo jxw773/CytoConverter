@@ -55,7 +55,7 @@ For fusion analysis and graphs from the command line (run from the repository fo
 Rscript main.R -i cyto_fusion_examples.txt -o results.tsv -f -g -d
 ```
 This writes `results.tsv` (gains and losses), the fusion tables next to it
-(`results_fusion_table.tsv`, `_derivatives.tsv`, `_junctions.tsv`, `_fusion_notes.tsv`), the gain/loss
+(`results_fusion_table.tsv`, `_derivatives.tsv`, `_junctions.tsv`, `_fusion_notes.tsv`, `_alterations.tsv`), the gain/loss
 and fusion graphs (`results_gainloss.png`, `results_fusion.png`) and the ideograms (`results_ideograms.pdf`).
 
 The same in R:
@@ -97,6 +97,7 @@ option, run `main.R` directly (`Rscript main.R --help` lists them all):
 | `-k`, `--breakpoints` | also write `<output>_breakpoints.tsv` (every new chromosome breakpoint) |
 | `-g`, `--graph` | gain/loss graph `<output>_gainloss.png`, plus `<output>_fusion.png` with `-f` |
 | `-d`, `--ideogram`, `-v`, `--view` | ideograms of each clone `<output>_ideograms.pdf` (views involved, derivatives, full) |
+| `--highlight` | part (default), part_group or none: colour the fusion graph, ideograms and cohort ideogram by the altered parts of each rebuilt chromosome (see [Highlighting Altered Parts](#highlighting-altered-parts)) |
 | `--cohort-ideogram`, `--cohort-fusions`, `--chromosome-pictures` | cohort ideogram and chromosome pictures (see [Fusion Tags](#fusion-tags)) |
 | `-m`, `--mixed` | auto (default), yes or no: run each technique of a mixed result (karyotype, ish, arr, rsa, ogm, seq) with its own parser; writes `<output>_methods.tsv` and, for FISH, `<output>_fish.tsv` |
 | `-s`, `--segments` | auto (default), yes or no: run abnormalities written without a chromosome count, e.g. `del(5)(q13q33)`, on a nominal 46,XX/XY |
@@ -252,7 +253,8 @@ The code is split into "modules" (loaded with `modules::use`) and stand-alone sc
   utils.R  positionSorter()  mergeIntOverlap()  detectAdd()
 
   Result list: Result, Error_log, Fusion_table, Derivative_table, Fusion_junctions,
-               Fusion_notes, Breakpoint_table, Method_table, Fish_table, Tag_rules
+               Fusion_notes, Breakpoint_table, Alteration_table, Method_table,
+               Fish_table, Tag_rules
       │
       ├──► cyto_graph.R + plot_cyto_graph.R                 gain/loss graph
       ├──► cyto_graph_fusion.R + plot_cyto_graph_fusion.R   fusion graph
@@ -336,6 +338,8 @@ list gets:
 - **Fusion_junctions**: each junction between two segments, listed once (e.g. chr9 q34 :: chr22 q11.2).
 - **Fusion_notes**: abnormalities that could not be rebuilt, with the reason.
 - **Breakpoint_table**: every new chromosome breakpoint (both ends of each junction, and new ends that are breaks).
+- **Alteration_table**: each rebuilt chromosome split into parts, with what each part is compared with the
+  normal chromosome (`part` and `part_group` tags, see [Highlighting Altered Parts](#highlighting-altered-parts)).
 
 ### Using Fusion Analysis
 
@@ -387,9 +391,33 @@ event=t;product=derivative;role=partner;chromosomes=2;centromeres=1;arms=segment
 | Keep your colours for every run | `--save-colors my_colors.tsv` | `set_fusion_colors("my_colors.tsv", save = TRUE)` |
 | Back to the original colours (saved colours are lost) | `--reset-colors --confirm` | `reset_fusion_colors(confirm = TRUE)` |
 
-Legends show the full name of each tag value (its vocabulary description). `--chromosome-pictures` adds banded chromosome pictures along the axis of the gain/loss and fusion graphs, and `--cohort-ideogram` draws `<output>_cohort_ideogram.png`: every chromosome as a banded ideogram with the share of samples with a loss (left), a gain (right) and a fusion breakpoint (stacked by tag; `--cohort-fusions segments` counts every section of the rebuilt chromosomes instead of the junction ends), as in the Mitelman database cohort summaries (`plot_cohort_ideogram()` in `plot_cohort_ideogram.R`; also a download in the web app).
+Legends show the full name of each tag value (its vocabulary description). `--chromosome-pictures` adds banded chromosome pictures along the axis of the gain/loss and fusion graphs, and `--cohort-ideogram` draws `<output>_cohort_ideogram.png`: every chromosome as a banded ideogram with the share of samples with a loss (left), a gain (right) and a fusion breakpoint (stacked by tag; `--cohort-fusions segments` counts every section of the rebuilt chromosomes instead of the junction ends; the default `auto` counts the altered parts while highlighting, else the junction ends), as in the Mitelman database cohort summaries (`plot_cohort_ideogram()` in `plot_cohort_ideogram.R`; also a download in the web app).
 
 Without `--confirm` the reset options only print a warning and change nothing. Rule files have the columns `rule, match, key, value, description`; colour files have `key, value, color`. The web app has the same options under "Fusion tags": rules and colours uploaded there apply to that session only. `cluster_cytoconverter()` takes `category_key` (cluster on a tag key) and `color_key` (default `detail` when the fusion table has Tags).
+
+### Highlighting Altered Parts
+
+By default the graphs show what is new in each rebuilt chromosome rather than the whole chromosome. Each
+rebuilt chromosome is split into parts (`alteration_parts()` in `modules/fusionpaths.R`; the
+`Alteration_table`, `<output>_alterations.tsv` with `-f`). The main chromosome is the chromosome of the segment
+with the active centromere, and each part gets a `part` tag:
+
+| part | part_group | meaning |
+|---|---|---|
+| original | original | material of the main chromosome in its normal orientation and copy number |
+| foreign | inserted | material from another chromosome (translocated or inserted) |
+| unknown | inserted | material of unknown origin (`add`, `der(?)`, `?` segments) |
+| inverted | rearranged | main-chromosome material in the opposite orientation |
+| duplicated, triplicated, quadruplicated, amplified | multiplied | a region present 2, 3, 4 or 5+ times on the chromosome; only that region is marked, on every copy |
+
+The fusion graph is coloured by `part` (the original parts in light grey, drawn first so altered parts sit on
+top), the ideograms draw the parts in their colours beside each rebuilt chromosome and box the altered parts,
+and the cohort ideogram counts the altered parts. `--highlight part_group` uses the four supergroups, and
+`--highlight none` goes back to colouring whole chromosomes by `--color-by`. In R:
+`highlight_table(result$Alteration_table, "part")` gives a table for `plot_cyto_graph_fusion()`, and
+`plot_ideogram_fusion()` and `plot_cohort_ideogram()` take `alterations` and `highlight`. The web app has the
+same choice under "Highlight" and a download of the alteration table. The part colours are in
+`modules/fusion_tag_colors.tsv` and change like any other tag colour.
 
 To cluster your own cohort in one step (CytoConverter, clustering, tables and figures), use `run_cluster_example()` in `cluster_example.R`, or `Rscript cluster_example.R -i karyotypes.tsv -a annotation.tsv -o out_dir` (see `tests/cluster_example/README.md`).
 

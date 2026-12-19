@@ -49,3 +49,15 @@ shape	linear	#6a4ce2
 shape	ring	#00b894	
 material	identified	#6a4ce2	
 material	unknown	#8a8a8a	
+part	original	#c4c4c4	part: original material of the main chromosome (context)
+part	foreign	#3f5fe4	part: foreign material from another chromosome
+part	unknown	#8a8a8a	part: material of unknown origin
+part	inverted	#00a3a3	part: inverted segment
+part	duplicated	#d39a00	part: duplicated segment
+part	triplicated	#dd4a1a	part: triplicated segment
+part	quadruplicated	#b0186a	part: quadruplicated segment
+part	amplified	#5e3b8c	part: amplified segment
+part_group	original	#c4c4c4	part group: original material
+part_group	inserted	#3f5fe4	part group: inserted material
+part_group	rearranged	#00a3a3	part group: rearranged material
+part_group	multiplied	#dd4a1a	part group: multiplied material

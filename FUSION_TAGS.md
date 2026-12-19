@@ -213,6 +213,32 @@ descriptor with no rule: add one
 |---|---|---|
 | `yes` | no descriptor rule matched | default |
 
+### part
+
+part of a rebuilt chromosome, compared with the normal chromosome it is built on
+
+| Value | Meaning | Source |
+|---|---|---|
+| `original` | original material of the main chromosome | default |
+| `foreign` | foreign material inserted from another chromosome | default |
+| `unknown` | inserted material of unknown origin | default |
+| `inverted` | inverted segment | default |
+| `duplicated` | duplicated segment (2 copies on the chromosome) | default |
+| `triplicated` | triplicated segment (3 copies) | default |
+| `quadruplicated` | quadruplicated segment (4 copies) | default |
+| `amplified` | amplified segment (5 or more copies) | default |
+
+### part_group
+
+supergroup of the part
+
+| Value | Meaning | Source |
+|---|---|---|
+| `original` | original chromosome material | default |
+| `inserted` | inserted material (foreign or unknown) | default |
+| `rearranged` | rearranged material (inverted) | default |
+| `multiplied` | multiplied material (duplicated, triplicated or more) | default |
+
 ## Descriptor rules
 
 | Descriptor | Tag | Source |
@@ -334,6 +360,18 @@ intrachromosomal green, copy change yellow, centromere red and orange, unidentif
 | shape | `ring` | `#00b894` | default |
 | material | `identified` | `#6a4ce2` | default |
 | material | `unknown` | `#8a8a8a` | default |
+| part | `original` | `#c4c4c4` | default |
+| part | `foreign` | `#3f5fe4` | default |
+| part | `unknown` | `#8a8a8a` | default |
+| part | `inverted` | `#00a3a3` | default |
+| part | `duplicated` | `#d39a00` | default |
+| part | `triplicated` | `#dd4a1a` | default |
+| part | `quadruplicated` | `#b0186a` | default |
+| part | `amplified` | `#5e3b8c` | default |
+| part_group | `original` | `#c4c4c4` | default |
+| part_group | `inserted` | `#3f5fe4` | default |
+| part_group | `rearranged` | `#00a3a3` | default |
+| part_group | `multiplied` | `#dd4a1a` | default |
 
 Values without a colour take the palette in the order the vocabulary declares them, so a value
 keeps its colour in every cohort; a chromosome without the key is grey (`none`).

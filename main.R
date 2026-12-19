@@ -187,9 +187,17 @@ option_list = list(
         c("--cohort-fusions"),
         type="character",
         dest="cohort_fusions",
-        default="breakpoints",
-        help="What the fusion lane of --cohort-ideogram counts: breakpoints (default, the junction ends) or segments (every section of the rebuilt chromosomes, from the fusion table).",
-        metavar="breakpoints|segments"
+        default="auto",
+        help="What the fusion lane of --cohort-ideogram counts: breakpoints (the junction ends), segments (the rebuilt chromosomes: their altered parts with --highlight, every section with --highlight none) or auto (default: segments while highlighting, else breakpoints).",
+        metavar="auto|breakpoints|segments"
+    ),
+    optparse::make_option(
+        c("--highlight"),
+        type="character",
+        dest="highlight",
+        default="part",
+        help="Highlight the altered parts of the rebuilt chromosomes in the graphs (default part): foreign material inserted from another chromosome, inverted, duplicated, triplicated ... segments each in their own colour, the original material of the main chromosome in grey. part_group colours the supergroups (inserted, rearranged, multiplied); none colours whole chromosomes by --color-by instead. Needs -f.",
+        metavar="part|part_group|none"
     ),
     optparse::make_option(
         c("--chromosome-pictures"),
@@ -395,6 +403,7 @@ if (opt$fusions) {
     write_tsv(result$Derivative_table, "_derivatives.tsv")
     write_tsv(result$Fusion_junctions, "_junctions.tsv")
     write_tsv(result$Fusion_notes, "_fusion_notes.tsv")
+    write_tsv(result$Alteration_table, "_alterations.tsv")
 }
 if (opt$breakpoints) write_tsv(result$Breakpoint_table, "_breakpoints.tsv")
 if (!is.null(opt$tag_doc) && !is.null(result$Tag_rules)) {
@@ -410,6 +419,15 @@ if (opt$color_by != "type") {
     mod_fusiontags <- modules::use('modules/fusiontags.R')
     plot_fusion_table <- mod_fusiontags$retype_by_tag(plot_fusion_table, opt$color_by)
     plot_derivatives <- mod_fusiontags$retype_by_tag(plot_derivatives, opt$color_by)
+}
+# highlight the altered parts (default): the fusion graph colours each part
+opt$highlight <- match.arg(tolower(opt$highlight), c("part", "part_group", "none"))
+ideo_fusion_table <- plot_fusion_table   # the ideograms' chromosome colours stay by --color-by
+highlighting <- opt$highlight != "none" && !is.null(result$Alteration_table) && NROW(result$Alteration_table) > 0
+if (highlighting) {
+    mod_fusiontags <- modules::use('modules/fusiontags.R')
+    hl <- mod_fusiontags$highlight_table(result$Alteration_table, opt$highlight)
+    if (!is.null(hl)) plot_fusion_table <- hl
 }
 
 if (opt$graph) {
@@ -434,11 +452,18 @@ if (opt$graph) {
 
 if (opt$cohort_ideogram && nrow(as.data.frame(result$Result)) > 0) {
     source("plot_cohort_ideogram.R")
+    cohort_mode <- switch(match.arg(opt$cohort_fusions, c("auto", "breakpoints", "segments")),
+                          auto = if (highlighting) "segments" else "breakpoints",
+                          breakpoints = "breakpoints", segments = "segments")
     plot_cohort_ideogram(result$Result, result$Breakpoint_table, ref_list = opt$build,
                          color_key = opt$color_by, n_samples = length(unique(input_m[, 1])),
-                         fusions = match.arg(opt$cohort_fusions, c("breakpoints", "segments")),
+                         fusions = cohort_mode,
                          fusion_table = result$Fusion_table,
-                         title = paste0(basename(stem), ": gains, losses and fusion breakpoints"),
+                         alterations = if (highlighting) result$Alteration_table else NULL,
+                         highlight = opt$highlight,
+                         title = paste0(basename(stem), ": gains, losses and ",
+                                        if (cohort_mode == "breakpoints") "fusion breakpoints"
+                                        else if (highlighting) "altered parts of rebuilt chromosomes" else "rebuilt chromosomes"),
                          file = paste0(stem, "_cohort_ideogram.png"))
 }
 
@@ -448,7 +473,9 @@ if (opt$ideogram) {
     # titles and the whole-set view
     kary <- clone_karyotypes(input_m[, 1], input_m[, 2])
     grDevices::pdf(paste0(stem, "_ideograms.pdf"), width=11, height=8.5)
-    plot_ideogram_fusion(plot_derivatives, plot_fusion_table, ref_list=opt$build,
-                         karyotypes=kary, view=opt$view)
+    plot_ideogram_fusion(plot_derivatives, ideo_fusion_table, ref_list=opt$build,
+                         karyotypes=kary, view=opt$view,
+                         alterations = if (highlighting) result$Alteration_table else NULL,
+                         highlight = opt$highlight)
     grDevices::dev.off()
 }

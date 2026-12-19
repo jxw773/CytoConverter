@@ -1426,6 +1426,8 @@ build_sample <- function(cyto_ref_table, cyto_sample, sample_id, translocs = lis
                 Neocentromere = if (is.null(attr(p, "neo"))) rep("", nrow(p)) else
                     ifelse(seq_len(nrow(p)) == min(attr(p, "neo")$row, nrow(p)),
                            paste0("chr", attr(p, "neo")$chr, ":", attr(p, "neo")$pos), ""),
+                # TRUE on the segment that carries the active centromere
+                Centromere = as.logical(p$cen),
                 check.names = FALSE, stringsAsFactors = FALSE
             )
             j <- path_junctions(p)
@@ -1459,7 +1461,8 @@ build_sample <- function(cyto_ref_table, cyto_sample, sample_id, translocs = lis
         m <- as.data.frame(matrix(nrow = 0, ncol = length(cols))); colnames(m) <- cols; m
     } else do.call(rbind, l)
     dcols <- c("Sample ID", "Fusion_ID", "Abnormality", "Copies", "Added", "Segment", "Chr",
-               "Start", "End", "Strand", "Start_band", "End_band", "Type", "Replaces", "Rebuilt", "Neocentromere")
+               "Start", "End", "Strand", "Start_band", "End_band", "Type", "Replaces", "Rebuilt", "Neocentromere",
+               "Centromere")
     jcols <- c("Sample ID", "Fusion_ID", "Abnormality", "Junction", "Chr_A", "Pos_A",
                "Chr_B", "Pos_B", "Type")
     notes_df <- if (length(notes) == 0) {
@@ -1677,4 +1680,112 @@ breakpoint_table <- function(derivatives, junctions, bidx) {
         check.names = FALSE, stringsAsFactors = FALSE)
     rownames(out) <- NULL
     out
+}
+
+#' Altered parts of the rebuilt chromosomes
+#'
+#' Splits every rebuilt chromosome into parts and says, for each part, how it
+#' differs from the normal chromosome it is built on (the main chromosome: the
+#' one whose centromere it carries). A part is
+#' \itemize{
+#'   \item \code{original}: material of the main chromosome, once and in its
+#'     usual orientation;
+#'   \item \code{foreign}: material of another chromosome (the piece inserted or
+#'     translocated into the main chromosome, the partner of a dicentric ...);
+#'   \item \code{unknown}: unidentified material (add, ?, hsr);
+#'   \item \code{inverted}: main-chromosome material in the opposite orientation
+#'     to the rest of it (inv; the orientation of the first main-chromosome
+#'     segment along the derivative is taken as the usual one);
+#'   \item \code{duplicated}, \code{triplicated}, \code{quadruplicated},
+#'     \code{amplified}: main-chromosome material present 2, 3, 4 or more times
+#'     on the chromosome (dup, trp, qdp, i(), idic ...). Only the repeated
+#'     region is marked, every copy of it, not the whole chromosome.
+#' }
+#' and belongs to a part_group: original, inserted (foreign and unknown
+#' material), rearranged (inverted) or multiplied. A segment is split where the
+#' number of copies changes, so a part never mixes two kinds.
+#'
+#' @param derivatives Derivative_table (with its Centromere column)
+#' @param bidx band index (make_band_index()), for the band names; NULL leaves
+#'   them empty
+#' @return data frame, one row per part, in segment order: Sample ID,
+#'   Fusion_ID, Abnormality, Segment, Chr, Start, End, Strand, Start_band,
+#'   End_band, Main_chr, Part, Part_group, Copies_on_chromosome, Type
+alteration_parts <- function(derivatives, bidx = NULL) {
+    cols <- c("Sample ID", "Fusion_ID", "Abnormality", "Segment", "Chr", "Start", "End", "Strand",
+              "Start_band", "End_band", "Main_chr", "Part", "Part_group", "Copies_on_chromosome", "Type")
+    empty <- as.data.frame(matrix(character(0), nrow = 0, ncol = length(cols)), stringsAsFactors = FALSE)
+    colnames(empty) <- cols
+    if (is.null(derivatives) || NROW(derivatives) == 0) return(empty)
+    d <- as.data.frame(derivatives, stringsAsFactors = FALSE, check.names = FALSE)
+    d$Start <- as.numeric(d$Start); d$End <- as.numeric(d$End)
+    cen <- if ("Centromere" %in% colnames(d)) as.logical(d$Centromere) else rep(NA, nrow(d))
+    group_of <- c(original = "original", foreign = "inserted", unknown = "inserted", inverted = "rearranged",
+                  duplicated = "multiplied", triplicated = "multiplied", quadruplicated = "multiplied",
+                  amplified = "multiplied")
+    multi <- function(n) ifelse(n >= 5, "amplified", c("original", "duplicated", "triplicated", "quadruplicated")[pmin(n, 4)])
+    key <- paste(d[["Sample ID"]], d$Fusion_ID, sep = "\r")
+    out <- vector("list", length(unique(key))); oi <- 0L
+    for (k in unique(key)) {
+        w <- which(key == k)
+        x <- d[w, , drop = FALSE]; xc <- cen[w]
+        x <- x[order(as.numeric(x$Segment)), , drop = FALSE]; xc <- xc[order(as.numeric(d$Segment[w]))]
+        known <- x$Chr != "?"
+        main <- if (any(xc %in% TRUE & known)) x$Chr[which(xc %in% TRUE & known)[1]] else {
+            r <- strsplit(as.character(x$Replaces[1]), ";")[[1]]
+            r <- r[nzchar(r)]
+            if (length(r) && paste0("chr", r[1]) %in% x$Chr) paste0("chr", r[1])
+            else if (any(known)) x$Chr[which(known)[1]] else "?"
+        }
+        is_main <- x$Chr == main & known
+        ref_strand <- if (any(is_main)) x$Strand[which(is_main)[1]] else "+"
+        # copies of each stretch of the main chromosome on this chromosome
+        brk <- sort(unique(c(x$Start[is_main], x$End[is_main])))
+        rows <- list()
+        for (i in seq_len(nrow(x))) {
+            s <- x[i, ]
+            if (!known[i] || !is_main[i]) {
+                part <- if (!known[i]) "unknown" else "foreign"
+                rows[[length(rows) + 1]] <- list(i = i, start = s$Start, end = s$End, part = part, n = 1)
+                next
+            }
+            cut <- c(s$Start, brk[brk > s$Start & brk < s$End], s$End)
+            if (length(cut) < 2 || s$End <= s$Start) cut <- c(s$Start, s$End)
+            pieces <- NULL
+            for (j in seq_len(length(cut) - 1)) {
+                a <- cut[j]; b <- cut[j + 1]
+                mid <- (a + b) / 2
+                n <- if (b > a) sum(is_main & x$Start <= mid & x$End >= mid) else 1
+                part <- if (n >= 2) multi(n) else if (s$Strand != ref_strand) "inverted" else "original"
+                if (!is.null(pieces) && pieces$part[nrow(pieces)] == part && pieces$n[nrow(pieces)] == n) {
+                    pieces$end[nrow(pieces)] <- b
+                } else pieces <- rbind(pieces, data.frame(start = a, end = b, part = part, n = n, stringsAsFactors = FALSE))
+            }
+            # along the derivative: a "-" segment runs from its end to its start
+            if (s$Strand == "-") pieces <- pieces[rev(seq_len(nrow(pieces))), , drop = FALSE]
+            for (j in seq_len(nrow(pieces)))
+                rows[[length(rows) + 1]] <- list(i = i, start = pieces$start[j], end = pieces$end[j],
+                                                 part = pieces$part[j], n = pieces$n[j])
+        }
+        ii <- vapply(rows, `[[`, integer(1), "i")
+        st <- vapply(rows, `[[`, numeric(1), "start"); en <- vapply(rows, `[[`, numeric(1), "end")
+        pt <- vapply(rows, `[[`, character(1), "part"); nn <- vapply(rows, `[[`, numeric(1), "n")
+        ch <- x$Chr[ii]; sd <- x$Strand[ii]
+        band <- function(c, pos, side) {
+            if (is.null(bidx)) return("")
+            cc <- sub("^chr", "", c)
+            if (c == "?" || is.null(bidx[[cc]])) return("?")
+            band_at(bidx, cc, pos, side)
+        }
+        sb <- mapply(function(c, a, b, str) if (str == "+") band(c, a, "start") else band(c, b, "end"), ch, st, en, sd)
+        eb <- mapply(function(c, a, b, str) if (str == "+") band(c, b, "end") else band(c, a, "start"), ch, st, en, sd)
+        oi <- oi + 1L
+        out[[oi]] <- data.frame(
+            "Sample ID" = x[["Sample ID"]][ii], Fusion_ID = x$Fusion_ID[ii], Abnormality = x$Abnormality[ii],
+            Segment = x$Segment[ii], Chr = ch, Start = st, End = en, Strand = sd,
+            Start_band = unname(sb), End_band = unname(eb), Main_chr = main,
+            Part = pt, Part_group = unname(group_of[pt]), Copies_on_chromosome = nn, Type = x$Type[ii],
+            check.names = FALSE, stringsAsFactors = FALSE)
+    }
+    do.call(rbind, out)
 }
