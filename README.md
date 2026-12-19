@@ -97,7 +97,7 @@ option, run `main.R` directly (`Rscript main.R --help` lists them all):
 | `-k`, `--breakpoints` | also write `<output>_breakpoints.tsv` (every new chromosome breakpoint) |
 | `-g`, `--graph` | gain/loss graph `<output>_gainloss.png`, plus `<output>_fusion.png` with `-f` |
 | `-d`, `--ideogram`, `-v`, `--view` | ideograms of each clone `<output>_ideograms.pdf` (views involved, derivatives, full) |
-| `--highlight`, `--highlight-filter` | part (default), part_group or none, and which parts (default: translocated, foreign and deleted material): colour the fusion graph, ideograms and cohort ideogram by the altered parts of each rebuilt chromosome (see [Highlighting Altered Parts](#highlighting-altered-parts)) |
+| `--highlight`, `--highlight-filter` | part (default), part_group or none, and which parts (default: every altered part): colour the fusion graph, ideograms and cohort ideogram by the altered parts of each rebuilt chromosome (see [Highlighting Altered Parts](#highlighting-altered-parts)) |
 | `--cohort-ideogram`, `--cohort-fusions`, `--chromosome-pictures` | cohort ideogram and chromosome pictures (see [Fusion Tags](#fusion-tags)) |
 | `-m`, `--mixed` | auto (default), yes or no: run each technique of a mixed result (karyotype, ish, arr, rsa, ogm, seq) with its own parser; writes `<output>_methods.tsv` and, for FISH, `<output>_fish.tsv` |
 | `-s`, `--segments` | auto (default), yes or no: run abnormalities written without a chromosome count, e.g. `del(5)(q13q33)`, on a nominal 46,XX/XY |
@@ -413,8 +413,8 @@ with the active centromere, and each part gets a `part` tag:
 | duplicated, triplicated, quadruplicated, amplified | multiplied | a region present 2, 3, 4 or 5+ times on the chromosome; only that region is marked, on every copy |
 | deleted | deleted | a stretch of the main chromosome missing from the rebuilt chromosome (not for balanced rearrangements, whose material moved to the partner) |
 
-A filter chooses which altered parts are highlighted; by default these are translocated material (balanced and
-unbalanced translocations), other foreign material and deleted material. Parts outside the filter are drawn as
+A filter chooses which altered parts are highlighted; by default every altered part is (translocated, foreign,
+deleted, unknown, inverted and multiplied material). Parts outside the filter are drawn as
 original material, in grey. The fusion graph is coloured by `part` (the original parts drawn first so altered
 parts sit on top, and deleted parts where the material is missing), the ideograms draw the parts in their
 colours beside each rebuilt chromosome and box the altered parts (deleted parts are not on the chromosome, so
@@ -424,8 +424,8 @@ ideogram (`--cohort-fusions breakpoints`) is never highlighted.
 | Task | Command line | R |
 |---|---|---|
 | Choose the parts to highlight | `--highlight-filter part=foreign,part=deleted,part_group=multiplied` | `highlight_table(at, "part", filter = c("part=foreign", "part_group=multiplied"))` |
-| Highlight every altered part | `--highlight-filter all` | `filter = NULL` |
-| Change the default for a session | | `options(cytoconverter.highlight_filter = c(default_highlight_filter(), "part=inverted"))` |
+| Highlight only some parts, e.g. translocations and deletions | `--highlight-filter part_group=translocated,part=deleted` | `filter = c("part_group=translocated", "part=deleted")` |
+| Change the default for a session | | `options(cytoconverter.highlight_filter = c("part_group=translocated", "part=deleted"))` |
 | Filter any table by its tags | | `filter_tags(result$Fusion_table, include = "group=exchange", exclude = "balance=balanced")` |
 | Colour by the supergroups | `--highlight part_group` | `highlight_table(at, "part_group")` |
 | Colour whole chromosomes instead | `--highlight none` (colours by `--color-by`) | `retype_by_tag(result$Fusion_table, "detail")` |

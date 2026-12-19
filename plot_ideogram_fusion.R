@@ -46,8 +46,8 @@
 #'   "part_group"; "none" turns the highlighting off
 #' @param highlight_filter which altered parts to highlight (filter_parts() in
 #'   modules/fusiontags.R); the others are drawn as original material.
-#'   "default" uses default_highlight_filter() (translocated, foreign and
-#'   deleted material), NULL highlights every part. Deleted parts are not on
+#'   "default" uses default_highlight_filter() (every altered part), NULL
+#'   also highlights every part. Deleted parts are not on
 #'   the rebuilt chromosome and are not drawn on the ideograms.
 #' @return invisibly NULL; draws one page per clone on the open device
 #'

@@ -204,7 +204,7 @@ option_list = list(
         type="character",
         dest="highlight_filter",
         default="default",
-        help="Which altered parts to highlight: default (translocated material of balanced and unbalanced translocations, other foreign material and deleted material), all (also unknown, inverted, duplicated, triplicated ... material), or tags separated by commas, e.g. part=foreign,part=deleted,part_group=multiplied. Parts left out are drawn as original material.",
+        help="Which altered parts to highlight: default or all (every altered part: translocated material of balanced and unbalanced translocations, other foreign, deleted, unknown, inverted, duplicated, triplicated ... material), or tags separated by commas, e.g. part=foreign,part=deleted,part_group=multiplied. Parts left out are drawn as original material.",
         metavar="default|all|key=value,..."
     ),
     optparse::make_option(

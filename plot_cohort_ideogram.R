@@ -25,8 +25,7 @@
 #'   sample id in the two tables)
 #' @param alterations result$Alteration_table. With fusions = "segments" and
 #'   highlight not "none", only the altered parts of the rebuilt chromosomes
-#'   that pass highlight_filter (translocated, foreign and deleted material by
-#'   default; never the original material of the main chromosome) are
+#'   that pass highlight_filter (every altered part by default; never the original material of the main chromosome) are
 #'   counted, stacked by their part tag. The breakpoint lane (fusions =
 #'   "breakpoints") is never highlighted.
 #' @param highlight "part" (default), "part_group" or "none" (count every
@@ -159,7 +158,7 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
     graphics::plot.new(); graphics::plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
     graphics::text(0.01, 0.975, title, adj = c(0, 0.5), cex = 1.25, col = ink)
     graphics::text(0.01, 0.945, paste0(n_samples, " samples; left of each chromosome: share with a loss, right: with a gain",
-                                       if (!is.null(fus)) paste0(", then with a fusion ", if (fusions == "segments" && color_key %in% c("part", "part_group")) "altered part of a rebuilt chromosome (translocated, foreign or deleted material by default)" else if (fusions == "segments") "segment (any section of a rebuilt chromosome)" else "breakpoint") else "",
+                                       if (!is.null(fus)) paste0(", then with ", if (fusions == "segments" && color_key %in% c("part", "part_group")) "an altered part of a rebuilt chromosome" else if (fusions == "segments") "a fusion segment (any section of a rebuilt chromosome)" else "a fusion breakpoint") else "",
                                        ""), adj = c(0, 0.5), cex = 0.8, col = ink2)
     rows <- list(chrs[1:12], chrs[13:24])
     per <- if (length(cats)) ceiling(length(cats) / 4) else 0

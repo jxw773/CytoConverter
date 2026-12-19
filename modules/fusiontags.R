@@ -442,20 +442,22 @@ filter_tags <- function(x, include = NULL, exclude = NULL, keep = FALSE) {
 #' Default filter of the highlighted parts
 #'
 #' The altered parts that the graphs highlight by default: translocated
-#' material (balanced and unbalanced translocations), other foreign material
-#' and deleted material. Set \code{options(cytoconverter.highlight_filter =
-#' ...)} to change it for a session.
+#' material (balanced and unbalanced translocations), other foreign material,
+#' deleted material, unknown material, inverted segments and multiplied
+#' (duplicated, triplicated, quadruplicated, amplified) segments. Set
+#' \code{options(cytoconverter.highlight_filter = ...)} to change it for a
+#' session.
 #'
 #' @return "key=value" strings for filter_tags()
 #' @examples
 #' default_highlight_filter()
-#' # also highlight inversions and multiplied material
-#' options(cytoconverter.highlight_filter = c(default_highlight_filter(),
-#'         "part=inverted", "part_group=multiplied"))
+#' # only translocated and deleted material
+#' options(cytoconverter.highlight_filter = c("part_group=translocated", "part=deleted"))
 default_highlight_filter <- function() {
     f <- getOption("cytoconverter.highlight_filter")
     if (!is.null(f)) return(f)
-    c("part=translocated_balanced", "part=translocated_unbalanced", "part=foreign", "part=deleted")
+    c("part=translocated_balanced", "part=translocated_unbalanced", "part=foreign", "part=deleted",
+      "part=unknown", "part=inverted", "part=duplicated", "part=triplicated", "part=quadruplicated", "part=amplified")
 }
 
 #' Apply a highlight filter to the altered parts
@@ -517,7 +519,7 @@ filter_parts <- function(alterations, filter = default_highlight_filter()) {
 #'   the altered parts
 #' @param filter which altered parts to highlight (filter_parts()); the
 #'   others are drawn as original material. Default default_highlight_filter()
-#'   (translocated, foreign and deleted material); NULL highlights every part.
+#'   (every altered part); NULL also highlights every part.
 #' @return data frame (Sample ID, Chr, Start, End, Type, Tags), or NULL when
 #'   there are no parts
 highlight_table <- function(alterations, key = "part", original = TRUE, filter = default_highlight_filter()) {

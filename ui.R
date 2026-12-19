@@ -143,10 +143,12 @@ tabPanel("Main Page",
                                           "translocated, unbalanced translocation" = "translocated_unbalanced",
                                           "other foreign material (insertion, dicentric ...)" = "foreign",
                                           "deleted material" = "deleted",
+                                          "unknown material" = "unknown",
                                           "inverted" = "inverted",
                                           "duplicated" = "duplicated", "triplicated" = "triplicated",
                                           "quadruplicated" = "quadruplicated", "amplified (5+ copies)" = "amplified"),
-                           selected = c("translocated_balanced", "translocated_unbalanced", "foreign", "deleted")),
+                           selected = c("translocated_balanced", "translocated_unbalanced", "foreign", "deleted", "unknown", "inverted",
+                                        "duplicated", "triplicated", "quadruplicated", "amplified")),
 
         ##banded chromosome pictures along the graph axes
         radioButtons("chrompics", label = h3("Chromosome Pictures on Graphs"),
