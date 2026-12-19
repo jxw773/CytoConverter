@@ -138,31 +138,6 @@ tabPanel("Main Page",
         fluidRow(column(3, verbatimTextOutput("value")))
       ),
       
-      #### ---- downloads ------------------------------------------------------
-      collapsible("Downloads", open = TRUE,
-        downloadButton("downloadData", "Download Results"),
-        br(), br(),
-        downloadButton("downloadErrorLog", "Download Error Log"),
-        br(), br(),
-        downloadButton("downloadFusionData", "Download Fusion Results"),
-        br(), br(),
-        downloadButton("downloadAlterations", "Download Altered Parts"),
-        br(), br(),
-        downloadButton("downloadFusionErrorLog", "Download Fusion Error Log"),
-        br(), br(),
-        downloadButton("downloadIdeograms", "Download Ideograms (PDF)"),
-        br(), br(),
-        downloadButton("downloadBreakpoints", "Download Breakpoints"),
-        br(), br(),
-        downloadButton("downloadFishData", "Download FISH Results"),
-        br(), br(),
-        radioButtons("cohortfusions", label = h4("Cohort ideogram fusions"),
-                     choices = list("altered parts or breakpoints (follows highlighting)" = "auto",
-                                    "breakpoints" = "breakpoints", "whole sections (segments)" = "segments"),
-                     selected = "auto"),
-        downloadButton("downloadCohortIdeogram", "Download Cohort Ideogram (gains, losses, fusions)")
-      ),
-      
       #### ---- advanced options (collapsed) ------------------------------------
       collapsible("Advanced options", open = FALSE,
         
@@ -230,6 +205,31 @@ tabPanel("Main Page",
           br(), br(),
           downloadButton("downloadTagRules", "Download Tag Rules in Use")
         )
+      ),
+      
+      #### ---- downloads ------------------------------------------------------
+      collapsible("Downloads", open = TRUE,
+        downloadButton("downloadData", "Download Results"),
+        br(), br(),
+        downloadButton("downloadErrorLog", "Download Error Log"),
+        br(), br(),
+        downloadButton("downloadFusionData", "Download Fusion Results"),
+        br(), br(),
+        downloadButton("downloadAlterations", "Download Altered Parts"),
+        br(), br(),
+        downloadButton("downloadFusionErrorLog", "Download Fusion Error Log"),
+        br(), br(),
+        downloadButton("downloadIdeograms", "Download Ideograms (PDF)"),
+        br(), br(),
+        downloadButton("downloadBreakpoints", "Download Breakpoints"),
+        br(), br(),
+        downloadButton("downloadFishData", "Download FISH Results"),
+        br(), br(),
+        radioButtons("cohortfusions", label = h4("Cohort ideogram fusions"),
+                     choices = list("altered parts or breakpoints (follows highlighting)" = "auto",
+                                    "breakpoints" = "breakpoints", "whole sections (segments)" = "segments"),
+                     selected = "auto"),
+        downloadButton("downloadCohortIdeogram", "Download Cohort Ideogram (gains, losses, fusions)")
       ),
       
       #### ---- instructions (collapsed) ----------------------------------------
