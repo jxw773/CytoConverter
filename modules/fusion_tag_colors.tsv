@@ -1,68 +1,68 @@
 key	value	color	description
-detail	t_balanced	#1855aa	exchange: balanced translocation
-detail	der_t	#446de4	exchange: derivative chromosome from a translocation
-detail	der_t_whole_arm	#1e30d2	exchange: derivative from a whole-arm translocation
-detail	t	#7770eb	exchange: translocation, balance not known
-detail	rob	#3718aa	exchange: Robertsonian translocation
-detail	der_rob	#7f44e4	exchange: derivative from a Robertsonian translocation
-detail	ins_donor	#7d1ed2	exchange: insertion donor chromosome
-detail	ins_recipient	#c470eb	exchange: insertion recipient chromosome
-detail	der_ins_recipient	#9318aa	exchange: derivative insertion recipient chromosome
-detail	rec	#e444e4	exchange: recombinant chromosome
-detail	inv	#0fb361	intrachromosomal: inversion
-detail	ins	#39efc9	intrachromosomal: insertion within one chromosome
-detail	fra	#12cdde	intrachromosomal: fragile site
-detail	del	#bd7905	copy_change: deletion
-detail	dup	#fac02e	copy_change: duplication
-detail	trp	#eabc06	copy_change: triplication
-detail	qdp	#fbe960	copy_change: quadruplication
-detail	hsr	#bdb705	copy_change: homogeneously staining region
-detail	i	#aa1818	centromere: isochromosome
-detail	der_i	#e44a44	centromere: isochromosome of a derivative
-detail	ider	#d22d1e	centromere: isoderivative chromosome
-detail	idic	#eb8070	centromere: isodicentric chromosome
-detail	dic	#aa3118	centromere: dicentric chromosome
-detail	trc	#e46644	centromere: tricentric chromosome
-detail	tas	#d24c1e	centromere: telomeric association
-detail	r	#eb9570	centromere: ring chromosome
-detail	dicr	#aa4a18	centromere: dicentric ring chromosome
-detail	trcr	#e48144	centromere: tricentric ring chromosome
-detail	fis	#d26a1e	centromere: centric fission
-detail	neo	#eba970	centromere: neocentric chromosome
-detail	add	#595959	unidentified: additional material of unknown origin
+detail	t_balanced	#3b69ad	exchange: balanced translocation
+detail	der_t	#567ad8	exchange: derivative chromosome from a translocation
+detail	der_t_whole_arm	#3455d0	exchange: derivative from a whole-arm translocation
+detail	t	#7c7bdc	exchange: translocation, balance not known
+detail	rob	#4a46b1	exchange: Robertsonian translocation
+detail	der_rob	#845ed9	exchange: derivative from a Robertsonian translocation
+detail	ins_donor	#854acd	exchange: insertion donor chromosome
+detail	ins_recipient	#ba79d9	exchange: insertion recipient chromosome
+detail	der_ins_recipient	#9a44ac	exchange: derivative insertion recipient chromosome
+detail	rec	#d55dd4	exchange: recombinant chromosome
+detail	inv	#45ad6c	intrachromosomal: inversion
+detail	ins	#58d6b8	intrachromosomal: insertion within one chromosome
+detail	fra	#3fbfcc	intrachromosomal: fragile site
+detail	del	#b78039	copy_change: deletion
+detail	dup	#dfb24d	copy_change: duplication
+detail	trp	#d3af41	copy_change: triplication
+detail	qdp	#dccf69	copy_change: quadruplication
+detail	hsr	#b1ad40	copy_change: homogeneously staining region
+detail	i	#b0433a	centromere: isochromosome
+detail	der_i	#d86057	centromere: isochromosome of a derivative
+detail	ider	#cc4f3f	centromere: isoderivative chromosome
+detail	idic	#da8375	centromere: isodicentric chromosome
+detail	dic	#ae4f3b	centromere: dicentric chromosome
+detail	trc	#d67257	centromere: tricentric chromosome
+detail	tas	#ca6140	centromere: telomeric association
+detail	r	#df8e6b	centromere: ring chromosome
+detail	dicr	#ac5f3c	centromere: dicentric ring chromosome
+detail	trcr	#d38557	centromere: tricentric ring chromosome
+detail	fis	#c87542	centromere: centric fission
+detail	neo	#de9d64	centromere: neocentric chromosome
+detail	add	#6a6a6a	unidentified: additional material of unknown origin
 detail	der	#9e9e9e	unidentified: derivative chromosome (several changes)
-group	exchange	#6a4ce2	material exchanged between chromosomes
-group	intrachromosomal	#00b894	rearranged within one chromosome
-group	copy_change	#f2a600	segment lost or gained within one chromosome
-group	centromere	#a84a1a	centromere-defined products (dicentric, ring, isochromosome, fission)
-group	unidentified	#8a8a8a	added or unknown material
-balance	balanced	#6a4ce2	
-balance	unbalanced	#f2a600	
-balance	unknown	#8a8a8a	
-copy	neutral	#00b894	
-copy	loss	#257de0	
-copy	gain	#ec4647	
-copy	amplification	#a3306a	
-copy	mixed	#f2a600	
-copy	unknown	#8a8a8a	
-shape	linear	#6a4ce2	
-shape	ring	#00b894	
-material	identified	#6a4ce2	
-material	unknown	#8a8a8a	
-part	original	#c4c4c4	part: original material of the main chromosome (context)
-part	translocated_balanced	#3f5fe4	part: translocated material, balanced translocation
-part	translocated_unbalanced	#86a6ff	part: translocated material, unbalanced translocation
-part	foreign	#2a8f4a	part: other foreign material from another chromosome
-part	unknown	#8a8a8a	part: material of unknown origin
-part	inverted	#0098b8	part: inverted segment
-part	duplicated	#d39a00	part: duplicated segment
-part	triplicated	#dd4a1a	part: triplicated segment
-part	quadruplicated	#b0186a	part: quadruplicated segment
-part	amplified	#5e3b8c	part: amplified segment
-part	deleted	#3d3d3d	part: deleted material
-part_group	original	#c4c4c4	part group: original material
-part_group	translocated	#3f5fe4	part group: translocated material
-part_group	inserted	#2a8f4a	part group: inserted material
-part_group	rearranged	#0098b8	part group: rearranged material
-part_group	multiplied	#dd4a1a	part group: multiplied material
-part_group	deleted	#3d3d3d	part group: deleted material
+group	exchange	#7363d8	material exchanged between chromosomes
+group	intrachromosomal	#41b092	rearranged within one chromosome
+group	copy_change	#db9f3f	segment lost or gained within one chromosome
+group	centromere	#ab5f3d	centromere-defined products (dicentric, ring, isochromosome, fission)
+group	unidentified	#8c8c8c	added or unknown material
+balance	balanced	#7363d8	
+balance	unbalanced	#db9f3f	
+balance	unknown	#8c8c8c	
+copy	neutral	#41b092	
+copy	loss	#4585d4	
+copy	gain	#de5d59	
+copy	amplification	#a84d77	
+copy	mixed	#db9f3f	
+copy	unknown	#8c8c8c	
+shape	linear	#7363d8	
+shape	ring	#41b092	
+material	identified	#7363d8	
+material	unknown	#8c8c8c	
+part	original	#c8c8c8	part: original material of the main chromosome (context)
+part	translocated_balanced	#5171d9	part: translocated material, balanced translocation
+part	translocated_unbalanced	#7f9fe0	part: translocated material, unbalanced translocation
+part	foreign	#4a935c	part: other foreign material from another chromosome
+part	unknown	#9a9a9a	part: material of unknown origin
+part	inverted	#1f9bb0	part: inverted segment
+part	duplicated	#c4973d	part: duplicated segment
+part	triplicated	#d3603f	part: triplicated segment
+part	quadruplicated	#b34376	part: quadruplicated segment
+part	amplified	#6f5398	part: amplified segment
+part	deleted	#555555	part: deleted material
+part_group	original	#c8c8c8	part group: original material
+part_group	translocated	#5171d9	part group: translocated material
+part_group	inserted	#4a935c	part group: inserted material
+part_group	rearranged	#1f9bb0	part group: rearranged material
+part_group	multiplied	#d3603f	part group: multiplied material
+part_group	deleted	#555555	part group: deleted material

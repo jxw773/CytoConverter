@@ -150,7 +150,7 @@ option_list = list(
         c("-k", "--breakpoints"),
         action="store_true",
         default=FALSE,
-        help="Write the new chromosome breakpoints created by each karyotype (<output>_breakpoints.tsv): both ends of every junction in the rebuilt chromosomes, with band, partner band, junction and abnormality, plus new chromosome ends that are breaks rather than telomeres (terminal deletions). Turns on --fusions."
+        help="Write the new chromosome breakpoints created by each karyotype (<output>_breakpoints.tsv): both ends of every junction in the rebuilt chromosomes, with band, partner band, junction and abnormality, plus new chromosome ends that are breaks rather than telomeres (terminal deletions). With -g also draws <output>_breakpoint_graph.png. Turns on --fusions."
     ),
     optparse::make_option(
         c("-t", "--tag-rules"),
@@ -175,6 +175,13 @@ option_list = list(
         default=NULL,
         help="Colour the fusion graph and the ideograms by one tag key (default detail, one value per legacy fusion type in the colour family of its group; group for the five supergroups; e.g. event, copy, balance, centromeres, or a key of your own), or by the full fusion type with --color-by type. Colours come from modules/fusion_tag_colors.tsv (see --colors). The written tables keep their Type.",
         metavar="key"
+    ),
+    optparse::make_option(
+        c("--chromosome-frequency"),
+        action="store_true",
+        dest="chromosome_frequency",
+        default=FALSE,
+        help="Draw <output>_chromosome_frequency.png and write <output>_chromosome_frequency.tsv: the share of samples with a gain, a loss, a fusion and a new breakpoint on each chromosome. Turns on --breakpoints."
     ),
     optparse::make_option(
         c("--cohort-ideogram"),
@@ -278,7 +285,7 @@ opt = optparse::parse_args(opt_parser)
 if (opt$quiet) options(cytoconverter.debug = FALSE)
 opt$view <- match.arg(tolower(opt$view), c("involved", "derivatives", "full"))
 if (opt$view != "involved") opt$ideogram <- TRUE
-if (opt$cohort_ideogram) opt$breakpoints <- TRUE
+if (opt$cohort_ideogram || opt$chromosome_frequency) opt$breakpoints <- TRUE
 if (opt$ideogram || opt$breakpoints || !is.null(opt$tag_rules) || !is.null(opt$tag_doc)) opt$fusions <- TRUE
 
 # Tag rule maintenance: reset, save, lookup document (on their own, these run and stop)
@@ -447,7 +454,7 @@ if (opt$graph) {
     source("cyto_graph_fusion.R"); source("plot_cyto_graph_fusion.R")
     graph_height <- function(tab) {
         n <- if (is.null(tab) || nrow(as.data.frame(tab)) == 0) 1 else length(unique(as.data.frame(tab)[, 1]))
-        max(700, 200 + 28 * n)
+        max(820, 320 + 28 * n)   # room for the legend under the plot
     }
     if (nrow(as.data.frame(result$Result)) > 0) {
         grDevices::png(paste0(stem, "_gainloss.png"), width=1800, height=graph_height(result$Result), res=110)
@@ -459,6 +466,26 @@ if (opt$graph) {
         plot_cyto_graph_fusion(plot_fusion_table, ref_list=opt$build, chromosome_pictures=opt$chromosome_pictures)
         grDevices::dev.off()
     }
+}
+
+# breakpoint graph (with -g and -k): every new breakpoint of each clone,
+# coloured by --color-by (never by the highlighted parts)
+if (opt$graph && opt$breakpoints && NROW(result$Breakpoint_table) > 0) {
+    source("plot_breakpoints.R")
+    bp_ids <- length(unique(result$Breakpoint_table[["Sample ID"]]))
+    grDevices::png(paste0(stem, "_breakpoint_graph.png"), width=1800, height=max(820, 320 + 28 * bp_ids), res=110)
+    plot_breakpoint_graph(result$Breakpoint_table, ref_list = opt$build, color_key = opt$color_by)
+    grDevices::dev.off()
+}
+
+# frequency of gains, losses, fusions and breakpoints per chromosome
+if (opt$chromosome_frequency && nrow(as.data.frame(result$Result)) > 0) {
+    source("plot_breakpoints.R")
+    freq <- plot_chromosome_frequency(result$Result, result$Fusion_table, result$Breakpoint_table,
+                                      ref_list = opt$build, n_samples = length(unique(input_m[, 1])),
+                                      title = paste0(basename(stem), ": changes per chromosome"),
+                                      file = paste0(stem, "_chromosome_frequency.png"))
+    write_tsv(freq, "_chromosome_frequency.tsv")
 }
 
 if (opt$cohort_ideogram && nrow(as.data.frame(result$Result)) > 0) {

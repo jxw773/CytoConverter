@@ -19,6 +19,7 @@ source("plot_cyto_graph.R")
 source("plot_cyto_graph_fusion.R")
 source("chromosome_strip.R")
 source("plot_cohort_ideogram.R")
+source("plot_breakpoints.R")
 source("plot_ideogram_fusion.R")
 mod_fusiontags <- modules::use("modules/fusiontags.R")
 example_table<-read.delim(file="cyto_example.txt",sep='\t',header=F)
@@ -129,11 +130,56 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       op <- options(cytoconverter.fusion_colors = tag_state$colors)
       do.call(on.exit, list(substitute(options(op), list(op = op)), add = TRUE, after = FALSE), envir = env)
     }
+    # results of the runs on display (text, file or both)
+    shown_runs <- function() {
+      switch(input$dataset, "Both" = list(CytotableString(), CytotableFile()),
+             "Text" = list(CytotableString()), "File" = list(CytotableFile()))
+    }
+    # draw into a PNG; while the results are not ready (or are empty) the
+    # picture says so instead of showing an error
+    safe_draw <- function(fun, f) {
+      tryCatch(fun(f), error = function(e) {
+        grDevices::png(f, width = 1200, height = 200)
+        graphics::plot.new(); graphics::text(0.5, 0.5, "No gains, losses or fusions to summarise yet", cex = 1.2, col = "#666666")
+        grDevices::dev.off()
+      })
+    }
+    # changes per chromosome (gains, losses, fusions, breakpoints) into a file
+    draw_chromosome_frequency <- function(file) {
+      runs <- shown_runs()
+      gl <- do.call(rbind, lapply(runs, function(r) as.data.frame(r$Result, check.names = FALSE)))
+      bp <- do.call(rbind, lapply(runs, function(r) r$Breakpoint_table))
+      ft <- do.call(rbind, lapply(runs, function(r) r$Fusion_table))
+      plot_chromosome_frequency(gl, ft, bp, ref_list = build_in_use(), file = file,
+                                title = "CytoConverter cohort: changes per chromosome")
+    }
+    output$downloadChromFreq <- downloadHandler(
+      filename = function() { "CytoConverter_changes_per_chromosome.png" },
+      content = function(file) draw_chromosome_frequency(file)
+    )
+    output$downloadChromFreqTable <- downloadHandler(
+      filename = function() { "CytoConverter_changes_per_chromosome.txt" },
+      content = function(file) {
+        f <- tempfile(fileext = ".png"); on.exit(unlink(f))
+        write.table(draw_chromosome_frequency(f), file, quote = F, sep = '\t', row.names = F)
+      }
+    )
+    output$chromfreq <- renderImage({
+      f <- tempfile(fileext = ".png")
+      safe_draw(draw_chromosome_frequency, f)
+      list(src = f, contentType = "image/png", width = "100%", alt = "Changes per chromosome")
+    }, deleteFile = TRUE)
+    output$cohortideogram <- renderImage({
+      f <- tempfile(fileext = ".png")
+      safe_draw(draw_cohort_ideogram, f)
+      list(src = f, contentType = "image/png", width = "100%", alt = "Cohort ideogram")
+    }, deleteFile = TRUE)
     output$downloadCohortIdeogram <- downloadHandler(
       filename = function() { "CytoConverter_cohort_ideogram.png" },
-      content = function(file) {
-        runs <- switch(input$dataset, "Both" = list(CytotableString(), CytotableFile()),
-                       "Text" = list(CytotableString()), "File" = list(CytotableFile()))
+      content = function(file) draw_cohort_ideogram(file)
+    )
+    draw_cohort_ideogram <- function(file) {
+        runs <- shown_runs()
         gl <- do.call(rbind, lapply(runs, function(r) as.data.frame(r$Result, check.names = FALSE)))
         bp <- do.call(rbind, lapply(runs, function(r) r$Breakpoint_table))
         ft <- do.call(rbind, lapply(runs, function(r) r$Fusion_table))
@@ -155,8 +201,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
                              title = paste0("CytoConverter cohort: gains, losses and ",
                                             if (mode == "breakpoints") "fusion breakpoints"
                                             else if (hl_on) "altered parts of rebuilt chromosomes" else "rebuilt chromosomes"))
-      }
-    )
+    }
     output$downloadTagDoc <- downloadHandler(
       filename = function() { "CytoConverter_tag_lookup.md" },
       content = function(file) { mod_fusiontags$tag_lookup_document(tag_rules_in_use(), file) }
@@ -289,6 +334,16 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
                "File" = CytotableFile()$Breakpoint_table)
       })
       output$breakpointtable <- renderTable({ breakpointInput() })
+      # breakpoint graph: every new breakpoint of each clone, coloured by the
+      # chosen tag key (never by the highlighted parts)
+      output$breakpointgraph <- renderPlot({
+        b <- breakpointInput()
+        if (NROW(b) > 0) {
+          session_colors()
+          key <- if (is.null(input$colorby) || !nzchar(input$colorby)) "detail" else input$colorby
+          plot_breakpoint_graph(b, ref_list = build_in_use(), color_key = key)
+        }
+      }, height = function() max(600, 320 + 28 * length(unique(breakpointInput()[["Sample ID"]]))), width = 1200)
       output$downloadBreakpoints <- downloadHandler(
         filename = function() { "CytoConverter_Breakpoints.txt" },
         content = function(file) {
@@ -453,7 +508,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         ##ylab("Sample")
         }
         
-          },height=600,width=1200)
+          },height=700,width=1200)
      
       
       
@@ -555,7 +610,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
                                  list_of_samples=CytotableString()[[4]])
         }
         
-      },height=600,width=1200)
+      },height=700,width=1200)
       
       
       
@@ -574,7 +629,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
                                  chromosome_pictures=isTRUE(input$chrompics == "TRUE"),
                                  list_of_samples=CytotableFile()[[4]])
         }
-      },height=800,width=1200)
+      },height=900,width=1200)
       
       ##ideograms of the derivative chromosomes, one clone at a time
       ##colours follow the fusion graph (same fusion table, same palette)

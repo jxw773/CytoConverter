@@ -98,6 +98,11 @@ tabPanel("Main Page",
                        selected = "involved")
         ),
         
+        ##cohort summaries: cohort ideogram and changes per chromosome
+        radioButtons("cohortsummary", label = h3("Display Cohort Summaries (cohort ideogram, changes per chromosome)"),
+                     choices = list("yes" = T, "no" = F),
+                     selected = F),
+        
         ##highlight the altered parts of the rebuilt chromosomes (default)
         radioButtons("highlight", label = h3("Highlight altered parts of rebuilt chromosomes"),
                      choices = list("yes, by part (translocated, foreign, deleted ...)" = "part",
@@ -232,7 +237,11 @@ tabPanel("Main Page",
         br(), br(),
         downloadButton("downloadFishData", "Download FISH Results"),
         br(), br(),
-        downloadButton("downloadCohortIdeogram", "Download Cohort Ideogram (gains, losses, fusions)")
+        downloadButton("downloadCohortIdeogram", "Download Cohort Ideogram (gains, losses, fusions)"),
+        br(), br(),
+        downloadButton("downloadChromFreq", "Download Changes per Chromosome (graph)"),
+        br(), br(),
+        downloadButton("downloadChromFreqTable", "Download Changes per Chromosome (table)")
       ),
       
       #### ---- instructions (collapsed) ----------------------------------------
@@ -317,7 +326,7 @@ tabPanel("Main Page",
          ),
          collapsible("Table", open = TRUE, level = 2, tableOutput("fusiontable")),
          collapsible("Graph", open = TRUE, level = 2,
-         plotOutput("singleplot_fus", height="500px",width="1200px",
+         plotOutput("singleplot_fus", height="700px",width="1200px",
                     click = "plot_click",  # Equiv, to click=clickOpts(id="plot_click")
                     hover = hoverOpts(id = "plot_hover", delayType = "throttle"),
                     brush = brushOpts(id = "plot_brush")))
@@ -337,7 +346,7 @@ tabPanel("Main Page",
          ),
          collapsible("Table", open = TRUE, level = 2, tableOutput("fusionfiletable")),
          collapsible("Graph", open = TRUE, level = 2,
-         plotOutput("tableplot_fus", height="800px",width="1200px",
+         plotOutput("tableplot_fus", height="900px",width="1200px",
                     click = "plot_click",  # Equiv, to click=clickOpts(id="plot_click")
                     hover = hoverOpts(id = "plot_hover", delayType = "throttle"),
                     brush = brushOpts(id = "plot_brush")))
@@ -349,7 +358,34 @@ tabPanel("Main Page",
        conditionalPanel(
          condition = "input.radio11 == 'TRUE' && ((input.dataset != 'File' && input.text != '') || ((input.dataset == 'File' || input.dataset == 'Both') && output.fileUploaded))",
          tags$details(open = NA, class = "cc-section cc-output", tags$summary("New Chromosome Breakpoints"),
-                      div(class = "cc-body", tableOutput("breakpointtable")))
+                      div(class = "cc-body",
+                          collapsible("Table", open = TRUE, level = 2, tableOutput("breakpointtable")),
+                          collapsible("Breakpoint graph", open = TRUE, level = 2,
+                                      plotOutput("breakpointgraph", height = "auto", width = "1200px"))))
+       ),
+       
+       ##cohort summaries: cohort ideogram and changes per chromosome
+       conditionalPanel(
+         condition = "input.cohortsummary == 'TRUE' && ((input.dataset != 'File' && input.text != '') || ((input.dataset == 'File' || input.dataset == 'Both') && output.fileUploaded))",
+         tags$details(open = NA, class = "cc-section cc-output", tags$summary("Cohort Summary"), div(class = "cc-body",
+           collapsible("Changes per chromosome (gains, losses, fusions, breakpoints)", open = TRUE, level = 2,
+                       imageOutput("chromfreq", height = "auto")),
+           collapsible("Cohort ideogram", open = TRUE, level = 2,
+                       imageOutput("cohortideogram", height = "auto"))
+         ))
+       ),
+       
+       ##FISH (ish) results decoded from probe and gene names
+       conditionalPanel(
+         condition = "(input.dataset == 'Text'||input.dataset == 'Both') && input.text != ''",
+         tags$details(open = NA, class = "cc-section cc-output", tags$summary("Text FISH Results"), div(class = "cc-body",
+           p("Each FISH probe signal from the ish or nuc ish part of a karyotype, with the probe resolved to a gene and to coordinates in the selected reference build."),
+           tableOutput("fishtable")))
+       ),
+       conditionalPanel(
+         condition = "(input.dataset == 'File'||input.dataset == 'Both') && output.fileUploaded",
+         tags$details(open = NA, class = "cc-section cc-output", tags$summary("File FISH Results"), div(class = "cc-body",
+           tableOutput("fishfiletable")))
        ),
        
        ##text output ideograms
@@ -374,27 +410,6 @@ tabPanel("Main Page",
       )
     )
   ),
-##getting started: a short summary, the full guide is on GitHub
-tabPanel("Getting Started",
-         mainPanel(
-           h3("Using this web app"),
-           tags$ol(
-             tags$li("Type one karyotype in 'Text input', or upload a tab-delimited UTF-8 file with the sample name in column 1 and the karyotype in column 2 in 'File input'."),
-             tags$li("Choose the reference build. The gains and losses table and graph appear on the Main Page."),
-             tags$li("Turn on 'Calculate fusions' to rebuild the abnormal chromosomes, and 'Display Ideograms' to draw them. The altered parts (translocated, deleted, duplicated ... material) are highlighted by default; the highlight filter chooses which."),
-             tags$li("Other settings (constitutional changes, ploidy, mixed methods, your own build or FISH lists, fusion tags) are under 'Advanced options'. Click any section title to open or close it."),
-             tags$li("Check the Error Log tab, then use the download buttons.")
-           ),
-           h3("Running CytoConverter on your own machine"),
-           p("The command line tool, the R functions and every option are described on GitHub:"),
-           tags$ul(
-             tags$li(a("Getting started (installation and quick start)", href = paste0(repo_url, "#running-cytoconverter"), target = "_blank")),
-             tags$li(a("Command line options", href = paste0(repo_url, "#command-line-usage"), target = "_blank")),
-             tags$li(a("Fusion analysis and tags", href = paste0(repo_url, "#fusion-capabilities"), target = "_blank")),
-             tags$li(a("Source code repository", href = repo_url, target = "_blank"))
-           )
-         )
-),
 ##error log
 tabPanel("Error Log",
 
@@ -421,20 +436,6 @@ tabPanel("Error Log",
              )
            )
 ),
-##FISH (ish) results decoded from probe and gene names
-tabPanel("FISH",
-           mainPanel(
-             p("Each FISH probe signal from the ish or nuc ish part of a karyotype, with the probe resolved to a gene and to coordinates in the selected reference build."),
-             conditionalPanel(
-               condition = "(input.dataset == 'Text'||input.dataset == 'Both') && input.text != ''",
-               collapsible("Text FISH Results", open = TRUE, tableOutput("fishtable"))
-             ),
-             conditionalPanel(
-               condition = "(input.dataset == 'File'||input.dataset == 'Both') && output.fileUploaded",
-               collapsible("File FISH Results", open = TRUE, tableOutput("fishfiletable"))
-             )
-           )
-),
 tabPanel("About",
          mainPanel(
            h3("Description"),
@@ -444,9 +445,14 @@ tabPanel("About",
              a("CytoConverter: a web-based tool to convert karyotypes to genomic coordinates (BMC Bioinformatics, 2019).",
                href = "https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-019-3062-4", target = "_blank")),
            h3("Getting started"),
-           p("See the Getting Started tab for this web app, or the ",
-             a("Getting Started guide on GitHub", href = paste0(repo_url, "#running-cytoconverter"), target = "_blank"),
-             " to run CytoConverter on your own machine."),
+           tags$ol(
+             tags$li("Type one karyotype in 'Text input', or upload a tab-delimited UTF-8 file with the sample name in column 1 and the karyotype in column 2 in 'File input'."),
+             tags$li("Choose the reference build. Gains and losses appear on the Main Page, with FISH (ish) results below them when the karyotype has any."),
+             tags$li("Turn on fusions, ideograms or cohort summaries under Basics; other settings are under 'Advanced options'. Click any section title to open or close it."),
+             tags$li("Check the Error Log tab, then use the download buttons.")
+           ),
+           p("To run CytoConverter on your own machine, see the ",
+             a("Getting Started guide on GitHub", href = paste0(repo_url, "#running-cytoconverter"), target = "_blank"), "."),
            h3("Known issues"),
            tags$ul(
              tags$li("Karyotypes should follow the ISCN. Some deviations are accepted (e.g. 46XX, +7; ~ written as -; any letter case; extra spaces), but results can be wrong when the nomenclature departs far from it."),
