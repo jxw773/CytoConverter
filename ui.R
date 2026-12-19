@@ -104,42 +104,45 @@ tabPanel("Main Page",
                                     "yes, by part group (translocated, inserted, rearranged, multiplied, deleted)" = "part_group",
                                     "no, colour whole chromosomes" = "none"),
                      selected = "part"),
-        ##which altered parts to highlight (the others are drawn as original material)
-        conditionalPanel(
-          condition = "input.highlight != 'none'",
-          selectInput("highlightpreset", label = "Highlight filter",
-                      choices = list("every altered part" = "all",
-                                     "translocations (balanced and unbalanced)" = "translocations",
-                                     "balanced translocations" = "balanced",
-                                     "unbalanced changes (material gained or lost)" = "unbalanced",
-                                     "copy number changes (deleted and multiplied)" = "copy_number",
-                                     "deletions" = "deletions",
-                                     "duplications, triplications, isochromosomes" = "multiplied",
-                                     "material from other chromosomes" = "foreign",
-                                     "insertions" = "insertions",
-                                     "inversions" = "inversions",
-                                     "my own choice (tick boxes)" = "custom"),
-                      selected = "all"),
-          conditionalPanel(
-            condition = "input.highlightpreset == 'custom'",
-            checkboxGroupInput("highlightparts", label = "Parts to highlight (the rest of the chromosome is drawn in grey; not used for breakpoints)",
-                               choices = list("translocated, balanced translocation" = "translocated_balanced",
-                                              "translocated, unbalanced translocation" = "translocated_unbalanced",
-                                              "other foreign material (insertion, dicentric ...)" = "foreign",
-                                              "deleted material" = "deleted",
-                                              "unknown material" = "unknown",
-                                              "inverted" = "inverted",
-                                              "duplicated" = "duplicated", "triplicated" = "triplicated",
-                                              "quadruplicated" = "quadruplicated", "amplified (5+ copies)" = "amplified"),
-                               selected = c("translocated_balanced", "translocated_unbalanced", "foreign", "deleted", "unknown", "inverted",
-                                            "duplicated", "triplicated", "quadruplicated", "amplified"))
-          )
-        ),
         fluidRow(column(3, verbatimTextOutput("value")))
       ),
       
       #### ---- advanced options (collapsed) ------------------------------------
       collapsible("Advanced options", open = FALSE,
+        
+        collapsible("Highlight filter", open = TRUE, level = 2,
+          ##which altered parts to highlight (the others are drawn as original material)
+          conditionalPanel(
+            condition = "input.highlight != 'none'",
+            selectInput("highlightpreset", label = "Parts to highlight",
+                        choices = list("every altered part" = "all",
+                                       "translocations (balanced and unbalanced)" = "translocations",
+                                       "balanced translocations" = "balanced",
+                                       "unbalanced changes (material gained or lost)" = "unbalanced",
+                                       "copy number changes (deleted and multiplied)" = "copy_number",
+                                       "deletions" = "deletions",
+                                       "duplications, triplications, isochromosomes" = "multiplied",
+                                       "material from other chromosomes" = "foreign",
+                                       "insertions" = "insertions",
+                                       "inversions" = "inversions",
+                                       "my own choice (tick boxes)" = "custom"),
+                        selected = "all"),
+            conditionalPanel(
+              condition = "input.highlightpreset == 'custom'",
+              checkboxGroupInput("highlightparts", label = "Parts to highlight (the rest of the chromosome is drawn in grey; not used for breakpoints)",
+                                 choices = list("translocated, balanced translocation" = "translocated_balanced",
+                                                "translocated, unbalanced translocation" = "translocated_unbalanced",
+                                                "other foreign material (insertion, dicentric ...)" = "foreign",
+                                                "deleted material" = "deleted",
+                                                "unknown material" = "unknown",
+                                                "inverted" = "inverted",
+                                                "duplicated" = "duplicated", "triplicated" = "triplicated",
+                                                "quadruplicated" = "quadruplicated", "amplified (5+ copies)" = "amplified"),
+                                 selected = c("translocated_balanced", "translocated_unbalanced", "foreign", "deleted", "unknown", "inverted",
+                                              "duplicated", "triplicated", "quadruplicated", "amplified"))
+            )
+          )
+        ),
         
         collapsible("Analysis", open = TRUE, level = 2,
           # Constitutional analysis mode toggle
@@ -168,7 +171,7 @@ tabPanel("Main Page",
                        selected = F)
         ),
         
-        collapsible("Graphs", open = FALSE, level = 2,
+        collapsible("Graphs", open = TRUE, level = 2,
           ##buttons for displaying normal values in graphs
           radioButtons("radio5", label = h3("Display Normal Karyotypes in Graph (BETA)"),
                        choices = list("yes" = T, "no" = F), 
@@ -176,7 +179,11 @@ tabPanel("Main Page",
           ##banded chromosome pictures along the graph axes
           radioButtons("chrompics", label = h3("Chromosome Pictures on Graphs"),
                        choices = list("yes" = T, "no" = F),
-                       selected = F)
+                       selected = F),
+          radioButtons("cohortfusions", label = h4("Cohort ideogram fusions"),
+                       choices = list("altered parts or breakpoints (follows highlighting)" = "auto",
+                                      "breakpoints" = "breakpoints", "whole sections (segments)" = "segments"),
+                       selected = "auto")
         ),
         
         collapsible("Your own build and FISH lists", open = FALSE, level = 2,
@@ -225,10 +232,6 @@ tabPanel("Main Page",
         br(), br(),
         downloadButton("downloadFishData", "Download FISH Results"),
         br(), br(),
-        radioButtons("cohortfusions", label = h4("Cohort ideogram fusions"),
-                     choices = list("altered parts or breakpoints (follows highlighting)" = "auto",
-                                    "breakpoints" = "breakpoints", "whole sections (segments)" = "segments"),
-                     selected = "auto"),
         downloadButton("downloadCohortIdeogram", "Download Cohort Ideogram (gains, losses, fusions)")
       ),
       
