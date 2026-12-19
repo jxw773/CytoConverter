@@ -133,10 +133,20 @@ tabPanel("Main Page",
         
         ##highlight the altered parts of the rebuilt chromosomes (default)
         radioButtons("highlight", label = h3("Highlight altered parts of rebuilt chromosomes"),
-                     choices = list("yes, by part (foreign, inverted, duplicated ...)" = "part",
-                                    "yes, by part group (inserted, rearranged, multiplied)" = "part_group",
+                     choices = list("yes, by part (translocated, foreign, deleted ...)" = "part",
+                                    "yes, by part group (translocated, inserted, rearranged, multiplied, deleted)" = "part_group",
                                     "no, colour whole chromosomes" = "none"),
                      selected = "part"),
+        ##which altered parts to highlight (the others are drawn as original material)
+        checkboxGroupInput("highlightparts", label = "Parts to highlight (the rest of the chromosome is drawn in grey; not used for breakpoints)",
+                           choices = list("translocated, balanced translocation" = "translocated_balanced",
+                                          "translocated, unbalanced translocation" = "translocated_unbalanced",
+                                          "other foreign material (insertion, dicentric ...)" = "foreign",
+                                          "deleted material" = "deleted",
+                                          "inverted" = "inverted",
+                                          "duplicated" = "duplicated", "triplicated" = "triplicated",
+                                          "quadruplicated" = "quadruplicated", "amplified (5+ copies)" = "amplified"),
+                           selected = c("translocated_balanced", "translocated_unbalanced", "foreign", "deleted")),
 
         ##banded chromosome pictures along the graph axes
         radioButtons("chrompics", label = h3("Chromosome Pictures on Graphs"),

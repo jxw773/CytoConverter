@@ -114,8 +114,12 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
     # fusion table coloured by the chosen tag key
     fusion_graph_table <- function(res) {
       h <- highlight_key()
-      hl <- if (is.null(h)) NULL else mod_fusiontags$highlight_table(res$Alteration_table, h)
+      hl <- if (is.null(h)) NULL else mod_fusiontags$highlight_table(res$Alteration_table, h, filter = highlight_filter())
       if (is.null(hl)) colour_by(res[[3]]) else hl
+    }
+    # which altered parts to highlight (the others are drawn as original material)
+    highlight_filter <- function() {
+      if (is.null(input$highlightparts)) character(0) else paste0("part=", input$highlightparts)
     }
     alterations_for <- function(res) if (is.null(highlight_key())) NULL else res$Alteration_table
     # this session's colours, for one drawing only (other sessions keep theirs)
@@ -142,7 +146,10 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         key <- if (is.null(input$colorby) || !nzchar(input$colorby)) "detail" else input$colorby
         plot_cohort_ideogram(gl, bp, ref_list = build_in_use(), color_key = key, file = file,
                              fusions = mode, fusion_table = ft,
-                             alterations = if (hl_on) at else NULL, highlight = if (hl_on) hk else "none",
+                             # the breakpoint lane is never highlighted
+                             alterations = if (hl_on && mode == "segments") at else NULL,
+                             highlight = if (hl_on && mode == "segments") hk else "none",
+                             highlight_filter = highlight_filter(),
                              title = paste0("CytoConverter cohort: gains, losses and ",
                                             if (mode == "breakpoints") "fusion breakpoints"
                                             else if (hl_on) "altered parts of rebuilt chromosomes" else "rebuilt chromosomes"))
@@ -608,7 +615,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = build_in_use(),
                              samples = input$ideogram_clone_text,
                              karyotypes = kary, view = ideogram_view(),
-                             alterations = alterations_for(res), highlight = if (is.null(highlight_key())) "none" else highlight_key())
+                             alterations = alterations_for(res), highlight = if (is.null(highlight_key())) "none" else highlight_key(), highlight_filter = highlight_filter())
       }, height = 760, width = "auto")
       
       output$ideogram_file <- renderPlot({
@@ -619,7 +626,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
         plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = build_in_use(),
                              samples = input$ideogram_clone_file,
                              karyotypes = kary, view = ideogram_view(),
-                             alterations = alterations_for(res), highlight = if (is.null(highlight_key())) "none" else highlight_key())
+                             alterations = alterations_for(res), highlight = if (is.null(highlight_key())) "none" else highlight_key(), highlight_filter = highlight_filter())
       }, height = 760, width = "auto")
       
       output$downloadIdeograms <- downloadHandler(
@@ -636,7 +643,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
               session_colors()
               plot_ideogram_fusion(colour_by(res$Derivative_table), colour_by(res[[3]]), ref_list = build_in_use(),
                                    karyotypes = kary, view = ideogram_view(),
-                                   alterations = alterations_for(res), highlight = if (is.null(highlight_key())) "none" else highlight_key())
+                                   alterations = alterations_for(res), highlight = if (is.null(highlight_key())) "none" else highlight_key(), highlight_filter = highlight_filter())
             }
           }
           grDevices::dev.off()

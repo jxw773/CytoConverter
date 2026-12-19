@@ -220,13 +220,16 @@ part of a rebuilt chromosome, compared with the normal chromosome it is built on
 | Value | Meaning | Source |
 |---|---|---|
 | `original` | original material of the main chromosome | default |
-| `foreign` | foreign material inserted from another chromosome | default |
+| `translocated_balanced` | translocated material from another chromosome, balanced translocation | default |
+| `translocated_unbalanced` | translocated material from another chromosome, unbalanced translocation | default |
+| `foreign` | other foreign material inserted from another chromosome (insertion, dicentric ...) | default |
 | `unknown` | inserted material of unknown origin | default |
 | `inverted` | inverted segment | default |
 | `duplicated` | duplicated segment (2 copies on the chromosome) | default |
 | `triplicated` | triplicated segment (3 copies) | default |
 | `quadruplicated` | quadruplicated segment (4 copies) | default |
 | `amplified` | amplified segment (5 or more copies) | default |
+| `deleted` | deleted material (missing from the main chromosome) | default |
 
 ### part_group
 
@@ -235,9 +238,11 @@ supergroup of the part
 | Value | Meaning | Source |
 |---|---|---|
 | `original` | original chromosome material | default |
+| `translocated` | translocated material (balanced or unbalanced translocation) | default |
 | `inserted` | inserted material (foreign or unknown) | default |
 | `rearranged` | rearranged material (inverted) | default |
 | `multiplied` | multiplied material (duplicated, triplicated or more) | default |
+| `deleted` | deleted material | default |
 
 ## Descriptor rules
 
@@ -361,17 +366,22 @@ intrachromosomal green, copy change yellow, centromere red and orange, unidentif
 | material | `identified` | `#6a4ce2` | default |
 | material | `unknown` | `#8a8a8a` | default |
 | part | `original` | `#c4c4c4` | default |
-| part | `foreign` | `#3f5fe4` | default |
+| part | `translocated_balanced` | `#3f5fe4` | default |
+| part | `translocated_unbalanced` | `#86a6ff` | default |
+| part | `foreign` | `#2a8f4a` | default |
 | part | `unknown` | `#8a8a8a` | default |
-| part | `inverted` | `#00a3a3` | default |
+| part | `inverted` | `#0098b8` | default |
 | part | `duplicated` | `#d39a00` | default |
 | part | `triplicated` | `#dd4a1a` | default |
 | part | `quadruplicated` | `#b0186a` | default |
 | part | `amplified` | `#5e3b8c` | default |
+| part | `deleted` | `#3d3d3d` | default |
 | part_group | `original` | `#c4c4c4` | default |
-| part_group | `inserted` | `#3f5fe4` | default |
-| part_group | `rearranged` | `#00a3a3` | default |
+| part_group | `translocated` | `#3f5fe4` | default |
+| part_group | `inserted` | `#2a8f4a` | default |
+| part_group | `rearranged` | `#0098b8` | default |
 | part_group | `multiplied` | `#dd4a1a` | default |
+| part_group | `deleted` | `#3d3d3d` | default |
 
 Values without a colour take the palette in the order the vocabulary declares them, so a value
 keeps its colour in every cohort; a chromosome without the key is grey (`none`).

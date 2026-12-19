@@ -1690,8 +1690,12 @@ breakpoint_table <- function(derivatives, junctions, bidx) {
 #' \itemize{
 #'   \item \code{original}: material of the main chromosome, once and in its
 #'     usual orientation;
-#'   \item \code{foreign}: material of another chromosome (the piece inserted or
-#'     translocated into the main chromosome, the partner of a dicentric ...);
+#'   \item \code{translocated_balanced}, \code{translocated_unbalanced}:
+#'     material of another chromosome brought in by a translocation (event=t
+#'     in the chromosome's Tags), split by its balance tag;
+#'   \item \code{foreign}: other material of another chromosome (the piece
+#'     inserted by ins, the partner of a dicentric ..., or a translocation
+#'     whose balance is not known);
 #'   \item \code{unknown}: unidentified material (add, ?, hsr);
 #'   \item \code{inverted}: main-chromosome material in the opposite orientation
 #'     to the rest of it (inv; the orientation of the first main-chromosome
@@ -1699,13 +1703,21 @@ breakpoint_table <- function(derivatives, junctions, bidx) {
 #'   \item \code{duplicated}, \code{triplicated}, \code{quadruplicated},
 #'     \code{amplified}: main-chromosome material present 2, 3, 4 or more times
 #'     on the chromosome (dup, trp, qdp, i(), idic ...). Only the repeated
-#'     region is marked, every copy of it, not the whole chromosome.
+#'     region is marked, every copy of it, not the whole chromosome;
+#'   \item \code{deleted}: stretches of the main chromosome missing from the
+#'     rebuilt chromosome (Segment NA, Strand empty, 0 copies; needs
+#'     \code{bidx} for the chromosome length). Not for balanced
+#'     rearrangements (balance=balanced in Tags), whose material moved to the
+#'     partner chromosome and is not lost.
 #' }
-#' and belongs to a part_group: original, inserted (foreign and unknown
-#' material), rearranged (inverted) or multiplied. A segment is split where the
-#' number of copies changes, so a part never mixes two kinds.
+#' and belongs to a part_group: original, translocated (translocated material,
+#' never tagged foreign), inserted (foreign and unknown material), rearranged
+#' (inverted), multiplied or deleted. A segment is split where the number of
+#' copies changes, so a part never mixes two kinds.
 #'
-#' @param derivatives Derivative_table (with its Centromere column)
+#' @param derivatives Derivative_table (with its Centromere column; with its
+#'   Tags column, translocated material is told apart from other foreign
+#'   material)
 #' @param bidx band index (make_band_index()), for the band names; NULL leaves
 #'   them empty
 #' @return data frame, one row per part, in segment order: Sample ID,
@@ -1720,9 +1732,10 @@ alteration_parts <- function(derivatives, bidx = NULL) {
     d <- as.data.frame(derivatives, stringsAsFactors = FALSE, check.names = FALSE)
     d$Start <- as.numeric(d$Start); d$End <- as.numeric(d$End)
     cen <- if ("Centromere" %in% colnames(d)) as.logical(d$Centromere) else rep(NA, nrow(d))
-    group_of <- c(original = "original", foreign = "inserted", unknown = "inserted", inverted = "rearranged",
+    group_of <- c(original = "original", translocated_balanced = "translocated", translocated_unbalanced = "translocated",
+                  foreign = "inserted", unknown = "inserted", inverted = "rearranged",
                   duplicated = "multiplied", triplicated = "multiplied", quadruplicated = "multiplied",
-                  amplified = "multiplied")
+                  amplified = "multiplied", deleted = "deleted")
     multi <- function(n) ifelse(n >= 5, "amplified", c("original", "duplicated", "triplicated", "quadruplicated")[pmin(n, 4)])
     key <- paste(d[["Sample ID"]], d$Fusion_ID, sep = "\r")
     out <- vector("list", length(unique(key))); oi <- 0L
@@ -1738,6 +1751,15 @@ alteration_parts <- function(derivatives, bidx = NULL) {
             else if (any(known)) x$Chr[which(known)[1]] else "?"
         }
         is_main <- x$Chr == main & known
+        # foreign material of a translocation is named by its balance
+        foreign_part <- "foreign"
+        tg <- if ("Tags" %in% colnames(x)) paste0(";", as.character(x$Tags[1]), ";") else ";"
+        if ("Tags" %in% colnames(x)) {
+            if (grepl(";event=t;", tg, fixed = TRUE)) {
+                if (grepl(";balance=balanced;", tg, fixed = TRUE)) foreign_part <- "translocated_balanced"
+                else if (grepl(";balance=unbalanced;", tg, fixed = TRUE)) foreign_part <- "translocated_unbalanced"
+            }
+        }
         ref_strand <- if (any(is_main)) x$Strand[which(is_main)[1]] else "+"
         # copies of each stretch of the main chromosome on this chromosome
         brk <- sort(unique(c(x$Start[is_main], x$End[is_main])))
@@ -1745,7 +1767,7 @@ alteration_parts <- function(derivatives, bidx = NULL) {
         for (i in seq_len(nrow(x))) {
             s <- x[i, ]
             if (!known[i] || !is_main[i]) {
-                part <- if (!known[i]) "unknown" else "foreign"
+                part <- if (!known[i]) "unknown" else foreign_part
                 rows[[length(rows) + 1]] <- list(i = i, start = s$Start, end = s$End, part = part, n = 1)
                 next
             }
@@ -1786,6 +1808,30 @@ alteration_parts <- function(derivatives, bidx = NULL) {
             Start_band = unname(sb), End_band = unname(eb), Main_chr = main,
             Part = pt, Part_group = unname(group_of[pt]), Copies_on_chromosome = nn, Type = x$Type[ii],
             check.names = FALSE, stringsAsFactors = FALSE)
+        # deleted material: stretches of the main chromosome missing from this
+        # chromosome (not for balanced rearrangements, where the material moved
+        # to the partner chromosome and is not lost)
+        mc <- sub("^chr", "", main)
+        if (!is.null(bidx) && main != "?" && !is.null(bidx[[mc]]) && !grepl(";balance=balanced;", tg, fixed = TRUE)) {
+            len <- chr_length(bidx, mc)
+            iv <- x[is_main, c("Start", "End"), drop = FALSE]
+            iv <- iv[order(iv$Start), , drop = FALSE]
+            gaps <- NULL; at <- 0
+            for (r in seq_len(nrow(iv))) {
+                if (iv$Start[r] - at > 1000) gaps <- rbind(gaps, c(at, iv$Start[r]))
+                at <- max(at, iv$End[r])
+            }
+            if (len - at > 1000) gaps <- rbind(gaps, c(at, len))
+            if (!is.null(gaps)) {
+                out[[oi]] <- rbind(out[[oi]], data.frame(
+                    "Sample ID" = x[["Sample ID"]][1], Fusion_ID = x$Fusion_ID[1], Abnormality = x$Abnormality[1],
+                    Segment = NA, Chr = main, Start = gaps[, 1], End = gaps[, 2], Strand = "",
+                    Start_band = vapply(gaps[, 1], function(a) band(main, a, "start"), ""),
+                    End_band = vapply(gaps[, 2], function(b) band(main, b, "end"), ""), Main_chr = main,
+                    Part = "deleted", Part_group = "deleted", Copies_on_chromosome = 0, Type = x$Type[1],
+                    check.names = FALSE, stringsAsFactors = FALSE))
+            }
+        }
     }
     do.call(rbind, out)
 }

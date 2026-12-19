@@ -25,10 +25,15 @@
 #'   sample id in the two tables)
 #' @param alterations result$Alteration_table. With fusions = "segments" and
 #'   highlight not "none", only the altered parts of the rebuilt chromosomes
-#'   (foreign, inverted, duplicated ... material, not the original material
-#'   of the main chromosome) are counted, stacked by their part tag
+#'   that pass highlight_filter (translocated, foreign and deleted material by
+#'   default; never the original material of the main chromosome) are
+#'   counted, stacked by their part tag. The breakpoint lane (fusions =
+#'   "breakpoints") is never highlighted.
 #' @param highlight "part" (default), "part_group" or "none" (count every
 #'   section of the fusion table, stacked by color_key)
+#' @param highlight_filter which altered parts to count (filter_parts() in
+#'   modules/fusiontags.R): "default" uses default_highlight_filter(), NULL
+#'   counts every altered part
 #' @param title plot title
 #' @param file PNG or PDF to draw into (NULL draws on the open device)
 #' @param width,height size of the PNG in pixels (PDF: pixels / 150 inches)
@@ -44,7 +49,8 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
                                  fusions = c("breakpoints", "segments"), fusion_table = NULL,
                                  bin_size = 1e6, fusion_bin_size = 4e6, merge_clones = TRUE, n_samples = NULL,
                                  title = "Gains, losses and fusion breakpoints", file = NULL,
-                                 width = 2400, height = 1700, alterations = NULL, highlight = "part") {
+                                 width = 2400, height = 1700, alterations = NULL, highlight = "part",
+                                 highlight_filter = "default") {
     if (!exists("create_fusion_color_mapping", mode = "function")) source("modules/fusion_colors.R")
     bands <- utils::read.delim(if (file.exists(ref_list)) ref_list else file.path("Builds", paste0("cytoBand_", ref_list, ".txt")), header = FALSE,
                                stringsAsFactors = FALSE)
@@ -71,14 +77,17 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
     if (fusions == "segments" && !is.null(alterations) && NROW(alterations) > 0 &&
         !is.null(highlight) && !identical(highlight, "none")) {
         # altered parts only, coloured by their part tag
-        alterations <- as.data.frame(alterations, stringsAsFactors = FALSE, check.names = FALSE)
+        mod_tags <- modules::use("modules/fusiontags.R")
+        if (identical(highlight_filter, "default")) highlight_filter <- mod_tags$default_highlight_filter()
+        alterations <- mod_tags$filter_parts(as.data.frame(alterations, stringsAsFactors = FALSE, check.names = FALSE),
+                                             highlight_filter)
         fusion_table <- alterations[alterations$Part != "original" & alterations$Chr != "?", , drop = FALSE]
         color_key <- highlight
     }
     if (fusions == "segments") {
         if (is.null(fusion_table)) stop("fusions = \"segments\" needs the fusion table")
         seg <- as.data.frame(fusion_table, stringsAsFactors = FALSE, check.names = FALSE)
-        seg <- data.frame(sid = base_id(seg[["Sample ID"]]),
+        seg <- if (nrow(seg) == 0) NULL else data.frame(sid = base_id(seg[["Sample ID"]]),
                           chr = ifelse(grepl("^chr", seg$Chr), seg$Chr, paste0("chr", seg$Chr)),
                           start = as.numeric(seg$Start), end = as.numeric(seg$End),
                           cat = tag_cat(seg$Tags, seg$Type), stringsAsFactors = FALSE)
@@ -150,7 +159,7 @@ plot_cohort_ideogram <- function(gainloss, breakpoints = NULL, ref_list = "GRCh3
     graphics::plot.new(); graphics::plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
     graphics::text(0.01, 0.975, title, adj = c(0, 0.5), cex = 1.25, col = ink)
     graphics::text(0.01, 0.945, paste0(n_samples, " samples; left of each chromosome: share with a loss, right: with a gain",
-                                       if (!is.null(fus)) paste0(", then with a fusion ", if (fusions == "segments" && color_key %in% c("part", "part_group")) "altered part of a rebuilt chromosome (foreign, inverted or multiplied material)" else if (fusions == "segments") "segment (any section of a rebuilt chromosome)" else "breakpoint") else "",
+                                       if (!is.null(fus)) paste0(", then with a fusion ", if (fusions == "segments" && color_key %in% c("part", "part_group")) "altered part of a rebuilt chromosome (translocated, foreign or deleted material by default)" else if (fusions == "segments") "segment (any section of a rebuilt chromosome)" else "breakpoint") else "",
                                        ""), adj = c(0, 0.5), cex = 0.8, col = ink2)
     rows <- list(chrs[1:12], chrs[13:24])
     per <- if (length(cats)) ceiling(length(cats) / 4) else 0

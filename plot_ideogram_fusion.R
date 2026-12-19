@@ -44,6 +44,11 @@
 #'   of the whole chromosome, as before.
 #' @param highlight tag key of the parts to colour: "part" (default) or
 #'   "part_group"; "none" turns the highlighting off
+#' @param highlight_filter which altered parts to highlight (filter_parts() in
+#'   modules/fusiontags.R); the others are drawn as original material.
+#'   "default" uses default_highlight_filter() (translocated, foreign and
+#'   deleted material), NULL highlights every part. Deleted parts are not on
+#'   the rebuilt chromosome and are not drawn on the ideograms.
 #' @return invisibly NULL; draws one page per clone on the open device
 #'
 #' @examples
@@ -57,13 +62,18 @@
 plot_ideogram_fusion <- function(derivative_table, fusion_table = NULL, ref_list = "GRCh38",
                                  samples = NULL, karyotypes = NULL,
                                  view = c("involved", "derivatives", "full"),
-                                 alterations = NULL, highlight = "part") {
+                                 alterations = NULL, highlight = "part", highlight_filter = "default") {
     source("modules/fusion_colors.R", local = TRUE)
     view <- match.arg(view)
     if (is.null(highlight) || identical(highlight, "none") || is.null(alterations) || NROW(alterations) == 0) {
         alterations <- NULL
     } else {
-        alterations <- as.data.frame(alterations, stringsAsFactors = FALSE, check.names = FALSE)
+        mod_tags <- modules::use("modules/fusiontags.R")
+        if (identical(highlight_filter, "default")) highlight_filter <- mod_tags$default_highlight_filter()
+        alterations <- mod_tags$filter_parts(as.data.frame(alterations, stringsAsFactors = FALSE, check.names = FALSE),
+                                             highlight_filter)
+        # deleted parts are not on the rebuilt chromosome, so not drawn here
+        alterations <- alterations[!is.na(alterations$Segment) & nzchar(as.character(alterations$Segment)), , drop = FALSE]
         alterations$Start <- as.numeric(alterations$Start); alterations$End <- as.numeric(alterations$End)
         hl_value <- if (highlight == "part_group") alterations$Part_group else alterations$Part
         alterations$hl <- hl_value

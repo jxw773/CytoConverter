@@ -400,24 +400,129 @@ retype_by_tag <- function(x, key) {
     x
 }
 
+#' Filter a table by its tags
+#'
+#' Keeps the rows of any table with a Tags column (fusion, derivative,
+#' breakpoint or alteration table) whose tags match \code{include} and none of
+#' \code{exclude}. Filters are "key=value" strings or a named list
+#' (\code{list(part = c("foreign", "deleted"))}). Values of the same key are
+#' alternatives; different keys must all match.
+#'
+#' @param x table with a Tags column
+#' @param include "key=value" strings or named list; NULL keeps every row
+#' @param exclude "key=value" strings or named list of tags to drop; NULL
+#'   drops none
+#' @param keep return the logical vector instead of the rows
+#' @return the rows of x that pass (or, with keep = TRUE, a logical vector)
+#' @examples
+#' \dontrun{
+#' filter_tags(result$Fusion_table, "group=exchange")
+#' filter_tags(result$Alteration_table, list(part = c("foreign", "deleted")))
+#' filter_tags(result$Derivative_table, exclude = "balance=balanced")
+#' }
+filter_tags <- function(x, include = NULL, exclude = NULL, keep = FALSE) {
+    as_list <- function(f) {
+        if (is.null(f) || is.list(f)) return(f)
+        f <- as.character(f); f <- f[nzchar(f)]
+        kv <- strsplit(f, "=", fixed = TRUE)
+        bad <- vapply(kv, length, integer(1)) != 2
+        if (any(bad)) stop("tag filters are written key=value: ", paste(f[bad], collapse = ", "))
+        split(vapply(kv, `[`, "", 2), vapply(kv, `[`, "", 1))
+    }
+    include <- as_list(include); exclude <- as_list(exclude)
+    n <- NROW(x)
+    tags <- if (n > 0 && "Tags" %in% colnames(x)) x$Tags else rep(NA_character_, n)
+    ok <- rep(TRUE, n)
+    for (k in names(include)) ok <- ok & has_tag(tags, k, include[[k]])
+    for (k in names(exclude)) ok <- ok & !has_tag(tags, k, exclude[[k]])
+    if (keep) return(ok)
+    x[ok, , drop = FALSE]
+}
+
+#' Default filter of the highlighted parts
+#'
+#' The altered parts that the graphs highlight by default: translocated
+#' material (balanced and unbalanced translocations), other foreign material
+#' and deleted material. Set \code{options(cytoconverter.highlight_filter =
+#' ...)} to change it for a session.
+#'
+#' @return "key=value" strings for filter_tags()
+#' @examples
+#' default_highlight_filter()
+#' # also highlight inversions and multiplied material
+#' options(cytoconverter.highlight_filter = c(default_highlight_filter(),
+#'         "part=inverted", "part_group=multiplied"))
+default_highlight_filter <- function() {
+    f <- getOption("cytoconverter.highlight_filter")
+    if (!is.null(f)) return(f)
+    c("part=translocated_balanced", "part=translocated_unbalanced", "part=foreign", "part=deleted")
+}
+
+#' Apply a highlight filter to the altered parts
+#'
+#' Altered parts that do not pass \code{filter} are shown as context: their
+#' part and part_group become "original" (also in Tags), so they keep their
+#' place on the chromosome in grey. Deleted parts that do not pass are dropped,
+#' since they are not on the chromosome.
+#'
+#' @param alterations Alteration_table
+#' @param filter "key=value" strings or named list (filter_tags()); values of
+#'   one key are alternatives, and a part passes if it matches any key (so
+#'   "part=foreign" and "part_group=multiplied" can be combined). NULL keeps
+#'   every part.
+#' @return alterations with the parts outside the filter shown as original
+#' @examples
+#' \dontrun{
+#' at <- filter_parts(result$Alteration_table)            # default filter
+#' at <- filter_parts(result$Alteration_table, NULL)      # every part
+#' at <- filter_parts(result$Alteration_table, "part_group=multiplied")
+#' }
+filter_parts <- function(alterations, filter = default_highlight_filter()) {
+    if (is.null(alterations) || NROW(alterations) == 0 || is.null(filter)) return(alterations)
+    a <- as.data.frame(alterations, stringsAsFactors = FALSE, check.names = FALSE)
+    if (!"Tags" %in% colnames(a)) a$Tags <- paste0("part=", a$Part, ";part_group=", a$Part_group)
+    if (!is.list(filter)) {
+        filter <- as.character(filter); filter <- filter[nzchar(filter)]
+        filter <- if (length(filter)) {
+            kv <- strsplit(filter, "=", fixed = TRUE)
+            split(vapply(kv, `[`, "", 2), vapply(kv, `[`, "", 1))
+        } else list()
+    }
+    passes <- function(tags) {
+        p <- rep(FALSE, length(tags))
+        for (k in names(filter)) p <- p | has_tag(tags, k, filter[[k]])
+        p
+    }
+    a <- a[!(a$Part == "deleted" & !passes(a$Tags)), , drop = FALSE]
+    off <- a$Part != "original" & !passes(a$Tags)
+    a$Part[off] <- "original"; a$Part_group[off] <- "original"
+    a$Tags[off] <- sub("(^|;)part_group=[^;]*", "\\1part_group=original", sub("(^|;)part=[^;]*", "\\1part=original", a$Tags[off]))
+    rownames(a) <- NULL
+    a
+}
+
 #' Table of altered parts for the fusion graph
 #'
 #' Turns the Alteration_table into a fusion-graph table whose Type is
 #' "#<key>=<value>|chrom_N", so the graph colours each part by its tag: the
-#' altered parts (foreign, inverted, duplicated ...) in their own colours and
-#' the original material of the main chromosome in light grey, drawn first so
-#' the altered parts lie on top. Unknown material has no coordinates and is
-#' left out.
+#' altered parts that pass the highlight filter (translocated, foreign,
+#' deleted ... material) in their own colours and the original material of the
+#' main chromosome in grey, drawn first so the altered parts lie on top.
+#' Deleted parts are drawn where the material is missing on the main
+#' chromosome. Unknown material has no coordinates and is left out.
 #'
 #' @param alterations Alteration_table (with Tags)
 #' @param key "part" (default) or "part_group"
 #' @param original keep the original material (grey context); FALSE draws only
 #'   the altered parts
+#' @param filter which altered parts to highlight (filter_parts()); the
+#'   others are drawn as original material. Default default_highlight_filter()
+#'   (translocated, foreign and deleted material); NULL highlights every part.
 #' @return data frame (Sample ID, Chr, Start, End, Type, Tags), or NULL when
 #'   there are no parts
-highlight_table <- function(alterations, key = "part", original = TRUE) {
+highlight_table <- function(alterations, key = "part", original = TRUE, filter = default_highlight_filter()) {
     if (is.null(alterations) || NROW(alterations) == 0) return(NULL)
-    a <- as.data.frame(alterations, stringsAsFactors = FALSE, check.names = FALSE)
+    a <- filter_parts(as.data.frame(alterations, stringsAsFactors = FALSE, check.names = FALSE), filter)
     a <- a[a$Chr != "?", , drop = FALSE]
     if (!original) a <- a[a$Part != "original", , drop = FALSE]
     if (nrow(a) == 0) return(NULL)

@@ -196,8 +196,16 @@ option_list = list(
         type="character",
         dest="highlight",
         default="part",
-        help="Highlight the altered parts of the rebuilt chromosomes in the graphs (default part): foreign material inserted from another chromosome, inverted, duplicated, triplicated ... segments each in their own colour, the original material of the main chromosome in grey. part_group colours the supergroups (inserted, rearranged, multiplied); none colours whole chromosomes by --color-by instead. Needs -f.",
+        help="Highlight the altered parts of the rebuilt chromosomes in the fusion graph, ideograms and cohort ideogram (default part): the parts chosen by --highlight-filter each in their own colour, the rest of the chromosome in grey. part_group colours the supergroups (translocated, inserted, rearranged, multiplied, deleted); none colours whole chromosomes by --color-by instead. The breakpoint lane of the cohort ideogram is never highlighted. Needs -f.",
         metavar="part|part_group|none"
+    ),
+    optparse::make_option(
+        c("--highlight-filter"),
+        type="character",
+        dest="highlight_filter",
+        default="default",
+        help="Which altered parts to highlight: default (translocated material of balanced and unbalanced translocations, other foreign material and deleted material), all (also unknown, inverted, duplicated, triplicated ... material), or tags separated by commas, e.g. part=foreign,part=deleted,part_group=multiplied. Parts left out are drawn as original material.",
+        metavar="default|all|key=value,..."
     ),
     optparse::make_option(
         c("--chromosome-pictures"),
@@ -424,9 +432,14 @@ if (opt$color_by != "type") {
 opt$highlight <- match.arg(tolower(opt$highlight), c("part", "part_group", "none"))
 ideo_fusion_table <- plot_fusion_table   # the ideograms' chromosome colours stay by --color-by
 highlighting <- opt$highlight != "none" && !is.null(result$Alteration_table) && NROW(result$Alteration_table) > 0
+# which altered parts are highlighted (filter_parts() in modules/fusiontags.R)
+highlight_filter <- switch(tolower(opt$highlight_filter),
+                           default = "default", all = NULL,
+                           trimws(strsplit(opt$highlight_filter, ",", fixed = TRUE)[[1]]))
+if (identical(highlight_filter, "default")) highlight_filter <- modules::use('modules/fusiontags.R')$default_highlight_filter()
 if (highlighting) {
     mod_fusiontags <- modules::use('modules/fusiontags.R')
-    hl <- mod_fusiontags$highlight_table(result$Alteration_table, opt$highlight)
+    hl <- mod_fusiontags$highlight_table(result$Alteration_table, opt$highlight, filter = highlight_filter)
     if (!is.null(hl)) plot_fusion_table <- hl
 }
 
@@ -459,8 +472,10 @@ if (opt$cohort_ideogram && nrow(as.data.frame(result$Result)) > 0) {
                          color_key = opt$color_by, n_samples = length(unique(input_m[, 1])),
                          fusions = cohort_mode,
                          fusion_table = result$Fusion_table,
-                         alterations = if (highlighting) result$Alteration_table else NULL,
-                         highlight = opt$highlight,
+                         # the breakpoint lane is never highlighted
+                         alterations = if (highlighting && cohort_mode == "segments") result$Alteration_table else NULL,
+                         highlight = if (cohort_mode == "segments") opt$highlight else "none",
+                         highlight_filter = highlight_filter,
                          title = paste0(basename(stem), ": gains, losses and ",
                                         if (cohort_mode == "breakpoints") "fusion breakpoints"
                                         else if (highlighting) "altered parts of rebuilt chromosomes" else "rebuilt chromosomes"),
@@ -476,6 +491,6 @@ if (opt$ideogram) {
     plot_ideogram_fusion(plot_derivatives, ideo_fusion_table, ref_list=opt$build,
                          karyotypes=kary, view=opt$view,
                          alterations = if (highlighting) result$Alteration_table else NULL,
-                         highlight = opt$highlight)
+                         highlight = opt$highlight, highlight_filter = highlight_filter)
     grDevices::dev.off()
 }
