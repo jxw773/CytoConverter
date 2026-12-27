@@ -285,6 +285,25 @@ From the command line: `Rscript main.R -i in.txt -o out.tsv --ideogram --graph`.
 
 Validation against Mitelman examples: `tests/fusion_validation/README.md`.
 
+### Genes, likely fusions and frequencies (modules/genefusions.R)
+
+```r
+gene_report(result, build = "GRCh38", samples = NULL, genes = NULL, min_reports = 3, fusions = NULL)
+genes_by_region(result, build = "GRCh38", genes = NULL)
+likely_fusions(result, min_reports = 3, fusions = NULL)
+fusion_frequency(result, by = c("fusion", "breakpoint"), samples = NULL, min_samples = 1,
+                 unnamed = c("rearrangements", "all", "none"), max_ids = 20, min_reports = 3, fusions = NULL)
+```
+
+- `result` - list returned by `CytoConverter(count_fusions = TRUE)`
+- `samples` - the input's sample ids, so percentages are of all samples
+- `genes` - your own cancer gene list (`symbol`, `role`), a file or data frame
+- `min_reports` - fewest publications of a named fusion
+- `fusions` - your own fusion table with the columns of `Builds/genes/fusion_breakpoints.txt`
+
+`gene_report()` returns `Genes`, `Likely_fusions` and `Fusion_frequency`. See
+[Genes and Likely Fusions](README.md#genes-and-likely-fusions) for the columns.
+
 ## Reference Genome Builds
 
 Supported builds with 850-resolution cytobands:

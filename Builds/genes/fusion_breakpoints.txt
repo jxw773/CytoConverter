@@ -1,0 +1,1629 @@
+fusion	event	band_a	band_b	reports	diagnoses	source
+NOTCH2::SPAG17	t	1p12	1p12	3	Squamous cell carcinoma; Adenocarcinoma	mitelman
+PTGFRN::NOTCH2	t	1p12	1p13	4	Adenocarcinoma	mitelman
+IGSF3::MAN1A2	t	1p12	1p13	3	Adenocarcinoma	mitelman
+IGSF3::TBX15	t	1p12	1p13	3	Adenocarcinoma	mitelman
+ZDHHC21::PHGDH	t	1p12	9p22	3	Malignant melanoma	mitelman
+PPFIA1::HSD3B2	t	1p12	11q13	3	Adenocarcinoma	mitelman
+RAI1::MAN1A2	t	1p12	17p11	3	Adenocarcinoma	mitelman
+TAF15::MAN1A2	t	1p12	17q12	3	Adenocarcinoma	mitelman
+TRIM33::CSDE1	t	1p13	1p13	3	Adenocarcinoma; Malignant melanoma	mitelman
+CSF1::FN1	t	1p13	2q35	3	Localized giant cell tumor of tendon sheath; Soft tissue tumor, special type	mitelman
+COL6A3::CSF1	t	1p13	2q37	5	Localized giant cell tumor of tendon sheath; Diffuse-type giant cell tumor; Soft tissue tumor, special type	mitelman
+TRIM33::RET	t	1p13	10q11	8	Adenocarcinoma; Carcinoma, NOS; Malignant soft tissue tumor, NOS	mitelman
+RBM15::MRTFA	t	1p13	22q13	5	Acute megakaryoblastic leukemia (FAB type M7); Acute myeloid leukemia, NOS; Acute myeloblastic leukemia without maturation (FAB type M1)	mitelman
+CNN3::ALG14	t	1p21	1p21	4	Astrocytoma, grade III-IV/Glioblastoma; Adenocarcinoma	mitelman
+SLC35A3::SLC71A1	t	1p21	1p21	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Mycosis fungoides/Sézary syndrome; Nonneoplastic epithelial disorder/lesion	mitelman
+PTBP2::KAZN	t	1p21	1p36	3	Adenocarcinoma	mitelman
+SGPP2::ALG14	t	1p21	2q36	3	Adenocarcinoma	mitelman
+UNK::DPYD	t	1p21	17q25	3	Squamous cell carcinoma	mitelman
+CTBS::GNG5	t	1p22	1p22	4	Adenocarcinoma; Malignant epithelial tumor, special type; Nonneoplastic epithelial disorder/lesion	mitelman
+HS2ST1::SH3GLB1	t	1p22	1p22	3	Adenocarcinoma	mitelman
+MTF2::BRDT	t	1p22	1p22	3	Adenocarcinoma	mitelman
+TGFBR3::PLAG1	t	1p22	8q12	3	Adenoma; Malignant epithelial tumor, special type	mitelman
+ADGRL2::AK5	t	1p31	1p31	3	Adenocarcinoma	mitelman
+NEGR1::ZRANB2	t	1p31	1p31	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+PATJ::ST6GALNAC5	t	1p31	1p31	3	Adenocarcinoma	mitelman
+FAF1::NFIA	t	1p31	1p32	3	Adenocarcinoma	mitelman
+CACHD1::CLIC4	t	1p31	1p36	3	Adenocarcinoma	mitelman
+ATP1B1::PRKACB	t	1p31	1q24	3	Adenocarcinoma; Malignant epithelial tumor, special type	mitelman
+NFIA::RNLS	t	1p31	10q23	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+NFIA::EHF	t	1p31	11p13	3	Adenocarcinoma	mitelman
+ZZZ3::CDH1	t	1p31	16q22	3	Adenocarcinoma	mitelman
+NFIA::CBFA2T3	t	1p31	16q24	4	Acute erythroleukemia (FAB type M6); Acute myeloid leukemia, special type; Malignant soft tissue tumor, NOS	mitelman
+RNF11::TMEM61	t	1p32	1p32	3	Adenocarcinoma	mitelman
+YIPF1::YTHDF2	t	1p32	1p35	3	Squamous cell carcinoma	mitelman
+EPS15::NTRK1	t	1p32	1q23	4	Adenocarcinoma	mitelman
+ZNF732::DAB1	t	1p32	4p16	3	Adenocarcinoma	mitelman
+RAI14::SCP2	t	1p32	5p13	3	Adenocarcinoma	mitelman
+OSBPL9::SERINC5	t	1p32	5q14	3	Adenocarcinoma	mitelman
+SERINC5::TTC39A	t	1p32	5q14	3	Adenocarcinoma	mitelman
+KMT2A::EPS15	t	1p32	11q23	8	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute monoblastic leukemia (FAB type M5)	mitelman
+ST3GAL3::TAL1	t	1p33	1p34	3	Adenocarcinoma	mitelman
+TRD::TAL1	t	1p33	14q11	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+CTPS1::NFYC	t	1p34	1p34	4	Adenocarcinoma; Primitive neuroectodermal tumor/Medulloblastoma; Squamous cell carcinoma	mitelman
+FOXJ3::SVBP	t	1p34	1p34	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+KDM4A::PTCH2	t	1p34	1p34	3	Squamous cell carcinoma	mitelman
+MACF1::AKIRIN1	t	1p34	1p34	3	Squamous cell carcinoma; Adenocarcinoma	mitelman
+P3H1::ERI3	t	1p34	1p34	3	Adenocarcinoma	mitelman
+RLF::MFSD2A	t	1p34	1p34	3	Adenocarcinoma	mitelman
+NFYC::ZBTB7B	t	1p34	1q21	3	Adenocarcinoma	mitelman
+ZBTB7B::ZMPSTE24	t	1p34	1q21	3	Adenocarcinoma	mitelman
+PRDX1::NTRK1	t	1p34	1q23	4	Adenocarcinoma; Histiocytic sarcoma/malignant histiocytosis; Melanocytic neoplasm, special type	mitelman
+TESK2::GPR37L1	t	1p34	1q32	3	Adenocarcinoma	mitelman
+SFPQ::ZFP36L2	t	1p34	2p21	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Bilineage or biphenotypic leukemia	mitelman
+NIPBL::CLSPN	t	1p34	5p13	3	Adenocarcinoma	mitelman
+MEAF6::PHF1	t	1p34	6p21	5	Endometrial stromal sarcoma; Ossifying fibromyxoid tumor; Mesenchymal tumor, special type	mitelman
+SHPRH::NDUFS5	t	1p34	6q24	3	Transitional cell carcinoma	mitelman
+MACF1::BRAF	t	1p34	7q34	6	Adenocarcinoma; Astrocytoma, grade I-II; Astrocytoma, pilocytic/juvenile	mitelman
+KIAA0319L::CIB2	t	1p34	15q25	3	Adenocarcinoma	mitelman
+FUS::KLF17	t	1p34	16p11	3	Myoepithelioma/myoepithelial carcinoma/mixed tumor; Schwannoma	mitelman
+MEAF6::SUZ12	t	1p34	17q11	3	Ossifying fibromyxoid tumor	mitelman
+SCMH1::SDCBP2	t	1p34	20p13	3	Squamous cell carcinoma	mitelman
+EWSR1::KLF17	t	1p34	22q12	3	Myoepithelioma/myoepithelial carcinoma/mixed tumor	mitelman
+SFPQ::TFE3	t	1p34	Xp11	8	Adenocarcinoma; PEComa	mitelman
+SERINC2::ZCCHC17	t	1p35	1p35	3	Squamous cell carcinoma; Undifferentiated carcinoma, small cell	mitelman
+SNRNP40::ADGRB2	t	1p35	1p35	3	Transitional cell carcinoma	mitelman
+WASF2::FGR	t	1p35	1p36	3	Adenocarcinoma; Malignant melanoma; Squamous cell carcinoma	mitelman
+EXOC4::PTAFR	t	1p35	7q33	3	Adenocarcinoma	mitelman
+ETV6::YTHDF2	t	1p35	12p13	3	Adenocarcinoma	mitelman
+PPP2R5C::CCDC28B	t	1p35	14q32	3	Adenocarcinoma	mitelman
+PUM1::RPH3AL	t	1p35	17p13	3	Adenocarcinoma	mitelman
+KIF1B::UBE4B	t	1p36	1p36	4	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma; Squamous cell carcinoma	mitelman
+ACOT7::KLHL21	t	1p36	1p36	3	Adenocarcinoma	mitelman
+ACOT7::NPHP4	t	1p36	1p36	3	Astrocytoma, grade I-II; Acute lymphoblastic leukemia/lymphoblastic lymphoma; Malignant melanoma	mitelman
+ARID1A::DHDDS	t	1p36	1p36	3	Adenocarcinoma	mitelman
+CAPZB::TMCO4	t	1p36	1p36	3	Malignant epithelial tumor, special type; Adenocarcinoma; Multiple myeloma	mitelman
+IFFO2::UBR4	t	1p36	1p36	3	Adenocarcinoma	mitelman
+NECAP2::EPHA2	t	1p36	1p36	3	Adenocarcinoma	mitelman
+PGD::CAMTA1	t	1p36	1p36	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+RCC2::PADI4	t	1p36	1p36	3	Adenocarcinoma	mitelman
+SYF2::RHD	t	1p36	1p36	3	Adenocarcinoma	mitelman
+UBE2J2::ACAP3	t	1p36	1p36	3	Adenocarcinoma	mitelman
+METTL13::EIF4G3	t	1p36	1q24	3	Adenocarcinoma	mitelman
+SKI::KCNT2	t	1p36	1q31	3	Adenocarcinoma	mitelman
+ARID1A::THSD7B	t	1p36	2q22	3	Adenocarcinoma	mitelman
+CD302::ALPL	t	1p36	2q24	3	Adenocarcinoma	mitelman
+CLCN6::RAF1	t	1p36	3p25	3	Malignant melanoma	mitelman
+RPN1::PRDM16	t	1p36	3q21	3	Acute myelomonocytic leukemia (FAB type M4); Chronic myelomonocytic leukemia; Acute erythroleukemia (FAB type M6)	mitelman
+WWTR1::CAMTA1	t	1p36	3q25	3	Epithelioid hemangioendothelioma; Myolipoma	mitelman
+CHD1::MTOR	t	1p36	5q21	3	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia without maturation (FAB type M1)	mitelman
+RERE::OOEP	t	1p36	6q13	3	Adenocarcinoma	mitelman
+ANKRD46::TMEM222	t	1p36	8q22	3	Adenocarcinoma	mitelman
+PRDM16::NARS2	t	1p36	11q14	3	Adenocarcinoma	mitelman
+CERS5::SAMD11	t	1p36	12q13	3	Adenocarcinoma	mitelman
+PAX7::FOXO1	t	1p36	13q14	3	Alveolar rhabdomyosarcoma	mitelman
+ARID1A::RNF31	t	1p36	14q12	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+FECH::NCMAP	t	1p36	18q21	3	Transitional cell carcinoma	mitelman
+RUNX1::PRDM16	t	1p36	21q22	7	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute megakaryoblastic leukemia (FAB type M7); Acute monoblastic leukemia (FAB type M5)	mitelman
+CLIC4::ARFGAP3	t	1p36	22q13	3	Adenocarcinoma	mitelman
+RPRD2::SHC1	t	1q21	1q21	4	Adenocarcinoma	mitelman
+GATAD2B::NUP210L	t	1q21	1q21	3	Adenocarcinoma	mitelman
+GOLPH3L::HORMAD1	t	1q21	1q21	3	Adenocarcinoma	mitelman
+OTUD7B::CTSS	t	1q21	1q21	3	Squamous cell carcinoma	mitelman
+OTUD7B::HORMAD1	t	1q21	1q21	3	Squamous cell carcinoma	mitelman
+SNAPIN::S100A1	t	1q21	1q21	3	Adenocarcinoma	mitelman
+SNX27::ADAR	t	1q21	1q21	3	Adenocarcinoma	mitelman
+MEF2D::BCL9	t	1q21	1q22	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+ASH1L::ZNF687	t	1q21	1q22	3	Diffuse large B-cell lymphoma; Mature B-cell neoplasm, NOS	mitelman
+TPM3::NTRK1	t	1q21	1q23	38	Adenocarcinoma; Soft tissue tumor, special type; Fibrosarcoma	mitelman
+TPM3::NTRK1	inv	1q21	1q23	4	Adenocarcinoma; Mesenchymal tumor, special type	mitelman
+ZBTB7B::NTRK1	t	1q21	1q23	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+UCK2::SNX27	t	1q21	1q24	3	Adenocarcinoma	mitelman
+PIAS3::REN	t	1q21	1q32	3	Adenocarcinoma	mitelman
+POGZ::HHIPL2	t	1q21	1q41	3	Malignant melanoma	mitelman
+TPM3::ALK	t	1q21	2p23	16	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Anaplastic large cell lymphoma, systemic type; Adenocarcinoma	mitelman
+ARHGEF3::ACP6	t	1q21	3p14	3	Adenocarcinoma	mitelman
+TPM3::ROS1	t	1q21	6q22	6	Adenocarcinoma; Melanocytic neoplasm, special type; Glioma, NOS	mitelman
+KMT2A::MLLT11	t	1q21	11q23	6	Acute myeloblastic leukemia without maturation (FAB type M1); Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+EFNA3::PIK3C2G	t	1q21	12p12	3	Adenocarcinoma	mitelman
+ETV6::ARNT	t	1q21	12p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+CCP110::GOLPH3L	t	1q21	16p12	3	Squamous cell carcinoma	mitelman
+ASH1L::ARHGEF2	t	1q22	1q22	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+GON4L::ARHGEF2	t	1q22	1q22	3	Adenocarcinoma; Transitional cell carcinoma; Malignant epithelial tumor, special type	mitelman
+SMG5::PAQR6	t	1q22	1q22	3	Acute myeloid leukemia, NOS; Adenocarcinoma; Nonneoplastic epithelial disorder/lesion	mitelman
+LMNA::NTRK1	t	1q22	1q23	31	Adenocarcinoma; Soft tissue tumor, special type; Carcinoma, NOS	mitelman
+ARHGEF2::NTRK1	t	1q22	1q23	4	Astrocytoma, grade III-IV/Glioblastoma; Glioma, NOS; Histiocytic sarcoma/malignant histiocytosis	mitelman
+MEF2D::NTRK1	t	1q22	1q23	4	Astrocytoma, grade III-IV/Glioblastoma; Embryonal rhabdomyosarcoma; Glioma, NOS	mitelman
+ZNF395::SLC25A44	t	1q22	8p21	3	Adenocarcinoma	mitelman
+MEF2D::SS18	t	1q22	18q11	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+MEF2D::DAZAP1	t	1q22	19p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+MEF2D::HNRNPUL1	t	1q22	19q13	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+ARHGEF11::NTRK1	t	1q23	1q23	3	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma; Glioma, NOS	mitelman
+ATF6::SH2D1B	t	1q23	1q23	3	Adenocarcinoma	mitelman
+BCAN::NTRK1	t	1q23	1q23	3	Astrocytoma, grade III-IV/Glioblastoma; Glioma, NOS	mitelman
+NECTIN4::PFDN2	t	1q23	1q23	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+NOS1AP::MROH9	t	1q23	1q24	3	Adenocarcinoma	mitelman
+TPR::NTRK1	t	1q23	1q31	18	Adenocarcinoma; Fibroblastic/myofibroblastic tumor, special type; Malignant soft tissue tumor, NOS	mitelman
+TPR::NTRK1	inv	1q23	1q31	4	Adenocarcinoma; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Mesenchymal tumor, special type	mitelman
+NFASC::NTRK1	t	1q23	1q32	4	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+PLEKHA6::NTRK1	t	1q23	1q32	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+IRF2BP2::NTRK1	t	1q23	1q42	10	Adenocarcinoma; Fibrohistiocytic tumor, special type; Histiocytic sarcoma/malignant histiocytosis	mitelman
+PBX1::DISC1	t	1q23	1q42	3	Adenocarcinoma	mitelman
+TFG::NTRK1	t	1q23	3q12	3	Adenocarcinoma	mitelman
+SSBP2::NTRK1	t	1q23	5q14	3	Adenocarcinoma	mitelman
+CD74::NTRK1	t	1q23	5q33	3	Adenocarcinoma	mitelman
+SQSTM1::NTRK1	t	1q23	5q35	11	Adenocarcinoma; Carcinoma, NOS; Fibrosarcoma	mitelman
+ETV3::NCOA2	t	1q23	8q13	4	Dendritic cell neoplasm; Histiocytic sarcoma/malignant histiocytosis; Malignant soft tissue tumor, NOS	mitelman
+MPRIP::NTRK1	t	1q23	17p11	3	Adenocarcinoma; Gastrointestinal stromal tumor	mitelman
+ATP6V0A1::ATF6	t	1q23	17q21	3	Adenocarcinoma	mitelman
+TCF3::PBX1	t	1q23	19p13	6	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+EWSR1::PBX1	t	1q23	22q12	7	Myoepithelioma/myoepithelial carcinoma/mixed tumor; Acute lymphoblastic leukemia/lymphoblastic lymphoma; Myxofibrosarcoma	mitelman
+PRCC::TFE3	t	1q23	Xp11	9	Adenocarcinoma; PEComa; Alveolar soft part sarcoma	mitelman
+DCAF6::MPZL1	t	1q24	1q24	4	Adenocarcinoma	mitelman
+SUCO::DNM3	t	1q24	1q24	3	Adenocarcinoma	mitelman
+RCSD1::ABL2	t	1q24	1q25	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+ESRRG::ADCY10	t	1q24	1q41	3	Adenocarcinoma	mitelman
+PRRX1::NCOA1	t	1q24	2p23	3	Fibroblastic/myofibroblastic tumor, special type; Fibroblastic/myofibroblastic tumor, NOS	mitelman
+ATP1B1::NRG1	t	1q24	8p12	4	Adenocarcinoma	mitelman
+NUP98::PRRX1	t	1q24	11p15	3	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Chronic myeloid leukemia, t(9;22)	mitelman
+CEP350::TOR1AIP1	t	1q25	1q25	3	Transitional cell carcinoma; Adenocarcinoma	mitelman
+PAPPA2::ASTN1	t	1q25	1q25	3	Adenocarcinoma	mitelman
+CD55::CENPL	t	1q25	1q32	3	Malignant melanoma	mitelman
+NUP153::RNF2	t	1q25	6p22	3	Adenocarcinoma	mitelman
+ZC3HAV1::ABL2	t	1q25	7q34	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+RASAL2::RET	t	1q25	10q11	3	Adenocarcinoma; Undifferentiated sarcoma	mitelman
+ETV6::ABL2	t	1q25	12p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myelomonocytic leukemia (FAB type M4); Acute promyelocytic leukemia (FAB type M3)	mitelman
+DSTN::ARPC5	t	1q25	20p12	3	Squamous cell carcinoma	mitelman
+TPR::FGFR1	t	1q31	8p11	3	Myeloproliferative neoplasm, NOS; Adenocarcinoma	mitelman
+TPR::RET	t	1q31	10q11	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+SLC45A3::ELK4	t	1q32	1q32	4	Adenocarcinoma; Acute myeloid leukemia, NOS; Nonneoplastic epithelial disorder/lesion	mitelman
+ATP2B4::NFASC	t	1q32	1q32	3	Astrocytoma, grade III-IV/Glioblastoma; Astrocytoma, grade I-II	mitelman
+NFASC::PRELP	t	1q32	1q32	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+NFASC::SOX13	t	1q32	1q32	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+NUCKS1::PM20D1	t	1q32	1q32	3	Astrocytoma, grade III-IV/Glioblastoma; Adenocarcinoma	mitelman
+PTPN14::NSL1	t	1q32	1q41	3	Transitional cell carcinoma	mitelman
+LIN9::KDM5B	t	1q32	1q42	3	Astrocytoma, grade I-II; Oligodendroglioma	mitelman
+RPS6KC1::LYST	t	1q32	1q42	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+ATP2B4::ERBB4	t	1q32	2q34	3	Adenocarcinoma	mitelman
+CALD1::SLC41A1	t	1q32	7q33	3	Malignant melanoma	mitelman
+NAV1::NTRK2	t	1q32	9q21	3	Astrocytoma, grade I-II; Astrocytoma, pilocytic/juvenile; Neuroglial neoplasm, special type	mitelman
+MYO1D::FCMR	t	1q32	17q11	3	Adenocarcinoma	mitelman
+DNMT3B::MDM4	t	1q32	20q11	3	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with minimal differentiation (FAB type M0)	mitelman
+SLC45A3::ERG	t	1q32	21q22	3	Adenocarcinoma	mitelman
+NVL::SUSD4	t	1q41	1q42	3	Adenocarcinoma	mitelman
+RNF121::ESRRG	t	1q41	11q13	3	Adenocarcinoma	mitelman
+RANBP10::RRP15	t	1q41	16q22	3	Adenocarcinoma	mitelman
+TARBP1::RBM34	t	1q42	1q42	3	Adenocarcinoma	mitelman
+IRF2BP2::CDX1	t	1q42	5q32	3	Chondromyxoid fibroma; Chondrosarcoma, mesenchymal; Myoepithelioma/myoepithelial carcinoma/mixed tumor	mitelman
+ITPKB::ZC3HAV1	t	1q42	7q34	4	Adenocarcinoma	mitelman
+CRTC1::TRIM11	t	1q42	19p13	7	Melanocytic neoplasm, special type; Soft tissue tumor, special type	mitelman
+ACTN2::CHRM3	t	1q43	1q43	3	Adenocarcinoma	mitelman
+CEP170::AKT3	t	1q43	1q44	3	Malignant melanoma	mitelman
+CEP170::RAD51B	t	1q43	14q24	3	Chronic myeloid leukemia, t(9;22); Malignant soft tissue tumor, NOS; PEComa	mitelman
+SCCPDH::CNST	t	1q44	1q44	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+XRN1::SMYD3	t	1q44	3q23	4	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+USP39::DNAH6	t	2p11	2p11	3	Adenocarcinoma	mitelman
+AAK1::KCMF1	t	2p11	2p13	3	Adenocarcinoma	mitelman
+IGK::CDK6	t	2p11	7q21	3	Chronic lymphocytic leukemia; Splenic marginal zone B-cell lymphoma; Mature B-cell neoplasm, NOS	mitelman
+IGK::MYC	t	2p11	8q24	5	Burkitt lymphoma/leukemia; B-prolymphocytic leukemia; Diffuse large B-cell lymphoma	mitelman
+IGK::BCL2	t	2p11	18q21	5	Chronic lymphocytic leukemia; Diffuse large B-cell lymphoma; Follicular lymphoma	mitelman
+CRIM1::TACR1	t	2p12	2p22	3	Adenocarcinoma	mitelman
+IGK::MYC	t	2p12	8q24	5	Burkitt lymphoma/leukemia; B-prolymphocytic leukemia; Diffuse large B-cell lymphoma	historic
+DCTN1::ALK	t	2p13	2p23	22	Adenocarcinoma; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Benign fibrous histiocytoma	mitelman
+ACTG2::ALK	t	2p13	2p23	4	Leiomyosarcoma; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Mesenchymal tumor, NOS	mitelman
+HAT1::EXOC6B	t	2p13	2q31	3	Adenocarcinoma	mitelman
+ANXA4::PKN1	t	2p13	19p13	3	Adenocarcinoma	mitelman
+MEIS1::NCOA1	t	2p14	2p23	4	Mesenchymal tumor, special type	mitelman
+ACTR2::TSGA10	t	2p14	2q11	3	Squamous cell carcinoma	mitelman
+MEIS1::NCOA2	t	2p14	8q13	9	Mesenchymal tumor, special type; Spindle cell/sclerosing rhabdomyosarcoma; Acute myeloid leukemia, NOS	mitelman
+MEIS1::FOXO1	t	2p14	13q14	3	Fibrosarcoma; Rhabdomyosarcoma, NOS; Spindle cell/sclerosing rhabdomyosarcoma	mitelman
+XPO1::TNRC18	t	2p15	7p22	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute megakaryoblastic leukemia (FAB type M7); Acute myeloid leukemia, NOS	mitelman
+PPP1R21::ALK	t	2p16	2p23	4	Adenocarcinoma	mitelman
+SPTBN1::ALK	t	2p16	2p23	3	Adenocarcinoma	mitelman
+RTN4::MITD1	t	2p16	2q11	3	Squamous cell carcinoma	mitelman
+EML4::ALK	t	2p21	2p23	33	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma	mitelman
+EML4::ALK	inv	2p21	2p23	11	Adenocarcinoma; Adenosquamous carcinoma; Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+PLEKHH2::ALK	t	2p21	2p23	4	Mesenchymal tumor, special type; Adenocarcinoma; Dermatofibrosarcoma protuberans/Bednar tumor/giant cell fibroblastoma	mitelman
+THADA::IGF2BP3	t	2p21	7p15	4	Adenocarcinoma; Adenoma	mitelman
+TRA2A::THADA	t	2p21	7p15	3	Adenocarcinoma	mitelman
+TG::THADA	t	2p21	8q24	3	Adenocarcinoma	mitelman
+EML4::RET	t	2p21	10q11	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+EML4::NTRK3	t	2p21	15q25	21	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma; Fibroblastic/myofibroblastic tumor, special type	mitelman
+ATL2::PRKD3	t	2p22	2p22	3	Adenocarcinoma	mitelman
+BIRC6::LTBP1	t	2p22	2p22	3	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS; Squamous cell carcinoma	mitelman
+EIF2AK2::CEBPZ	t	2p22	2p22	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+STRN::ALK	t	2p22	2p23	19	Adenocarcinoma; Mesothelioma; Benign epithelial tumor, special type	mitelman
+STRN::NTRK2	t	2p22	9q21	4	Adenocarcinoma; Astrocytoma, grade I-II; Fibroblastic/myofibroblastic tumor, NOS	mitelman
+GPATCH11::DYM	t	2p22	18q21	3	Malignant melanoma	mitelman
+PPP1CB::ALK	t	2p23	2p23	7	Astrocytoma, grade III-IV/Glioblastoma; Adenocarcinoma; Astrocytoma, grade I-II	mitelman
+PLB1::ALK	t	2p23	2p23	4	Adenocarcinoma; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Undifferentiated carcinoma, large cell	mitelman
+CLIP4::ALK	t	2p23	2p23	3	Adenocarcinoma; Carcinoma, NOS; Squamous cell carcinoma	mitelman
+FOSL2::BABAM2	t	2p23	2p23	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+PPP1CB::PLB1	t	2p23	2p23	3	Adenocarcinoma	mitelman
+GCC2::ALK	t	2p23	2q12	5	Adenocarcinoma; Carcinoma, NOS; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma	mitelman
+RANBP2::ALK	t	2p23	2q13	10	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Acute myeloblastic leukemia with maturation (FAB type M2); Anaplastic large cell lymphoma, systemic type	mitelman
+RANBP2::ALK	inv	2p23	2q13	4	Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4); Myelodysplastic syndrome, NOS	mitelman
+ZEB2::ALK	t	2p23	2q22	3	Melanocytic neoplasm, special type; Benign nevus; Malignant melanoma	mitelman
+FN1::ALK	t	2p23	2q35	7	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Leiomyoma; Mesenchymal tumor, special type	mitelman
+ATIC::ALK	inv	2p23	2q35	5	Anaplastic large cell lymphoma, systemic type; Hodgkin disease, NOS; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma	mitelman
+ATIC::ALK	t	2p23	2q35	5	Adenocarcinoma; Anaplastic large cell lymphoma, cutaneous type; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+IGFBP5::ALK	t	2p23	2q35	4	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Endometrial stromal sarcoma	mitelman
+DES::ALK	t	2p23	2q35	3	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Soft tissue tumor, special type	mitelman
+PAX3::NCOA1	t	2p23	2q36	4	Alveolar rhabdomyosarcoma; Astrocytoma, NOS; Mesenchymal tumor, special type	mitelman
+MLPH::ALK	t	2p23	2q37	3	Melanocytic neoplasm, special type; Benign fibrous histiocytoma	mitelman
+SLMAP::ALK	t	2p23	3p14	3	Adenocarcinoma	mitelman
+TFG::ALK	t	2p23	3q12	8	Anaplastic large cell lymphoma, systemic type; Histiocytic sarcoma/malignant histiocytosis; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma	mitelman
+SEC31A::ALK	t	2p23	4q21	7	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Adenocarcinoma; Diffuse large B-cell lymphoma	mitelman
+NPM1::ALK	t	2p23	5q35	18	Anaplastic large cell lymphoma, systemic type; Diffuse large B-cell lymphoma; Peripheral T-cell lymphoma, unspecified	mitelman
+SQSTM1::ALK	t	2p23	5q35	11	Benign fibrous histiocytoma; Adenocarcinoma; Diffuse large B-cell lymphoma	mitelman
+GTF2IRD1::ALK	t	2p23	7q11	5	Adenocarcinoma	mitelman
+HIP1::ALK	t	2p23	7q11	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+HMBOX1::ALK	t	2p23	8p21	3	Mesenchymal tumor, special type; Mesenchymal tumor, NOS	mitelman
+TRAF1::ALK	t	2p23	9q33	4	Anaplastic large cell lymphoma, systemic type; Anaplastic large cell lymphoma, cutaneous type	mitelman
+KIF5B::ALK	t	2p23	10p11	10	Adenocarcinoma; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Carcinoma, NOS	mitelman
+VCL::ALK	t	2p23	10q22	11	Benign fibrous histiocytoma; Adenocarcinoma; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma	mitelman
+CARS1::ALK	t	2p23	11p15	5	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Benign fibrous histiocytoma	mitelman
+PLEKHA7::ALK	t	2p23	11p15	3	Adenocarcinoma	mitelman
+ZFTA::NCOA1	t	2p23	11q13	4	Chondroid lipoma; Ependymoma; Neuroglial neoplasm, special type	mitelman
+PPFIBP1::ALK	t	2p23	12p11	6	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Benign fibrous histiocytoma; Soft tissue tumor, special type	mitelman
+CLIP1::ALK	t	2p23	12q24	5	Carcinoma, NOS; Adenocarcinoma; Melanocytic neoplasm, special type	mitelman
+KLC1::ALK	t	2p23	14q32	4	Adenocarcinoma; Adenosquamous carcinoma; Carcinoma, NOS	mitelman
+THBS1::ALK	t	2p23	15q14	4	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma	mitelman
+TPM1::ALK	t	2p23	15q22	5	Adenocarcinoma; Transitional cell carcinoma; Mesothelioma	mitelman
+MPRIP::ALK	t	2p23	17p11	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+CLTC::ALK	t	2p23	17q23	12	Diffuse large B-cell lymphoma; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Anaplastic large cell lymphoma, systemic type	mitelman
+PRKAR1A::ALK	t	2p23	17q24	5	Benign fibrous histiocytoma; Carcinoma, NOS; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma	mitelman
+TPM4::ALK	t	2p23	19p13	7	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Anaplastic large cell lymphoma, systemic type; Melanocytic neoplasm, special type	mitelman
+RRBP1::ALK	t	2p23	20p12	3	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma	mitelman
+SPECC1L::ALK	t	2p23	22q11	5	Adenocarcinoma; Benign fibrous histiocytoma	mitelman
+TIMP3::ALK	t	2p23	22q12	8	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Mesenchymal tumor, special type; Rhabdomyosarcoma, NOS	mitelman
+MYH9::ALK	t	2p23	22q12	3	Anaplastic large cell lymphoma, systemic type; Adenocarcinoma	mitelman
+FMR1::ALK	t	2p23	Xq27	3	Soft tissue tumor, special type; Mesenchymal tumor, special type	mitelman
+WDR35::PUM2	t	2p24	2p24	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+ADAM17::YWHAQ	t	2p25	2p25	3	Astrocytoma, grade III-IV/Glioblastoma; Squamous cell carcinoma	mitelman
+RRM2::RRM2	t	2p25	2p25	3	Adenocarcinoma	mitelman
+GREB1::CTNNB1	t	2p25	3p22	3	Endometrial stromal sarcoma; Mesenchymal tumor, special type	mitelman
+GREB1::NCOA2	t	2p25	8q13	5	Mesenchymal tumor, special type; Undifferentiated sarcoma	mitelman
+ADI1::KHDRBS3	t	2p25	8q24	3	Adenocarcinoma	mitelman
+NCAPH::KCNIP3	t	2q11	2q11	3	Squamous cell carcinoma	mitelman
+KMT2A::AFF3	t	2q11	11q23	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+SEMA4C::WNT5B	t	2q11	12p13	3	Adenocarcinoma	mitelman
+RUNX1::AFF3	t	2q11	21q22	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS	mitelman
+TMEM182::SLC9A2	t	2q12	2q12	3	Adenocarcinoma	mitelman
+TMEM87B::MERTK	t	2q13	2q13	4	Adenocarcinoma; Squamous cell carcinoma; Transitional cell carcinoma	mitelman
+PAX8::PPARG	t	2q13	3p25	4	Adenocarcinoma; Adenoma	mitelman
+RANBP2::ABL1	t	2q13	9q34	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+PAX8::PPARG	t	2q14	3p25	4	Adenocarcinoma; Benign epithelial tumor, NOS; Rhabdomyosarcoma, NOS	mitelman
+PTCH1::GLI2	t	2q14	9q22	3	Mesenchymal tumor, special type	mitelman
+LYPD1::NCKAP5	t	2q21	2q21	3	Squamous cell carcinoma	mitelman
+MGAT5::GPR39	t	2q21	2q21	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Adenocarcinoma; Squamous cell carcinoma	mitelman
+ACVR2A::CASP8	t	2q22	2q33	3	Squamous cell carcinoma	mitelman
+FN1::ACVR2A	t	2q22	2q35	3	Synovial chondromatosis; Chondrosarcoma, NOS; Osteochondroma	mitelman
+TTC21B::SLC38A11	t	2q24	2q24	3	Adenocarcinoma	mitelman
+SESTD1::ZNF385B	t	2q31	2q31	3	Adenocarcinoma	mitelman
+TLK1::SSB	t	2q31	2q31	3	Adenocarcinoma	mitelman
+DIS3L2::UBE2E3	t	2q31	2q37	3	Adenocarcinoma	mitelman
+HDAC4::PDE11A	t	2q31	2q37	3	Malignant melanoma	mitelman
+NUP98::HOXD13	t	2q31	11p15	6	Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4); Acute erythroleukemia (FAB type M6)	mitelman
+NFE2L2::ZC3H13	t	2q31	13q14	3	Squamous cell carcinoma	mitelman
+ZNF385B::SCG5	t	2q31	15q13	3	Adenocarcinoma	mitelman
+STAT4::ACKR3	t	2q32	2q37	3	Adenocarcinoma	mitelman
+COL3A1::PLAG1	t	2q32	8q12	4	Lipoblastoma; Fibroblastic/myofibroblastic tumor, NOS; Melanocytic neoplasm, special type	mitelman
+LTBP4::MYO1B	t	2q32	19q13	3	Adenocarcinoma	mitelman
+CTLA4::CD28	t	2q33	2q33	3	Adult T-cell lymphoma/leukemia (HTLV-1+); Mycosis fungoides/Sézary syndrome; Peripheral T-cell lymphoma, unspecified	mitelman
+NRP2::PARD3B	t	2q33	2q33	3	Squamous cell carcinoma; Adenocarcinoma; Malignant melanoma	mitelman
+NBEAL1::MLLT3	t	2q33	9p21	3	Squamous cell carcinoma	mitelman
+SLCO3A1::BMPR2	t	2q33	15q26	3	Squamous cell carcinoma	mitelman
+PHLPP1::WDR12	t	2q33	18q21	3	Squamous cell carcinoma	mitelman
+PARD6G::RFTN2	t	2q33	18q23	3	Squamous cell carcinoma	mitelman
+EWSR1::CREB1	t	2q33	22q12	15	Clear cell sarcoma; Mesenchymal tumor, special type; Soft tissue tumor, special type	mitelman
+KANSL1L::ACADL	t	2q34	2q34	3	Adenocarcinoma	mitelman
+TXNDC15::ARPC2	t	2q35	5q31	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+FN1::FGFR1	t	2q35	8p11	6	Mesenchymal tumor, special type; Soft tissue tumor, special type; Osteogenic/bone tumor, special type	mitelman
+FN1::FGFR2	t	2q35	10q26	3	Mesenchymal tumor, special type; Soft tissue tumor, special type	mitelman
+FUS::FEV	t	2q35	16p11	5	Ewing sarcoma; Acute myeloid leukemia, NOS; Bilineage or biphenotypic leukemia	mitelman
+EWSR1::FEV	t	2q35	22q12	9	Ewing sarcoma; Bilineage or biphenotypic leukemia; Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+ACSL3::SGPP2	t	2q36	2q36	3	Adenocarcinoma	mitelman
+TRIP12::SLC16A14	t	2q36	2q36	3	Adenocarcinoma; Malignant epithelial tumor, special type; Mature B-cell neoplasm, NOS	mitelman
+PAX3::MAML3	t	2q36	4q31	5	Mesenchymal tumor, special type; Alveolar rhabdomyosarcoma; Malignant peripheral nerve sheath tumor/Triton	mitelman
+PAX3::FOXO1	t	2q36	13q14	6	Alveolar rhabdomyosarcoma; Mesenchymal tumor, special type; Nonneoplastic mesenchymal disorder/lesion	mitelman
+EFHD1::EIF4E2	t	2q37	2q37	3	Adenocarcinoma	mitelman
+GIGYF2::CHRND	t	2q37	2q37	3	Adenocarcinoma	mitelman
+ILKAP::PER2	t	2q37	2q37	3	Adenocarcinoma	mitelman
+LRRFIP1::FGFR1	t	2q37	8p11	3	Acute myeloid leukemia, NOS; Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+KMT2A::SEPTIN2	t	2q37	11q23	3	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+GPC1::ANKFN1	t	2q37	17q22	3	Squamous cell carcinoma	mitelman
+CHD7::VGLL3	t	3p12	8q12	4	Schwannoma; Soft tissue tumor, special type	mitelman
+ZNF717::TMEM254	t	3p12	10q22	3	Adenocarcinoma	mitelman
+PDZRN3::RAF1	t	3p13	3p25	4	Adenocarcinoma; Soft tissue tumor, special type	mitelman
+RYBP::TADA3	t	3p13	3p25	3	Adenocarcinoma	mitelman
+PAX5::FOXP1	t	3p13	9p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+MITF::CREM	t	3p13	10p11	3	Clear cell sarcoma; Melanocytic neoplasm, special type	mitelman
+IGH::FOXP1	t	3p13	14q32	5	Diffuse large B-cell lymphoma; Extranodal marginal zone B-cell lymphoma; Follicular lymphoma	mitelman
+ACTG1::MITF	t	3p13	17q25	3	Melanocytic neoplasm, special type; PEComa	mitelman
+APPL1::SPATA12	t	3p14	3p14	3	Adenocarcinoma	mitelman
+PTPRG::SYNPR	t	3p14	3p14	3	Malignant melanoma	mitelman
+PXK::RPP14	t	3p14	3p14	3	Adenocarcinoma	mitelman
+UBA3::FRMD4B	t	3p14	3p14	3	Adenocarcinoma	mitelman
+RAD54L2::ERC2	t	3p14	3p21	3	Adenocarcinoma	mitelman
+ARB2A::FHIT	t	3p14	5q15	3	Adenocarcinoma	mitelman
+MCC::PSMD6	t	3p14	5q22	3	Adenocarcinoma	mitelman
+ARIH2::CAMP	t	3p21	3p21	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+ARIH2::DHX30	t	3p21	3p21	3	Adenocarcinoma	mitelman
+BAP1::PBRM1	t	3p21	3p21	3	Malignant melanoma; Mesothelioma	mitelman
+CDC25A::SPINK8	t	3p21	3p21	3	Squamous cell carcinoma	mitelman
+IP6K1::MON1A	t	3p21	3p21	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+KLHL18::TEX264	t	3p21	3p21	3	Adenocarcinoma	mitelman
+MANF::SETD2	t	3p21	3p21	3	Adenocarcinoma	mitelman
+PBRM1::TKT	t	3p21	3p21	3	Adenocarcinoma	mitelman
+PLXNB1::SLC26A6	t	3p21	3p21	3	Adenocarcinoma	mitelman
+UQCRC1::SMARCC1	t	3p21	3p21	3	Adenocarcinoma	mitelman
+MAP4::RAF1	t	3p21	3p25	3	Malignant melanoma; Malignant soft tissue tumor, NOS; Osteosarcoma, NOS	mitelman
+PTPN23::CCDC14	t	3p21	3q21	3	Adenocarcinoma	mitelman
+CTNNB1::PLAG1	t	3p21	8q12	10	Adenoma; Adenocarcinoma; Malignant epithelial tumor, special type	historic
+GOLGA4::RAF1	t	3p22	3p25	6	Adenocarcinoma; Malignant melanoma; Benign nevus	mitelman
+TRAK1::RAF1	t	3p22	3p25	5	Malignant melanoma; Astrocytoma, grade I-II	mitelman
+GOLGA4::PDGFRB	t	3p22	5q32	3	Myeloproliferative neoplasm, NOS; Myeloproliferative neoplasm, special type	mitelman
+CTNNB1::PLAG1	t	3p22	8q12	10	Adenoma; Adenocarcinoma; Malignant epithelial tumor, special type	mitelman
+CTNNB1::USP6	t	3p22	17p13	4	Nodular fasciitis; Aneurysmal bone cyst; Fibroma of tendon sheath	mitelman
+RFTN1::DAZL	t	3p24	3p24	3	Adenocarcinoma	mitelman
+SATB1::GOLGA5	t	3p24	14q32	3	Adenocarcinoma	mitelman
+CMC1::WDR72	t	3p24	15q21	3	Adenocarcinoma	mitelman
+SYN2::PPARG	t	3p25	3p25	5	Acinic cell carcinoma; Astrocytoma, grade III-IV/Glioblastoma; Transitional cell carcinoma	mitelman
+ATG7::RAF1	t	3p25	3p25	4	Adenocarcinoma; Glomus tumor; Neuroglial neoplasm, special type	mitelman
+IQSEC1::RAF1	t	3p25	3p25	4	Transitional cell carcinoma; Malignant epithelial tumor, special type; Soft tissue tumor, NOS	mitelman
+RAF1::TMEM40	t	3p25	3p25	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Adenocarcinoma; Carcinoma, NOS	mitelman
+AGGF1::RAF1	t	3p25	5q13	3	Adenocarcinoma; Malignant melanoma	mitelman
+QKI::RAF1	t	3p25	6q26	4	Astrocytoma, pilocytic/juvenile; Glioma, NOS; Neuroglial neoplasm, special type	mitelman
+ATG7::BRAF	t	3p25	7q34	3	Malignant melanoma	mitelman
+TFG::ADGRG7	t	3q12	3q12	14	Adenocarcinoma; Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+FILIP1L::IMPG2	t	3q12	3q12	3	Squamous cell carcinoma	mitelman
+TFG::ROS1	t	3q12	6q22	6	Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Meningioma; Mesothelioma	mitelman
+TFG::MET	t	3q12	7q31	10	Adenocarcinoma; Soft tissue tumor, special type; Fibrosarcoma	mitelman
+NUP98::LNP1	t	3q12	11p15	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+TFG::NTRK3	t	3q12	15q25	4	Fibrosarcoma; Malignant soft tissue tumor, NOS; Soft tissue tumor, NOS	mitelman
+GSK3B::FSTL1	t	3q13	3q13	3	Adenocarcinoma	mitelman
+ALCAM::EIF2A	t	3q13	3q25	3	Adenocarcinoma	mitelman
+CD47::MET	t	3q13	7q31	3	Adenocarcinoma	mitelman
+BOC::PLAG1	t	3q13	8q12	4	Adenoma; Lipoblastoma; Soft tissue tumor, NOS	mitelman
+EAF2::RGS9	t	3q13	17q24	3	Adenocarcinoma	mitelman
+IQCB1::CACNG4	t	3q13	17q24	3	Adenocarcinoma	mitelman
+ITGB5::PARP14	t	3q21	3q21	3	Adenocarcinoma	mitelman
+ITGB5::ZNF148	t	3q21	3q21	3	Adenocarcinoma	mitelman
+MYLK::PLXND1	t	3q21	3q22	3	Adenocarcinoma	mitelman
+RPN1::MECOM	t	3q21	3q26	7	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloblastic leukemia with minimal differentiation (FAB type M0)	mitelman
+GATA2::MECOM	inv	3q21	3q26	2	Acute myeloid leukemia, NOS; Myelodysplastic syndrome, NOS	historic
+GATA2::MECOM	t	3q21	3q26	2	Acute myeloid leukemia, NOS; Myelodysplastic syndrome, NOS	historic
+SCAMP2::SLC12A8	t	3q21	15q24	3	Adenocarcinoma	mitelman
+SLC12A8::BCAS1	t	3q21	20q13	3	Squamous cell carcinoma	mitelman
+EWSR1::KLF15	t	3q21	22q12	4	Myoepithelioma/myoepithelial carcinoma/mixed tumor; Malignant epithelial tumor, special type	mitelman
+ATP2C1::COL6A6	t	3q22	3q22	3	Squamous cell carcinoma	mitelman
+MSL2::STAG1	t	3q22	3q22	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+NCK1::RAB6B	t	3q22	3q22	3	Adenocarcinoma	mitelman
+PIK3CB::BFSP2	t	3q22	3q22	3	Squamous cell carcinoma	mitelman
+OPA1::PPP2R3A	t	3q22	3q29	3	Squamous cell carcinoma	mitelman
+CLDN18::ARHGAP26	t	3q22	5q31	3	Adenocarcinoma; Malignant epithelial tumor, special type	mitelman
+ACP3::SAFB2	t	3q22	19p13	3	Adenocarcinoma	mitelman
+CP::WWTR1	t	3q25	3q25	3	Adenocarcinoma	mitelman
+EIF2A::ANKUB1	t	3q25	3q25	3	Adenocarcinoma	mitelman
+GFM1::MLF1	t	3q25	3q25	3	Adenocarcinoma	mitelman
+RNF13::TM4SF4	t	3q25	3q25	3	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma; Malignant epithelial tumor, special type	mitelman
+NPM1::MLF1	t	3q25	5q35	10	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Refractory anemia with excess blasts-2	mitelman
+PAX5::MBNL1	t	3q25	9p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+WWTR1::NUTM1	t	3q25	15q14	3	Malignant epithelial tumor, special type; Benign epithelial tumor, special type	mitelman
+CDYL2::VEPH1	t	3q25	16q23	3	Adenocarcinoma	mitelman
+WWTR1::FOSB	t	3q25	19q13	3	Vascular and perivascular tumor, special type; Pseudomyogenic hemangioendothelioma	mitelman
+PHC3::FNDC3B	t	3q26	3q26	4	Squamous cell carcinoma; Adenocarcinoma	mitelman
+TBL1XR1::PIK3CA	t	3q26	3q26	4	Adenocarcinoma	mitelman
+FNDC3B::PIK3CA	t	3q26	3q26	3	Adenocarcinoma; Fibrosarcoma	mitelman
+FXR1::NAALADL2	t	3q26	3q26	3	Squamous cell carcinoma	mitelman
+NAALADL2::PEX5L	t	3q26	3q26	3	Adenocarcinoma	mitelman
+NCEH1::SPATA16	t	3q26	3q26	3	Adenocarcinoma; Mature B-cell neoplasm, NOS; Squamous cell carcinoma	mitelman
+IGF2BP2::NCEH1	t	3q26	3q27	3	Adenocarcinoma	mitelman
+TBL1XR1::CSF1R	t	3q26	5q32	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS	mitelman
+TBL1XR1::RET	t	3q26	10q11	3	Adenocarcinoma	mitelman
+ETV6::MECOM	t	3q26	12p13	5	Acute myeloid leukemia, NOS; Acute monoblastic leukemia without differentiation (FAB type M5a); Acute myeloblastic leukemia with minimal differentiation (FAB type M0)	mitelman
+NAALADL2::VPS13C	t	3q26	15q22	3	Malignant melanoma	mitelman
+NLGN1::KASH5	t	3q26	19q13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+RUNX1::MECOM	t	3q26	21q22	6	Acute myeloid leukemia, NOS; Chronic myeloid leukemia, t(9;22); Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+EIF4A2::BCL6	t	3q27	3q27	3	Follicular lymphoma; Diffuse large B-cell lymphoma	mitelman
+PSMD2::ECE2	t	3q27	3q27	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+TPRG1::DGKG	t	3q27	3q28	3	Adenocarcinoma	mitelman
+PAK2::ECE2	t	3q27	3q29	3	Squamous cell carcinoma	mitelman
+UBXN7::RPL39L	t	3q27	3q29	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+RHOH::BCL6	t	3q27	4p14	5	Follicular lymphoma; Mature B-cell neoplasm, NOS; Diffuse large B-cell lymphoma	mitelman
+H4C9::BCL6	t	3q27	6p22	4	Diffuse large B-cell lymphoma; Adenocarcinoma; Follicular lymphoma	mitelman
+IGH::BCL6	t	3q27	14q32	13	Mature B-cell neoplasm, NOS; Burkitt lymphoma/leukemia; Diffuse large B-cell lymphoma	mitelman
+BCL6::CIITA	t	3q27	16p13	4	Diffuse large B-cell lymphoma; Follicular lymphoma	mitelman
+IGL::BCL6	t	3q27	22q11	10	Burkitt lymphoma/leukemia; Diffuse large B-cell lymphoma; Hodgkin disease, lymphocyte predominance	mitelman
+HMGA2::LPP	t	3q28	12q14	6	Lipoma; Chondroid hamartoma; Chondroma	mitelman
+ACAP2::DLG1	t	3q29	3q29	3	Adenocarcinoma; Mature B-cell neoplasm, NOS	mitelman
+DLG1::PAK2	t	3q29	3q29	3	Adenocarcinoma; Soft tissue tumor, special type; Squamous cell carcinoma	mitelman
+TNK2::MELTF	t	3q29	3q29	3	Germ cell tumor, NOS; Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+DLG1::BRAF	t	3q29	7q34	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+KLF3::SCFD2	t	4p14	4q12	3	Adenocarcinoma	mitelman
+UBE2K::SLC9B2	t	4p14	4q24	3	Adenocarcinoma	mitelman
+IGH::RHOH	t	4p14	14q32	3	Multiple myeloma; Nodal marginal zone B-cell lymphoma; Splenic marginal zone B-cell lymphoma	mitelman
+DHX15::RBPJ	t	4p15	4p15	3	Squamous cell carcinoma	mitelman
+BLTP1::ADGRA3	t	4p15	4q27	3	Adenocarcinoma	mitelman
+SLC34A2::ROS1	t	4p15	6q22	10	Adenocarcinoma; Squamous cell carcinoma; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+FGFR3::TACC3	t	4p16	4p16	25	Squamous cell carcinoma; Adenocarcinoma; Carcinoma, NOS	mitelman
+FAM193A::TNIP2	t	4p16	4p16	3	Squamous cell carcinoma	mitelman
+MAEA::CTBP1	t	4p16	4p16	3	Acute myeloid leukemia, NOS; Adenocarcinoma; Mature B-cell neoplasm, NOS	mitelman
+TBC1D14::HTRA3	t	4p16	4p16	3	Astrocytoma, grade III-IV/Glioblastoma; Transitional cell carcinoma	mitelman
+TBC1D14::KIAA0232	t	4p16	4p16	3	Adenocarcinoma	mitelman
+MAEA::TMEM71	t	4p16	8q24	3	Adenocarcinoma	mitelman
+AFAP1::NTRK2	t	4p16	9q21	3	Astrocytoma, grade I-II	mitelman
+IGH::FGFR3	t	4p16	14q32	10	Multiple myeloma; Chronic lymphocytic leukemia; Monoclonal gammopathy of undetermined significance	mitelman
+IGH::NSD2	t	4p16	14q32	7	Multiple myeloma; Monoclonal gammopathy of undetermined significance; Plasma cell leukemia	mitelman
+MXD4::NUTM1	t	4p16	15q14	4	Mesenchymal tumor, special type; Undifferentiated round cell sarcoma; Undifferentiated sarcoma	mitelman
+ASPNAT::DBNDD1	t	4p16	16q24	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+RARA::ZNF595	t	4p16	17q21	3	Adenocarcinoma	mitelman
+EWSR1::CTBP1	t	4p16	22q12	3	Embryonal nervous system tumor, NOS; Mesenchymal tumor, NOS; Mesenchymal tumor, special type	mitelman
+FIP1L1::PDGFRA	del	4q12	4q12	12	Acute myeloid leukemia, special type; Chronic eosinophilic leukemia/hypereosinophilic syndrome; Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+FIP1L1::PDGFRA	t	4q12	4q12	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Astrocytoma, grade I-II; Adenocarcinoma	mitelman
+CHIC2::ETV6	t	4q12	12p13	6	Acute myeloblastic leukemia with minimal differentiation (FAB type M0); Acute myeloid leukemia, NOS; Acute myeloblastic leukemia without maturation (FAB type M1)	mitelman
+PDGFRA::USP8	t	4q12	15q21	7	Cartilage tumor, special type; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Mesenchymal tumor, NOS	mitelman
+FIP1L1::RARA	t	4q12	17q21	3	Acute promyelocytic leukemia (FAB type M3); Juvenile myelomonocytic leukemia	mitelman
+CHIC2::SIPA1L3	t	4q12	19q13	3	Malignant melanoma	mitelman
+BCR::PDGFRA	t	4q12	22q11	6	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Atypical chronic myeloid leukemia; Bilineage or biphenotypic leukemia	mitelman
+UGT2B4::MTHFD2L	t	4q13	4q13	3	Adenocarcinoma	mitelman
+MOB1B::PLPP4	t	4q13	10q26	3	Adenocarcinoma	mitelman
+ART3::NUP54	t	4q21	4q21	3	Squamous cell carcinoma	mitelman
+SCD5::SEC31A	t	4q21	4q21	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+SCARB2::STAU2	t	4q21	8q21	3	Adenocarcinoma	mitelman
+KMT2A::AFF1	t	4q21	11q23	20	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Bilineage or biphenotypic leukemia	mitelman
+KMT2A::SEPTIN11	t	4q21	11q23	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Chronic neutrophilic leukemia	mitelman
+NUP98::RAP1GDS1	t	4q23	11p15	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloblastic leukemia with minimal differentiation (FAB type M0); Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+CAMK2D::ANK2	t	4q25	4q26	3	Astrocytoma, grade I-II; Squamous cell carcinoma	mitelman
+BLTP1::CCNA2	t	4q27	4q27	3	Adenocarcinoma	mitelman
+LRBA::SH3D19	t	4q31	4q31	4	Squamous cell carcinoma; Acute myeloblastic leukemia without maturation (FAB type M1); Acute myeloid leukemia, NOS	mitelman
+MAML3::CLGN	t	4q31	4q31	3	Adenocarcinoma	mitelman
+SH3D19::INPP4B	t	4q31	4q31	3	Malignant melanoma	mitelman
+TMEM131L::MND1	t	4q31	4q31	3	Adenocarcinoma; Mature B-cell neoplasm, NOS	mitelman
+IKZF1::LRBA	t	4q31	7p12	3	Adenocarcinoma	mitelman
+NAA15::LPAR1	t	4q31	9q31	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+GAB1::ABL1	t	4q31	9q34	5	Soft tissue tumor, special type; Angiofibroma; Perineurioma	mitelman
+STRN3::MAML3	t	4q31	14q12	3	Adenocarcinoma	mitelman
+TCF12::MGST2	t	4q31	15q21	3	Adenocarcinoma	mitelman
+SORBS2::AIF1	t	4q35	6p21	3	Adenocarcinoma	mitelman
+IGH::DUX4	t	4q35	14q32	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+CIC::DUX4	t	4q35	19q13	5	Undifferentiated round cell sarcoma; Angiosarcoma; Ewing sarcoma	mitelman
+LRP12::CCL28	t	5p12	8q22	3	Adenocarcinoma	mitelman
+LIFR::C9	t	5p13	5p13	3	Adenocarcinoma	mitelman
+NIPBL::SPEF2	t	5p13	5p13	3	Malignant melanoma; Squamous cell carcinoma; Adenocarcinoma	mitelman
+SLC45A2::AMACR	t	5p13	5p13	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+RAI14::ASB4	t	5p13	7q21	3	Adenocarcinoma	mitelman
+LIFR::PLAG1	t	5p13	8q12	9	Myoepithelioma/myoepithelial carcinoma/mixed tumor; Adenoma; Adenocarcinoma	mitelman
+HSF1::ADAMTS12	t	5p13	8q24	3	Adenocarcinoma	mitelman
+NIPBL::HOXB9	t	5p13	17q21	3	Acute megakaryoblastic leukemia (FAB type M7); Acute myeloid leukemia, NOS	mitelman
+LIFR::BCAS3	t	5p13	17q23	3	Squamous cell carcinoma	mitelman
+NIPBL::NACC1	t	5p13	19p13	5	Malignant epithelial tumor, special type; Adenocarcinoma	mitelman
+NIPBL::BEND2	t	5p13	Xp22	4	Mesenchymal tumor, special type; Osteosarcoma, NOS; Osteoblastoma	mitelman
+TRIO::TERT	t	5p15	5p15	6	Liposarcoma, dedifferentiated; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma; Liposarcoma, NOS	mitelman
+SLC12A7::TERT	t	5p15	5p15	4	Adenocarcinoma	mitelman
+PDCD6::TERT	t	5p15	5p15	3	Adenocarcinoma; Malignant epithelial tumor, special type	mitelman
+RETREG1::TPPP	t	5p15	5p15	3	Adenocarcinoma	mitelman
+TRIO::FBXL7	t	5p15	5p15	3	Squamous cell carcinoma; Undifferentiated pleomorphic sarcoma	mitelman
+DAP::SNX9	t	5p15	6q25	4	Adenocarcinoma	mitelman
+AHRR::NCOA2	t	5p15	8q13	3	Angiofibroma	mitelman
+SLC12A7::TMEM117	t	5p15	12q12	3	Adenocarcinoma	mitelman
+BRD9::NUTM1	t	5p15	15q14	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+ERBIN::ARL15	t	5q11	5q12	3	Malignant melanoma	mitelman
+PDE4D::RAB3C	t	5q11	5q12	3	Squamous cell carcinoma; Adenocarcinoma	mitelman
+LNPEP::GPBP1	t	5q11	5q15	3	Adenocarcinoma	mitelman
+MAST4::NLN	t	5q12	5q12	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+CERT1::ELOVL7	t	5q12	5q13	3	Malignant melanoma	mitelman
+IPO11::TNFAIP8	t	5q12	5q23	3	Adenocarcinoma	mitelman
+HEXB::FAM169A	t	5q13	5q13	3	Adenocarcinoma	mitelman
+NAIP::OCLN	t	5q13	5q13	3	Adenocarcinoma; Endometrial stromal sarcoma; Undifferentiated carcinoma, small cell	mitelman
+NSA2::HEXB	t	5q13	5q13	3	Adenocarcinoma	mitelman
+RASA1::VDAC1	t	5q14	5q31	3	Adenocarcinoma	mitelman
+SSBP2::CSF1R	t	5q14	5q32	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+BRAF::AP3B1	t	5q14	7q34	5	Adenocarcinoma	mitelman
+SSBP2::JAK2	t	5q14	9p24	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+ANKHD1::CYSTM1	t	5q31	5q31	3	Adenocarcinoma; Malignant melanoma	mitelman
+HARS2::ZMAT2	t	5q31	5q31	3	Acute myeloid leukemia, NOS; Adenocarcinoma; Nonneoplastic epithelial disorder/lesion	mitelman
+WDR55::PAIP2	t	5q31	5q31	3	Adenocarcinoma	mitelman
+BRD8::PHF1	t	5q31	6p21	3	Endometrial stromal sarcoma	mitelman
+MYB::PCDHGA1	t	5q31	6q23	3	Neuroglial neoplasm, special type; Astrocytoma, NOS; Astrocytoma, pilocytic/juvenile	mitelman
+TCF7::SPI1	t	5q31	11p11	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+NUP98::JADE2	t	5q31	11p15	3	Acute myeloid leukemia, NOS; Acute monoblastic leukemia (FAB type M5)	mitelman
+KMT2A::ARHGAP26	t	5q31	11q23	4	Acute myeloid leukemia, NOS; Acute monoblastic leukemia (FAB type M5); Juvenile myelomonocytic leukemia	mitelman
+ETV6::ACSL6	t	5q31	12p13	10	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS; Chronic eosinophilic leukemia/hypereosinophilic syndrome	mitelman
+IGH::IL3	t	5q31	14q32	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+MN1::CXXC5	t	5q31	22q12	3	Malignant soft tissue tumor, NOS; Neuroglial neoplasm, special type; Primitive neuroectodermal tumor/Medulloblastoma	mitelman
+EBF1::PDGFRB	t	5q32	5q33	7	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+TNIP1::PDGFRB	t	5q32	5q33	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Bilineage or biphenotypic leukemia; Refractory anemia with excess blasts-1	mitelman
+PCM1::PDGFRB	t	5q32	8p22	3	Myeloproliferative neoplasm, NOS; Myelodysplastic/myeloproliferative neoplasm, NOS	mitelman
+CCDC6::PDGFRB	t	5q32	10q21	6	Atypical chronic myeloid leukemia; Myeloproliferative neoplasm, NOS; Chronic eosinophilic leukemia/hypereosinophilic syndrome	mitelman
+ETV6::PDGFRB	t	5q32	12p13	12	Myeloproliferative neoplasm, NOS; Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS	mitelman
+ATF7IP::PDGFRB	t	5q32	12p13	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+ERC1::PDGFRB	t	5q32	12p13	3	Acute monoblastic leukemia without differentiation (FAB type M5a); Myelodysplastic/myeloproliferative neoplasm, NOS; Soft tissue tumor, special type	mitelman
+CCDC88C::PDGFRB	t	5q32	14q32	5	Chronic eosinophilic leukemia/hypereosinophilic syndrome; Mature T- and NK-cell neoplasm, special type; Myelodysplastic/myeloproliferative neoplasm, NOS	mitelman
+MPRIP::PDGFRB	t	5q32	17p11	3	Bilineage or biphenotypic leukemia; Myelodysplastic/myeloproliferative neoplasm, NOS; Myeloproliferative neoplasm, special type	mitelman
+ZMYND8::PDGFRB	t	5q32	20q13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+CD74::ROS1	t	5q33	6q22	12	Adenocarcinoma; Adenosquamous carcinoma; Carcinoma, NOS	mitelman
+FAM114A2::BRAF	t	5q33	7q34	4	Adenocarcinoma	mitelman
+CD74::NRG1	t	5q33	8p12	3	Adenocarcinoma	mitelman
+ITK::SYK	t	5q33	9q22	4	Peripheral T-cell lymphoma, unspecified; Angioimmunoblastic T-cell lymphoma	mitelman
+TNIP1::RET	t	5q33	10q11	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+ETV6::PDGFRB	t	5q33	12p13	12	Myeloproliferative neoplasm, NOS; Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS	historic
+SPARC::USP6	t	5q33	17p13	3	Aneurysmal bone cyst; Fibroma of tendon sheath; Nodular fasciitis	mitelman
+NSD1::ZNF346	t	5q35	5q35	5	Adenocarcinoma	mitelman
+COL23A1::FAM193B	t	5q35	5q35	3	Adenocarcinoma	mitelman
+ERGIC1::RANBP17	t	5q35	5q35	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+LMAN2::DOCK2	t	5q35	5q35	3	Malignant melanoma	mitelman
+LMAN2::F12	t	5q35	5q35	3	Adenocarcinoma	mitelman
+TRPS1::TBC1D9B	t	5q35	8q23	3	Adenocarcinoma	mitelman
+SQSTM1::NTRK2	t	5q35	9q21	7	Astrocytoma, grade I-II; Melanocytic neoplasm, special type; Adenocarcinoma	mitelman
+SQSTM1::NUP214	t	5q35	9q34	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS	mitelman
+NUP98::NSD1	t	5q35	11p15	14	Acute myelomonocytic leukemia (FAB type M4); Acute myeloblastic leukemia without maturation (FAB type M1); Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+PLEKHA5::RASGEF1C	t	5q35	12p12	3	Adenocarcinoma	mitelman
+NUBPL::DOCK2	t	5q35	14q12	3	Adenocarcinoma	mitelman
+BCL11B::TLX3	t	5q35	14q32	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Bilineage or biphenotypic leukemia	mitelman
+BCL11B::NKX2-5	t	5q35	14q32	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+SQSTM1::NTRK3	t	5q35	15q25	7	Adenocarcinoma; Malignant epithelial tumor, special type; Malignant soft tissue tumor, NOS	mitelman
+NR1D1::MAML1	t	5q35	17q21	3	Soft tissue tumor, special type	mitelman
+MBD2::DOCK2	t	5q35	18q21	3	Adenocarcinoma	mitelman
+HNRNPH1::ERG	t	5q35	21q22	5	Acute myeloid leukemia, NOS	mitelman
+ADGRF5::MEP1A	t	6p12	6p12	3	Adenocarcinoma	mitelman
+DST::MLIP	t	6p12	6p12	3	Malignant melanoma	mitelman
+ADGRF1::TRERF1	t	6p12	6p21	3	Adenocarcinoma; Mesenchymal tumor, NOS	mitelman
+MMUT::SUPT3H	t	6p12	6p21	3	Adenocarcinoma	mitelman
+TAF8::CRISP1	t	6p12	6p21	3	Adenocarcinoma	mitelman
+TFEB::COL21A1	t	6p12	6p21	3	Adenocarcinoma	mitelman
+HSP90AB1::SLC29A1	t	6p21	6p21	4	Adenocarcinoma; Chronic myeloid leukemia, t(9;22); Nonneoplastic epithelial disorder/lesion	mitelman
+CCND3::TRERF1	t	6p21	6p21	3	Adenocarcinoma; Squamous cell carcinoma; Transitional cell carcinoma	mitelman
+DDX39B::PRPH2	t	6p21	6p21	3	Adenocarcinoma	mitelman
+ILRUN::SPDEF	t	6p21	6p21	3	Adenocarcinoma	mitelman
+PTK7::DLK2	t	6p21	6p21	3	Adenocarcinoma	mitelman
+CDK19::ZFAND3	t	6p21	6q21	3	Adenocarcinoma	mitelman
+JAZF1::PHF1	t	6p21	7p15	3	Endometrial stromal sarcoma; Soft tissue tumor, special type	mitelman
+SRF::NCOA2	t	6p21	8q13	3	Spindle cell/sclerosing rhabdomyosarcoma; Vascular and perivascular tumor, NOS; Vascular and perivascular tumor, special type	mitelman
+EPC1::PHF1	t	6p21	10p11	4	Ossifying fibromyxoid tumor; Endometrial stromal sarcoma	mitelman
+MED20::TLL2	t	6p21	10q24	3	Squamous cell carcinoma	mitelman
+SRF::RELA	t	6p21	11q13	5	Fibroblastic/myofibroblastic tumor, special type; Fibroma; Vascular and perivascular tumor, NOS	mitelman
+NUDT3::RAD51B	t	6p21	14q24	3	Leiomyoma; Malignant soft tissue tumor, NOS; Muscle tumor, special type	mitelman
+IGH::CCND3	t	6p21	14q32	7	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Mantle cell lymphoma; Diffuse large B-cell lymphoma	mitelman
+SS18::POU5F1	t	6p21	18q11	4	Undifferentiated round cell sarcoma	mitelman
+EWSR1::POU5F1	t	6p21	22q12	5	Myoepithelioma/myoepithelial carcinoma/mixed tumor; Undifferentiated round cell sarcoma; Benign epithelial tumor, special type	mitelman
+PHF1::TFE3	t	6p21	Xp11	5	Ossifying fibromyxoid tumor; Malignant epithelial tumor, special type; Soft tissue tumor, special type	mitelman
+DEK::NUP214	t	6p22	9q34	8	Acute myeloid leukemia, NOS; Acute erythroleukemia (FAB type M6); Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+TRIM27::RET	t	6p22	10q11	6	Adenocarcinoma; Carcinoma, NOS	mitelman
+KIF13A::RET	t	6p22	10q11	4	Adenocarcinoma; Carcinoma, NOS	mitelman
+ITPR2::DCDC2	t	6p22	12p11	3	Adenocarcinoma	mitelman
+IGH::ID4	t	6p22	14q32	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+DEK::AFF2	t	6p22	Xq28	7	Squamous cell carcinoma; Adenosquamous carcinoma	mitelman
+DEK::NUP214	t	6p23	9q34	8	Acute myeloid leukemia, NOS; Acute erythroleukemia (FAB type M6); Acute myeloblastic leukemia with maturation (FAB type M2)	historic
+TMEM14C::PAK1IP1	t	6p24	6p24	3	Adenocarcinoma	mitelman
+RREB1::MRTFB	t	6p24	16p13	7	Soft tissue tumor, special type; Mesenchymal tumor, special type; Soft tissue tumor, NOS	mitelman
+DUSP22::IRF4	t	6p25	6p25	6	Mature T- and NK-cell neoplasm, special type; Anaplastic large cell lymphoma, cutaneous type; Anaplastic large cell lymphoma, systemic type	mitelman
+PRP4K::F13A1	t	6p25	6p25	3	Malignant melanoma	mitelman
+GMDS::METTL24	t	6p25	6q21	3	Adenocarcinoma	mitelman
+IGH::IRF4	t	6p25	14q32	4	Diffuse large B-cell lymphoma; Multiple myeloma; Follicular lymphoma	mitelman
+DUSP22::HDHD5	t	6p25	22q11	3	Malignant melanoma	mitelman
+PHF3::EYS	t	6q12	6q12	3	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+EEF1A1::PLAG1	t	6q13	8q12	3	Lipoblastoma; Low-grade fibromyxoid sarcoma	mitelman
+L2HGDH::LMBRD1	t	6q13	14q21	3	Adenocarcinoma	mitelman
+ZNF292::FIG4	t	6q14	6q21	3	Adenocarcinoma	mitelman
+ZNF544::SENP6	t	6q14	19q13	3	Adenocarcinoma	mitelman
+RNGTT::AHI1	t	6q15	6q23	3	Malignant melanoma	mitelman
+FAXC::ASCC3	t	6q16	6q16	3	Adenocarcinoma	mitelman
+ANKRD11::KLHL32	t	6q16	16q24	3	Adenocarcinoma	mitelman
+METTL24::SLC22A16	t	6q21	6q21	4	Adenocarcinoma	mitelman
+FIG4::WASF1	t	6q21	6q21	3	Adenocarcinoma	mitelman
+MTRES1::BEND3	t	6q21	6q21	3	Adenocarcinoma	mitelman
+REV3L::FYN	t	6q21	6q21	3	Adenocarcinoma; Malignant melanoma	mitelman
+TRAF3IP2::FYN	t	6q21	6q21	3	Adenocarcinoma; Mature B-cell neoplasm, NOS	mitelman
+LATS1::AFG1L	t	6q21	6q25	3	Squamous cell carcinoma	mitelman
+KMT2A::FOXO3	t	6q21	11q23	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloblastic leukemia with maturation (FAB type M2); Acute undifferentiated leukemia	mitelman
+OGT::FOXO3	t	6q21	Xq13	3	Soft tissue tumor, special type; Muscle tumor, special type	mitelman
+GOPC::ROS1	t	6q22	6q22	12	Adenocarcinoma; Astrocytoma, grade I-II; Malignant epithelial tumor, special type	mitelman
+CEP85L::ROS1	t	6q22	6q22	5	Astrocytoma, grade III-IV/Glioblastoma; Adenocarcinoma; Angiosarcoma	mitelman
+PTPRK::RSPO3	t	6q22	6q22	5	Adenocarcinoma; Adenoma; Malignant epithelial tumor, special type	mitelman
+GOPC::ROS1	del	6q22	6q22	4	Astrocytoma, grade III-IV/Glioblastoma; Astrocytoma, pilocytic/juvenile; Ependymoma	mitelman
+TRMT11::TPD52L1	t	6q22	6q22	3	Adenocarcinoma	mitelman
+VGLL2::CITED2	t	6q22	6q24	3	Spindle cell/sclerosing rhabdomyosarcoma; Undifferentiated round cell sarcoma	mitelman
+EZR::ROS1	t	6q22	6q25	9	Adenocarcinoma; Squamous cell carcinoma; Carcinoma, NOS	mitelman
+CEP85L::SYTL3	t	6q22	6q25	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+VGLL2::NCOA2	t	6q22	8q13	3	Spindle cell/sclerosing rhabdomyosarcoma; Fibrosarcoma; Rhabdomyosarcoma, NOS	mitelman
+GOPC::ABLIM1	t	6q22	10q25	3	Adenocarcinoma	mitelman
+LRIG3::ROS1	t	6q22	12q14	3	Adenocarcinoma; Glioma, NOS	mitelman
+CLIP1::ROS1	t	6q22	12q24	3	Astrocytoma, grade I-II; Astrocytoma, grade III-IV/Glioblastoma; Glioma, NOS	mitelman
+ZCCHC8::ROS1	t	6q22	12q24	3	Astrocytoma, grade III-IV/Glioblastoma; Benign nevus; Melanocytic neoplasm, special type	mitelman
+CLTC::ROS1	t	6q22	17q23	4	Adenocarcinoma	mitelman
+SDC4::ROS1	t	6q22	20q13	3	Adenocarcinoma; Carcinoma, NOS; Glioma, NOS	mitelman
+MYB::AHI1	t	6q23	6q23	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Adenocarcinoma; Embryonal rhabdomyosarcoma	mitelman
+MAP7::MAP3K5	t	6q23	6q23	3	Adenocarcinoma; Malignant epithelial tumor, special type	mitelman
+MYB::PLAGL1	t	6q23	6q24	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+MYB::QKI	t	6q23	6q26	6	Neuroglial neoplasm, special type; Astrocytoma, grade I-II; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+MYB::NFIB	t	6q23	9p22	9	Adenocarcinoma; Adenoid cystic carcinoma; Benign epithelial tumor, special type	mitelman
+MYB::MAML2	t	6q23	11q21	3	Astrocytoma, NOS; Astrocytoma, pilocytic/juvenile; Oligodendroglioma	mitelman
+EWSR1::MYB	t	6q23	22q12	4	Adenocarcinoma; Adenoid cystic carcinoma	mitelman
+MYB::GATA1	t	6q23	Xp11	6	Acute erythroleukemia (FAB type M6); Acute basophilic leukemia; Acute monoblastic leukemia (FAB type M5)	mitelman
+PHACTR2::PLAGL1	t	6q24	6q24	3	Squamous cell carcinoma	mitelman
+ARID1B::SASH1	t	6q24	6q25	3	Adenocarcinoma; Malignant melanoma	mitelman
+NUP98::CCDC28A	t	6q24	11p15	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute megakaryoblastic leukemia (FAB type M7)	mitelman
+PLAGL1::FOXO1	t	6q24	13q14	3	Ependymoma; Malignant soft tissue tumor, NOS	mitelman
+EWSR1::PLAGL1	t	6q24	22q12	6	Embryonal nervous system tumor, special type; Ependymoma; Mesenchymal tumor, special type	mitelman
+ESR1::CCDC170	t	6q25	6q25	7	Adenocarcinoma; Carcinoma, NOS; Ependymoma	mitelman
+ESR1::AKAP12	t	6q25	6q25	3	Adenocarcinoma	mitelman
+ESR1::MTHFD1L	t	6q25	6q25	3	Adenocarcinoma	mitelman
+ERICH1::IYD	t	6q25	8p23	3	Squamous cell carcinoma	mitelman
+ESR1::NCOA2	t	6q25	8q13	4	Mesenchymal tumor, special type; Adenocarcinoma	mitelman
+ARID1B::ZNF384	t	6q25	12p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+QKI::PACRG	t	6q26	6q26	3	Adenocarcinoma; Astrocytoma, grade I-II	mitelman
+QKI::NTRK2	t	6q26	9q21	3	Glioma, NOS; Astrocytoma, pilocytic/juvenile	mitelman
+CEP43::FGFR1	t	6q27	8p11	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+KMT2A::AFDN	t	6q27	11q23	15	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute monoblastic leukemia (FAB type M5); Acute myeloid leukemia, NOS	mitelman
+EGFR::SEPTIN14	t	7p11	7p11	9	Adenocarcinoma; Astrocytoma, grade I-II; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+SEC61G::EGFR	t	7p11	7p11	5	Astrocytoma, grade III-IV/Glioblastoma; Ependymoma	mitelman
+EGFR::VOPP1	t	7p11	7p11	3	Astrocytoma, grade I-II; Astrocytoma, grade III-IV/Glioblastoma; Squamous cell carcinoma	mitelman
+EGFR::VSTM2A	t	7p11	7p11	3	Astrocytoma, grade I-II; Astrocytoma, grade III-IV/Glioblastoma; Squamous cell carcinoma	mitelman
+PSPH::PHKG1	t	7p11	7p11	3	Adenocarcinoma	mitelman
+COBL::SEPTIN14	t	7p11	7p12	3	Astrocytoma, grade III-IV/Glioblastoma; Transitional cell carcinoma	mitelman
+EGFR::ERP44	t	7p11	9q31	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+EGFR::GNS	t	7p11	12q14	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+EGFR::PPM1H	t	7p11	12q14	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+COA1::HECW1	t	7p13	7p14	4	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+CDK13::YAE1	t	7p14	7p14	3	Adenocarcinoma; Malignant melanoma; Squamous cell carcinoma	mitelman
+GLI3::HIBADH	t	7p14	7p15	3	Adenocarcinoma	mitelman
+HIBADH::SUGCT	t	7p14	7p15	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+TRA2A::HECW1	t	7p14	7p15	3	Adenocarcinoma	mitelman
+TRPS1::ZNRF2	t	7p14	8q23	3	Adenocarcinoma	mitelman
+GDI2::CPVL	t	7p14	10p15	3	Astrocytoma, grade I-II; Oligodendroglioma	mitelman
+ZNF610::RALA	t	7p14	19q13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+ZBED4::SUGCT	t	7p14	22q13	3	Adenocarcinoma	mitelman
+KLHL7::BRAF	t	7p15	7q34	4	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma; Mesoblastic nephroma	mitelman
+TAX1BP1::BRAF	t	7p15	7q34	4	Malignant melanoma; Astrocytoma, grade I-II	mitelman
+CREB5::KCNH2	t	7p15	7q36	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+NUP98::HOXA9	t	7p15	11p15	10	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+NUP98::HOXA11	t	7p15	11p15	4	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myelomonocytic leukemia (FAB type M4); Chronic myeloid leukemia, t(9;22)	mitelman
+NUP98::HOXA13	t	7p15	11p15	3	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS; Myelodysplastic syndrome, NOS	mitelman
+CCDC32::CBX3	t	7p15	15q15	7	Adenocarcinoma; Alveolar rhabdomyosarcoma; Astrocytoma, grade I-II	mitelman
+JAZF1::SUZ12	t	7p15	17q11	4	Endometrial stromal sarcoma; Nonneoplastic epithelial disorder/lesion	mitelman
+IGF2BP3::PRKCA	t	7p15	17q24	3	Squamous cell carcinoma	mitelman
+JAZF1::CPT1C	t	7p15	19q13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+TAX1BP1::AHCY	t	7p15	20q11	3	Adenocarcinoma	mitelman
+CUX1::THSD7A	t	7p21	7q22	3	Squamous cell carcinoma	mitelman
+TMEM106B::BRAF	t	7p21	7q34	4	Astrocytoma, grade I-II; Melanocytic neoplasm, special type; Soft tissue tumor, special type	mitelman
+KLK2::ETV1	t	7p21	19q13	3	Adenocarcinoma	mitelman
+TMPRSS2::ETV1	t	7p21	21q22	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+EWSR1::ETV1	t	7p21	22q12	4	Ewing sarcoma	mitelman
+INTS1::PRKAR1B	t	7p22	7p22	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+TNRC18::RNF216	t	7p22	7p22	3	Adenocarcinoma	mitelman
+MAD1L1::BRAF	t	7p22	7q34	3	Adenocarcinoma; Malignant melanoma; Melanocytic neoplasm, special type	mitelman
+NUP98::TNRC18	t	7p22	11p15	4	Acute myelomonocytic leukemia (FAB type M4); Acute megakaryoblastic leukemia (FAB type M7); Acute monoblastic leukemia (FAB type M5)	mitelman
+KMT2A::TNRC18	t	7p22	11q23	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+ACTB::GLI1	t	7p22	12q13	17	Pericytoma; Mesenchymal tumor, special type; Mesenchymal tumor, NOS	mitelman
+ACTB::FOSB	t	7p22	19q13	3	Pseudomyogenic hemangioendothelioma	mitelman
+RUNX1::USP42	t	7p22	21q22	8	Acute myeloblastic leukemia with minimal differentiation (FAB type M0); Acute myelomonocytic leukemia (FAB type M4); Acute monoblastic leukemia (FAB type M5)	mitelman
+BAZ1B::MLXIPL	t	7q11	7q11	3	Adenocarcinoma	mitelman
+EIF4H::GTF2I	t	7q11	7q11	3	Astrocytoma, grade III-IV/Glioblastoma; Adenocarcinoma	mitelman
+GTF2I::BRAF	t	7q11	7q34	3	Astrocytoma, pilocytic/juvenile; Malignant melanoma	mitelman
+PAX5::ELN	t	7q11	9p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+FAM133B::CDK6	t	7q21	7q21	3	Adenocarcinoma; Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+AKAP9::ZNF3	t	7q21	7q22	3	Adenocarcinoma	mitelman
+SEMA3D::RBM28	t	7q21	7q32	3	Adenocarcinoma	mitelman
+ZC3HC1::ADAM22	t	7q21	7q32	3	Adenocarcinoma	mitelman
+EXOC4::SLC25A13	t	7q21	7q33	3	Adenocarcinoma	mitelman
+AKAP9::BRAF	t	7q21	7q34	3	Astrocytoma, pilocytic/juvenile; Benign nevus; Malignant melanoma	mitelman
+SEMA3C::CNTNAP2	t	7q21	7q35	3	Adenocarcinoma	mitelman
+ABCC4::ABCB4	t	7q21	13q32	3	Squamous cell carcinoma	mitelman
+AZGP1::GJC3	t	7q22	7q22	4	Adenocarcinoma; Nonneoplastic epithelial disorder/lesion; Schwannoma	mitelman
+KMT2E::LHFPL3	t	7q22	7q22	3	Adenocarcinoma; Malignant melanoma	mitelman
+SRPK2::PUS7	t	7q22	7q22	3	Adenocarcinoma	mitelman
+TRIM4::MET	t	7q22	7q31	3	Adenocarcinoma; Melanocytic neoplasm, special type	mitelman
+ZKSCAN1::MET	t	7q22	7q31	3	Melanocytic neoplasm, special type; Malignant epithelial tumor, special type	mitelman
+SYPL1::AKR1D1	t	7q22	7q33	3	Adenocarcinoma	mitelman
+CUX1::BRAF	t	7q22	7q34	5	Adenocarcinoma; Benign nevus; Malignant melanoma	mitelman
+ARMC10::BRAF	t	7q22	7q34	4	Malignant melanoma; Adenocarcinoma; Carcinoma, NOS	mitelman
+PRKAR2B::BRAF	t	7q22	7q34	3	Adenocarcinoma; Astrocytoma, grade I-II; Neuroglial neoplasm, special type	mitelman
+AGAP3::RELN	t	7q22	7q36	3	Squamous cell carcinoma	mitelman
+CUX1::NUTM1	t	7q22	15q14	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+SERPINE1::FOSB	t	7q22	19q13	5	Pseudomyogenic hemangioendothelioma	mitelman
+CAPZA2::MET	t	7q31	7q31	8	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+ST7::MET	t	7q31	7q31	7	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma; Astrocytoma, grade I-II	mitelman
+CAV1::MET	t	7q31	7q31	5	Adenocarcinoma; Spindle cell/sclerosing rhabdomyosarcoma; Undifferentiated carcinoma, small cell	mitelman
+PTPRZ1::MET	t	7q31	7q31	5	Astrocytoma, grade I-II; Astrocytoma, grade III-IV/Glioblastoma; Carcinoma, NOS	mitelman
+ST7::CAPZA2	t	7q31	7q31	3	Adenocarcinoma; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+ST7::FOXP2	t	7q31	7q31	3	Adenocarcinoma	mitelman
+TRIM24::MET	t	7q31	7q33	3	Astrocytoma, grade III-IV/Glioblastoma; Astrocytoma, grade I-II	mitelman
+RBPMS::MET	t	7q31	8p12	7	Adenocarcinoma; Fibroblastic/myofibroblastic tumor, special type; Fibrosarcoma	mitelman
+C8ORF34::MET	t	7q31	8q13	3	Adenocarcinoma	mitelman
+SMC5::IMMP2L	t	7q31	9q21	3	Adenocarcinoma	mitelman
+KIF5B::MET	t	7q31	10p11	4	Adenocarcinoma; Adenosquamous carcinoma	mitelman
+ST14::ST7	t	7q31	11q24	3	Adenocarcinoma	mitelman
+SND1::BRAF	t	7q32	7q34	15	Adenocarcinoma; Malignant epithelial tumor, special type; Myxoinflammatory fibroblastic sarcoma	mitelman
+NRF1::BRAF	t	7q32	7q34	7	Adenocarcinoma; Malignant melanoma; Malignant soft tissue tumor, NOS	mitelman
+CALD1::AKR1B10	t	7q33	7q33	3	Malignant melanoma; Adenocarcinoma	mitelman
+TRIM24::BRAF	t	7q33	7q34	10	Adenocarcinoma; Malignant melanoma; Astrocytoma, grade I-II	mitelman
+TRIM24::RET	t	7q33	10q11	3	Carcinoma, NOS; Adenocarcinoma	mitelman
+EWSR1::CREB3L2	t	7q33	22q12	4	Sclerosing epithelioid fibrosarcoma; Low-grade fibromyxoid sarcoma; Malignant soft tissue tumor, NOS	mitelman
+KIAA1549::BRAF	t	7q34	7q34	21	Adenocarcinoma; Astrocytoma, grade I-II; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+AGK::BRAF	t	7q34	7q34	13	Adenocarcinoma; Malignant melanoma; Astrocytoma, grade I-II	mitelman
+MKRN1::BRAF	t	7q34	7q34	11	Adenocarcinoma; Gastrointestinal stromal tumor; Squamous cell carcinoma	mitelman
+KIAA1549::BRAF	dup	7q34	7q34	7	Astrocytoma, grade I-II; Astrocytoma, pilocytic/juvenile; Oligodendroglioma	mitelman
+KDM7A::BRAF	t	7q34	7q34	5	Adenocarcinoma	mitelman
+ZC3HAV1::BRAF	t	7q34	7q34	4	Adenocarcinoma	mitelman
+TMEM178B::BRAF	t	7q34	7q34	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+AGAP3::BRAF	t	7q34	7q36	8	Adenocarcinoma; Malignant melanoma; Acinic cell carcinoma	mitelman
+CUL1::BRAF	t	7q34	7q36	5	Adenocarcinoma	mitelman
+ADCK2::DPP6	t	7q34	7q36	3	Adenocarcinoma	mitelman
+TRB::TAL2	t	7q34	9q31	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Nonneoplastic hematologic disorder/lesion	mitelman
+FNBP1::BRAF	t	7q34	9q34	3	Malignant melanoma; Malignant soft tissue tumor, NOS; Osteogenic/bone tumor, special type	mitelman
+TRB::TLX1	t	7q34	10q24	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+FUS::CREB3L2	t	7q34	16p11	3	Low-grade fibromyxoid sarcoma; Sclerosing epithelioid fibrosarcoma	mitelman
+CDC27::BRAF	t	7q34	17q21	4	Malignant melanoma	mitelman
+TRB::LYL1	t	7q34	19p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+ACTR3B::PTPRN2	t	7q36	7q36	3	Adenocarcinoma	mitelman
+DYNC2I1::VIPR2	t	7q36	7q36	3	Adenocarcinoma	mitelman
+GALNT11::EZH2	t	7q36	7q36	3	Adenocarcinoma	mitelman
+MNX1::ETV6	t	7q36	12p13	7	Acute megakaryoblastic leukemia (FAB type M7); Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloblastic leukemia with minimal differentiation (FAB type M0)	mitelman
+FGFR1::TACC1	t	8p11	8p11	17	Neuroglial neoplasm, special type; Astrocytoma, grade III-IV/Glioblastoma; Astrocytoma, pilocytic/juvenile	mitelman
+BAG4::FGFR1	t	8p11	8p11	4	Squamous cell carcinoma; Carcinoma, NOS	mitelman
+NSD3::FGFR1	t	8p11	8p11	4	Squamous cell carcinoma; Adenocarcinoma; Merkel cell carcinoma	mitelman
+ADAM9::RNF170	t	8p11	8p11	3	Squamous cell carcinoma	mitelman
+ERLIN2::FGFR1	t	8p11	8p11	3	Adenocarcinoma; Mesenchymal tumor, special type	mitelman
+HOOK3::IKBKB	t	8p11	8p11	3	Adenocarcinoma	mitelman
+RAB11FIP1::KCNU1	t	8p11	8p11	3	Transitional cell carcinoma	mitelman
+TM2D2::ADAM9	t	8p11	8p11	3	Adenocarcinoma	mitelman
+FGFR1::EBF2	t	8p11	8p21	3	Soft tissue tumor, special type	mitelman
+FGFR1::PLAG1	t	8p11	8q12	8	Adenoma; Malignant epithelial tumor, special type; Adenocarcinoma	mitelman
+KAT6A::NCOA2	inv	8p11	8q13	7	Acute monoblastic leukemia without differentiation (FAB type M5a); Acute myelomonocytic leukemia (FAB type M4); Acute monoblastic leukemia (FAB type M5)	mitelman
+CNTRL::FGFR1	t	8p11	9q33	4	Myeloproliferative neoplasm, NOS; Acute myelomonocytic leukemia (FAB type M4); Bilineage or biphenotypic leukemia	mitelman
+IKBKB::FADD	t	8p11	11q13	3	Adenocarcinoma	mitelman
+ZMYM2::FGFR1	t	8p11	13q12	13	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Myeloproliferative neoplasm, NOS; Bilineage or biphenotypic leukemia	mitelman
+NSD3::NUTM1	t	8p11	15q14	11	Squamous cell carcinoma; Adenocarcinoma; Malignant epithelial tumor, special type	mitelman
+KAT6A::CREBBP	t	8p11	16p13	10	Acute monoblastic leukemia (FAB type M5); Acute myeloid leukemia, NOS; Acute monoblastic leukemia with differentiation (FAB type M5b)	mitelman
+RHOT1::FGFR1	t	8p11	17q11	3	Adenocarcinoma	mitelman
+GGNBP2::ZMAT4	t	8p11	17q12	3	Transitional cell carcinoma	mitelman
+KAT6A::LEUTX	t	8p11	19q13	4	Acute myeloid leukemia, NOS; Acute monoblastic leukemia (FAB type M5); Acute myelomonocytic leukemia (FAB type M4)	mitelman
+RUNX1::ZMAT4	t	8p11	21q22	3	Adenocarcinoma	mitelman
+BCR::FGFR1	t	8p11	22q11	10	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Bilineage or biphenotypic leukemia	mitelman
+KAT6A::EP300	t	8p11	22q13	5	Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4); Acute monoblastic leukemia (FAB type M5)	mitelman
+PCM1::NRG1	t	8p12	8p22	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+SLC3A2::NRG1	t	8p12	11q12	4	Adenocarcinoma	mitelman
+RBPMS::NTRK3	t	8p12	15q25	7	Adenocarcinoma; Fibroblastic/myofibroblastic tumor, special type; Malignant soft tissue tumor, NOS	mitelman
+VAMP2::NRG1	t	8p12	17p13	3	Adenocarcinoma	mitelman
+DLG3::UNC5D	t	8p12	Xq13	3	Adenocarcinoma	mitelman
+PPP2R2A::ZDHHC2	t	8p21	8p22	3	Adenocarcinoma	mitelman
+HMBOX1::JAK2	t	8p21	9p24	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute monoblastic leukemia (FAB type M5)	mitelman
+FGFR2::CCAR2	t	8p21	10q26	4	Squamous cell carcinoma	mitelman
+RIMKLB::ELP3	t	8p21	12p13	3	Malignant melanoma	mitelman
+VPS13B::SGCZ	t	8p22	8q22	3	Adenocarcinoma	mitelman
+PCM1::JAK2	t	8p22	9p24	16	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Myelodysplastic/myeloproliferative neoplasm, NOS; Acute erythroleukemia (FAB type M6)	mitelman
+FDFT1::NEIL2	t	8p23	8p23	3	Adenocarcinoma	mitelman
+TNKS::RHOT1	t	8p23	17q11	3	Adenocarcinoma	mitelman
+FAM168A::PXDNL	t	8q11	11q13	3	Malignant melanoma	mitelman
+IGH::CEBPD	t	8q11	14q32	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+PXDNL::USP8	t	8q11	15q21	3	Malignant melanoma	mitelman
+CHCHD7::PLAG1	t	8q12	8q12	9	Adenoma; Lipoblastoma; Myoepithelioma/myoepithelial carcinoma/mixed tumor	mitelman
+CHD7::TOX	t	8q12	8q12	5	Astrocytoma, grade III-IV/Glioblastoma; Adenocarcinoma	mitelman
+CHD7::RAB2A	t	8q12	8q12	3	Adenocarcinoma	mitelman
+LYN::TGS1	t	8q12	8q12	3	Astrocytoma, grade I-II; Multiple myeloma; Oligodendroglioma	mitelman
+NSMAF::TOX	t	8q12	8q12	3	Adenocarcinoma; Mature B-cell neoplasm, NOS	mitelman
+RAB2A::PLAG1	t	8q12	8q12	3	Lipoblastoma; Leiomyoma	mitelman
+YWHAZ::PLAG1	t	8q12	8q22	4	Leiomyosarcoma; Lipoblastoma; Low-grade fibromyxoid sarcoma	mitelman
+NCALD::PLAG1	t	8q12	8q22	3	Adenoma; Benign epithelial tumor, special type; Carcinoma, NOS	mitelman
+TRPS1::PLAG1	t	8q12	8q23	6	Benign epithelial tumor, special type; Myoepithelioma/myoepithelial carcinoma/mixed tumor; Adenoma	mitelman
+ETV6::LYN	t	8q12	12p13	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS	mitelman
+ASPH::DCLK1	t	8q12	13q13	3	Adenocarcinoma	mitelman
+PDE7A::TRIM55	t	8q13	8q13	3	Adenocarcinoma	mitelman
+HEY1::NCOA2	t	8q13	8q21	8	Chondrosarcoma, mesenchymal; Mesenchymal tumor, special type; Osteosarcoma, NOS	mitelman
+MYBL1::MMP16	t	8q13	8q21	3	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma; Glioma, NOS	mitelman
+MYBL1::NFIB	t	8q13	9p22	7	Adenoid cystic carcinoma; Adenocarcinoma; Adenoma	mitelman
+TEAD1::NCOA2	t	8q13	11p15	5	Spindle cell/sclerosing rhabdomyosarcoma; Astrocytoma, grade III-IV/Glioblastoma; Ependymoma	mitelman
+ETV6::NCOA2	t	8q13	12p13	6	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Bilineage or biphenotypic leukemia; Acute myeloblastic leukemia with minimal differentiation (FAB type M0)	mitelman
+MAZ::NCOA2	t	8q13	16p11	3	Glioma, NOS; Malignant soft tissue tumor, NOS; Soft tissue tumor, special type	mitelman
+ZFP64::NCOA2	t	8q13	20q13	4	Spindle cell/sclerosing rhabdomyosarcoma; Soft tissue tumor, NOS	mitelman
+TPD52::ZNF704	t	8q21	8q21	3	Adenocarcinoma	mitelman
+WWP1::LRRCC1	t	8q21	8q21	3	Adenocarcinoma	mitelman
+WWP1::CPB2	t	8q21	13q14	3	Adenocarcinoma	mitelman
+MATN2::LAPTM4B	t	8q22	8q22	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+PLEKHF2::NDUFAF6	t	8q22	8q22	3	Adenocarcinoma	mitelman
+SPAG1::STK3	t	8q22	8q22	3	Squamous cell carcinoma	mitelman
+OXR1::VPS13B	t	8q22	8q23	3	Squamous cell carcinoma; Mature B-cell neoplasm, NOS	mitelman
+LRP12::TRAPPC9	t	8q22	8q24	3	Adenocarcinoma	mitelman
+LRP12::RALGPS1	t	8q22	9q33	3	Malignant melanoma	mitelman
+MTERF3::CCDC178	t	8q22	18q12	3	Astrocytoma, grade I-II	mitelman
+VPS13B::MYO9B	t	8q22	19p13	3	Transitional cell carcinoma	mitelman
+RUNX1::RUNX1T1	t	8q22	21q22	22	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Acute myelomonocytic leukemia (FAB type M4)	mitelman
+GRHL2::ERG	t	8q22	21q22	3	Adenocarcinoma; Adenosquamous carcinoma	mitelman
+EIF3E::RSPO2	t	8q23	8q23	4	Adenocarcinoma; Adenoma	mitelman
+NUDCD1::VWA8	t	8q23	13q14	3	Adenocarcinoma	mitelman
+AGO2::PTK2	t	8q24	8q24	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+ATAD2::NTAQ1	t	8q24	8q24	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+BOP1::ZFTRAF1	t	8q24	8q24	3	Adenocarcinoma	mitelman
+NDRG1::MYC	t	8q24	8q24	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+PTK2::TRAPPC9	t	8q24	8q24	3	Adenocarcinoma; Squamous cell carcinoma; Malignant melanoma	mitelman
+TRAPPC9::COL22A1	t	8q24	8q24	3	Adenocarcinoma	mitelman
+ZC3H3::PYCR3	t	8q24	8q24	3	Squamous cell carcinoma	mitelman
+TRA::MYC	t	8q24	14q11	7	Acute lymphoblastic leukemia/lymphoblastic lymphoma; T-prolymphocytic leukemia; Diffuse large B-cell lymphoma	mitelman
+IGH::MYC	t	8q24	14q32	26	Burkitt lymphoma/leukemia; Acute lymphoblastic leukemia/lymphoblastic lymphoma; B-prolymphocytic leukemia	mitelman
+NDRG1::ERG	t	8q24	21q22	3	Adenocarcinoma	mitelman
+IGL::MYC	t	8q24	22q11	6	Burkitt lymphoma/leukemia; Diffuse large B-cell lymphoma; Extranodal marginal zone B-cell lymphoma	mitelman
+PAX5::ZCCHC7	t	9p13	9p13	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+NFX1::UBE2R2	t	9p13	9p13	3	Squamous cell carcinoma	mitelman
+NUDT2::GLIPR2	t	9p13	9p13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+APTX::GNE	t	9p13	9p21	3	Adenocarcinoma	mitelman
+B4GALT1::BAG1	t	9p13	9p21	3	Adenocarcinoma; Multiple myeloma	mitelman
+NFX1::ACO1	t	9p13	9p21	3	Squamous cell carcinoma	mitelman
+PAX5::MLLT3	t	9p13	9p21	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Chronic myeloid leukemia, t(9;22)	mitelman
+PLAA::RUSC2	t	9p13	9p21	3	Squamous cell carcinoma	mitelman
+PAX5::JAK2	t	9p13	9p24	8	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+RECK::ACER3	t	9p13	11q13	3	Malignant melanoma	mitelman
+PAX5::ETV6	t	9p13	12p13	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+FBRSL1::PAX5	t	9p13	12q24	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+IGH::PAX5	t	9p13	14q32	7	Diffuse large B-cell lymphoma; Lymphoplasmacytic lymphoma; Mature B-cell neoplasm, NOS	mitelman
+PAX5::CBFA2T3	t	9p13	16q24	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+CHMP5::VMP1	t	9p13	17q23	3	Adenocarcinoma	mitelman
+PAX5::ZNF521	t	9p13	18q11	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+PAX5::CBFA2T2	t	9p13	20q11	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+VCP::TFE3	t	9p13	Xp11	3	Adenocarcinoma; Alveolar soft part sarcoma; PEComa	mitelman
+PAX5::DACH2	t	9p13	Xq21	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+CDKN2A::FOCAD	t	9p21	9p21	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+CDKN2A::MTAP	t	9p21	9p21	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Adenocarcinoma; Squamous cell carcinoma	mitelman
+KMT2A::MLLT3	t	9p21	11q23	14	Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4); Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+HAUS6::PLIN2	t	9p22	9p22	3	Adenocarcinoma	mitelman
+MPDZ::NFIB	t	9p22	9p23	3	Adenocarcinoma	mitelman
+NUP98::PSIP1	t	9p22	11p15	10	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS	mitelman
+KMT2A::MLLT3	t	9p22	11q23	14	Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4); Acute lymphoblastic leukemia/lymphoblastic lymphoma	historic
+HMGA2::NFIB	t	9p22	12q14	3	Lipoma; Adenoma	mitelman
+PSIP1::TBL1X	t	9p22	Xp22	3	Malignant epithelial tumor, special type; Embryonal nervous system tumor, special type	mitelman
+RALGPS1::TYRP1	t	9p23	9q33	3	Adenocarcinoma	mitelman
+DOCK8::JAK2	t	9p24	9p24	3	Adenocarcinoma; Malignant melanoma	mitelman
+KDM4C::INSL4	t	9p24	9p24	3	Adenocarcinoma	mitelman
+RFX3::GLDC	t	9p24	9p24	3	Adenocarcinoma	mitelman
+KANK1::NTRK2	t	9p24	9q21	4	Astrocytoma, grade III-IV/Glioblastoma; Neuroglial neoplasm, special type; Undifferentiated sarcoma	mitelman
+SMARCA2::CREM	t	9p24	10p11	4	Malignant epithelial tumor, special type; Mesenchymal tumor, special type; Neuroglial neoplasm, special type	mitelman
+ETV6::JAK2	t	9p24	12p13	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+SMARCA2::ZNF384	t	9p24	12p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+ZMYM2::DMRT2	t	9p24	13q12	3	Squamous cell carcinoma	mitelman
+KANK1::NTRK3	t	9p24	15q25	5	Adenocarcinoma; Benign epithelial tumor, special type; Malignant melanoma	mitelman
+BCR::JAK2	t	9p24	22q11	6	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Myeloproliferative neoplasm, NOS; Acute myeloblastic leukemia without maturation (FAB type M1)	mitelman
+DAPK1::AGTPBP1	t	9q21	9q21	3	Adenocarcinoma; Mesenchymal tumor, NOS	mitelman
+GKAP1::NTRK2	t	9q21	9q21	3	Astrocytoma, grade III-IV/Glioblastoma; Astrocytoma, pilocytic/juvenile; Glioma, NOS	mitelman
+MVB12B::MAMDC2	t	9q21	9q33	3	Malignant melanoma	mitelman
+NACC2::NTRK2	t	9q21	9q34	3	Astrocytoma, grade III-IV/Glioblastoma; Astrocytoma, pilocytic/juvenile; Glioma, NOS	mitelman
+KIF5B::NTRK2	t	9q21	10p11	4	Glioma, NOS; Adenocarcinoma; Neuroglial neoplasm, special type	mitelman
+ETV6::NTRK2	t	9q21	12p13	3	Adenocarcinoma	mitelman
+BCR::NTRK2	t	9q21	22q11	6	Glioma, NOS; Astrocytoma, grade I-II; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+SPECC1L::NTRK2	t	9q21	22q11	5	Glioma, NOS; Astrocytoma, grade III-IV/Glioblastoma; Embryonal nervous system tumor, special type	mitelman
+ETV6::SYK	t	9q22	12p13	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Bilineage or biphenotypic leukemia; Myelodysplastic syndrome, NOS	mitelman
+PTCH1::GLI1	t	9q22	12q13	10	Soft tissue tumor, special type; Carcinoma, NOS; Germ cell tumor, NOS	mitelman
+CTDSP2::COL15A1	t	9q22	12q14	3	Astrocytoma, grade I-II; Oligodendroglioma	mitelman
+ELP1::EPB41L4B	t	9q31	9q31	3	Adenocarcinoma	mitelman
+MRPL50::ERP44	t	9q31	9q31	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+PGR::NR4A3	t	9q31	11q22	3	Leiomyosarcoma; Muscle tumor, special type	mitelman
+TAF15::NR4A3	t	9q31	17q12	3	Chondrosarcoma, myxoid	mitelman
+SLC44A1::PRKCA	t	9q31	17q24	3	Neuroglial neoplasm, special type; Neurofibroma	mitelman
+EWSR1::NR4A3	t	9q31	22q12	8	Chondrosarcoma, myxoid; Mesothelioma; Soft tissue tumor, special type	mitelman
+FKBP15::RET	t	9q32	10q11	4	Adenocarcinoma; Acute myeloid leukemia, NOS	mitelman
+ZNF618::PARP4	t	9q32	13q12	3	Adenocarcinoma	mitelman
+ZNF618::NUTM1	t	9q32	15q14	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+SCNN1G::COL27A1	t	9q32	16p12	3	Adenocarcinoma	mitelman
+ZNF79::SLC2A8	t	9q33	9q33	3	Malignant melanoma; Adenocarcinoma	mitelman
+SPTAN1::MAPKAP1	t	9q33	9q34	3	Malignant melanoma	mitelman
+CCNY::DENND1A	t	9q33	10p11	3	Adenocarcinoma	mitelman
+TNC::PDGFD	t	9q33	11q22	3	Dermatofibrosarcoma protuberans/Bednar tumor/giant cell fibroblastoma; Mesenchymal tumor, special type; Soft tissue tumor, special type	mitelman
+ASTN2::ARHGDIG	t	9q33	16p13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+EWSR1::PBX3	t	9q33	22q12	6	Myoepithelioma/myoepithelial carcinoma/mixed tumor; Leiomyoma; Osteogenic/bone tumor, special type	mitelman
+NUP214::ABL1	t	9q34	9q34	14	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute erythroleukemia (FAB type M6)	mitelman
+SEC16A::NOTCH1	t	9q34	9q34	6	Adenocarcinoma; Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS	mitelman
+SET::NUP214	del	9q34	9q34	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+SET::NUP214	t	9q34	9q34	4	Acute monoblastic leukemia (FAB type M5); Acute myeloid leukemia, NOS; Acute undifferentiated leukemia	mitelman
+COQ4::DNM1	t	9q34	9q34	3	Adenocarcinoma	mitelman
+DDX31::AK8	t	9q34	9q34	3	Adenocarcinoma	mitelman
+EEIG1::PTGES2	t	9q34	9q34	3	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+PRRC2B::SET	t	9q34	9q34	3	Adenocarcinoma	mitelman
+TSC1::DOLPP1	t	9q34	9q34	3	Squamous cell carcinoma	mitelman
+ZMIZ1::ABL1	t	9q34	10q22	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Chronic myelomonocytic leukemia	mitelman
+NUP98::PRRX2	t	9q34	11p15	4	Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+UBAC1::SHANK2	t	9q34	11q13	3	Malignant melanoma	mitelman
+ETV6::ABL1	t	9q34	12p13	13	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Atypical chronic myeloid leukemia	mitelman
+BRD3::NUTM1	t	9q34	15q14	7	Malignant epithelial tumor, special type; Squamous cell carcinoma; Adenocarcinoma	mitelman
+EGFL7::FOSB	t	9q34	19q13	3	Pseudomyogenic hemangioendothelioma	mitelman
+BCR::ABL1	t	9q34	22q11	43	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Chronic myeloid leukemia, t(9;22)	mitelman
+PARD3::CUL2	t	10p11	10p11	3	Adenocarcinoma	mitelman
+KIF5B::RET	t	10p11	10q11	11	Carcinoma, NOS; Adenocarcinoma; Melanocytic neoplasm, special type	mitelman
+KIF5B::RET	inv	10p11	10q11	9	Adenocarcinoma; Adenosquamous carcinoma; Malignant epithelial tumor, special type	mitelman
+EPC1::KDM2B	t	10p11	12q24	3	Endometrial stromal sarcoma; Leiomyosarcoma	mitelman
+FUS::CREM	t	10p11	16p11	10	Mesenchymal tumor, special type; Malignant epithelial tumor, special type; Angiomatoid fibrous histiocytoma	mitelman
+EPC1::SUZ12	t	10p11	17q11	4	Ossifying fibromyxoid tumor; Endometrial stromal sarcoma; Malignant soft tissue tumor, NOS	mitelman
+EWSR1::CREM	t	10p11	22q12	24	Mesenchymal tumor, special type; Angiomatoid fibrous histiocytoma; Clear cell sarcoma	mitelman
+ARL5B::NSUN6	t	10p12	10p12	3	Squamous cell carcinoma	mitelman
+PRPF18::CACNB2	t	10p12	10p13	3	Adenocarcinoma	mitelman
+TAF3::DNAJC1	t	10p12	10p14	3	Adenocarcinoma	mitelman
+KIAA1217::RET	t	10p12	10q11	5	Adenocarcinoma; Carcinoma, NOS; Fibroblastic/myofibroblastic tumor, special type	mitelman
+PICALM::MLLT10	t	10p12	11q14	21	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute monoblastic leukemia (FAB type M5)	mitelman
+KMT2A::MLLT10	t	10p12	11q23	17	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute monoblastic leukemia (FAB type M5); Acute monoblastic leukemia without differentiation (FAB type M5a)	mitelman
+KMT2A::ABI1	t	10p12	11q23	5	Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4); Acute monoblastic leukemia with differentiation (FAB type M5b)	mitelman
+NAP1L1::MLLT10	t	10p12	12q21	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+WAC::UBAC2	t	10p12	13q32	3	Adenocarcinoma	mitelman
+DDX3X::MLLT10	t	10p12	Xp11	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS	mitelman
+PICALM::MLLT10	t	10p13	11q14	21	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute monoblastic leukemia (FAB type M5)	historic
+PICALM::MLLT10	t	10p13	11q21	21	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute monoblastic leukemia (FAB type M5)	historic
+FOS::VIM	t	10p13	14q24	3	Epithelioid hemangioendothelioma; Vascular and perivascular tumor, special type	mitelman
+MN1::TAF3	t	10p14	22q12	3	Soft tissue tumor, NOS; Undifferentiated round cell sarcoma	mitelman
+GDI2::IL2RA	t	10p15	10p15	3	Adenocarcinoma	mitelman
+WDR37::AHNAK	t	10p15	11q12	3	Adenocarcinoma	mitelman
+ZMYND11::MBTD1	t	10p15	17q21	5	Acute myeloblastic leukemia with minimal differentiation (FAB type M0); Acute myeloblastic leukemia without maturation (FAB type M1); Acute myeloid leukemia, NOS	mitelman
+NCOA4::RET	inv	10q11	10q11	12	Adenocarcinoma; Adenoma; Germ cell tumor, special type	mitelman
+NCOA4::RET	t	10q11	10q11	11	Adenocarcinoma; Carcinoma, NOS; Benign epithelial tumor, special type	mitelman
+MSMB::NCOA4	t	10q11	10q11	4	Adenocarcinoma; Basal cell carcinoma; Transitional cell carcinoma	mitelman
+PARG::BMS1	t	10q11	10q11	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Osteogenic/bone tumor, special type	mitelman
+CCDC6::RET	t	10q11	10q21	13	Adenocarcinoma; Carcinoma, NOS; Adenosquamous carcinoma	mitelman
+CCDC6::RET	inv	10q11	10q21	10	Adenocarcinoma; Adenoma; Malignant melanoma	mitelman
+RUFY2::RET	t	10q11	10q21	4	Adenocarcinoma; Carcinoma, NOS	mitelman
+ERC1::RET	t	10q11	12p13	9	Adenocarcinoma; Carcinoma, NOS; Melanocytic neoplasm, special type	mitelman
+ETV6::RET	t	10q11	12p13	4	Adenocarcinoma; Malignant epithelial tumor, special type	mitelman
+GOLGA5::RET	t	10q11	14q32	5	Adenocarcinoma; Melanocytic neoplasm, special type; Soft tissue tumor, special type	mitelman
+MYH10::RET	t	10q11	17p13	3	Soft tissue tumor, special type; Fibroblastic/myofibroblastic tumor, special type	mitelman
+PRKAR1A::RET	t	10q11	17q24	4	Adenocarcinoma; Carcinoma, NOS; Fibrosarcoma	mitelman
+RELCH::RET	t	10q11	18q21	5	Adenocarcinoma; Carcinoma, NOS	mitelman
+SNRNP70::RET	t	10q11	19q13	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+SPECC1L::RET	t	10q11	22q11	5	Adenocarcinoma; Fibrosarcoma	mitelman
+CCDC6::ANK3	t	10q21	10q21	5	Adenocarcinoma	mitelman
+BICC1::UBE2D1	t	10q21	10q21	3	Adenocarcinoma	mitelman
+FAM13C::ZNF365	t	10q21	10q21	3	Transitional cell carcinoma	mitelman
+FGFR2::BICC1	t	10q21	10q26	10	Adenocarcinoma; Malignant epithelial tumor, special type	mitelman
+FGFR2::CCDC6	t	10q21	10q26	4	Adenocarcinoma	mitelman
+FGFR2::CTNNA3	t	10q21	10q26	3	Adenocarcinoma	mitelman
+KMT2A::TET1	t	10q21	11q23	8	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+KAT6B::ADK	t	10q22	10q22	4	Adenocarcinoma	mitelman
+LRMDA::VCL	t	10q22	10q22	3	Adenocarcinoma; Mesenchymal tumor, NOS	mitelman
+P4HA1::CFAP70	t	10q22	10q22	3	Adenocarcinoma	mitelman
+TSPAN15::HK1	t	10q22	10q22	3	Transitional cell carcinoma; Adenocarcinoma	mitelman
+SUFU::ADK	t	10q22	10q24	3	Squamous cell carcinoma; Mesothelioma	mitelman
+VCL::FGFR2	t	10q22	10q26	3	Adenocarcinoma; Gastrointestinal stromal tumor	mitelman
+ZMIZ1::NSMCE4A	t	10q22	10q26	3	Adenocarcinoma	mitelman
+AP2A2::VPS26A	t	10q22	11p15	3	Adenocarcinoma	mitelman
+KAT6B::CREBBP	t	10q22	16p13	4	Acute monoblastic leukemia with differentiation (FAB type M5b); Acute monoblastic leukemia without differentiation (FAB type M5a); Acute myelomonocytic leukemia (FAB type M4)	mitelman
+YWHAE::NUTM2B	t	10q22	17p13	8	Endometrial stromal sarcoma; Clear cell sarcoma; Undifferentiated round cell sarcoma	mitelman
+YWHAE::NUTM2E	t	10q22	17p13	3	Clear cell sarcoma; Undifferentiated round cell sarcoma	mitelman
+SSH2::VSIR	t	10q22	17q11	3	Malignant melanoma	mitelman
+KAT6B::KANSL1	t	10q22	17q21	4	Leiomyoma; Endometrial stromal sarcoma	mitelman
+MINPP1::LIPJ	t	10q23	10q23	3	Adenocarcinoma	mitelman
+PAPSS2::ATAD1	t	10q23	10q23	3	Astrocytoma, grade I-II; Adenocarcinoma	mitelman
+YWHAE::NUTM2A	t	10q23	17p13	4	Endometrial stromal sarcoma; Neuroglial neoplasm, special type	mitelman
+CIC::NUTM2A	t	10q23	19q13	4	Undifferentiated round cell sarcoma; Acute erythroleukemia (FAB type M6); Acute myeloid leukemia, NOS	mitelman
+DPM1::GRID1	t	10q23	20q13	3	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+CNNM2::SUFU	t	10q24	10q24	3	Adenocarcinoma	mitelman
+CPN1::ACTR1A	t	10q24	10q24	3	Adenocarcinoma	mitelman
+SH3PXD2A::STN1	t	10q24	10q24	3	Squamous cell carcinoma	mitelman
+SUFU::GBF1	t	10q24	10q24	3	Adenocarcinoma	mitelman
+WBP1L::ARL3	t	10q24	10q24	3	Adenocarcinoma; Astrocytoma, grade I-II	mitelman
+FGFR2::INA	t	10q24	10q26	5	Adenocarcinoma	mitelman
+SH3PXD2A::HTRA1	t	10q24	10q26	3	Schwannoma; Neurofibroma	mitelman
+SCD::GPR19	t	10q24	12p13	3	Adenocarcinoma	mitelman
+LCOR::CPNE8	t	10q24	12q12	3	Adenocarcinoma	mitelman
+TRD::TLX1	t	10q24	14q11	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Mature T- and NK-cell neoplasm, NOS	mitelman
+DNAJA3::ZDHHC16	t	10q24	16p13	3	Adenocarcinoma	mitelman
+VTI1A::TCF7L2	t	10q25	10q25	3	Adenocarcinoma; Acute myeloid leukemia, NOS; Squamous cell carcinoma	mitelman
+FGFR2::SHTN1	t	10q25	10q26	6	Adenocarcinoma; Carcinoma, NOS; Embryonal nervous system tumor, special type	mitelman
+FGFR2::CASP7	t	10q25	10q26	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+FGFR2::CCDC186	t	10q25	10q26	3	Adenocarcinoma	mitelman
+PDZD8::ENO4	t	10q25	10q26	3	Malignant melanoma	mitelman
+MXI1::NUTM1	t	10q25	15q14	5	Malignant epithelial tumor, special type; Mesenchymal tumor, special type; Undifferentiated sarcoma	mitelman
+FGFR2::TACC2	t	10q26	10q26	8	Adenocarcinoma; Gastrointestinal stromal tumor	mitelman
+MGMT::DOCK1	t	10q26	10q26	4	Adenocarcinoma	mitelman
+ATE1::NSMCE4A	t	10q26	10q26	3	Adenocarcinoma	mitelman
+CTBP2::ADAM12	t	10q26	10q26	3	Adenocarcinoma	mitelman
+INPP5F::GRK5	t	10q26	10q26	3	Malignant melanoma	mitelman
+LHPP::FANK1	t	10q26	10q26	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+FGFR2::CIT	t	10q26	12q24	3	Adenocarcinoma; Carcinoma, NOS; Gastrointestinal stromal tumor	mitelman
+KLK2::FGFR2	t	10q26	19q13	3	Adenocarcinoma; Malignant melanoma	mitelman
+FGFR2::OFD1	t	10q26	Xp22	4	Adenocarcinoma; Carcinoma, NOS	mitelman
+ARHGAP1::CKAP5	t	11p11	11p11	3	Adenocarcinoma	mitelman
+MTCH2::FNBP4	t	11p11	11p11	3	Adenocarcinoma; Vascular and perivascular tumor, NOS	mitelman
+PHF21A::GLIS2	t	11p11	16p13	5	Acute myeloid leukemia, NOS; Squamous cell carcinoma; Neuroblastoma	mitelman
+EWSR1::CREB3L1	t	11p11	22q12	9	Sclerosing epithelioid fibrosarcoma; Low-grade fibromyxoid sarcoma; Myxofibrosarcoma	mitelman
+ELF5::CAT	t	11p13	11p13	3	Adenocarcinoma	mitelman
+TRD::LMO2	t	11p13	14q11	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+EWSR1::WT1	t	11p13	22q12	16	Desmoplastic small round cell tumor; Soft tissue tumor, special type; Adenocarcinoma	mitelman
+SMG1::ANO3	t	11p14	16p12	3	Adenocarcinoma	mitelman
+SWAP70::ZNF143	t	11p15	11p15	4	Adenocarcinoma; Astrocytoma, grade I-II; Mature B-cell neoplasm, NOS	mitelman
+BMAL1::TEAD1	t	11p15	11p15	3	Squamous cell carcinoma; Adenocarcinoma; Malignant melanoma	mitelman
+PLEKHA7::PIK3C2A	t	11p15	11p15	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+PLEKHA7::SERGEF	t	11p15	11p15	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+PSMA1::SERGEF	t	11p15	11p15	3	Malignant melanoma	mitelman
+RNH1::HRAS	t	11p15	11p15	3	Squamous cell carcinoma	mitelman
+RRM1::STIM1	t	11p15	11p15	3	Adenocarcinoma	mitelman
+TEAD1::MICAL2	t	11p15	11p15	3	Adenocarcinoma	mitelman
+NUP98::DDX10	inv	11p15	11q22	9	Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4); Myelodysplastic syndrome, NOS	mitelman
+NUP98::KDM5A	t	11p15	12p13	11	Acute megakaryoblastic leukemia (FAB type M7); Acute erythroleukemia (FAB type M6); Acute monoblastic leukemia (FAB type M5)	mitelman
+NUP98::RARG	t	11p15	12q13	5	Acute myeloid leukemia, NOS; Acute promyelocytic leukemia (FAB type M3)	mitelman
+NUP98::HOXC11	t	11p15	12q13	4	Acute monoblastic leukemia with differentiation (FAB type M5b); Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloblastic leukemia without maturation (FAB type M1)	mitelman
+NUP98::HOXC13	t	11p15	12q13	4	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myelomonocytic leukemia (FAB type M4)	mitelman
+NAP1L4::RPAP1	t	11p15	15q15	3	Adenocarcinoma	mitelman
+NUP98::PHF23	t	11p15	17p13	4	Acute myeloid leukemia, NOS; Acute monoblastic leukemia without differentiation (FAB type M5a); Acute myeloblastic leukemia with minimal differentiation (FAB type M0)	mitelman
+NUP98::BPTF	t	11p15	17q24	7	Acute megakaryoblastic leukemia (FAB type M7); Acute myeloid leukemia, NOS; Bilineage or biphenotypic leukemia	mitelman
+SERGEF::ANKRD29	t	11p15	18q11	3	Adenocarcinoma	mitelman
+NUP98::SETBP1	t	11p15	18q12	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS	mitelman
+NUP98::TOP1	t	11p15	20q12	9	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+BCR::IRAG1	t	11p15	22q11	3	Adenocarcinoma	mitelman
+NUP98::HMGB3	t	11p15	Xq28	4	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia without maturation (FAB type M1); Acute myelomonocytic leukemia (FAB type M4)	mitelman
+DDB1::TMEM258	t	11q12	11q12	3	Adenocarcinoma	mitelman
+FCHSD2::UQCC3	t	11q12	11q13	3	Adenocarcinoma	mitelman
+PATL1::TECTA	t	11q12	11q23	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+SLC3A2::GRAP2	t	11q12	22q13	3	Malignant melanoma	mitelman
+ZFTA::RELA	t	11q13	11q13	6	Ependymoma; Neuroglial neoplasm, special type; Astrocytoma, grade I-II	mitelman
+ARHGEF17::SHANK2	t	11q13	11q13	4	Adenocarcinoma	mitelman
+TESMIN::PPFIA1	t	11q13	11q13	4	Adenocarcinoma; Squamous cell carcinoma	mitelman
+ACER3::UVRAG	t	11q13	11q13	3	Adenocarcinoma; Mesenchymal tumor, NOS	mitelman
+ARRB1::UVRAG	t	11q13	11q13	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+C2CD3::P2RY6	t	11q13	11q13	3	Adenocarcinoma	mitelman
+CPT1A::SHANK2	t	11q13	11q13	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+EHD1::BATF2	t	11q13	11q13	3	Adenocarcinoma	mitelman
+KDM2A::PACS1	t	11q13	11q13	3	Adenocarcinoma; Undifferentiated carcinoma, small cell	mitelman
+KDM2A::RHOD	t	11q13	11q13	3	Adenocarcinoma; Multiple myeloma; Squamous cell carcinoma	mitelman
+KDM2A::TOP6BL	t	11q13	11q13	3	Adenocarcinoma	mitelman
+LRTOMT::UVRAG	t	11q13	11q13	3	Adenocarcinoma	mitelman
+MACROD1::BAD	t	11q13	11q13	3	Malignant melanoma; Adenocarcinoma; Squamous cell carcinoma	mitelman
+MRPL48::GDPD5	t	11q13	11q13	3	Squamous cell carcinoma	mitelman
+NUMA1::PITPNM1	t	11q13	11q13	3	Adenocarcinoma	mitelman
+PPFIA1::TSKU	t	11q13	11q13	3	Malignant melanoma	mitelman
+SIPA1::RHOD	t	11q13	11q13	3	Squamous cell carcinoma	mitelman
+SPTBN2::FGF19	t	11q13	11q13	3	Adenocarcinoma	mitelman
+ACER3::NARS2	t	11q13	11q14	3	Adenocarcinoma	mitelman
+ACER3::THRSP	t	11q13	11q14	3	Adenocarcinoma	mitelman
+ARRB1::GAB2	t	11q13	11q14	3	Adenocarcinoma	mitelman
+INTS4::PPFIA1	t	11q13	11q14	3	Adenocarcinoma	mitelman
+UVRAG::PAK1	t	11q13	11q14	3	Adenocarcinoma	mitelman
+SART1::CNTN5	t	11q13	11q22	3	Squamous cell carcinoma	mitelman
+NADSYN1::TRIM9	t	11q13	14q22	3	Adenocarcinoma	mitelman
+IGH::CCND1	t	11q13	14q32	17	Mantle cell lymphoma; B-prolymphocytic leukemia; Chronic lymphocytic leukemia	mitelman
+LTBP3::CERS3	t	11q13	15q26	3	Squamous cell carcinoma	mitelman
+TENT4B::SHANK2	t	11q13	16q12	3	Adenocarcinoma	mitelman
+TAOK1::ACER3	t	11q13	17q11	3	Adenocarcinoma	mitelman
+FBXL20::GDPD5	t	11q13	17q12	3	Adenocarcinoma	mitelman
+NUMA1::AATF	t	11q13	17q12	3	Adenocarcinoma	mitelman
+RNF169::CBX1	t	11q13	17q21	3	Adenocarcinoma	mitelman
+BCAS3::RNF169	t	11q13	17q23	3	Adenocarcinoma	mitelman
+BCAS3::SHANK2	t	11q13	17q23	3	Adenocarcinoma	mitelman
+FRMD8::MAST1	t	11q13	19p13	3	Adenocarcinoma	mitelman
+ARFGEF2::CNIH2	t	11q13	20q13	3	Adenocarcinoma	mitelman
+IGL::CCND1	t	11q13	22q11	3	Mantle cell lymphoma; Mature B-cell neoplasm, NOS	mitelman
+MYH9::LTO1	t	11q13	22q12	3	Adenocarcinoma	mitelman
+CTSC::RAB38	t	11q14	11q14	6	Nonneoplastic epithelial disorder/lesion; Acute lymphoblastic leukemia/lymphoblastic lymphoma; Adenocarcinoma	mitelman
+TMEM135::AAMDC	t	11q14	11q14	4	Adenocarcinoma	mitelman
+NARS2::PAK1	t	11q14	11q14	3	Adenocarcinoma; Malignant melanoma	mitelman
+RSF1::TENM4	t	11q14	11q14	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+TENM4::INTS4	t	11q14	11q14	3	Adenocarcinoma	mitelman
+GAB2::FGF7	t	11q14	15q21	3	Malignant melanoma	mitelman
+RARA::NARS2	t	11q14	17q21	3	Adenocarcinoma	mitelman
+RAB38::CA10	t	11q14	17q22	3	Adenocarcinoma	mitelman
+EPS15L1::CLNS1A	t	11q14	19p13	3	Adenocarcinoma	mitelman
+SBF1::TENM4	t	11q14	22q13	3	Malignant melanoma	mitelman
+YAP1::MAML2	t	11q21	11q22	23	Benign epithelial tumor, special type; Malignant epithelial tumor, special type; Meningioma	mitelman
+PANX1::CEP126	t	11q21	11q22	3	Squamous cell carcinoma	mitelman
+KMT2A::MAML2	inv	11q21	11q23	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS	mitelman
+KMT2A::MAML2	t	11q21	11q23	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Mucoepidermoid carcinoma	mitelman
+CRTC3::MAML2	t	11q21	15q26	4	Mucoepidermoid carcinoma; Malignant epithelial tumor, special type	mitelman
+BIRC3::MALT1	t	11q21	18q21	15	Extranodal marginal zone B-cell lymphoma; Diffuse large B-cell lymphoma; Nonneoplastic hematologic disorder/lesion	historic
+CRTC1::MAML2	t	11q21	19p13	17	Mucoepidermoid carcinoma; Benign epithelial tumor, special type; Malignant epithelial tumor, special type	mitelman
+PTBP1::MAML2	t	11q21	19p13	3	Vascular and perivascular tumor, special type	mitelman
+BIRC2::TMEM123	t	11q22	11q22	3	Squamous cell carcinoma	mitelman
+YAP1::KMT2A	t	11q22	11q23	4	Sclerosing epithelioid fibrosarcoma; Malignant soft tissue tumor, NOS	mitelman
+YAP1::NUTM1	t	11q22	15q14	4	Malignant epithelial tumor, special type; Benign epithelial tumor, special type	mitelman
+BIRC3::MALT1	t	11q22	18q21	15	Extranodal marginal zone B-cell lymphoma; Diffuse large B-cell lymphoma; Nonneoplastic hematologic disorder/lesion	mitelman
+YAP1::TFE3	t	11q22	Xp11	11	PEComa; Epithelioid hemangioendothelioma; Mesenchymal tumor, special type	mitelman
+KMT2A::ARHGEF12	t	11q23	11q23	6	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+KMT2A::CBL	t	11q23	11q23	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute monoblastic leukemia without differentiation (FAB type M5a)	mitelman
+ATP5MG::KMT2A	t	11q23	11q23	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Adenocarcinoma; Squamous cell carcinoma	mitelman
+DDX6::FOXR1	t	11q23	11q23	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Adenocarcinoma; Multiple myeloma	mitelman
+KMT2A::ARHGEF12	del	11q23	11q23	3	Acute myelomonocytic leukemia (FAB type M4); Acute monoblastic leukemia without differentiation (FAB type M5a)	mitelman
+KMT2A::USP2	t	11q23	11q23	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloblastic leukemia with maturation (FAB type M2); Bilineage or biphenotypic leukemia	mitelman
+OAF::APOA5	t	11q23	11q23	3	Adenocarcinoma	mitelman
+SIDT2::TAGLN	t	11q23	11q23	3	Adenocarcinoma; Nonneoplastic epithelial disorder/lesion; Nonneoplastic hematologic disorder/lesion	mitelman
+SIK3::CFAP68	t	11q23	11q23	3	Acute myeloid leukemia, NOS; Acute monoblastic leukemia (FAB type M5)	mitelman
+KMT2A::CEP170B	t	11q23	14q32	3	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia without maturation (FAB type M1)	mitelman
+KMT2A::KNL1	t	11q23	15q15	5	Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4); Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+KMT2A::CREBBP	t	11q23	16p13	5	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Chronic myelomonocytic leukemia	mitelman
+KMT2A::EDC4	t	11q23	16q22	3	Acute myeloid leukemia, NOS	mitelman
+KMT2A::GAS7	t	11q23	17p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+KMT2A::MLLT6	t	11q23	17q12	13	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute megakaryoblastic leukemia (FAB type M7)	mitelman
+KMT2A::ACACA	t	11q23	17q12	4	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS	mitelman
+KMT2A::LASP1	t	11q23	17q12	4	Acute myelomonocytic leukemia (FAB type M4); Acute monoblastic leukemia (FAB type M5); Acute monoblastic leukemia with differentiation (FAB type M5b)	mitelman
+ZBTB16::RARA	t	11q23	17q21	5	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS; Acute promyelocytic leukemia (FAB type M3)	mitelman
+KMT2A::SEPTIN9	t	11q23	17q25	10	Acute monoblastic leukemia (FAB type M5); Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+KMT2A::ELL	t	11q23	19p13	18	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloblastic leukemia with maturation (FAB type M2); Acute myelomonocytic leukemia (FAB type M4)	mitelman
+KMT2A::MLLT1	t	11q23	19p13	17	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute megakaryoblastic leukemia (FAB type M7); Acute monoblastic leukemia (FAB type M5)	mitelman
+KMT2A::MYO1F	t	11q23	19p13	3	Acute monoblastic leukemia (FAB type M5); Acute myeloid leukemia, NOS	mitelman
+WDR18::H2AX	t	11q23	19p13	3	Acute myeloid leukemia, NOS; Acute erythroleukemia (FAB type M6)	mitelman
+KMT2A::ACTN4	t	11q23	19q13	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Refractory anemia with excess blasts-2	mitelman
+KMT2A::SEPTIN5	t	11q23	22q11	5	Acute monoblastic leukemia (FAB type M5); Acute myeloblastic leukemia with maturation (FAB type M2); Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+EWSR1::POU2AF3	t	11q23	22q12	4	Mesenchymal tumor, special type; Soft tissue tumor, special type	mitelman
+KMT2A::EP300	t	11q23	22q13	4	Acute monoblastic leukemia with differentiation (FAB type M5b); Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+KMT2A::FOXO4	t	11q23	Xq13	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+KMT2A::SEPTIN6	t	11q23	Xq24	6	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+FUS::FLI1	t	11q24	16p11	3	Ewing sarcoma; Acute myeloid leukemia, NOS	mitelman
+EWSR1::FLI1	t	11q24	22q12	35	Ewing sarcoma; Malignant epithelial tumor, special type; Neuroblastoma	mitelman
+DNM1L::BICD1	t	12p11	12p11	3	Malignant melanoma	mitelman
+FGD4::ABCC9	t	12p11	12p12	3	Adenocarcinoma	mitelman
+CAPRIN2::R3HDM2	t	12p11	12q13	3	Adenocarcinoma; Malignant melanoma	mitelman
+IPO8::CDH13	t	12p11	16q23	3	Adenocarcinoma	mitelman
+NPC1::FGD4	t	12p11	18q11	3	Adenocarcinoma	mitelman
+C2CD5::BCAT1	t	12p12	12p12	3	Adenocarcinoma; Acute erythroleukemia (FAB type M6)	mitelman
+RASSF8::RERGL	t	12p12	12p12	3	Adenocarcinoma	mitelman
+TEAD4::C2CD5	t	12p12	12p13	3	Adenocarcinoma	mitelman
+SCNN1A::TNFRSF1A	t	12p13	12p13	5	Nonneoplastic epithelial disorder/lesion; Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+B4GALNT3::CCDC77	t	12p13	12p13	4	Adenocarcinoma	mitelman
+KDM5A::NINJ2	t	12p13	12p13	4	Adenocarcinoma	mitelman
+ADIPOR2::ERC1	t	12p13	12p13	3	Adenocarcinoma	mitelman
+ADIPOR2::FOXJ2	t	12p13	12p13	3	Adenocarcinoma	mitelman
+APOLD1::CDKN1B	t	12p13	12p13	3	Adenocarcinoma	mitelman
+ATN1::ENO2	t	12p13	12p13	3	Adenocarcinoma	mitelman
+ETV6::BCL2L14	t	12p13	12p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Adenocarcinoma	mitelman
+LPCAT3::LRRC23	t	12p13	12p13	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+VAMP1::CHD4	t	12p13	12p13	3	Adenocarcinoma	mitelman
+ETV6::FLT3	t	12p13	13q12	6	Bilineage or biphenotypic leukemia; Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+IGH::ETV6	t	12p13	14q32	3	Diffuse large B-cell lymphoma; Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+ETV6::NTRK3	t	12p13	15q25	57	Adenocarcinoma; Malignant epithelial tumor, special type; Inflammatory myofibroblastic tumor/myofibroblastic sarcoma	mitelman
+CREBBP::ZNF384	t	12p13	16p13	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+TAF15::ZNF384	t	12p13	17q12	7	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Bilineage or biphenotypic leukemia; Acute monoblastic leukemia with differentiation (FAB type M5b)	mitelman
+TCF3::ZNF384	t	12p13	19p13	6	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Bilineage or biphenotypic leukemia	mitelman
+ETV6::RUNX1	t	12p13	21q22	9	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Nonneoplastic hematologic disorder/lesion; Acute monoblastic leukemia without differentiation (FAB type M5a)	mitelman
+DIP2A::PRR4	t	12p13	21q22	3	Adenocarcinoma	mitelman
+MN1::ETV6	t	12p13	22q12	9	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS; Acute erythroleukemia (FAB type M6)	mitelman
+EWSR1::ZNF384	t	12p13	22q12	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute undifferentiated leukemia	mitelman
+EP300::ZNF384	t	12p13	22q13	9	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Bilineage or biphenotypic leukemia	mitelman
+FMNL3::CPNE8	t	12q12	12q13	3	Malignant melanoma	mitelman
+PDZRN4::CPM	t	12q12	12q15	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+NAB2::STAT6	inv	12q13	12q13	7	Solitary fibrous tumor	mitelman
+NAB2::STAT6	t	12q13	12q13	5	Solitary fibrous tumor; Astrocytoma, grade III-IV/Glioblastoma; Fibroblastic/myofibroblastic tumor, special type	mitelman
+OS9::KIF5A	t	12q13	12q13	4	Astrocytoma, grade III-IV/Glioblastoma; Astrocytoma, grade I-II	mitelman
+ATG101::CSRNP2	t	12q13	12q13	3	Malignant melanoma	mitelman
+COQ10A::NABP2	t	12q13	12q13	3	Adenocarcinoma	mitelman
+DDIT3::GLI1	t	12q13	12q13	3	Astrocytoma, grade III-IV/Glioblastoma; Mesenchymal tumor, NOS	mitelman
+HOXC10::PYM1	t	12q13	12q13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+LARP4::MUCL1	t	12q13	12q13	3	Adenocarcinoma	mitelman
+R3HDM2::PIP4K2C	t	12q13	12q13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+B4GALNT1::TSFM	t	12q13	12q14	3	Astrocytoma, grade III-IV/Glioblastoma; Mesenchymal tumor, NOS	mitelman
+TSFM::INHBE	t	12q13	12q14	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+CPSF6::RARG	t	12q13	12q15	4	Acute promyelocytic leukemia (FAB type M3); Acute myeloid leukemia, special type	mitelman
+FUS::TFCP2	t	12q13	16p11	9	Rhabdomyosarcoma, NOS; Spindle cell/sclerosing rhabdomyosarcoma; Osteosarcoma, NOS	mitelman
+FUS::DDIT3	t	12q13	16p11	5	Liposarcoma, myxoid/round cell; Liposarcoma, pleomorphic; Atypical lipomatous tumor/atypical lipoma/well-differentiated liposarcoma	mitelman
+FUS::ATF1	t	12q13	16p11	4	Angiomatoid fibrous histiocytoma; Mesothelioma	mitelman
+RBMS2::LITAF	t	12q13	16p13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+DIP2B::RTTN	t	12q13	18q22	3	Astrocytoma, grade I-II; Oligodendroglioma	mitelman
+MED15::ATF1	t	12q13	22q11	3	Melanocytic neoplasm, special type; Malignant melanoma	mitelman
+EWSR1::ATF1	t	12q13	22q12	39	Clear cell sarcoma; Malignant epithelial tumor, special type; Angiomatoid fibrous histiocytoma	mitelman
+EWSR1::TFCP2	t	12q13	22q12	8	Rhabdomyosarcoma, NOS; Spindle cell/sclerosing rhabdomyosarcoma; Desmoplastic small round cell tumor	mitelman
+HMGA2::WIF1	t	12q14	12q14	6	Adenoma; Malignant epithelial tumor, special type; Benign epithelial tumor, special type	mitelman
+PPM1H::SRGAP1	t	12q14	12q14	3	Adenocarcinoma	mitelman
+PPM1H::USP15	t	12q14	12q14	3	Adenocarcinoma	mitelman
+TBC1D30::PPM1H	t	12q14	12q14	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+MDM2::PPM1H	t	12q14	12q15	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+YEATS4::ATP23	t	12q14	12q15	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+HMGA2::NCOR2	t	12q14	12q24	7	Soft tissue tumor, special type; Giant cell tumor of bone; Fibroblastic/myofibroblastic tumor, NOS	mitelman
+HMGA2::RAD51B	t	12q14	14q24	3	Leiomyoma; Leiomyosarcoma; Malignant soft tissue tumor, NOS	mitelman
+CNOT2::NUP107	t	12q15	12q15	3	Adenocarcinoma	mitelman
+YEATS4::SLC35E3	t	12q15	12q15	3	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+PPP1R12A::LIN7A	t	12q21	12q21	3	Transitional cell carcinoma; Alveolar rhabdomyosarcoma; Mesenchymal tumor, NOS	mitelman
+TBC1D15::RAB21	t	12q21	12q21	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+EEA1::TMCC3	t	12q22	12q22	3	Adenocarcinoma	mitelman
+ANKS1B::BLTP3B	t	12q23	12q23	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+POLE::ANKS1B	t	12q23	12q24	3	Transitional cell carcinoma	mitelman
+CHST11::ATP1B4	t	12q23	Xq24	3	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+FBRSL1::NOC4L	t	12q24	12q24	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Adenocarcinoma; Mature B-cell neoplasm, NOS	mitelman
+MAPKAPK5::ACAD10	t	12q24	12q24	4	Acute promyelocytic leukemia (FAB type M3); Adenocarcinoma; Chronic lymphocytic leukemia	mitelman
+NCOR2::SCARB1	t	12q24	12q24	4	Adenocarcinoma; Acute myelomonocytic leukemia (FAB type M4); Undifferentiated carcinoma, small cell	mitelman
+ANAPC5::KDM2B	t	12q24	12q24	3	Adenocarcinoma	mitelman
+CAMKK2::HPD	t	12q24	12q24	3	Adenocarcinoma	mitelman
+CLIP1::RSRC2	t	12q24	12q24	3	Adenocarcinoma; Malignant melanoma	mitelman
+GCN1::MSI1	t	12q24	12q24	3	Adenocarcinoma	mitelman
+MAPKAPK5::ALDH2	t	12q24	12q24	3	Adenocarcinoma	mitelman
+POLE::ANKLE2	t	12q24	12q24	3	Acute myeloid leukemia, NOS; Adenocarcinoma; Mature B-cell neoplasm, NOS	mitelman
+SCARB1::DHX37	t	12q24	12q24	3	Adenocarcinoma	mitelman
+ZCCHC8::RSRC2	t	12q24	12q24	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Adenocarcinoma; Astrocytoma, grade I-II	mitelman
+KDM2B::CREBBP	t	12q24	16p13	3	Endometrial stromal sarcoma; Soft tissue tumor, special type; Undifferentiated round cell sarcoma	mitelman
+ZMYM2::FLT3	t	13q12	13q12	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Myeloproliferative neoplasm, NOS; Myeloproliferative neoplasm, special type	mitelman
+PSPC1::ZMYM5	t	13q12	13q12	3	Adenocarcinoma; Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+UBL3::MTIF3	t	13q12	13q12	3	Adenocarcinoma	mitelman
+PDS5B::POLR1G	t	13q13	19q13	3	Adenocarcinoma	mitelman
+FOXO1::ELF1	t	13q14	13q14	3	Squamous cell carcinoma; Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+IREB2::DIAPH3	t	13q21	15q25	3	Malignant melanoma	mitelman
+MBNL2::HS6ST3	t	13q32	13q32	3	Adenocarcinoma	mitelman
+PCCA::ZIC2	t	13q32	13q32	3	Adenocarcinoma	mitelman
+STK24::DOCK9	t	13q32	13q32	3	Adenocarcinoma	mitelman
+STK24::TMTC4	t	13q32	13q32	3	Transitional cell carcinoma	mitelman
+DNAJC3::MCF2L	t	13q32	13q34	3	Adenocarcinoma	mitelman
+TUBGCP3::FARP1	t	13q32	13q34	3	Adenocarcinoma	mitelman
+EP300::IPO5	t	13q32	22q13	3	Adenocarcinoma	mitelman
+UPF3A::CDC16	t	13q34	13q34	3	Adenocarcinoma	mitelman
+TCF12::TMEM255B	t	13q34	15q21	3	Adenocarcinoma	mitelman
+IGH::CEBPE	t	14q11	14q32	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+IGH::TRA	inv	14q11	14q32	5	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Angioimmunoblastic T-cell lymphoma; Mature T- and NK-cell neoplasm, NOS	mitelman
+ACIN1::NUTM1	t	14q11	15q14	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+STRN3::PRKD1	t	14q12	14q12	4	Adenocarcinoma	mitelman
+ARHGAP5::NPAS3	t	14q12	14q13	3	Adenocarcinoma	mitelman
+STRN3::NTRK3	t	14q12	15q25	4	Endometrial stromal sarcoma; Fibrosarcoma; Leiomyosarcoma	mitelman
+TTC6::MIPOL1	t	14q13	14q21	3	Adenocarcinoma	mitelman
+RAD51B::BAZ1A	t	14q13	14q24	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+BCL11B::MIPOL1	t	14q13	14q32	3	Transitional cell carcinoma	mitelman
+MIA2::GEMIN2	t	14q21	14q21	3	Adenocarcinoma	mitelman
+NEMF::SOS2	t	14q21	14q21	3	Adenocarcinoma; Mature B-cell neoplasm, NOS	mitelman
+MAPK1IP1L::ARF6	t	14q21	14q22	3	Adenocarcinoma	mitelman
+GPR137C::FERMT2	t	14q22	14q22	3	Adenocarcinoma	mitelman
+TXNDC16::ARG2	t	14q22	14q24	3	Adenocarcinoma	mitelman
+RAD51B::GPHN	t	14q23	14q24	4	Adenocarcinoma; Squamous cell carcinoma	mitelman
+PSMA3::STRADA	t	14q23	17q23	3	Adenocarcinoma	mitelman
+CIPC::LRRC74A	t	14q24	14q24	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+DCAF5::RAD51B	t	14q24	14q24	3	Adenocarcinoma	mitelman
+PCNX1::RAD51B	t	14q24	14q24	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+RAD51B::SMOC1	t	14q24	14q24	3	Transitional cell carcinoma; Germ cell tumor, NOS	mitelman
+RBM25::VRTN	t	14q24	14q24	3	Squamous cell carcinoma; Mycosis fungoides/Sézary syndrome	mitelman
+TMED10::TTLL5	t	14q24	14q24	3	Squamous cell carcinoma	mitelman
+ZFYVE26::RAD51B	t	14q24	14q24	3	Adenocarcinoma; Soft tissue tumor, NOS	mitelman
+CHD9::RAD51B	t	14q24	16q12	3	Adenocarcinoma	mitelman
+KLC1::MARK3	t	14q32	14q32	3	Adenocarcinoma	mitelman
+MOK::CINP	t	14q32	14q32	3	Adenocarcinoma	mitelman
+PAPOLA::AK7	t	14q32	14q32	3	Adenocarcinoma	mitelman
+RCOR1::PPP2R5C	t	14q32	14q32	3	Adenocarcinoma	mitelman
+IGH::CBFA2T3	t	14q32	16q24	4	Chronic lymphocytic leukemia; Burkitt lymphoma/leukemia; Diffuse large B-cell lymphoma	mitelman
+SMG6::WDR20	t	14q32	17p13	3	Adenocarcinoma	mitelman
+IGH::BCL2	t	14q32	18q21	27	Burkitt lymphoma/leukemia; Acute lymphoblastic leukemia/lymphoblastic lymphoma; Chronic lymphocytic leukemia	mitelman
+IGH::MALT1	t	14q32	18q21	10	Extranodal marginal zone B-cell lymphoma; Chronic lymphocytic leukemia; Diffuse large B-cell lymphoma	mitelman
+WDR20::GET3	t	14q32	19p13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+IGH::BCL3	t	14q32	19q13	10	Chronic lymphocytic leukemia; Diffuse large B-cell lymphoma; Mature B-cell neoplasm, NOS	mitelman
+IGH::CEBPA	t	14q32	19q13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+EWSR1::YY1	t	14q32	22q12	4	Mesothelioma; Malignant epithelial tumor, special type	mitelman
+SLC12A6::NUTM1	t	15q14	15q14	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+MGA::NUTM1	t	15q14	15q15	8	Soft tissue tumor, special type; Mesenchymal tumor, special type; Malignant epithelial tumor, special type	mitelman
+ZNF532::NUTM1	t	15q14	18q21	3	Desmoplastic small round cell tumor; Embryonal nervous system tumor, NOS; Muscle tumor, special type	mitelman
+BRD4::NUTM1	t	15q14	19p13	10	Malignant epithelial tumor, special type; Undifferentiated carcinoma; Carcinoma, NOS	mitelman
+CIC::NUTM1	t	15q14	19q13	8	Undifferentiated round cell sarcoma; Embryonal nervous system tumor, NOS; Glioma, NOS	mitelman
+DISP2::PHGR1	t	15q15	15q15	3	Squamous cell carcinoma; Adenocarcinoma	mitelman
+UBR1::TGM5	t	15q15	15q15	3	Squamous cell carcinoma; Adenocarcinoma	mitelman
+TP53BP1::DMXL2	t	15q15	15q21	3	Adenocarcinoma	mitelman
+VPS18::NTRK3	t	15q15	15q25	3	Adenocarcinoma; Osteosarcoma, NOS	mitelman
+MYH9::LTK	t	15q15	22q12	3	Soft tissue tumor, NOS; Melanocytic neoplasm, special type	mitelman
+CLIC2::VPS39	t	15q15	Xq28	3	Adenocarcinoma	mitelman
+GALK2::TERB2	t	15q21	15q21	3	Squamous cell carcinoma	mitelman
+RFX7::LIPC	t	15q21	15q21	3	Transitional cell carcinoma	mitelman
+TCF12::TEX9	t	15q21	15q21	3	Adenocarcinoma	mitelman
+MYO5A::NTRK3	t	15q21	15q25	6	Astrocytoma, grade I-II; Benign nevus; Embryonal nervous system tumor, special type	mitelman
+HERC1::DAPK2	t	15q22	15q22	4	Adenocarcinoma; Transitional cell carcinoma	mitelman
+SMAD3::DIS3L	t	15q22	15q22	3	Adenocarcinoma	mitelman
+USP3::HERC1	t	15q22	15q22	3	Squamous cell carcinoma; Adenocarcinoma	mitelman
+PML::RARA	t	15q22	17q11	14	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Acute promyelocytic leukemia (FAB type M3)	historic
+PML::RARA	t	15q22	17q12	14	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Acute promyelocytic leukemia (FAB type M3)	historic
+PML::RARA	t	15q22	17q21	14	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Acute promyelocytic leukemia (FAB type M3)	historic
+SMAD3::DLGAP4	t	15q22	20q11	3	Adenocarcinoma	mitelman
+KIF23::PIAS1	t	15q23	15q23	3	Adenocarcinoma	mitelman
+MYO9A::GRAMD2A	t	15q23	15q23	3	Adenocarcinoma	mitelman
+SCAPER::TSPAN3	t	15q24	15q24	3	Malignant melanoma; Adenocarcinoma	mitelman
+NPTN::IFT38	t	15q24	16p13	3	Adenocarcinoma	mitelman
+ANKRD11::LINGO1	t	15q24	16q24	3	Adenocarcinoma	mitelman
+PML::RARA	t	15q24	17q12	14	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Acute promyelocytic leukemia (FAB type M3)	historic
+PML::RARA	t	15q24	17q21	14	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Acute promyelocytic leukemia (FAB type M3)	mitelman
+AKAP13::NTRK3	t	15q25	15q25	4	Astrocytoma, grade I-II; Malignant melanoma; Malignant soft tissue tumor, NOS	mitelman
+ADAMTS17::AKAP13	t	15q25	15q26	3	Malignant melanoma	mitelman
+MEF2A::SKIC8	t	15q25	15q26	3	Malignant melanoma	mitelman
+PDE8A::SLCO3A1	t	15q25	15q26	3	Malignant melanoma	mitelman
+SEC11A::VPS33B	t	15q25	15q26	3	Malignant melanoma	mitelman
+SPECC1L::NTRK3	t	15q25	22q11	5	Malignant soft tissue tumor, NOS; Fibroblastic/myofibroblastic tumor, special type; Mesenchymal tumor, special type	mitelman
+CRTC3::IQGAP1	t	15q26	15q26	3	Adenocarcinoma; Hepatoblastoma; Malignant melanoma	mitelman
+FUS::NFATC2	t	16p11	20q13	10	Undifferentiated round cell sarcoma; Ewing sarcoma; Osteogenic/bone tumor, special type	mitelman
+FUS::ERG	t	16p11	21q22	18	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Ewing sarcoma; Acute megakaryoblastic leukemia (FAB type M7)	mitelman
+EEF2K::VWA3A	t	16p12	16p12	3	Adenocarcinoma	mitelman
+GGA2::PRKCB	t	16p12	16p12	3	Astrocytoma, grade I-II; Acute myeloid leukemia, NOS	mitelman
+CREBBP::TRAP1	t	16p13	16p13	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Malignant epithelial tumor, special type; Squamous cell carcinoma	mitelman
+CLEC16A::TXNDC11	t	16p13	16p13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+IFT38::NAA60	t	16p13	16p13	3	Adenocarcinoma; Nonneoplastic epithelial disorder/lesion	mitelman
+MRTFB::SNX29	t	16p13	16p13	3	Adenocarcinoma	mitelman
+PARN::RRN3	t	16p13	16p13	3	Adenocarcinoma	mitelman
+SNX29::CIITA	t	16p13	16p13	3	Squamous cell carcinoma; Mediastinal large B-cell lymphoma	mitelman
+TSC2::TMEM204	t	16p13	16p13	3	Adenocarcinoma	mitelman
+CBFB::MYH11	inv	16p13	16q22	16	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Acute monoblastic leukemia (FAB type M5)	mitelman
+CBFB::MYH11	t	16p13	16q22	8	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloblastic leukemia without maturation (FAB type M1)	mitelman
+CBFA2T3::GLIS2	inv	16p13	16q24	5	Acute megakaryoblastic leukemia (FAB type M7); Acute monoblastic leukemia (FAB type M5); Acute monoblastic leukemia without differentiation (FAB type M5a)	mitelman
+CBFA2T3::GLIS2	t	16p13	16q24	3	Acute myeloid leukemia, NOS; Chronic myeloid leukemia, t(9;22)	mitelman
+LAMA5::UBN1	t	16p13	20q13	3	Adenocarcinoma	mitelman
+BCOR::CREBBP	t	16p13	Xp11	3	Astrocytoma, grade III-IV/Glioblastoma; Endometrial stromal sarcoma; Ependymoma	mitelman
+CREBBP::BCORL1	t	16p13	Xq26	4	Ossifying fibromyxoid tumor; Neuroglial neoplasm, special type; Oligodendroglioma	mitelman
+VPS35::SLC6A2	t	16q11	16q12	3	Adenocarcinoma	mitelman
+DDX19A::ABCC11	t	16q12	16q22	3	Adenocarcinoma	mitelman
+PHAF1::GNAO1	t	16q13	16q22	3	Adenocarcinoma	mitelman
+KIFC3::CNGB1	t	16q21	16q21	3	Adenocarcinoma	mitelman
+USB1::DRC7	t	16q21	16q21	3	Adenocarcinoma	mitelman
+CDH11::USP6	t	16q21	17p13	3	Aneurysmal bone cyst	mitelman
+NFATC3::PLA2G15	t	16q22	16q22	4	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS; Adenocarcinoma	mitelman
+CBFB::CES4A	t	16q22	16q22	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+ESRP2::SLC7A6	t	16q22	16q22	3	Adenocarcinoma	mitelman
+WWP2::NFAT5	t	16q22	16q22	3	Adenocarcinoma	mitelman
+VAC14::WWOX	t	16q22	16q23	3	Transitional cell carcinoma	mitelman
+WWP2::TSEN54	t	16q22	17q25	3	Adenocarcinoma	mitelman
+CMIP::BCO1	t	16q23	16q23	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+WWOX::VAT1L	t	16q23	16q23	3	Adenocarcinoma; Mature B-cell neoplasm, NOS	mitelman
+DRC4::WDR59	t	16q23	16q24	3	Adenocarcinoma	mitelman
+ANKRD11::CPNE7	t	16q24	16q24	3	Malignant melanoma	mitelman
+ANKRD11::FANCA	t	16q24	16q24	3	Adenocarcinoma	mitelman
+PIEZO1::APRT	t	16q24	16q24	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+ZC3H18::CHMP1A	t	16q24	16q24	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+RUNX1::CBFA2T3	t	16q24	21q22	7	Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloblastic leukemia without maturation (FAB type M1); Acute myeloid leukemia, NOS	mitelman
+EPN2::KCNJ12	t	17p11	17p11	3	Transitional cell carcinoma	mitelman
+PEMT::RAI1	t	17p11	17p11	3	Squamous cell carcinoma	mitelman
+SLC47A2::ALDH3A1	t	17p11	17p11	3	Adenocarcinoma; Astrocytoma, grade I-II	mitelman
+SPECC1::TMEM11	t	17p11	17p11	3	Adenocarcinoma	mitelman
+RABEP1::PIGL	t	17p11	17p13	3	Squamous cell carcinoma	mitelman
+ZZEF1::CCDC144A	t	17p11	17p13	3	Adenocarcinoma	mitelman
+BLTP2::ALKBH5	t	17p11	17q11	3	Squamous cell carcinoma	mitelman
+CENPV::FERMT1	t	17p11	20p12	3	Adenocarcinoma	mitelman
+MAP2K4::DNAH9	t	17p12	17p12	3	Adenocarcinoma	mitelman
+VPS53::SMG6	t	17p13	17p13	4	Adenocarcinoma; Undifferentiated round cell sarcoma	mitelman
+PITPNM3::STX8	t	17p13	17p13	3	Adenocarcinoma	mitelman
+RABEP1::ASPA	t	17p13	17p13	3	Adenocarcinoma	mitelman
+SMG6::NXN	t	17p13	17p13	3	Adenocarcinoma	mitelman
+COL1A1::USP6	t	17p13	17q21	7	Aneurysmal bone cyst; Fibroma of tendon sheath; Adenocarcinoma	mitelman
+USP43::ENDOV	t	17p13	17q25	3	Adenocarcinoma	mitelman
+ZBTB7A::TNK1	t	17p13	19p13	4	Acute myeloid leukemia, NOS; Acute megakaryoblastic leukemia (FAB type M7)	mitelman
+MYH9::USP6	t	17p13	22q12	5	Fibroma of tendon sheath; Nodular fasciitis; Soft tissue tumor, special type	mitelman
+DVL2::TFE3	t	17p13	Xp11	6	Adenocarcinoma; Alveolar soft part sarcoma; PEComa	mitelman
+FAM222B::CRLF3	t	17q11	17q11	3	Malignant melanoma	mitelman
+FAM222B::PHF12	t	17q11	17q11	3	Adenocarcinoma	mitelman
+GOSR1::ZNF207	t	17q11	17q11	3	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with minimal differentiation (FAB type M0)	mitelman
+MYO1D::SSH2	t	17q11	17q11	3	Adenocarcinoma	mitelman
+NF1::LRRC37B	t	17q11	17q11	3	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia without maturation (FAB type M1)	mitelman
+NF1::PSMD11	t	17q11	17q11	3	Adenocarcinoma; Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+NF1::RNF135	t	17q11	17q11	3	Squamous cell carcinoma; Germ cell tumor, NOS	mitelman
+SPAG5::BLMH	t	17q11	17q11	3	Adenocarcinoma	mitelman
+TAOK1::NF1	t	17q11	17q11	3	Acute myelomonocytic leukemia (FAB type M4); Adenocarcinoma; Squamous cell carcinoma	mitelman
+CPD::AATF	t	17q11	17q12	3	Adenocarcinoma	mitelman
+CPD::ERBB2	t	17q11	17q12	3	Adenocarcinoma; Carcinoma, NOS	mitelman
+FBXL20::MYO1D	t	17q11	17q12	3	Adenocarcinoma	mitelman
+FLOT2::PEX12	t	17q11	17q12	3	Adenocarcinoma	mitelman
+NF1::NLE1	t	17q11	17q12	3	Adenocarcinoma	mitelman
+PPP1R1B::PIPOX	t	17q11	17q12	3	Adenocarcinoma	mitelman
+SOCS7::FLOT2	t	17q11	17q12	3	Adenocarcinoma	mitelman
+NF1::CDK5RAP3	t	17q11	17q21	3	Adenocarcinoma	mitelman
+RARA::MYO1D	t	17q11	17q21	3	Adenocarcinoma	mitelman
+RARA::POLDIP2	t	17q11	17q21	3	Adenocarcinoma	mitelman
+WSB1::NBR1	t	17q11	17q21	3	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+SMARCD2::NUFIP2	t	17q11	17q23	3	Malignant melanoma	mitelman
+KSR1::TENM1	t	17q11	Xq25	3	Acute myeloid leukemia, NOS; Acute myeloblastic leukemia with maturation (FAB type M2)	mitelman
+FBXL20::CDK12	t	17q12	17q12	5	Adenocarcinoma; Acute myeloid leukemia, NOS	mitelman
+ERBB2::PGAP3	t	17q12	17q12	4	Adenocarcinoma; Carcinoma, NOS; Squamous cell carcinoma	mitelman
+ERBB2::PPP1R1B	t	17q12	17q12	4	Adenocarcinoma; Transitional cell carcinoma; Carcinoma, NOS	mitelman
+MED1::CDK12	t	17q12	17q12	4	Adenocarcinoma	mitelman
+PPP1R1B::STARD3	t	17q12	17q12	4	Adenocarcinoma; Acute myeloid leukemia, NOS; Transitional cell carcinoma	mitelman
+AATF::LIG3	t	17q12	17q12	3	Adenocarcinoma	mitelman
+ARHGAP23::ASIC2	t	17q12	17q12	3	Adenocarcinoma	mitelman
+CACNB1::MLLT6	t	17q12	17q12	3	Adenocarcinoma	mitelman
+CDK12::ERBB2	t	17q12	17q12	3	Carcinoma, NOS; Adenocarcinoma	mitelman
+ERBB2::STARD3	t	17q12	17q12	3	Carcinoma, NOS; Adenocarcinoma	mitelman
+ERBB2::TCAP	t	17q12	17q12	3	Squamous cell carcinoma; Carcinoma, NOS	mitelman
+GRB7::PGAP3	t	17q12	17q12	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+SLFN11::MIEN1	t	17q12	17q12	3	Adenocarcinoma; Transitional cell carcinoma	mitelman
+SOCS7::SRCIN1	t	17q12	17q12	3	Adenocarcinoma	mitelman
+CASC3::ERBB2	t	17q12	17q21	4	Squamous cell carcinoma; Adenocarcinoma; Carcinoma, NOS	mitelman
+ERBB2::IKZF3	t	17q12	17q21	4	Adenocarcinoma; Squamous cell carcinoma; Carcinoma, NOS	mitelman
+FBXL20::ORMDL3	t	17q12	17q21	3	Squamous cell carcinoma; Adenocarcinoma	mitelman
+WIPF2::ERBB2	t	17q12	17q21	3	Adenocarcinoma	mitelman
+MED1::GDPD1	t	17q12	17q22	3	Adenocarcinoma	mitelman
+PIP4K2B::RAD51C	t	17q12	17q22	3	Adenocarcinoma	mitelman
+SLC38A12::CDK12	t	17q12	17q25	3	Adenocarcinoma	mitelman
+FBXL20::SIRT6	t	17q12	19p13	3	Adenocarcinoma	mitelman
+MED1::TMPRSS9	t	17q12	19p13	3	Adenocarcinoma	mitelman
+TRPC4AP::MRPL45	t	17q12	20q11	3	Adenocarcinoma	mitelman
+VAPB::IKZF3	t	17q12	20q13	3	Adenocarcinoma	mitelman
+KANSL1::ARL17A	t	17q21	17q21	7	Adenocarcinoma; Acute lymphoblastic leukemia/lymphoblastic lymphoma; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+RARA::STAT3	t	17q21	17q21	4	Acute promyelocytic leukemia (FAB type M3); Adenocarcinoma	mitelman
+ACSF2::SPAG9	t	17q21	17q21	3	Adenocarcinoma	mitelman
+KANSL1::ARL17B	t	17q21	17q21	3	Acute myeloid leukemia, NOS; Adenocarcinoma; Nonneoplastic epithelial disorder/lesion	mitelman
+SPAG9::MBTD1	t	17q21	17q21	3	Adenocarcinoma	mitelman
+SPOP::XYLT2	t	17q21	17q21	3	Adenocarcinoma	mitelman
+STAT5B::RARA	t	17q21	17q21	3	Acute promyelocytic leukemia (FAB type M3)	mitelman
+THRA::GSDMA	t	17q21	17q21	3	Astrocytoma, grade III-IV/Glioblastoma; Adenocarcinoma	mitelman
+WIPF2::EZH1	t	17q21	17q21	3	Adenocarcinoma	mitelman
+AKAP1::WIPF2	t	17q21	17q22	3	Adenocarcinoma	mitelman
+MSI2::WIPF2	t	17q21	17q22	3	Adenocarcinoma	mitelman
+RARA::PCTP	t	17q21	17q22	3	Adenocarcinoma	mitelman
+RARA::PRR11	t	17q21	17q22	3	Adenocarcinoma	mitelman
+CDC6::RNFT1	t	17q21	17q23	3	Adenocarcinoma	mitelman
+LUC7L3::CHCT1	t	17q21	17q23	3	Adenocarcinoma	mitelman
+MBTD1::EFCAB3	t	17q21	17q23	3	Adenocarcinoma	mitelman
+RPS6KB1::SNF8	t	17q21	17q23	3	Adenocarcinoma	mitelman
+WIPF2::USP32	t	17q21	17q23	3	Adenocarcinoma	mitelman
+PRKAR1A::RARA	t	17q21	17q24	3	Acute promyelocytic leukemia (FAB type M3)	mitelman
+TMPRSS2::ETV4	t	17q21	21q22	3	Adenocarcinoma	mitelman
+EWSR1::ETV4	t	17q21	22q12	3	Ewing sarcoma	mitelman
+COL1A1::PDGFB	t	17q21	22q13	11	Dermatofibrosarcoma protuberans/Bednar tumor/giant cell fibroblastoma; Fibrosarcoma; Solitary fibrous tumor	mitelman
+AKAP1::ANKFN1	t	17q22	17q22	3	Adenocarcinoma	mitelman
+MSI2::CA10	t	17q22	17q22	3	Adenocarcinoma	mitelman
+MSI2::PCTP	t	17q22	17q22	3	Adenocarcinoma	mitelman
+STXBP4::MSI2	t	17q22	17q22	3	Adenocarcinoma	mitelman
+APPBP2::CA10	t	17q22	17q23	3	Malignant melanoma	mitelman
+BCAS3::RAD51C	t	17q22	17q23	3	Adenocarcinoma	mitelman
+COIL::CA4	t	17q22	17q23	3	Transitional cell carcinoma	mitelman
+STXBP4::PPM1D	t	17q22	17q23	3	Adenocarcinoma	mitelman
+TRIM25::TBX4	t	17q22	17q23	3	Adenocarcinoma	mitelman
+AKAP1::GGA3	t	17q22	17q25	3	Adenocarcinoma	mitelman
+COIL::CDR2L	t	17q22	17q25	3	Adenocarcinoma	mitelman
+RNF157::CA10	t	17q22	17q25	3	Malignant melanoma	mitelman
+SRP68::LPO	t	17q22	17q25	3	Adenocarcinoma	mitelman
+YPEL2::HSPA12B	t	17q22	20p13	3	Adenocarcinoma	mitelman
+BCAS3::VMP1	t	17q23	17q23	4	Adenocarcinoma	mitelman
+CLTC::VMP1	t	17q23	17q23	4	Adenocarcinoma; Acute myeloid leukemia, NOS	mitelman
+MED13::VMP1	t	17q23	17q23	4	Adenocarcinoma; Multiple myeloma	mitelman
+RPS6KB1::VMP1	t	17q23	17q23	4	Adenocarcinoma	mitelman
+VMP1::TUBD1	t	17q23	17q23	4	Adenocarcinoma; Squamous cell carcinoma	mitelman
+DCAF7::VMP1	t	17q23	17q23	3	Adenocarcinoma	mitelman
+DDX42::BRIP1	t	17q23	17q23	3	Adenocarcinoma	mitelman
+MED13::BCAS3	t	17q23	17q23	3	Adenocarcinoma	mitelman
+MED13::TANC2	t	17q23	17q23	3	Adenocarcinoma	mitelman
+TANC2::PRKCA	t	17q23	17q24	3	Squamous cell carcinoma; Adenocarcinoma	mitelman
+BPTF::PITPNC1	t	17q24	17q24	3	Adenocarcinoma	mitelman
+PRKCA::PITPNC1	t	17q24	17q24	3	Adenocarcinoma; Malignant melanoma	mitelman
+BPTF::CCDC40	t	17q24	17q25	3	Adenocarcinoma	mitelman
+EVPL::MAP2K6	t	17q24	17q25	3	Adenocarcinoma	mitelman
+RNF213::SLC26A11	t	17q25	17q25	5	Adenocarcinoma; Acute myeloid leukemia, NOS; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+NPLOC4::ALYREF	t	17q25	17q25	3	Adenocarcinoma	mitelman
+OGFOD3::WDR45B	t	17q25	17q25	3	Astrocytoma, grade I-II	mitelman
+PGS1::BIRC5	t	17q25	17q25	3	Adenocarcinoma	mitelman
+SEPTIN9::NARF	t	17q25	17q25	3	Adenocarcinoma	mitelman
+TBCD::NHERF1	t	17q25	17q25	3	Adenocarcinoma	mitelman
+ASPSCR1::TFE3	t	17q25	Xp11	9	Adenocarcinoma; Alveolar soft part sarcoma; PEComa	mitelman
+ANKRD12::PTPRM	t	18p11	18p11	3	Adenocarcinoma	mitelman
+TMX3::METTL4	t	18p11	18q22	3	Squamous cell carcinoma	mitelman
+ESCO1::ABHD3	t	18q11	18q11	4	Adenocarcinoma	mitelman
+ESCO1::LAMA3	t	18q11	18q11	3	Squamous cell carcinoma	mitelman
+MIB1::GREB1L	t	18q11	18q11	3	Adenocarcinoma	mitelman
+OSBPL1A::RIOK3	t	18q11	18q11	3	Squamous cell carcinoma; Adenocarcinoma	mitelman
+TTC39C::LAMA3	t	18q11	18q11	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+SS18::SSX2	t	18q11	Xp11	13	Synovial sarcoma; Soft tissue tumor, NOS; Soft tissue tumor, special type	mitelman
+SS18::SSX1	t	18q11	Xp11	12	Synovial sarcoma; Epithelioid sarcoma	mitelman
+CTIF::MOCOS	t	18q12	18q21	3	Squamous cell carcinoma	mitelman
+SMAD2::ZBTB7C	t	18q21	18q21	3	Adenocarcinoma; Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+SMAD2::CD226	t	18q21	18q22	3	Squamous cell carcinoma	mitelman
+IGL::BCL2	t	18q21	22q11	4	Chronic lymphocytic leukemia; Follicular lymphoma; Mature B-cell neoplasm, NOS	mitelman
+CTDP1::SLC66A2	t	18q23	18q23	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Acute myeloid leukemia, NOS	mitelman
+EWSR1::NFATC1	t	18q23	22q12	3	Hemangioma/lymphangioma; Vascular and perivascular tumor, NOS; Vascular and perivascular tumor, special type	mitelman
+SMARCA4::CARM1	t	19p13	19p13	5	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma; Squamous cell carcinoma	mitelman
+DNM2::ILF3	t	19p13	19p13	4	Adenocarcinoma; Undifferentiated carcinoma, small cell	mitelman
+NFIX::GATAD2A	t	19p13	19p13	4	Adenocarcinoma; Undifferentiated carcinoma, small cell	mitelman
+ABCA7::COL5A3	t	19p13	19p13	3	Adenocarcinoma	mitelman
+BRD4::AKAP8L	t	19p13	19p13	3	Adenocarcinoma	mitelman
+BRD4::NOTCH3	t	19p13	19p13	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+DNAJB1::PRKACA	t	19p13	19p13	3	Adenocarcinoma; Malignant epithelial tumor, special type	mitelman
+FKBP8::SLC1A6	t	19p13	19p13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+FZR1::NCLN	t	19p13	19p13	3	Adenocarcinoma; Osteogenic/bone tumor, special type	mitelman
+KDM4B::AKAP8L	t	19p13	19p13	3	Adenocarcinoma	mitelman
+LMNB2::GNG7	t	19p13	19p13	3	Adenocarcinoma; Multiple myeloma	mitelman
+LONP1::MAP2K7	t	19p13	19p13	3	Adenocarcinoma	mitelman
+MAP2K7::SH3GL1	t	19p13	19p13	3	Adenocarcinoma	mitelman
+NFIX::RAD23A	t	19p13	19p13	3	Adenocarcinoma	mitelman
+OAZ1::DAZAP1	t	19p13	19p13	3	Acute myeloid leukemia, NOS; Mature B-cell neoplasm, NOS; Multiple myeloma	mitelman
+OAZ1::RNF126	t	19p13	19p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Chronic lymphocytic leukemia; Multiple myeloma	mitelman
+OAZ1::TCF3	t	19p13	19p13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Chronic lymphocytic leukemia; Multiple myeloma	mitelman
+SBNO2::TPGS1	t	19p13	19p13	3	Adenocarcinoma	mitelman
+SIRT6::CREB3L3	t	19p13	19p13	3	Squamous cell carcinoma	mitelman
+SMARCA4::ICAM1	t	19p13	19p13	3	Adenocarcinoma	mitelman
+TCF3::AP3D1	t	19p13	19p13	3	Adenocarcinoma	mitelman
+TNPO2::DNASE2	t	19p13	19p13	3	Squamous cell carcinoma	mitelman
+TNPO2::HOOK2	t	19p13	19p13	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+TYK2::CDC37	t	19p13	19p13	3	Adenocarcinoma	mitelman
+ZNF136::XAB2	t	19p13	19p13	3	Malignant melanoma	mitelman
+ZNF20::DAND5	t	19p13	19p13	3	Adenocarcinoma	mitelman
+ZNF57::NANOS3	t	19p13	19p13	3	Malignant melanoma	mitelman
+BRD4::LEUTX	t	19p13	19q13	5	Embryonal nervous system tumor, special type; Alveolar rhabdomyosarcoma; Epithelioid sarcoma	mitelman
+COQ8B::AKAP8	t	19p13	19q13	3	Adenocarcinoma	mitelman
+LONP1::ZNF780B	t	19p13	19q13	3	Adenocarcinoma	mitelman
+SNRPA::ANKRD24	t	19p13	19q13	3	Adenocarcinoma	mitelman
+ZNF709::CD177	t	19p13	19q13	3	Adenocarcinoma	mitelman
+ZNF791::ETHE1	t	19p13	19q13	3	Adenocarcinoma	mitelman
+RAB22A::MYO9B	t	19p13	20q13	3	Adenocarcinoma	mitelman
+EWSR1::CREB3L3	t	19p13	22q12	3	Sclerosing epithelioid fibrosarcoma; Mesenchymal tumor, special type	mitelman
+PACSIN2::ZNF823	t	19p13	22q13	3	Adenocarcinoma	mitelman
+SHROOM4::ARID3A	t	19p13	Xp11	3	Adenocarcinoma	mitelman
+TSHZ3::IFNL1	t	19q12	19q13	3	Squamous cell carcinoma; Acute myeloid leukemia, NOS	mitelman
+URI1::IFNL1	t	19q12	19q13	3	Adenocarcinoma	mitelman
+URI1::RYR1	t	19q12	19q13	3	Adenocarcinoma	mitelman
+URI1::XRCC1	t	19q12	19q13	3	Adenocarcinoma	mitelman
+CIC::LEUTX	t	19q13	19q13	5	Angiosarcoma; Astrocytoma, grade I-II; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+COQ8B::NUMBL	t	19q13	19q13	3	Adenocarcinoma; Astrocytoma, grade III-IV/Glioblastoma; Squamous cell carcinoma	mitelman
+FCGRT::BCAT2	t	19q13	19q13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+FLT3LG::RPS11	t	19q13	19q13	3	Acute myeloid leukemia, NOS; Acute myelomonocytic leukemia (FAB type M4)	mitelman
+MED25::AP2A1	t	19q13	19q13	3	Adenocarcinoma	mitelman
+NUDT19::SLC7A9	t	19q13	19q13	3	Adenocarcinoma	mitelman
+PPP1R37::PAFAH1B3	t	19q13	19q13	3	Adenocarcinoma	mitelman
+PPP1R37::RHPN2	t	19q13	19q13	3	Adenocarcinoma	mitelman
+PRR12::PRRG2	t	19q13	19q13	3	Adenocarcinoma	mitelman
+PRR19::PPP1R37	t	19q13	19q13	3	Adenocarcinoma	mitelman
+PVR::IGSF23	t	19q13	19q13	3	Adenocarcinoma	mitelman
+RHPN2::GRIN2D	t	19q13	19q13	3	Adenocarcinoma	mitelman
+RHPN2::SLC7A10	t	19q13	19q13	3	Adenocarcinoma	mitelman
+SAMD4B::SIPA1L3	t	19q13	19q13	3	Adenocarcinoma	mitelman
+SCAF1::TRAPPC6A	t	19q13	19q13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+SIPA1L3::LSM14A	t	19q13	19q13	3	Adenocarcinoma	mitelman
+SYMPK::ZNF573	t	19q13	19q13	3	Squamous cell carcinoma	mitelman
+TRIM28::ZBTB45	t	19q13	19q13	3	Squamous cell carcinoma; Transitional cell carcinoma	mitelman
+UBA2::WTIP	t	19q13	19q13	3	Acute monoblastic leukemia (FAB type M5); Acute myeloblastic leukemia with maturation (FAB type M2); Acute myeloid leukemia, NOS	mitelman
+WDR62::HCST	t	19q13	19q13	3	Transitional cell carcinoma	mitelman
+ZNF260::SCGB2B2	t	19q13	19q13	3	Adenocarcinoma	mitelman
+ZNF544::AP2A1	t	19q13	19q13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+ZNF550::CXCL17	t	19q13	19q13	3	Astrocytoma, grade III-IV/Glioblastoma	mitelman
+EWSR1::ZNF444	t	19q13	22q12	3	Myoepithelioma/myoepithelial carcinoma/mixed tumor; Undifferentiated round cell sarcoma	mitelman
+CIC::FOXO4	t	19q13	Xq13	3	Undifferentiated round cell sarcoma	mitelman
+SNX5::PCSK2	t	20p11	20p12	3	Malignant melanoma	mitelman
+NXT1::VPS16	t	20p11	20p13	3	Adenocarcinoma	mitelman
+RBCK1::TRIB3	t	20p13	20p13	3	Adenocarcinoma; Acute promyelocytic leukemia (FAB type M3)	mitelman
+CHMP4B::CBFA2T2	t	20q11	20q11	3	Adenocarcinoma	mitelman
+EPB41L1::CNBD2	t	20q11	20q11	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+ITCH::DEFB118	t	20q11	20q11	3	Squamous cell carcinoma	mitelman
+RALGAPB::RPRD1B	t	20q11	20q11	3	Adenocarcinoma	mitelman
+RPRD1B::CTNNBL1	t	20q11	20q11	3	Adenocarcinoma	mitelman
+TM9SF4::HM13	t	20q11	20q11	3	Squamous cell carcinoma	mitelman
+TPX2::DEFB123	t	20q11	20q11	3	Adenocarcinoma; Germ cell tumor, NOS; Malignant epithelial tumor, special type	mitelman
+TPX2::HM13	t	20q11	20q11	3	Adenocarcinoma; Transitional cell carcinoma; Undifferentiated carcinoma, small cell	mitelman
+ZMYND8::CEP250	t	20q11	20q13	3	Adenocarcinoma	mitelman
+RUNX1::CBFA2T2	t	20q11	21q22	3	Acute myeloblastic leukemia with minimal differentiation (FAB type M0); Acute myeloblastic leukemia without maturation (FAB type M1); Acute myeloid leukemia, NOS	mitelman
+KIAA1755::HS6ST2	t	20q11	Xq26	3	Adenocarcinoma	mitelman
+ADNP::DPM1	t	20q13	20q13	3	Adenocarcinoma	mitelman
+B4GALT5::SPATA2	t	20q13	20q13	3	Adenocarcinoma	mitelman
+NCOA3::EYA2	t	20q13	20q13	3	Adenocarcinoma; Multiple myeloma	mitelman
+PMEPA1::PTGIS	t	20q13	20q13	3	Adenocarcinoma	mitelman
+PTPRT::NCOA3	t	20q13	20q13	3	Adenocarcinoma; Mesenchymal tumor, NOS	mitelman
+RTF2::PARD6B	t	20q13	20q13	3	Adenocarcinoma	mitelman
+STX16::RAE1	t	20q13	20q13	3	Adenocarcinoma	mitelman
+ZFP64::NCOA3	t	20q13	20q13	3	Spindle cell/sclerosing rhabdomyosarcoma; Rhabdomyosarcoma, NOS	mitelman
+DYRK1A::ZBTB46	t	20q13	21q22	3	Adenocarcinoma	mitelman
+EWSR1::NFATC2	t	20q13	22q12	15	Undifferentiated round cell sarcoma; Osteogenic/bone tumor, special type; Myoepithelioma/myoepithelial carcinoma/mixed tumor	mitelman
+MTMR3::TSHZ2	t	20q13	22q12	3	Adenocarcinoma	mitelman
+ARFGEF2::TAFA5	t	20q13	22q13	3	Adenocarcinoma	mitelman
+USP25::CYYR1	t	21q21	21q21	3	Squamous cell carcinoma	mitelman
+CXADR::CMC4	t	21q21	Xq28	3	Adenocarcinoma	mitelman
+TMPRSS2::ERG	t	21q22	21q22	11	Adenocarcinoma; Malignant epithelial tumor, special type; Adenosquamous carcinoma	mitelman
+TMPRSS2::ERG	del	21q22	21q22	4	Adenocarcinoma	mitelman
+PDXK::LCA5L	t	21q22	21q22	3	Adenocarcinoma	mitelman
+RUNX1::DSCAM	t	21q22	21q22	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Refractory anemia with excess blasts-1	mitelman
+RUNX1::IFNAR1	t	21q22	21q22	3	Malignant melanoma	mitelman
+RUNX1::RCAN1	t	21q22	21q22	3	Acute myeloid leukemia, NOS; Adenocarcinoma; Squamous cell carcinoma	mitelman
+TRAPPC10::BRWD1	t	21q22	21q22	3	Adenocarcinoma	mitelman
+VPS26C::IGSF5	t	21q22	21q22	3	Adenocarcinoma	mitelman
+ZBTB21::PFKL	t	21q22	21q22	3	Adenocarcinoma	mitelman
+EWSR1::ERG	t	21q22	22q12	8	Ewing sarcoma; Desmoplastic small round cell tumor; Undifferentiated round cell sarcoma	mitelman
+ABCG1::CCDC134	t	21q22	22q13	3	Squamous cell carcinoma	mitelman
+ABCG1::MEI1	t	21q22	22q13	3	Squamous cell carcinoma	mitelman
+DIP2A::THOC2	t	21q22	Xq25	3	Adenocarcinoma	mitelman
+PLAC1::DSCAM	t	21q22	Xq26	3	Adenocarcinoma	mitelman
+HUNK::MAMLD1	t	21q22	Xq28	3	Adenocarcinoma	mitelman
+BCR::UPB1	t	22q11	22q11	3	Squamous cell carcinoma	mitelman
+DGCR2::CLTCL1	t	22q11	22q11	3	Adenocarcinoma	mitelman
+DGCR2::GNB1L	t	22q11	22q11	3	Malignant melanoma	mitelman
+HIRA::BCL2L13	t	22q11	22q11	3	Squamous cell carcinoma	mitelman
+KLHL22::ZNF74	t	22q11	22q11	3	Squamous cell carcinoma	mitelman
+MED15::PI4KA	t	22q11	22q11	3	Squamous cell carcinoma	mitelman
+CBX7::VPREB1	t	22q11	22q13	3	Squamous cell carcinoma	mitelman
+MAPK1::KCNJ4	t	22q11	22q13	3	Adenocarcinoma	mitelman
+MED15::TFE3	t	22q11	Xp11	5	Adenocarcinoma	mitelman
+EWSR1::PATZ1	t	22q12	22q12	9	Undifferentiated round cell sarcoma; Neuroglial neoplasm, special type; Ependymoma	mitelman
+GRK3::AP1B1	t	22q12	22q12	4	Transitional cell carcinoma; Acute myeloid leukemia, NOS	mitelman
+MCM5::HMOX1	t	22q12	22q12	3	Adenocarcinoma; Malignant epithelial tumor, special type	mitelman
+MYH9::EIF3D	t	22q12	22q12	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+MYH9::TXN2	t	22q12	22q12	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+RBFOX2::MYH9	t	22q12	22q12	3	Adenocarcinoma; Malignant epithelial tumor, special type; Squamous cell carcinoma	mitelman
+TMPRSS6::MPST	t	22q12	22q12	3	Adenocarcinoma	mitelman
+ZNRF3::ASCC2	t	22q12	22q12	3	Adenocarcinoma	mitelman
+RBFOX2::MRTFA	t	22q12	22q13	3	Malignant melanoma	mitelman
+RBFOX2::RAC2	t	22q12	22q13	3	Adenocarcinoma	mitelman
+EWSR1::SSX1	t	22q12	Xp11	3	Synovial sarcoma; Osteosarcoma, NOS; Undifferentiated sarcoma	mitelman
+EWSR1::BEND2	t	22q12	Xp22	13	Neuroglial neoplasm, special type; Adenocarcinoma; Aneurysmal bone cyst	mitelman
+MN1::BEND2	t	22q12	Xp22	6	Glioma, NOS; Neuroglial neoplasm, special type; Ependymoma	mitelman
+EWSR1::VGLL1	t	22q12	Xq26	4	Schwannoma; Myoepithelioma/myoepithelial carcinoma/mixed tumor; Neuroglial neoplasm, special type	mitelman
+CARD10::LGALS2	t	22q13	22q13	3	Adenocarcinoma	mitelman
+CELSR1::CERK	t	22q13	22q13	3	Adenocarcinoma	mitelman
+CSNK1E::DMC1	t	22q13	22q13	3	Adenocarcinoma	mitelman
+GRAP2::BRD1	t	22q13	22q13	3	Malignant melanoma	mitelman
+GTPBP1::CDC42EP1	t	22q13	22q13	3	Adenocarcinoma	mitelman
+GTPBP1::TOMM22	t	22q13	22q13	3	Adenocarcinoma	mitelman
+PIM3::SCO2	t	22q13	22q13	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Mature B-cell neoplasm, NOS; Multiple myeloma	mitelman
+TBC1D22A::TRMU	t	22q13	22q13	3	Adenocarcinoma	mitelman
+ZC3H7B::BCOR	t	22q13	Xp11	9	Ossifying fibromyxoid tumor; Endometrial stromal sarcoma; Desmoplastic small round cell tumor	mitelman
+EP300::BCOR	t	22q13	Xp11	6	Astrocytoma, grade I-II; Astrocytoma, grade III-IV/Glioblastoma; Endometrial stromal sarcoma	mitelman
+BCOR::L3MBTL2	t	22q13	Xp11	5	Astrocytoma, grade I-II; Astrocytoma, grade III-IV/Glioblastoma; Endometrial stromal sarcoma	mitelman
+BCOR::CCNB3	t	Xp11	Xp11	7	Clear cell sarcoma; Mesenchymal tumor, special type; Osteogenic/bone tumor, special type	mitelman
+RBM10::TFE3	t	Xp11	Xp11	5	Adenocarcinoma; PEComa	mitelman
+USP9X::ATP6AP2	t	Xp11	Xp11	3	Adenocarcinoma	mitelman
+NONO::TFE3	t	Xp11	Xq13	8	PEComa; Soft tissue tumor, special type; Acute lymphoblastic leukemia/lymphoblastic lymphoma	mitelman
+P2RY8::CRLF2	t	Xp22	Xp22	3	Acute lymphoblastic leukemia/lymphoblastic lymphoma; Bilineage or biphenotypic leukemia	mitelman
+RAB9A::EGFL6	t	Xp22	Xp22	3	Adenocarcinoma; Squamous cell carcinoma	mitelman
+REPS2::TXLNG	t	Xp22	Xp22	3	Adenocarcinoma	mitelman
+MAMLD1::BEND2	t	Xp22	Xq28	3	Neuroglial neoplasm, special type; Astrocytoma, grade III-IV/Glioblastoma	mitelman
+DCX::PASD1	t	Xq23	Xq28	3	Adenocarcinoma	mitelman
+CD99L2::ARHGAP36	t	Xq26	Xq28	3	Adenocarcinoma	mitelman
+PNCK::HCFC1	t	Xq28	Xq28	3	Adenocarcinoma	mitelman

@@ -281,6 +281,36 @@ option_list = list(
         help="Confirm --reset-tags or --reset-colors."
     ),
     optparse::make_option(
+        c("--gene-report"),
+        action="store_true",
+        dest="gene_report",
+        default=FALSE,
+        help="Write <output>_genes.tsv (the cancer genes in each gained or lost region) and <output>_likely_fusions.tsv (the gene fusion published for each rearrangement's breakpoints, e.g. BCR::ABL1 for t(9;22)). Turns on --fusions."
+    ),
+    optparse::make_option(
+        c("--fusion-frequency"),
+        action="store_true",
+        dest="fusion_frequency",
+        default=FALSE,
+        help="Write <output>_fusion_frequency.tsv: how many samples have each fusion, most frequent first. Turns on --fusions."
+    ),
+    optparse::make_option(
+        c("--fusion-frequency-by"),
+        type="character",
+        dest="fusion_frequency_by",
+        default="fusion",
+        help="fusion (default): one row per likely gene fusion, whatever the breakpoint spelling; breakpoint: one row per pair of bands. Turns on --fusion-frequency when set to breakpoint.",
+        metavar="fusion|breakpoint"
+    ),
+    optparse::make_option(
+        c("--cancer-genes"),
+        type="character",
+        dest="cancer_genes",
+        default=NULL,
+        help="Your own cancer gene list for --gene-report instead of Builds/genes/cancer_genes.txt (tab-separated: symbol, role; role is oncogene, tsg, both or fusion). Turns on --gene-report.",
+        metavar="file"
+    ),
+    optparse::make_option(
         c("-q", "--quiet"),
         action="store_true",
         default=FALSE,
@@ -301,6 +331,10 @@ if (opt$quiet) options(cytoconverter.debug = FALSE)
 opt$view <- match.arg(tolower(opt$view), c("involved", "derivatives", "full"))
 if (opt$view != "involved") opt$ideogram <- TRUE
 if (opt$cohort_ideogram || opt$genome_profile) opt$breakpoints <- TRUE
+opt$fusion_frequency_by <- match.arg(tolower(opt$fusion_frequency_by), c("fusion", "breakpoint"))
+if (opt$fusion_frequency_by == "breakpoint") opt$fusion_frequency <- TRUE
+if (!is.null(opt$cancer_genes)) opt$gene_report <- TRUE
+if (opt$gene_report || opt$fusion_frequency) opt$fusions <- TRUE
 if (opt$ideogram || opt$breakpoints || !is.null(opt$tag_rules) || !is.null(opt$tag_doc)) opt$fusions <- TRUE
 
 # Tag rule maintenance: reset, save, lookup document (on their own, these run and stop)
@@ -436,6 +470,18 @@ if (opt$fusions) {
     write_tsv(result$Alteration_table, "_alterations.tsv")
 }
 if (opt$breakpoints) write_tsv(result$Breakpoint_table, "_breakpoints.tsv")
+
+# cancer genes, likely gene fusions and their frequencies (modules/genefusions.R)
+if (opt$gene_report || opt$fusion_frequency) {
+    mod_genefusions <- modules::use('modules/genefusions.R')
+    if (opt$gene_report) {
+        write_tsv(mod_genefusions$genes_by_region(result, opt$build, opt$cancer_genes), "_genes.tsv")
+        write_tsv(mod_genefusions$likely_fusions(result), "_likely_fusions.tsv")
+    }
+    if (opt$fusion_frequency)
+        write_tsv(mod_genefusions$fusion_frequency(result, by = opt$fusion_frequency_by, samples = input_m[, 1]),
+                  "_fusion_frequency.tsv")
+}
 if (!is.null(opt$tag_doc) && !is.null(result$Tag_rules)) {
     mod_fusiontags <- modules::use('modules/fusiontags.R')
     mod_fusiontags$tag_lookup_document(result$Tag_rules, opt$tag_doc)
