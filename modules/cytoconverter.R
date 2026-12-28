@@ -1112,6 +1112,9 @@ CytoConverter_core <- function(
 #'   (columns probe, kind, target; optional note; kind is gene, sts, band or
 #'   centromere), or NULL (see set_probe_list())
 #' @param probe_list_mode "append" (default) or "replace", as gene_list_mode
+#' @param annotation FISH decoder: the public annotation that gives gene
+#'   coordinates, refgene (default), refseq, gencode or ucsc (see
+#'   list_annotations() and set_annotation() in fishparser.R)
 #' 
 #' @return List containing:
 #'   \item{Result}{Data frame with genomic coordinates of gains and losses:
@@ -1195,7 +1198,8 @@ CytoConverter <- function(
         gene_list = NULL,
         gene_list_mode = c("append", "replace"),
         probe_list = NULL,
-        probe_list_mode = c("append", "replace")
+        probe_list_mode = c("append", "replace"),
+        annotation = "refgene"
 ) {
     band_range <- match.arg(tolower(band_range), c("first", "second"))
     # faceted tags of the rebuilt chromosomes: default rules plus the user's
@@ -1264,6 +1268,10 @@ CytoConverter <- function(
                 if (dirname(fish_path) != "modules" && dir.exists(ddir)) f$set_fish_data_dir(file.path(ddir, "genes"), ddir)
                 f
             }, error = function(e) NULL)
+        }
+        if (!is.null(fish) && annotation != "refgene") {
+            if (is.null(fish$set_annotation)) stop("this FISH decoder cannot switch annotation (no set_annotation)")
+            fish$set_annotation(annotation, build = if (is.null(build)) "GRCh38" else build)
         }
         # a user's gene and probe lists: appended to the decoder's (same symbol
         # replaced) or used instead of them

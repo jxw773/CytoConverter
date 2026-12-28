@@ -101,6 +101,9 @@ option, run `main.R` directly (`Rscript main.R --help` lists them all):
 | `-d`, `--ideogram`, `-v`, `--view` | ideograms of each clone `<output>_ideograms.pdf` (views involved, derivatives, full) |
 | `--highlight`, `--highlight-filter` | part (default), part_group or none, and which parts (default: every altered part): colour the fusion graph, ideograms and cohort ideogram by the altered parts of each rebuilt chromosome (see [Highlighting Altered Parts](#highlighting-altered-parts)) |
 | `--cohort-ideogram`, `--cohort-fusions`, `--chromosome-pictures` | cohort ideogram and chromosome pictures (see [Fusion Tags](#fusion-tags)) |
+| `--gene-report`, `--cancer-genes` | genes in each gained or lost region (`<output>_genes.tsv`) and the likely gene fusion of each rearrangement (`<output>_likely_fusions.tsv`), see [Genes and Likely Fusions](#genes-and-likely-fusions) |
+| `--annotation`, `--list-annotations` | public gene annotation that gives gene coordinates: refgene (default), refseq, gencode or ucsc, by build (see [Gene annotations](#gene-annotations)) |
+| `--fusion-frequency`, `--fusion-frequency-by` | how many samples have each fusion, most frequent first (`<output>_fusion_frequency.tsv`) |
 | `-m`, `--mixed` | auto (default), yes or no: run each technique of a mixed result (karyotype, ish, arr, rsa, ogm, seq) with its own parser; writes `<output>_methods.tsv` and, for FISH, `<output>_fish.tsv` |
 | `-s`, `--segments` | auto (default), yes or no: run abnormalities written without a chromosome count, e.g. `del(5)(q13q33)`, on a nominal 46,XX/XY |
 | `-r`, `--band-range` | first (default) or second: which end of a band range written with a dash, e.g. `q21-32`, to use |
@@ -189,6 +192,7 @@ The code is split into "modules" (loaded with `modules::use`) and stand-alone sc
   (`build_sample()`), from which come the Fusion_table, Derivative_table, Fusion_junctions and Breakpoint_table, and
   gains and losses for fields the gain/loss engine cannot parse (`gainloss_from_derivatives()`).
 - **fusiontags.R**: the faceted fusion tags (rules, validation, `Tags` column, lookup document).
+- **genefusions.R**: genes in gained and lost regions, likely gene fusions and their frequencies (stand-alone; reads the result list).
 - **fishparser.R**: the FISH (ish, nuc ish) decoder, `DecodeFISH()`, with user gene and probe lists.
 - **builds.R**: build lookup by name or file, `add_build()`, `list_builds()`.
 - **mergefusions.R**: merge functions for the legacy fusion table; not called by the current pipeline.
@@ -474,6 +478,65 @@ to the cluster assignments, and a clusters-by-group table with the adjusted Rand
   each piece in the colour of the chromosome it came from and junctions marked.
 - **plot_cohort_ideogram()**: the share of samples with a gain, a loss and a fusion on every chromosome.
 
+## Genes and Likely Fusions
+
+`modules/genefusions.R` works on the result of `CytoConverter(count_fusions = TRUE)` and does not change it:
+
+```r
+genefusions <- modules::use("modules/genefusions.R")
+report <- genefusions$gene_report(result, build = "GRCh38", samples = data[, 1])
+report$Genes              # genes_by_region(): genes in each gained or lost region
+report$Likely_fusions     # likely_fusions(): e.g. BCR::ABL1 for t(9;22)(q34;q11.2)
+report$Fusion_frequency   # fusion_frequency(): samples with each fusion, most frequent first
+```
+
+On the command line: `Rscript main.R -i in.txt -o out.tsv --gene-report --fusion-frequency`.
+
+- **Genes**: the protein-coding genes of the chosen annotation in each region, under their HGNC (HUGO) symbols.
+  No cancer gene list is shipped. With your own (`--cancer-genes`, `cancer =`), `Matching_genes` have a role that fits
+  the change (oncogene in a gain, tumour suppressor in a loss) and `Other_genes` are the rest of your genes in the region.
+- **Likely fusions**: the bands joined in each rebuilt chromosome are looked up in
+  `Builds/genes/fusion_breakpoints.txt`, the fusions with at least 3 publications in the Mitelman Database for the
+  same bands. **A karyotype does not show genes, so a name is a likely fusion to confirm with a molecular test.**
+  Karyotypes also cannot show cryptic fusions, such as most ETV6::RUNX1. `Evidence` is
+
+  | Evidence | Meaning |
+  |---|---|
+  | strong | 5 or more publications, or a classic fusion under an older band spelling, e.g. t(15;17)(q22;q12) |
+  | several | as strong, but another fusion of the same bands is published at least half as often (see `Other_fusions`) |
+  | limited | 3 or 4 publications |
+  | variant | a translocation of three or more chromosomes with the two breaks of a well-known fusion that its simple exchange does not join, e.g. t(7;9;13;22)(q36;q34;q14;q11) |
+
+- **Fusion frequency**: counts samples, not clones, and counts reciprocal derivatives once. By default every
+  breakpoint spelling of a fusion is one row, and rearrangements without a published fusion are listed by their bands.
+  `by = "breakpoint"` (`--fusion-frequency-by breakpoint`) gives one row per pair of bands. `samples` sets the
+  denominator to all input samples, also those without a fusion.
+
+#### Gene annotations
+
+`--annotation` (`annotation =`) chooses the public annotation that gives gene coordinates, here and in the FISH decoder:
+
+| Annotation | GRCh38 | hg19 | hg18 |
+|---|---|---|---|
+| `refgene` (default): UCSC refGene | yes | yes | yes |
+| `refseq`: NCBI RefSeq, October 2023 | yes | yes | |
+| `gencode`: GENCODE / Ensembl | v40 (Ensembl 106) | Ensembl 75 (gene set of GENCODE v19) | |
+| `ucsc`: UCSC Genes (knownGene) | | yes | yes |
+
+`Rscript main.R --list-annotations` lists them. No annotation is shipped for hg17 or for builds you add, so genes are
+placed at their HGNC band there. Your own genes work with any build:
+
+| Your list | Option | Columns |
+|---|---|---|
+| Gene coordinates | `--gene-list my_genes.txt`, `--gene-list-mode append` or `replace` | `symbol`, `chr`, `start`, `end` |
+| Cancer genes | `--cancer-genes my_cancer_genes.txt` | `symbol`; optional `role` (oncogene, tsg, both or fusion), `chr`, `start`, `end` |
+
+#### Rebuilding the tables
+
+Rebuild the fusion table from a newer Mitelman export with `python3 tools/build_fusion_table.py <mitelman_dir>`.
+`tools/build_gene_tables.py` rebuilds the annotations and lists their download addresses.
+Tests: `Rscript tests/gene_report/test_gene_report.R`.
+
 ## FISH (ish) Decoding
 
 `modules/fishparser.R` decodes the FISH part of a karyotype (everything from `ish` or `nuc ish` onward)
@@ -615,6 +678,7 @@ Individual R module files contain detailed roxygen documentation:
 - `modules/fusionpaths.R` - Rebuilt chromosomes, junctions and breakpoints
 - `modules/fusiontags.R`, `modules/fusion_colors.R` - Fusion tags and graph colours
 - `modules/fishparser.R` - FISH decoder
+- `modules/genefusions.R` - Genes in gained and lost regions, likely gene fusions and fusion frequencies
 - `modules/builds.R` - Builds
 - `cluster_cytoconverter.R`, `cluster_example.R`, `plot_*.R` - Clustering and graphs
 

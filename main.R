@@ -72,7 +72,7 @@ option_list = list(
         type="character",
         dest="gene_list",
         default=NULL,
-        help="Your own gene coordinates for the FISH decoder (tab-separated: symbol, chrom, start, end; optional band). Appended to the decoder's gene list by default (your rows replace the same symbol); see --gene-list-mode.",
+        help="Your own gene coordinates for the FISH decoder and --gene-report (tab-separated: symbol, chr, start, end; optional band). Appended to the chosen --annotation by default (your rows replace the same symbol); see --gene-list-mode.",
         metavar="file"
     ),
     optparse::make_option(
@@ -80,7 +80,7 @@ option_list = list(
         type="character",
         dest="gene_list_mode",
         default="append",
-        help="append (default): add your genes to the decoder's list; replace: use only your list.",
+        help="append (default): add your genes to the annotation; replace: use only your list.",
         metavar="append|replace"
     ),
     optparse::make_option(
@@ -281,6 +281,51 @@ option_list = list(
         help="Confirm --reset-tags or --reset-colors."
     ),
     optparse::make_option(
+        c("--gene-report"),
+        action="store_true",
+        dest="gene_report",
+        default=FALSE,
+        help="Write <output>_genes.tsv (the protein-coding genes in each gained or lost region, from --annotation) and <output>_likely_fusions.tsv (the gene fusion published for each rearrangement's breakpoints, e.g. BCR::ABL1 for t(9;22)). Turns on --fusions."
+    ),
+    optparse::make_option(
+        c("--fusion-frequency"),
+        action="store_true",
+        dest="fusion_frequency",
+        default=FALSE,
+        help="Write <output>_fusion_frequency.tsv: how many samples have each fusion, most frequent first. Turns on --fusions."
+    ),
+    optparse::make_option(
+        c("--fusion-frequency-by"),
+        type="character",
+        dest="fusion_frequency_by",
+        default="fusion",
+        help="fusion (default): one row per likely gene fusion, whatever the breakpoint spelling; breakpoint: one row per pair of bands. Turns on --fusion-frequency when set to breakpoint.",
+        metavar="fusion|breakpoint"
+    ),
+    optparse::make_option(
+        c("--cancer-genes"),
+        type="character",
+        dest="cancer_genes",
+        default=NULL,
+        help="Your own cancer genes for --gene-report (tab-separated: symbol; optional role: oncogene, tsg, both or fusion; optional chr, start, end). Adds columns with your genes in each region and whether their role fits the change. No cancer gene list is shipped. Turns on --gene-report.",
+        metavar="file"
+    ),
+    optparse::make_option(
+        c("--annotation"),
+        type="character",
+        dest="annotation",
+        default="refgene",
+        help="Public gene annotation that gives gene coordinates for --gene-report and the FISH decoder: refgene (default; GRCh38, hg19, hg18), refseq (GRCh38, hg19), gencode (GRCh38, hg19) or ucsc (hg19, hg18). See --list-annotations. Your own genes: --gene-list.",
+        metavar="refgene|refseq|gencode|ucsc"
+    ),
+    optparse::make_option(
+        c("--list-annotations"),
+        action="store_true",
+        dest="list_annotations",
+        default=FALSE,
+        help="List the gene annotations shipped for each build and stop."
+    ),
+    optparse::make_option(
         c("-q", "--quiet"),
         action="store_true",
         default=FALSE,
@@ -301,6 +346,10 @@ if (opt$quiet) options(cytoconverter.debug = FALSE)
 opt$view <- match.arg(tolower(opt$view), c("involved", "derivatives", "full"))
 if (opt$view != "involved") opt$ideogram <- TRUE
 if (opt$cohort_ideogram || opt$genome_profile) opt$breakpoints <- TRUE
+opt$fusion_frequency_by <- match.arg(tolower(opt$fusion_frequency_by), c("fusion", "breakpoint"))
+if (opt$fusion_frequency_by == "breakpoint") opt$fusion_frequency <- TRUE
+if (!is.null(opt$cancer_genes)) opt$gene_report <- TRUE
+if (opt$gene_report || opt$fusion_frequency) opt$fusions <- TRUE
 if (opt$ideogram || opt$breakpoints || !is.null(opt$tag_rules) || !is.null(opt$tag_doc)) opt$fusions <- TRUE
 
 # Tag rule maintenance: reset, save, lookup document (on their own, these run and stop)
@@ -318,6 +367,12 @@ if (!is.null(opt$add_build) || opt$list_builds) {
 }
 if (!is.null(opt$build) && !file.exists(opt$build) && !file.exists(file.path("Builds", paste0("cytoBand_", opt$build, ".txt"))))
     stop("unknown build ", opt$build, ": use GRCh38, hg19, hg18, hg17, a build added with --add-build (see --list-builds) or a cytoBand file")
+if (opt$list_annotations) {
+    print(modules::use("modules/fishparser.R")$list_annotations(), row.names = FALSE, right = FALSE)
+    if (is.null(opt$input) && is.null(opt$output)) quit(save = "no")
+}
+# checked before the run, so a wrong choice fails fast
+if (tolower(opt$annotation) != "refgene") modules::use("modules/fishparser.R")$set_annotation(opt$annotation, opt$build)
 if (opt$reset_colors || !is.null(opt$save_colors) || !is.null(opt$colors)) {
     source("modules/fusion_colors.R")
     if (opt$reset_colors) {
@@ -395,7 +450,8 @@ result <- mod_cytoconverter$CytoConverter(
     mixed_methods=yes_no_auto(opt$mixed), segments=yes_no_auto(opt$segments),
     band_range=opt$band_range, tag_rules=opt$tag_rules,
     gene_list=opt[["gene_list", exact = TRUE]], gene_list_mode=opt$gene_list_mode,
-    probe_list=opt[["probe_list", exact = TRUE]], probe_list_mode=opt$probe_list_mode
+    probe_list=opt[["probe_list", exact = TRUE]], probe_list_mode=opt$probe_list_mode,
+    annotation=tolower(opt$annotation)
 )
 
 # Write output files
@@ -436,6 +492,20 @@ if (opt$fusions) {
     write_tsv(result$Alteration_table, "_alterations.tsv")
 }
 if (opt$breakpoints) write_tsv(result$Breakpoint_table, "_breakpoints.tsv")
+
+# genes in each region, likely gene fusions and their frequencies (modules/genefusions.R)
+if (opt$gene_report || opt$fusion_frequency) {
+    mod_genefusions <- modules::use('modules/genefusions.R')
+    if (opt$gene_report) {
+        write_tsv(mod_genefusions$genes_by_region(
+            result, opt$build, annotation = opt$annotation, gene_list = opt[["gene_list", exact = TRUE]],
+            gene_list_mode = opt$gene_list_mode, cancer = opt$cancer_genes), "_genes.tsv")
+        write_tsv(mod_genefusions$likely_fusions(result), "_likely_fusions.tsv")
+    }
+    if (opt$fusion_frequency)
+        write_tsv(mod_genefusions$fusion_frequency(result, by = opt$fusion_frequency_by, samples = input_m[, 1]),
+                  "_fusion_frequency.tsv")
+}
 if (!is.null(opt$tag_doc) && !is.null(result$Tag_rules)) {
     mod_fusiontags <- modules::use('modules/fusiontags.R')
     mod_fusiontags$tag_lookup_document(result$Tag_rules, opt$tag_doc)
