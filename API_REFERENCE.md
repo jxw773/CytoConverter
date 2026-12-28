@@ -44,13 +44,17 @@ CytoConverter(in_data, build = "GRCh38", constitutional = TRUE, guess = FALSE,
 - `segments` - `"auto"` (default), `TRUE` or `FALSE`. Input with no chromosome count
   (`del(5)(q13q33)` or `t(9;22)(q34;q11.2),del(7)(q22)`) is run as the abnormalities of a nominal
   46,XX complement, and a note is added to the error log.
+- `ploidy_baseline` - `"2n"` (default) or `"sample"`: count gains and losses of banded karyotypes
+  against 2n, or against each clone's own ploidy (`<3n>`, else from the chromosome count).
 
 ISCN typography pasted from documents (`→`, `×`, en dash, `∼`, `′`) is normalised first. A
 detailed-system (`->`) description gets a warning because the gain/loss engine can report the
 retained segments of such chromosomes as losses, so check them against `Derivative_table`.
 
 **Returns:**
-List with `Result` (data.frame) and `Error_log` (data.frame), plus `Fusion_table`,
+List with `Result` (data.frame), `Error_log` (data.frame) and `Status_table` (data.frame, one row per
+clone and technique: Sample ID, Karyotype, Status, Ploidy, Rows, Not read, Unknown material, Message;
+see "Reading Status" in the README), plus `Fusion_table`,
 `Derivative_table`, `Fusion_junctions` and `Fusion_notes` (count_fusions = TRUE), `Method_table`
 (mixed methods: Sample ID, Method, Notation, Rows) and `Fish_table` (when the FISH decoder ran).
 

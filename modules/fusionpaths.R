@@ -124,6 +124,28 @@ break_pos <- function(bidx, chr, band) {
     pos
 }
 
+#' Position of a single break on a derivative
+#'
+#' As break_pos(), but when an earlier step deleted the named band up to the
+#' break (der(1)del(1)(p34p22)ins(1;17)(p34;q25q11.2), ISCN 2024 5.5.3), the
+#' edge of the deletion.
+#'
+#' @param bidx band index (make_band_index())
+#' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
+#' @param chr chromosome name without "chr"
+#' @param band band
+#' @return position in bp
+#' @keywords internal
+break_on <- function(bidx, p, chr, band) {
+    pos <- break_pos(bidx, chr, band)
+    if (!is.na(locate(p, chr, pos)) || !grepl("^[pq][1-9]", band)) return(pos)
+    h <- band_rows(bidx, chr, band)
+    ends <- c(p$start[p$chr == chr], p$end[p$chr == chr])
+    ends <- ends[ends >= min(h$start) & ends <= max(h$end)]
+    if (length(ends) == 0) return(pos)
+    ends[which.min(abs(ends - pos))]
+}
+
 #' Coordinates covered by an interval of two bands (both bands included)
 #'
 #' @param bidx band index (make_band_index())
@@ -223,12 +245,17 @@ drop_empty <- function(p) {
 #' derivative is used: a later break written at that band refers to the
 #' rearranged end of the chromosome.
 #'
+#' When the arm of the break is known, the copy that still runs on to that
+#' telomere comes first: a break at 7q22 moves or deletes 7q22->7qter, also
+#' after inv(7)(p13q22) (ISCN 2024 5.7, der(7)inv(7)(p13q22)del(7)(q22)).
+#'
 #' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
 #' @param chr chromosome name without "chr"
 #' @param pos reference position in bp
+#' @param arm "p" or "q", the arm of the break band, or NULL
 #' @return row index of the segment holding pos, or NA
 #' @keywords internal
-locate <- function(p, chr, pos) {
+locate <- function(p, chr, pos, arm = NULL) {
     w <- which(p$chr == chr & p$start <= pos & (p$end >= pos))
     if (length(w) == 0) return(NA)
     # a break that falls on an existing junction and also inside an untouched
@@ -236,6 +263,11 @@ locate <- function(p, chr, pos) {
     # untouched copy
     inner <- w[p$start[w] < pos & p$end[w] > pos]
     if (length(inner) > 0 && length(inner) < length(w)) w <- inner
+    if (length(w) > 1 && !is.null(arm) && arm %in% c("p", "q")) {
+        on <- if (arm == "q") w[w == nrow(p) & p$end[w] > pos & p$strand[w] == "+"] else
+            w[w == 1 & p$start[w] < pos & p$strand[w] == "+"]
+        if (length(on) > 0) w <- on
+    }
     if (length(w) == 1 || !any(p$cen)) return(w[1])
     len <- p$end - p$start
     offset <- c(0, cumsum(len))[seq_len(nrow(p))]
@@ -260,7 +292,7 @@ locate <- function(p, chr, pos) {
 #'   derivative; NULL when the coordinate is not on the path
 #' @keywords internal
 split_path <- function(p, chr, pos, arm = NULL) {
-    w <- locate(p, chr, pos)
+    w <- locate(p, chr, pos, arm)
     if (is.na(w)) return(NULL)
     s <- p[w, ]
     if (s$strand == "+") {
@@ -626,9 +658,10 @@ mark_centromere <- function(bidx, p, main_chr) {
 #' @param chrs chromosomes of the translocation
 #' @param bands one band group per chromosome
 #' @param main_chr chromosome of the derivative
+#' @param side with t(1;1), which of the two homologs the derivative is
 #' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
 #' @keywords internal
-apply_translocation <- function(bidx, p, chrs, bands, main_chr) {
+apply_translocation <- function(bidx, p, chrs, bands, main_chr, side = 1) {
     n <- length(chrs)
     if (length(bands) != n) stop("translocation needs one band group per chromosome")
     bl <- lapply(bands, split_bands)
@@ -637,15 +670,16 @@ apply_translocation <- function(bidx, p, chrs, bands, main_chr) {
     # which participant is (still) on this derivative and carries its centromere side?
     cand <- c()
     for (i in seq_len(n)) {
-        pos <- break_pos(bidx, chrs[i], bl[i])
+        pos <- break_on(bidx, p, chrs[i], bl[i])
         if (!is.na(locate(p, chrs[i], pos))) cand <- c(cand, i)
     }
     if (length(cand) == 0) return(unsupported("translocation breakpoint not on this derivative"))
     # prefer the main chromosome; with t(1;1) the first listed homolog
-    i <- if (any(chrs[cand] == main_chr)) cand[chrs[cand] == main_chr][1] else cand[1]
+    own <- cand[chrs[cand] == main_chr]
+    i <- if (length(own) > 0) own[min(side, length(own))] else cand[1]
     donor <- if (i == 1) n else i - 1
     incoming <- distal_piece(bidx, chrs[donor], bl[donor], attach_after = TRUE)
-    out <- replace_distal(p, chrs[i], break_pos(bidx, chrs[i], bl[i]), incoming, substr(bl[i], 1, 1))
+    out <- replace_distal(p, chrs[i], break_on(bidx, p, chrs[i], bl[i]), incoming, substr(bl[i], 1, 1))
     if (is.null(out)) return(unsupported("could not split derivative at translocation breakpoint"))
     out
 }
@@ -653,7 +687,9 @@ apply_translocation <- function(bidx, p, chrs, bands, main_chr) {
 #' Apply a del() to a derivative path
 #'
 #' One band deletes from the break to the telomere; two bands delete the
-#' interval (both bands included).
+#' interval (both bands included). A stretch the derivative holds more than
+#' once (dup(21)(q21q22)del(21)(q22q22), i(8)(q10)del(8)(q24q24)) is deleted
+#' from one copy only, the last one.
 #'
 #' @param bidx band index (make_band_index())
 #' @param p derivative path: data frame of segments (chr, start, end, strand, cen)
@@ -665,25 +701,55 @@ apply_deletion <- function(bidx, p, chr, bands) {
     b <- split_bands(bands)
     if (length(b) == 1) {
         pos <- break_pos(bidx, chr, b[1])
+        # the band itself was moved away (ins(5)(q14q34q31)del(5)(q34)): the
+        # break is at the end of the chromosome, not in the moved copy
+        L <- chr_length(bidx, chr)
+        h <- if (grepl("^[pq][1-9]", b[1])) band_rows(bidx, chr, b[1]) else list(start = pos, end = pos)
+        band <- c(min(h$start), max(h$end))
+        if (startsWith(b[1], "q")) {
+            tip <- which(p$chr == chr & p$strand == "+" & p$end == L & p$start > pos & p$start <= band[2])
+            if (length(tip) == 1 && tip == nrow(p)) pos <- p$start[tip]
+        } else {
+            tip <- which(p$chr == chr & p$strand == "+" & p$start == 0 & p$end < pos & p$end >= band[1])
+            if (length(tip) == 1 && tip == 1) pos <- p$end[tip]
+        }
         sp <- split_path(p, chr, pos, substr(b[1], 1, 1))
         if (is.null(sp)) return(unsupported("deletion breakpoint not on this derivative"))
-        return(keep_attr(if (has_cen(sp$left)) sp$left else sp$right, p))
+        on_left <- has_cen(sp$left)
+        kept <- if (on_left) sp$left else sp$right
+        gone <- if (on_left) sp$right else rev_path(sp$left)
+        # der(17)t(15;17)del(17)(q21): the piece of chromosome 15 that ends the
+        # derivative stays; only the part of chromosome 17 before it is deleted
+        if (nrow(gone) > 0 && any(kept$chr == chr) && !gone$chr[nrow(gone)] %in% c(chr, "?")) {
+            stay <- gone[which(gone$chr != chr)[1]:nrow(gone), , drop = FALSE]
+            kept <- if (on_left) rbind(kept, stay) else rbind(rev_path(stay), kept)
+        }
+        return(keep_attr(kept, p))
     }
     if (length(b) != 2) return(unsupported("deletion needs one or two bands"))
     iv <- interval_pos(bidx, chr, b[1], b[2])
     out <- empty_path()
-    for (k in seq_len(nrow(p))) {
-        s <- p[k, ]
-        if (s$chr != chr || s$end <= iv[1] || s$start >= iv[2]) {
-            out <- rbind(out, s)
-            next
+    todo <- list(iv)   # parts of the interval not deleted yet
+    for (k in rev(seq_len(nrow(p)))) {
+        kept <- p[k, ]
+        left <- list()
+        for (d in todo) {
+            hit <- if (kept$chr[1] == chr) c(max(d[1], p$start[k]), min(d[2], p$end[k])) else c(0, 0)
+            if (hit[1] >= hit[2]) { left <- c(left, list(d)); next }
+            kept <- do.call(rbind, lapply(seq_len(nrow(kept)), function(j) {
+                s <- kept[j, ]
+                if (s$end <= hit[1] || s$start >= hit[2]) return(s)
+                lo <- s; lo$end <- hit[1]
+                hi <- s; hi$start <- hit[2]
+                lo$cen <- s$cen && attr(p, "cenpos") <= hit[1]
+                hi$cen <- s$cen && attr(p, "cenpos") >= hit[2]
+                if (s$strand == "+") rbind(lo, hi) else rbind(hi, lo)
+            }))
+            if (d[1] < hit[1]) left <- c(left, list(c(d[1], hit[1])))
+            if (d[2] > hit[2]) left <- c(left, list(c(hit[2], d[2])))
         }
-        lo <- s; lo$end <- iv[1]
-        hi <- s; hi$start <- iv[2]
-        lo$cen <- s$cen && attr(p, "cenpos") <= iv[1]
-        hi$cen <- s$cen && attr(p, "cenpos") >= iv[2]
-        parts <- if (s$strand == "+") rbind(lo, hi) else rbind(hi, lo)
-        out <- rbind(out, parts)
+        todo <- left
+        out <- rbind(kept, out)
     }
     keep_attr(drop_empty(out), p)
 }
@@ -802,7 +868,7 @@ apply_insertion_recipient <- function(bidx, p, chr, at_band, donor_chr, donor_ba
     inverted <- break_pos(bidx, donor_chr, db[1]) > break_pos(bidx, donor_chr, db[2]) ||
         (db[1] == db[2] && FALSE)
     ins <- if (!inverted) seg(donor_chr, iv[1], iv[2], "+") else seg(donor_chr, iv[1], iv[2], "-")
-    pos <- break_pos(bidx, chr, at_band)
+    pos <- break_on(bidx, p, chr, at_band)
     sp <- split_path(p, chr, pos)
     if (is.null(sp)) return(unsupported("insertion site not on this derivative"))
     keep_attr(drop_empty(rbind(sp$left, ins, sp$right)), p)
@@ -811,15 +877,20 @@ apply_insertion_recipient <- function(bidx, p, chr, at_band, donor_chr, donor_ba
 #' Part of a chromosome kept in a dicentric or whole-arm join
 #'
 #' Oriented so that it ends at the break (the named arm is kept for p10/q10).
+#' A dicentric keeps the centromere side of every break (ISCN 2024 5.5.4), so
+#' dic(1;10)(q10;q24) keeps 1pter->1q10; p10/q10 on both chromosomes is the
+#' whole-arm notation.
 #'
 #' @param bidx band index (make_band_index())
 #' @param chr chromosome
 #' @param band the break band
+#' @param dicentric TRUE to keep the centromere side of a p10/q10 break
 #' @return one-segment path
 #' @keywords internal
-retained_arm_ending <- function(bidx, chr, band) {
+retained_arm_ending <- function(bidx, chr, band, dicentric = FALSE) {
     L <- chr_length(bidx, chr); cpos <- chr_centromere(bidx, chr)
     if (band %in% c("p10", "q10")) remember_band(chr, cpos, band)
+    if (dicentric && band %in% c("p10", "q10")) band <- if (band == "p10") "q10" else "p10"
     if (band == "p10") return(piece(chr, 0, cpos))       # pter -> cen
     if (band == "q10") return(piece(chr, L, cpos))       # qter -> cen
     if (band == "pter") return(piece(chr, L, 0))
@@ -833,13 +904,15 @@ retained_arm_ending <- function(bidx, chr, band) {
 #' @param bidx band index (make_band_index())
 #' @param chrs the two chromosomes
 #' @param bands one band per chromosome
+#' @param dicentric TRUE for dic()
 #' @return the new path, or an fp_unsupported object (unsupported()) when it cannot be rebuilt
 #' @keywords internal
-join_centric <- function(bidx, chrs, bands) {
+join_centric <- function(bidx, chrs, bands, dicentric = FALSE) {
     b <- sapply(bands, function(x) { s <- split_bands(x); if (length(s) != 1) NA else s })
     if (any(is.na(b))) return(unsupported("dicentric/whole-arm join needs one band per chromosome"))
-    first <- retained_arm_ending(bidx, chrs[1], b[1])
-    second <- rev_path(retained_arm_ending(bidx, chrs[2], b[2]))
+    if (all(b %in% c("p10", "q10"))) dicentric <- FALSE
+    first <- retained_arm_ending(bidx, chrs[1], b[1], dicentric)
+    second <- rev_path(retained_arm_ending(bidx, chrs[2], b[2], dicentric))
     p <- rbind(first, second)
     p$cen <- FALSE
     p$cen[1] <- TRUE
@@ -879,7 +952,15 @@ isochromosome <- function(bidx, p, band) {
     if (length(w) == 0) return(unsupported("isochromosome without centromere"))
     cchr <- p$chr[w[1]]
     remember_band(cchr, cpos, if (startsWith(band, "p")) "p10" else "q10")
-    sp <- split_path(p, cchr, cpos)
+    # split the segment that holds the centromere, so that copies of a dup()
+    # that start at it (qdp(21)(q11q22)) all stay with their arm
+    k <- w[1]
+    sp <- if (p$start[k] <= cpos && p$end[k] >= cpos) {
+        a <- p[k, ]; b <- p[k, ]
+        if (a$strand == "+") { a$end <- cpos; b$start <- cpos } else { a$start <- cpos; b$end <- cpos }
+        list(left = drop_empty(rbind(p[seq_len(k - 1), , drop = FALSE], a)),
+             right = drop_empty(rbind(b, p[seq_len(nrow(p) - k) + k, , drop = FALSE])))
+    } else split_path(p, cchr, cpos)
     if (is.null(sp)) return(unsupported("isochromosome centromere not found"))
     arm <- if (startsWith(band, "p")) sp$left else sp$right
     if (startsWith(band, "p")) {
@@ -1007,6 +1088,78 @@ component_tag <- function(ops, prefix) {
     )
 }
 
+#' Breakpoints of a rearrangement written without them
+#'
+#' ISCN gives breakpoints once; der(17)t(15;17) later in the sample is the
+#' partner chromosome of that t(15;17). The order of the chromosomes may differ
+#' between the two mentions.
+#'
+#' @param translocs table of the rearrangements of the sample: a list of band
+#'   groups named by op and chromosomes, "t(15;17)"
+#' @param op operation, e.g. "t"
+#' @param chrs its chromosomes
+#' @return the band groups in the order of chrs, or NULL
+#' @keywords internal
+recall_bands <- function(translocs, op, chrs) {
+    exact <- translocs[[paste0(op, "(", paste(chrs, collapse = ";"), ")")]]
+    n <- length(chrs)
+    if (!is.null(exact) || op != "t" || n < 2 || anyDuplicated(chrs)) return(exact)
+    # t(17;15) is t(15;17), t(9;22;6) is t(6;9;22)
+    for (k in seq_len(n - 1)) {
+        turn <- (seq_len(n) + k - 1) %% n + 1
+        b <- translocs[[paste0(op, "(", paste(chrs[turn], collapse = ";"), ")")]]
+        if (length(b) == n) return(b[order(turn)])
+    }
+    NULL
+}
+
+#' Table of the rearrangements whose breakpoints are written
+#'
+#' @param items karyotype fields
+#' @param translocs table to add to (see recall_bands()); entries already in it stay
+#' @param replace TRUE to let the items overwrite earlier entries
+#' @return the table
+remember_bands <- function(items, translocs = list(), replace = FALSE) {
+    seen <- character(0)
+    for (it in items) for (o in parse_component(gsub("\\s|\\]", "", it))$ops) {
+        if (is.null(o$bands) || !o$op %in% c("t", "ins", "dic")) next
+        key <- paste0(o$op, "(", paste(o$chrs, collapse = ";"), ")")
+        if (is.null(translocs[[key]]) || (replace && !key %in% seen)) translocs[[key]] <- o$bands
+        seen <- c(seen, key)
+    }
+    translocs
+}
+
+#' Write the breakpoints into translocations given without them
+#'
+#' t(1;1) is left as it is: which homolog is meant depends on what was
+#' described before (build_sample()).
+#'
+#' @param items karyotype fields
+#' @param translocs see recall_bands()
+#' @param all FALSE to fill in only what the engine's own table cannot find:
+#'   a translocation whose breakpoints come later, or whose chromosomes are
+#'   written in another order
+#' @param before table of the earlier clones of the sample
+#' @return the fields
+fill_bands <- function(items, translocs, all = TRUE, before = list()) {
+    re <- "(?<![a-z])(?:t|ins)\\(([0-9XY]+(?:;[0-9XY]+)+)\\)(?!\\()"
+    for (k in seq_along(items)) {
+        hits <- unique(regmatches(items[k], gregexpr(re, items[k], perl = TRUE))[[1]])
+        for (h in hits) {
+            op <- sub("\\(.*$", "", h)
+            chrs <- strsplit(sub("^[a-z]+\\((.*)\\)$", "\\1", h), ";")[[1]]
+            if (anyDuplicated(chrs) || (!all && !is.null(before[[h]]))) next
+            b <- recall_bands(translocs, op, chrs)
+            if (is.null(b)) next
+            full <- paste0(h, "(", paste(b, collapse = ";"), ")")
+            items[k] <- gsub(paste0("(?<![a-z])", gsub("([()])", "\\\\\\1", h), "(?!\\()"), full, items[k], perl = TRUE)
+        }
+        before <- remember_bands(items[k], before)
+    }
+    items
+}
+
 #' Apply the operations that follow der(A)/rec(A)/ider(A)
 #'
 #' @param bidx band index (make_band_index())
@@ -1024,11 +1177,12 @@ apply_ops <- function(bidx, p, ops, main_chr, translocs) {
         if (!valid_chr(bidx, chrs)) return(unsupported(paste("unknown chromosome in", o$op)))
         if (is.null(bands)) {
             key <- paste0(o$op, "(", paste(chrs, collapse = ";"), ")")
-            if (!is.null(translocs[[key]])) bands <- translocs[[key]]
-            else return(unsupported(paste(key, "has no breakpoints")))
+            bands <- recall_bands(translocs, o$op, chrs)
+            if (is.null(bands)) return(unsupported(paste(key, "has no breakpoints")))
         }
         p <- switch(o$op,
-            "t" = apply_translocation(bidx, p, chrs, bands, main_chr),
+            "t" = apply_translocation(bidx, p, chrs, as.character(bands), main_chr,
+                                      if (is.null(attr(bands, "side"))) 1 else attr(bands, "side")),
             "del" = apply_deletion(bidx, p, chrs[1], bands[1]),
             "dup" = apply_multiplication(bidx, p, chrs[1], bands[1], 1),
             "trp" = apply_multiplication(bidx, p, chrs[1], bands[1], 2),
@@ -1047,7 +1201,7 @@ apply_ops <- function(bidx, p, ops, main_chr, translocs) {
                         if (inherits(q, "fp_unsupported")) q else
                             apply_insertion_recipient(bidx, q, chrs[1], b[1], chrs[1], paste0(b[2], b[3]))
                     }
-                } else if (!is.na(locate(p, chrs[1], break_pos(bidx, chrs[1], split_bands(bands[1])[1])))) {
+                } else if (!is.na(locate(p, chrs[1], break_on(bidx, p, chrs[1], split_bands(bands[1])[1])))) {
                     apply_insertion_recipient(bidx, p, chrs[1], split_bands(bands[1])[1], chrs[2], bands[2])
                 } else {
                     db <- split_bands(bands[2])
@@ -1175,7 +1329,7 @@ build_component <- function(bidx, comp, translocs = list()) {
                 p <- apply_ops(bidx, p, ops[-1], head$chrs[1], translocs)
             } else if (length(ops) > 1 && ops[[2]]$op %in% c("dic", "t") &&
                        identical(sort(ops[[2]]$chrs), sort(head$chrs)) && !is.null(ops[[2]]$bands)) {
-                p <- join_centric(bidx, ops[[2]]$chrs, ops[[2]]$bands)
+                p <- join_centric(bidx, ops[[2]]$chrs, ops[[2]]$bands, ops[[2]]$op == "dic")
                 if (inherits(p, "fp_unsupported")) return(p)
                 p <- apply_ops(bidx, p, ops[-(1:2)], head$chrs[1], translocs)
             } else {
@@ -1198,7 +1352,7 @@ build_component <- function(bidx, comp, translocs = list()) {
     }
     if (is.null(head$bands)) {
         key <- paste0(head$op, "(", paste(head$chrs, collapse = ";"), ")")
-        if (!is.null(translocs[[key]])) head$bands <- translocs[[key]]
+        if (!is.null(recall_bands(translocs, head$op, head$chrs))) head$bands <- as.character(recall_bands(translocs, head$op, head$chrs))
         else return(unsupported(paste(comp, "has no breakpoints")))
     }
     out <- switch(head$op,
@@ -1226,7 +1380,7 @@ build_component <- function(bidx, comp, translocs = list()) {
                 return(unsupported("dic of a single chromosome is not supported"))
             }
             if (length(head$chrs) != 2) return(unsupported("dic of more than two chromosomes"))
-            p <- join_centric(bidx, head$chrs, head$bands)
+            p <- join_centric(bidx, head$chrs, head$bands, TRUE)
             if (inherits(p, "fp_unsupported")) return(p)
             p <- apply_ops(bidx, p, ops[-1], head$chrs[1], translocs)
             if (inherits(p, "fp_unsupported")) return(p)
@@ -1347,6 +1501,98 @@ build_component <- function(bidx, comp, translocs = list()) {
 # Whole-karyotype processing
 # --------------------------------------------------------------------------
 
+# a whole-arm derivative, der(4;5)(p10;q10)...
+WHOLE_ARM <- "^der\\(([0-9XY]+);([0-9XY]+)\\)\\([pq]10;[pq]10\\).*$"
+
+#' Do two whole-arm derivatives share out one pair of chromosomes?
+#'
+#' @param items fields of one clone
+#' @return TRUE for der(4;5)(p10;q10)...,der(4;5)(q10;p10)...: together they
+#'   hold each arm of one chromosome 4 and one chromosome 5
+whole_arm_pair <- function(items) {
+    w <- items[grepl(WHOLE_ARM, items)]
+    if (length(w) < 2) return(FALSE)
+    pair <- sub(WHOLE_ARM, "\\1;\\2", w)
+    arms <- sub("^der\\([^()]*\\)\\(([pq])10;([pq])10\\).*$", "\\1\\2", w)
+    any(vapply(unique(pair), function(x) sum(pair == x) == 2 && identical(arms[pair == x][1], chartr("pq", "qp", arms[pair == x][2])), logical(1)))
+}
+
+#' Translocated pieces that no derivative of the clone carries
+#'
+#' der(2)...t(2;12)(q21;q15),der(12)del(12)(q15): both partners are written
+#' out, but 2q21->2qter is on neither.
+#'
+#' @param items fields of one clone
+#' @param rows its gains and losses (chromosome, start, end, type)
+#' @param bidx band index (make_band_index())
+#' @param translocs see recall_bands()
+#' @return one message per piece
+unplaced_pieces <- function(items, rows, bidx, translocs = list()) {
+    msg <- character(0)
+    if (NROW(rows) == 0) return(msg)
+    loss <- rows[as.character(rows[, 4]) == "Loss", , drop = FALSE]
+    ders <- items[grepl("^der\\([0-9XY;]+\\)[a-z]", items) & !grepl("[?~]|->", items)]
+    named <- strsplit(sub("^der\\(([0-9XY;]+)\\).*$", "\\1", ders), ";")
+    for (k in seq_along(ders)) for (o in parse_component(ders[k])$ops[-1]) {
+        if (o$op != "t" || length(named[[k]]) != 1 || sum(o$chrs == named[[k]]) != 1) next
+        main <- named[[k]]
+        bands <- if (is.null(o$bands)) recall_bands(translocs, "t", o$chrs) else o$bands
+        band <- bands[o$chrs == main]
+        if (length(bands) != length(o$chrs) || !grepl("^[pq][0-9.]+$", band) || !valid_chr(bidx, main) ||
+            !all(setdiff(o$chrs, main) %in% unlist(named))) next
+        pos <- tryCatch(break_pos(bidx, main, band), error = function(e) NA)
+        if (is.na(pos)) next
+        iv <- if (startsWith(band, "p")) c(0, pos) else c(pos, chr_length(bidx, main))
+        x <- loss[as.character(loss[, 1]) == paste0("chr", main), , drop = FALSE]
+        if (any(as.numeric(as.character(x[, 2])) <= iv[1] + 1 & as.numeric(as.character(x[, 3])) >= iv[2] - 1))
+            msg <- c(msg, paste0(main, band, " to ", main, substr(band, 1, 1), "ter is on no derivative in this karyotype and is counted as lost"))
+    }
+    unique(msg)
+}
+
+#' Can the order of events of a derivative be told from the text?
+#'
+#' @param item one karyotype field
+#' @param bidx band index (make_band_index())
+#' @return a short reason when it cannot, else NA
+unclear_item <- function(item, bidx) {
+    if (!grepl("^[+]?(der|dic|idic|ider)\\(", item) || grepl("->|[?~]", item)) return(NA_character_)
+    ops <- parse_component(item)$ops
+    if (length(ops) < 2) return(NA_character_)
+    if (!item_bands_valid(item, bidx)) return("a band is not in the band table")
+    head <- ops[[1]]; rest <- ops[-1]
+    if (length(head$chrs) > 1 && any(vapply(rest[-1], function(o) o$op == "i", logical(1))))
+        return("an isochromosome after two chromosomes were joined")
+    if (head$op == "idic" && !is.null(head$bands))
+        for (o in rest) if (o$op == "t" && !is.null(o$bands) && any(o$chrs == head$chrs[1] & o$bands == head$bands[1]))
+            return("the translocation uses the band where the two halves of the idic join")
+    if (length(head$chrs) != 1 || any(vapply(rest, function(o) is.null(o$bands), logical(1)))) return(NA_character_)
+    main <- head$chrs[1]
+    # 22q12 and 22q13 may be the same break, read differently
+    next_band <- function(a, b) {
+        n <- function(x) as.numeric(sub("^[0-9XY]+[pq]([0-9]+).*$", "\\1", x))
+        sub("[0-9.]+$", "", a) == sub("[0-9.]+$", "", b) && isTRUE(n(a) %/% 10 == n(b) %/% 10 && abs(n(a) - n(b)) <= 1)
+    }
+    # t(1;3)(q31;q13)...t(1;3)(q31;q21): one break joined to two places
+    joins <- list()
+    for (o in rest) if (o$op == "t" && length(o$chrs) == 2 && sum(o$chrs == main) == 1) {
+        at <- paste0(main, o$bands[o$chrs == main]); to <- paste0(o$chrs[o$chrs != main], o$bands[o$chrs != main])
+        if (!is.null(joins[[at]]) && joins[[at]] != to && !next_band(joins[[at]], to)) return(paste(at, "is joined to both", joins[[at]], "and", to))
+        joins[[at]] <- to
+    }
+    # an insertion into a part that an earlier step removed
+    p <- normal_chrom(bidx, main); attr(p, "cenpos") <- chr_centromere(bidx, main)
+    for (o in rest) {
+        if (o$op == "ins" && length(o$chrs) > 1 && o$chrs[1] == main) {
+            at <- split_bands(o$bands[1])[1]
+            if (is.na(locate(p, main, break_on(bidx, p, main, at)))) return(paste0(main, at, " was already removed by an earlier step"))
+        }
+        p <- tryCatch(apply_ops(bidx, p, list(o), main, list()), error = function(e) NULL)
+        if (is.null(p) || inherits(p, "fp_unsupported")) return(NA_character_)
+    }
+    NA_character_
+}
+
 #' Rebuild the abnormal chromosomes of one clone.
 #'
 #' @param cyto_ref_table cytoband reference (same build as the rest of the run)
@@ -1356,6 +1602,9 @@ build_component <- function(bidx, comp, translocs = list()) {
 #' @param translocs named list of band groups for shorthand lookups, e.g.
 #'   list("t(9;22)"=c("q34","q11.2")); updated and returned
 #' @param bidx band index (make_band_index()); NULL builds it from cyto_ref_table
+#' @param reciprocal TRUE when two whole-arm derivatives of the same two
+#'   chromosomes (der(4;5)(p10;q10),der(4;5)(q10;p10)) replace one pair between
+#'   them, as the chromosome count shows
 #' @return list(derivatives, junctions, notes, translocs, model)
 #'   derivatives: Sample ID, Fusion_ID, Abnormality, Copies, Added, Segment,
 #'                Chr, Start, End, Strand, Start_band, End_band, Type,
@@ -1365,13 +1614,18 @@ build_component <- function(bidx, comp, translocs = list()) {
 #'                Chr_B, Pos_B, Type
 #'   notes:       components that could not be rebuilt, with the reason
 #'   model:       per-chromosome normal homolog changes, for copy-number checks
-build_sample <- function(cyto_ref_table, cyto_sample, sample_id, translocs = list(), bidx = NULL) {
+build_sample <- function(cyto_ref_table, cyto_sample, sample_id, translocs = list(), bidx = NULL, reciprocal = FALSE) {
     if (is.null(bidx)) bidx <- make_band_index(cyto_ref_table)
     rm(list = ls(envir = .typed_bands), envir = .typed_bands)
     derivs <- list(); juncs <- list(); notes <- list()
     replaced <- c(); whole <- c(); unknown_struct <- FALSE
     fid <- 0
+    pair_seen <- character(0)
     comps <- cyto_sample[-1]
+    # table of the clone's rearrangements, so that one written without
+    # breakpoints is found wherever they are given
+    translocs <- remember_bands(comps, lapply(translocs, as.character))
+    sides <- list()   # t(1;1): homologs already described
     for (comp in comps) {
         comp <- gsub("\\s|\\]", "", comp)
         if (comp == "" || !grepl("\\(", comp)) {
@@ -1392,6 +1646,14 @@ build_sample <- function(cyto_ref_table, cyto_sample, sample_id, translocs = lis
                 translocs[[paste0(o$op, "(", paste(o$chrs, collapse = ";"), ")")]] <- o$bands
             }
         }
+        # der(1)t(1;1)(p31;q32),der(1)t(1;1): the second der(1) is the other homolog
+        if (length(pc$ops) > 1 && pc$ops[[1]]$op == "der") for (o in pc$ops[-1]) {
+            if (o$op != "t" || length(o$chrs) != 2 || o$chrs[1] != o$chrs[2] || !identical(o$chrs[1], pc$ops[[1]]$chrs)) next
+            key <- paste0("t(", paste(o$chrs, collapse = ";"), ")")
+            side <- if (is.null(o$bands) && identical(sides[[key]], 1)) 2 else 1
+            sides[[key]] <- side
+            if (!is.null(translocs[[key]])) attr(translocs[[key]], "side") <- side
+        }
         res <- tryCatch(build_component(bidx, comp, translocs),
                         error = function(e) unsupported(conditionMessage(e)))
         if (inherits(res, "fp_unsupported")) {
@@ -1402,6 +1664,10 @@ build_sample <- function(cyto_ref_table, cyto_sample, sample_id, translocs = lis
         for (d in res) {
             fid <- fid + 1
             p <- d$path
+            if (reciprocal && grepl(WHOLE_ARM, comp)) {
+                pair <- sub(WHOLE_ARM, "\\1;\\2", comp)
+                if (pair %in% pair_seen) d$replaces <- character(0) else pair_seen <- c(pair_seen, pair)
+            }
             if (nrow(p) == 0) {
                 # everything but the centromere was deleted (dic(20;20)(p11;p11)
                 # with both q arms deleted): keep a zero-length centromere

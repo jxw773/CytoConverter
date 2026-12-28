@@ -3,6 +3,8 @@ mod_colparser <- modules::use('modules/colparser.R')
 mod_fusionpaths <- modules::use('modules/fusionpaths.R')
 mod_fusiontags <- modules::use('modules/fusiontags.R')
 mod_methods <- modules::use('modules/methods.R')
+mod_ploidy <- modules::use('modules/ploidy.R')
+mod_status <- modules::use('modules/status.R')
 
 
 #' Banded-karyotype parser (the original CytoConverter)
@@ -29,7 +31,9 @@ CytoConverter_core <- function(
         sexstimate = F,
         allow_Shorthand = F,
         count_fusions=F,
-        include_normals_graph=F
+        include_normals_graph=F,
+        ploidy_baseline="2n",
+        nominal=character(0)   # sample ids whose chromosome count was filled in
 ) {
     
     # Load the cyto reference table, cyto_ref_table
@@ -99,6 +103,7 @@ CytoConverter_core <- function(
         } else fft_more[[length(fft_more) + 1]] <<- temp2
     }
     deriv_parts <- list(); junc_parts <- list(); note_parts <- list()
+    tr_table <- list(); tr_prev <- NULL
 
     # Derivative chromosome paths (fusion nomenclature): one ordered list of
     # segments per abnormal chromosome, its junctions, and anything that could
@@ -353,8 +358,18 @@ CytoConverter_core <- function(
     # Main program qdx qd
     # Rewrite for new data per row
     transloctable <- data.frame()
+
+    # reading status of each clone (modules/status.R)
+    status_parts <- list()
+    st_base <- sub("_[0-9]+$", "", as.character(Con_data[, 1]))
+    # abnormalities written with breakpoints anywhere in the sample: a later
+    # t(9;22) without them refers back
+    st_ops <- regmatches(as.character(Con_data[, 2]), gregexpr("[a-z]+\\([^()]*\\)(?=\\()", as.character(Con_data[, 2]), perl = TRUE))
+    st_defined <- lapply(split(st_ops, st_base), function(x) unique(unlist(x)))
     
     for (i in 1:nrow(Con_data)) {
+        clone_rows <- NULL; clone_sets <- 0; clone_unclear <- character(0); clone_notes <- character(0)
+        n_dump_clone <- nrow(Dump_table)
         cyto_sample <- unlist(strsplit(as.character(Con_data[i, 2]), split = ",|\\["))
 
         # If X or Y in first col, move it
@@ -466,6 +481,20 @@ CytoConverter_core <- function(
             && grepl("[[:digit:]]", cyto_sample[1])
         ) {
             fp_res <- NULL
+            # table of the sample's translocations: der(17)t(15;17) without
+            # breakpoints is the partner of the t(15;17) written elsewhere
+            tr_base <- sub("_[^_]*$", "", as.character(Con_data[i, 1]))
+            if (!identical(tr_base, tr_prev)) tr_table <- list()
+            tr_prev <- tr_base
+            tr_before <- tr_table
+            tr_table <- mod_fusionpaths$remember_bands(cyto_sample[-1], tr_table, replace = TRUE)
+            cyto_sample[-1] <- mod_fusionpaths$fill_bands(cyto_sample[-1], tr_table, all = FALSE, before = tr_before)
+            # der(4;5)(p10;q10),der(4;5)(q10;p10) replace one pair or two: the count tells
+            fp_pair <- mod_fusionpaths$whole_arm_pair(cyto_sample) && {
+                said <- suppressWarnings(as.numeric(sub("<.*$", "", cyto_sample[1])))
+                fits <- mod_status$implied_count(cyto_sample, max(2, mod_ploidy$stated_level(cyto_sample[1]), na.rm = TRUE))
+                !anyNA(c(said, fits)) && said >= fits[1] + 2
+            }
             if (count_fusions == T) {
                 # shorthand t(9;22) in a later clone of the same sample refers back
                 # to the breakpoints given earlier, so keep the lookup per sample
@@ -476,7 +505,7 @@ CytoConverter_core <- function(
                 fp_res <- tryCatch(
                     mod_fusionpaths$build_sample(
                         cyto_ref_table, cyto_sample, as.character(Con_data[i, 1]),
-                        fp_translocs, bidx = fp_bidx
+                        fp_translocs, bidx = fp_bidx, reciprocal = fp_pair
                     ),
                     error = function(e) {
                         Dump_table <<- rbind(
@@ -513,14 +542,33 @@ CytoConverter_core <- function(
             # recombinants named by an insertion, dicentrics inside der() or
             # named by a following t()
             model_only <- function(x) grepl("(^|[^a-z])(dicr|trcr|psui?dic)\\(|^[+]?rec\\([^)]*\\)(dup|del)\\([^)]*\\)ins\\(|^[+]?der\\([^)]*\\)(.*[)])?i?dic\\(|^[+]?i?dic\\([0-9XY]+\\)t\\(", x)
-            sc_idx <- setdiff(which((vapply(cyto_sample, same_chr, logical(1)) | vapply(cyto_sample, model_only, logical(1))) &
-                                    seq_along(cyto_sample) > 1), det_idx)
+            # derivatives with more than one step, whole-arm derivatives and
+            # one-band duplications: the engine reads each step on its own, so
+            # it counts pieces twice or loses the parts that are not named.
+            # Constitutional ones ("c") stay with the engine, which leaves them out
+            steps <- function(x) !grepl("[?~]|add\\(|hsr|or|\\)\\s*c", x) && (
+                grepl("^[+]?(der|dic|ider|idic)\\(", x) && length(gregexpr("[a-z]+\\(", x)[[1]]) > 2 ||
+                grepl("^[+]?(ider|idic|dic)\\([^()]*\\)\\([^()]*\\)[a-z]+\\(|^[+]?der\\([0-9XY]+;[0-9XY]+\\)\\(", x) ||
+                grepl("^[+]?der\\([0-9XY]+\\)ins\\([0-9XY]+;[0-9XY]+\\)", x) ||
+                grepl("^[+]?(dup|trp|qdp)\\([0-9XY]+\\)\\([pq][0-9.]+\\)", x))
+            multi_step <- vapply(cyto_sample, steps, logical(1)) & seq_along(cyto_sample) > 1
+            # derivatives whose text can be read in more than one way: no gains
+            # or losses are guessed, and the clone is reported as partly read
+            why_unclear <- vapply(cyto_sample, function(x) if (steps(x)) mod_fusionpaths$unclear_item(x, fp_bidx) else NA_character_, character(1))
+            why_unclear[1] <- NA
+            clone_unclear <- why_unclear[!is.na(why_unclear)]
+            unclear_idx <- which(!is.na(why_unclear))
+            det_idx <- setdiff(det_idx, unclear_idx)
+            sc_idx <- setdiff(which((vapply(cyto_sample, same_chr, logical(1)) | vapply(cyto_sample, model_only, logical(1)) |
+                                     (multi_step & vapply(cyto_sample, mod_fusionpaths$item_bands_valid, logical(1), bidx = fp_bidx))) &
+                                    seq_along(cyto_sample) > 1), c(det_idx, unclear_idx))
             det_idx <- sort(c(det_idx, sc_idx))
+            if (length(unclear_idx) > 0) rp_sample <- cyto_sample[-unclear_idx]
             if (length(det_idx) > 0) {
                 if (is.null(fp_res)) {
                     fp_res <- tryCatch(mod_fusionpaths$build_sample(cyto_ref_table, cyto_sample,
                                                                     as.character(Con_data[i, 1]),
-                                                                    fp_translocs, bidx = fp_bidx),
+                                                                    fp_translocs, bidx = fp_bidx, reciprocal = fp_pair),
                                        error = function(e) NULL)
                 }
                 drop <- integer(0)
@@ -539,17 +587,29 @@ CytoConverter_core <- function(
                     Dump_table <- rbind(Dump_table, c(Con_data[i, ], paste0(
                         "Note in ", cyto_sample[di], if (di %in% sc_idx)
                             if (same_chr(cyto_sample[di])) ": same-chromosome rearrangement, gain/loss taken from the rebuilt derivative"
-                            else ": recombinant/dicentric form, gain/loss taken from the rebuilt derivative"
+                            else if (model_only(cyto_sample[di])) ": recombinant/dicentric form, gain/loss taken from the rebuilt derivative"
+                            else ": gain/loss taken from the rebuilt derivative"
                         else ": detailed-system chromosome, gain/loss taken from the rebuilt derivative")))
                 }
                 if (length(drop) > 0) {
-                    rp_sample <- cyto_sample[-drop]
+                    rp_sample <- cyto_sample[-c(drop, unclear_idx)]
                     # net the rebuilt chromosomes together, so an exchange written
                     # as two detailed der()s comes out balanced
                     gl <- tryCatch(mod_fusionpaths$gainloss_from_derivatives(fp_res$derivatives, cyto_sample[drop], fp_bidx),
                                    error = function(e) NULL)
                     if (!is.null(gl)) detailed_rows[[1]] <- gl
                 }
+            }
+            # the engine learns breakpoints only from the fields it is given
+            rp_written <- rp_sample
+            rp_sample[-1] <- mod_fusionpaths$fill_bands(rp_sample[-1], tr_table)
+            rp_sample[2] <- mod_ploidy$listed_sex(cyto_sample, function(x) mod_status$implied_count(x, 2))
+            # a derivative X or Y that is not passed on still is one of the sex chromosomes
+            held <- setdiff(c(if (length(det_idx) > 0) drop, unclear_idx), 1:2)
+            if (length(held) > 0 && grepl("^[XY]*$", rp_sample[2])) {
+                heads <- sub("^[a-z]+\\(([^()]*)\\).*$", "\\1", cyto_sample[held][grepl("^[a-z]+\\(", cyto_sample[held])])
+                own <- unlist(strsplit(heads, ";"))
+                rp_sample[2] <- paste(sort(c(strsplit(rp_sample[2], "")[[1]], own[own %in% c("X", "Y")])), collapse = "")
             }
             n_dump_before <- nrow(Dump_table)
             tottable <- tryCatch({
@@ -610,7 +670,7 @@ CytoConverter_core <- function(
                         }
                         next
                     }
-                    item <- rp_sample[as.numeric(fj[2])]
+                    item <- rp_written[as.numeric(fj[2])]
                     if (is.na(item)) next
                     why <- if (!is.null(bt_diag)) tryCatch(mod_methods$diagnose_item(item, bt_diag), error = function(e) NA) else NA
                     if (!is.na(why) || !mod_fusionpaths$item_bands_valid(item, fp_bidx)) {
@@ -621,7 +681,7 @@ CytoConverter_core <- function(
                     if (is.null(fp_res)) {
                         fp_res <- tryCatch(mod_fusionpaths$build_sample(cyto_ref_table, cyto_sample,
                                                                         as.character(Con_data[i, 1]),
-                                                                        fp_translocs, bidx = fp_bidx),
+                                                                        fp_translocs, bidx = fp_bidx, reciprocal = fp_pair),
                                            error = function(e) NULL)
                     }
                     if (is.null(fp_res)) next
@@ -654,7 +714,24 @@ CytoConverter_core <- function(
                         colnames(gl_df) <- colnames(ss)[1:4]; sorted_sample_table <- rbind(ss[, 1:4], gl_df)
                     }
                 }
+                # the chromosomes of an unclear derivative cannot be counted
+                if (length(unclear_idx) > 0 && NROW(sorted_sample_table) > 0) {
+                    named <- regmatches(names(clone_unclear), gregexpr("(?<=[(;])([0-9]+|X|Y)(?=[;)])", names(clone_unclear), perl = TRUE))
+                    out_chr <- paste0("chr", unique(unlist(named)))
+                    sorted_sample_table <- sorted_sample_table[!as.character(sorted_sample_table[, 1]) %in% out_chr, , drop = FALSE]
+                }
+                # a gain in one chromosome and a loss in another cancel out
+                if (length(detailed_rows) > 0) sorted_sample_table <- mod_ploidy$cancel_rows(sorted_sample_table)
+                clone_notes <- mod_fusionpaths$unplaced_pieces(cyto_sample, sorted_sample_table, fp_bidx, tr_table)
+                for (m in clone_notes) Dump_table <- rbind(Dump_table, c(Con_data[i, ], paste("Warning:", m)))
                 
+                clone_sets <- if (length(tottable) >= 5) tottable[[5]] else 0
+                # gains and losses against the clone's own ploidy: the result
+                # with ploidy_baseline "sample", and what the status looks at
+                clone_rows <- if ((NROW(sorted_sample_table) > 0 && NCOL(sorted_sample_table) >= 4) || clone_sets != 0)
+                    mod_ploidy$own_ploidy_rows(sorted_sample_table, cyto_sample, clone_sets, ref_table) else NULL
+                if (ploidy_baseline == "sample" && !is.null(clone_rows)) sorted_sample_table <- clone_rows
+
                 if(count_fusions==T){
                   sorted_sample_fusion_table <- tottable[[4]]
                   temp2 <- cbind(
@@ -745,6 +822,7 @@ CytoConverter_core <- function(
                   } else {
                     sorted_sample_table <- tottable[[1]]
                     Dump_table <- tottable[[4]]
+                    clone_rows <- sorted_sample_table
                     
                     
                     # Master table with names
@@ -804,7 +882,22 @@ CytoConverter_core <- function(
 
         }
 
+        said_level <- mod_ploidy$stated_level(cyto_sample[1])
+        new_msgs <- if (nrow(Dump_table) > n_dump_clone)
+            as.character(Dump_table[(n_dump_clone + 1):nrow(Dump_table), ncol(Dump_table)]) else character(0)
+        status_parts[[i]] <- mod_status$clone_status(
+            as.character(Con_data[i, 1]), sub(",ids$", "", as.character(Con_data[i, 2])), cyto_sample, clone_rows,
+            if (is.na(said_level)) clone_sets + 2 else said_level, new_msgs, bt_diag, st_defined[[st_base[i]]],
+            check_count = !st_base[i] %in% nominal, unclear = clone_unclear,
+            remarks = clone_notes)
+
     } # for (i in 1:nrow(Con_data)) {
+    Status_table <- do.call(rbind, status_parts)
+    # what was not read goes in the error log too
+    told <- Status_table[nzchar(Status_table$`Not read`) | grepl("the count is ", Status_table$Message), , drop = FALSE]
+    if (nrow(told) > 0) Dump_table <- rbind(Dump_table, cbind(
+        told$`Sample ID`, told$Karyotype,
+        paste0(ifelse(nzchar(told$`Not read`), "Warning: not read, ", "Warning: "), told$Message)))
     if (length(ft_more) > 0) Final_table <- do.call(rbind, c(list(Final_table), ft_more))
     if (length(fft_more) > 0) Final_fusion_table <- do.call(rbind, c(list(Final_fusion_table), fft_more))
     if (length(deriv_parts) > 0) Derivative_table <- do.call(rbind, deriv_parts)
@@ -1016,6 +1109,7 @@ CytoConverter_core <- function(
       }
     }
     
+    result$Status_table <- Status_table
     result$Derivative_table <- Derivative_table
     result$Fusion_junctions <- Junction_table
     result$Fusion_notes <- Fusion_notes
@@ -1112,6 +1206,10 @@ CytoConverter_core <- function(
 #'   (columns probe, kind, target; optional note; kind is gene, sts, band or
 #'   centromere), or NULL (see set_probe_list())
 #' @param probe_list_mode "append" (default) or "replace", as gene_list_mode
+#' @param ploidy_baseline what gains and losses are counted against: "2n"
+#'   (default), or "sample" for the clone's own ploidy, as ISCN writes them
+#'   (92,XXXX is then normal, and 69<3n>,XXY,-5 is one loss of chromosome 5).
+#'   Only banded karyotypes change; arrays and FISH stay against 2n.
 #' 
 #' @return List containing:
 #'   \item{Result}{Data frame with genomic coordinates of gains and losses:
@@ -1119,6 +1217,10 @@ CytoConverter_core <- function(
 #'     Results of other techniques in a mixed-method string are added under
 #'     their own sample id (<id>_arr, <id>_ish, ...).}
 #'   \item{Error_log}{Data frame of the errors and warnings for each sample}
+#'   \item{Status_table}{One row per clone and per technique: converted,
+#'     balanced, unknown material, normal, partly read or failed, with its ploidy level, the
+#'     fields that were not read and why, and a chromosome count that does not
+#'     add up (modules/status.R)}
 #'   \item{Fusion_table}{With count_fusions: one row per reference segment of
 #'     each rebuilt chromosome (Sample ID, Chr, Start, End, Type, Tags)}
 #'   \item{List_of_samples}{Sample ids when include_normals_graph is TRUE}
@@ -1195,15 +1297,17 @@ CytoConverter <- function(
         gene_list = NULL,
         gene_list_mode = c("append", "replace"),
         probe_list = NULL,
-        probe_list_mode = c("append", "replace")
+        probe_list_mode = c("append", "replace"),
+        ploidy_baseline = "2n"
 ) {
+    ploidy_baseline <- mod_ploidy$check_baseline(ploidy_baseline)
     band_range <- match.arg(tolower(band_range), c("first", "second"))
     # faceted tags of the rebuilt chromosomes: default rules plus the user's
     # (checked before the run, so a bad rules file fails fast)
     tag_set <- if (count_fusions) mod_fusiontags$load_tag_rules(tag_rules) else NULL
-    core <- function(m) CytoConverter_core(m, build, constitutional, guess, guess_q, guess_by_first_val,
+    core <- function(m, nominal = character(0)) CytoConverter_core(m, build, constitutional, guess, guess_q, guess_by_first_val,
                                            forMtn, orOption, sexstimate, allow_Shorthand, count_fusions,
-                                           include_normals_graph)
+                                           include_normals_graph, ploidy_baseline, nominal)
     if (is.null(dim(in_data))) {
         in_data <- cbind(if (length(in_data) == 1) "sample" else paste0("sample", seq_along(in_data)), in_data)
     }
@@ -1233,18 +1337,22 @@ CytoConverter <- function(
             new_k[i] <- nb$k
         }
     }
+    for (d in unique(ids[duplicated(ids)]))
+        note(d, "", "Warning: this sample id is used on more than one row, so their results cannot be told apart")
+    nominal <- character(0)
     if (seg_on) {
         for (i in seq_along(new_k)) {
             if (mod_methods$is_segment(new_k[i])) {
                 note(ids[i], new_k[i], "Note: abnormality-only segment, run as the changes of a 46,XX complement")
                 new_k[i] <- mod_methods$segment_karyotype(new_k[i], "XX")
+                nominal <- c(nominal, ids[i])
             }
         }
     }
 
     keep <- nchar(new_k) > 0
     if (any(keep)) {
-        res <- core(cbind(ids[keep], new_k[keep]))
+        res <- core(cbind(ids[keep], new_k[keep]), nominal)
     } else {
         empty <- data.frame(character(0), character(0), numeric(0), numeric(0), character(0), character(0))
         colnames(empty) <- c("Sample ID", "Chr", "Start", "End", "Type", "Cells Present")
@@ -1361,9 +1469,10 @@ CytoConverter <- function(
             }
         }
         if (length(seg_in)) {
-            sr <- core(do.call(rbind, seg_in))
+            sr <- core(do.call(rbind, seg_in), vapply(seg_in, `[`, character(1), 1))
             if (is.list(sr)) {
                 if (!is.null(sr$Result) && NROW(sr$Result) > 0) extra[[length(extra) + 1]] <- as.data.frame(sr$Result, stringsAsFactors = FALSE)
+                res$Status_table <- rbind(res$Status_table, sr$Status_table)
                 if (!is.null(sr$Error_log) && NROW(sr$Error_log) > 0) res$Error_log <- rbind(res$Error_log, sr$Error_log)
                 # chromosomes rebuilt from ogm/seq/ish segments join the fusion tables
                 for (nm in c("Derivative_table", "Fusion_junctions", "Breakpoint_table")) {
@@ -1390,6 +1499,19 @@ CytoConverter <- function(
         mt <- as.data.frame(do.call(rbind, method_rows), stringsAsFactors = FALSE)
         colnames(mt) <- c("Sample ID", "Method", "Notation", "Rows")
         res$Method_table <- mt
+        # techniques run by their own parser (banded parts already have a status)
+        said <- if (length(notes)) do.call(rbind, notes) else matrix("", 0, 3)
+        for (k in which(!is.na(mt$Rows) & mt$Method != "karyotype"))
+            res$Status_table <- rbind(res$Status_table, mod_status$method_status(
+                mt[k, 1], mt$Notation[k], as.numeric(mt$Rows[k]), said[said[, 1] == mt[k, 1], 3]))
+    }
+    # inputs with nothing in them
+    for (i in which(!nzchar(trimws(kary))))
+        res$Status_table <- rbind(res$Status_table, mod_status$empty_status(ids[i]))
+    if (!is.null(res$Status_table)) {
+        first <- match(sub("_[0-9]+$", "", sub("_(arr|ish|nucish|sseq|rsa|rsa-ms|ogm|seq)(_[0-9]+)?$", "", res$Status_table[[1]])), ids)
+        res$Status_table <- res$Status_table[order(first), , drop = FALSE]
+        rownames(res$Status_table) <- NULL
     }
     if (!is.null(tag_set) && !is.null(res$Derivative_table) && NROW(res$Derivative_table) > 0) {
         res$Derivative_table <- mod_fusiontags$tag_derivative_table(res$Derivative_table, tag_set)

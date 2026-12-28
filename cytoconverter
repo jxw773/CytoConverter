@@ -11,6 +11,7 @@ usage() {
     echo "  --threads => Number of threads"
     echo "  --output => Output file"
     echo "  --log => Log file"
+    echo "  --ploidy => Count gains and losses against 2n (default) or sample"
 }
 
 # SCRIPT_DIR: directory of current script
@@ -28,7 +29,7 @@ fi
 
 # Command line options should match usage description
 OPTIONS=
-LONGOPTIONS=help,input:,threads:,output:,log:
+LONGOPTIONS=help,input:,threads:,output:,log:,ploidy:
 
 # -temporarily store output to be able to check for errors
 # -e.g. use "--options" parameter by name to activate quoting/enhanced mode
@@ -71,6 +72,10 @@ while true; do
             ;;
         --log)
             LOG=$2
+            shift 2
+            ;;
+        --ploidy)
+            PLOIDY=$2
             shift 2
             ;;
         --)
@@ -131,6 +136,13 @@ LOG_FULL=$(readlink -f "${LOG}")
 LOG_DIR=$(dirname "${LOG_FULL}")
 LOG_BASE=$(basename "${LOG_FULL}")
 
+# PLOIDY
+PLOIDY=${PLOIDY:-2n}
+if [ "${PLOIDY}" != "2n" ] && [ "${PLOIDY}" != "sample" ]; then
+    echo "--ploidy must be 2n or sample"
+    exit 1
+fi
+
 # TMP location is in the same location as output file
 TMP_FULL="${OUTPUT_DIR}/_tmp"
 
@@ -154,9 +166,11 @@ split -l ${lines_per_file} ${INPUT_FULL} ${TMP_FULL}/cyto_input_
 # Run CytoConverter on each piece
 ls ${TMP_FULL}/cyto_input_* \
     | awk -F_input_ '{print $2};' \
-    | xargs -n 1 -t -I {} -P ${THREADS} bash -c "${SCRIPT_DIR}/main.R -i ${TMP_FULL}/cyto_input_{} -o ${TMP_FULL}/cyto_output_{}.txt -l ${TMP_FULL}/cyto_log_{}.txt 2>&1 > ${TMP_FULL}/cyto_stdout_{}.txt"
+    | xargs -n 1 -t -I {} -P ${THREADS} bash -c "${SCRIPT_DIR}/main.R -i ${TMP_FULL}/cyto_input_{} -o ${TMP_FULL}/cyto_output_{}.txt -l ${TMP_FULL}/cyto_log_{}.txt -p ${PLOIDY} 2>&1 > ${TMP_FULL}/cyto_stdout_{}.txt"
 
 # Combine into final output and log
-cat ${TMP_FULL}/cyto_output_* > ${OUTPUT_FULL}
+cat ${TMP_FULL}/cyto_output_*.txt > ${OUTPUT_FULL}
+# reading status of every clone, one header
+awk 'FNR > 1 || NR == 1' ${TMP_FULL}/cyto_output_*_status.tsv > "${OUTPUT_FULL%.*}_status.tsv"
 cat ${TMP_FULL}/cyto_log_* > ${LOG_FULL}
 

@@ -429,7 +429,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       # build_in_use() = build selection, input$radio2 = constitutional mode
       # input$radio3 = guess mode, input$radio4 = guess_q mode  
       # input$radio5 = include normals, input$radio6 = count fusions
-      CytoConverter(cyto,build_in_use(),input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10,tag_rules=tag_state$user,gene_list=lists_state$genes,gene_list_mode=lists_state$gene_mode,probe_list=lists_state$probes,probe_list_mode=lists_state$probe_mode)
+      CytoConverter(cyto,build_in_use(),input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10,tag_rules=tag_state$user,gene_list=lists_state$genes,gene_list_mode=lists_state$gene_mode,probe_list=lists_state$probes,probe_list_mode=lists_state$probe_mode,ploidy_baseline=if (is.null(input$ploidybase)) "2n" else input$ploidybase)
       })
     
     #' Process Uploaded File Karyotypes
@@ -454,7 +454,7 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
       }
       
       # Apply same parameter configuration as text input processing
-      CytoConverter(cyto,build_in_use(),input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10,tag_rules=tag_state$user,gene_list=lists_state$genes,gene_list_mode=lists_state$gene_mode,probe_list=lists_state$probes,probe_list_mode=lists_state$probe_mode)
+      CytoConverter(cyto,build_in_use(),input$radio2,input$radio3,input$radio4,forMtn=F,orOption=T,include_normals_graph = input$radio5,count_fusions=(input$radio6 == "TRUE" || input$radio7 == "TRUE" || input$radio11 == "TRUE"),mixed_methods=switch(input$radio8, yes = TRUE, no = FALSE, "auto"),band_range=input$radio10,tag_rules=tag_state$user,gene_list=lists_state$genes,gene_list_mode=lists_state$gene_mode,probe_list=lists_state$probes,probe_list_mode=lists_state$probe_mode,ploidy_baseline=if (is.null(input$ploidybase)) "2n" else input$ploidybase)
     })
     
     ##return booleaen on length of error log
@@ -485,6 +485,35 @@ example_result_table<-read.delim(file="cyto_result.txt",sep='\t',header=T)
              "Text"= CytotableString()$Fish_table,
              "File"= CytotableFile()$Fish_table)
     })
+    # reading status of each clone: a line of counts, and the table with the
+    # clones to look at first
+    status_summary <- function(st) {
+      if (NROW(st) == 0) return(NULL)
+      n <- table(factor(st$Status, c("converted", "balanced", "unknown material", "normal", "partly read", "failed")))
+      n <- n[n > 0]
+      counted <- sum(grepl("the count is ", st$Message))
+      look <- any(c("partly read", "failed") %in% names(n)) || counted > 0
+      p(paste0(paste(n, names(n), collapse = ", "),
+               if (counted > 0) paste0("; ", counted, " with a chromosome count that does not add up")),
+        style = if (look) "color:#a33a1a" else "color:#444444")
+    }
+    status_sorted <- function(st) {
+      if (NROW(st) == 0) return(NULL)
+      st[order(match(st$Status, c("failed", "partly read"), nomatch = 3), !nzchar(st$Message)), , drop = FALSE]
+    }
+    output$statussummary <- renderUI({ status_summary(CytotableString()$Status_table) })
+    output$statusfilesummary <- renderUI({ status_summary(CytotableFile()$Status_table) })
+    output$statustable <- renderTable({ status_sorted(CytotableString()$Status_table) }, digits = 0)
+    output$statusfiletable <- renderTable({ status_sorted(CytotableFile()$Status_table) }, digits = 0)
+    output$downloadStatus <- downloadHandler(
+      filename = function() "CytoConverter_Status.txt",
+      content = function(file) {
+        text <- if (input$dataset != "File" && nzchar(trimws(input$text))) CytotableString()$Status_table
+        upload <- if (input$dataset != "Text" && !is.null(input$file)) CytotableFile()$Status_table
+        st <- rbind(text, upload)
+        write.table(if (is.null(st)) data.frame() else st, file, quote = F, sep = '\t', row.names = F)
+      }
+    )
     output$fishtable<-renderTable({CytotableString()$Fish_table})
     output$fishfiletable<-renderTable({CytotableFile()$Fish_table})
 

@@ -147,6 +147,13 @@ option_list = list(
         metavar="first|second"
     ),
     optparse::make_option(
+        c("-p", "--ploidy"),
+        type="character",
+        default="2n",
+        help="What gains and losses are counted against: 2n (default), so every chromosome of 92,XXXX is a gain, or sample, the ploidy of each clone, as ISCN writes them (92,XXXX has none, 69<3n>,XXY,-5 has lost one chromosome 5). Taken from <3n>, else from the chromosome count. Arrays and FISH stay against 2n.",
+        metavar="2n|sample"
+    ),
+    optparse::make_option(
         c("-k", "--breakpoints"),
         action="store_true",
         default=FALSE,
@@ -298,6 +305,7 @@ option_list = list(
 opt_parser = optparse::OptionParser(option_list=option_list)
 opt = optparse::parse_args(opt_parser)
 if (opt$quiet) options(cytoconverter.debug = FALSE)
+opt$ploidy <- match.arg(tolower(opt$ploidy), c("2n", "sample"))
 opt$view <- match.arg(tolower(opt$view), c("involved", "derivatives", "full"))
 if (opt$view != "involved") opt$ideogram <- TRUE
 if (opt$cohort_ideogram || opt$genome_profile) opt$breakpoints <- TRUE
@@ -395,7 +403,8 @@ result <- mod_cytoconverter$CytoConverter(
     mixed_methods=yes_no_auto(opt$mixed), segments=yes_no_auto(opt$segments),
     band_range=opt$band_range, tag_rules=opt$tag_rules,
     gene_list=opt[["gene_list", exact = TRUE]], gene_list_mode=opt$gene_list_mode,
-    probe_list=opt[["probe_list", exact = TRUE]], probe_list_mode=opt$probe_list_mode
+    probe_list=opt[["probe_list", exact = TRUE]], probe_list_mode=opt$probe_list_mode,
+    ploidy_baseline=opt$ploidy
 )
 
 # Write output files
@@ -425,6 +434,12 @@ write_tsv <- function(x, suffix) {
     write.table(x, file=paste0(stem, suffix), quote=FALSE, sep='\t', row.names=FALSE)
 }
 
+# reading status of every clone, and a count of each on screen
+write_tsv(result$Status_table, "_status.tsv")
+if (NROW(result$Status_table) > 0) {
+    status_n <- table(factor(result$Status_table$Status, c("converted", "balanced", "unknown material", "normal", "partly read", "failed")))
+    message("Status: ", paste(status_n, names(status_n), collapse = ", "), " (see ", basename(stem), "_status.tsv)")
+}
 if (!is.null(result$Method_table)) write_tsv(result$Method_table, "_methods.tsv")
 if (!is.null(result$Fish_table)) write_tsv(result$Fish_table, "_fish.tsv")
 
