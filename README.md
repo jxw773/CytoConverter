@@ -101,7 +101,8 @@ option, run `main.R` directly (`Rscript main.R --help` lists them all):
 | `-d`, `--ideogram`, `-v`, `--view` | ideograms of each clone `<output>_ideograms.pdf` (views involved, derivatives, full) |
 | `--highlight`, `--highlight-filter` | part (default), part_group or none, and which parts (default: every altered part): colour the fusion graph, ideograms and cohort ideogram by the altered parts of each rebuilt chromosome (see [Highlighting Altered Parts](#highlighting-altered-parts)) |
 | `--cohort-ideogram`, `--cohort-fusions`, `--chromosome-pictures` | cohort ideogram and chromosome pictures (see [Fusion Tags](#fusion-tags)) |
-| `--gene-report`, `--cancer-genes` | cancer genes in each gained or lost region (`<output>_genes.tsv`) and the likely gene fusion of each rearrangement (`<output>_likely_fusions.tsv`), see [Genes and Likely Fusions](#genes-and-likely-fusions) |
+| `--gene-report`, `--cancer-genes`, `--all-genes` | cancer genes in each gained or lost region (`<output>_genes.tsv`) and the likely gene fusion of each rearrangement (`<output>_likely_fusions.tsv`), see [Genes and Likely Fusions](#genes-and-likely-fusions) |
+| `--annotation`, `--list-annotations` | public gene annotation that gives gene coordinates: refgene (default), refseq, gencode or ucsc, by build (see [Gene annotations](#gene-annotations)) |
 | `--fusion-frequency`, `--fusion-frequency-by` | how many samples have each fusion, most frequent first (`<output>_fusion_frequency.tsv`) |
 | `-m`, `--mixed` | auto (default), yes or no: run each technique of a mixed result (karyotype, ish, arr, rsa, ogm, seq) with its own parser; writes `<output>_methods.tsv` and, for FISH, `<output>_fish.tsv` |
 | `-s`, `--segments` | auto (default), yes or no: run abnormalities written without a chromosome count, e.g. `del(5)(q13q33)`, on a nominal 46,XX/XY |
@@ -492,9 +493,8 @@ report$Fusion_frequency   # fusion_frequency(): samples with each fusion, most f
 On the command line: `Rscript main.R -i in.txt -o out.tsv --gene-report --fusion-frequency`.
 
 - **Genes**: `Matching_genes` have a role that fits the change (oncogene in a gain, tumour suppressor in a loss);
-  `Other_genes` are the other cancer genes in the region. The list is `Builds/genes/cancer_genes.txt` (301 genes,
-  compiled for this tool, not taken from a published census). Use your own with `--cancer-genes my_genes.txt` or
-  `genes =` (columns `symbol`, `role`: oncogene, tsg, both or fusion).
+  `Other_genes` are the other cancer genes in the region, including those that no source gives a role. With
+  `--all-genes` (`all_genes = TRUE`) every protein-coding gene in the region is listed too.
 - **Likely fusions**: the bands joined in each rebuilt chromosome are looked up in
   `Builds/genes/fusion_breakpoints.txt`, the fusions with at least 3 publications in the Mitelman Database for the
   same bands. **A karyotype does not show genes, so a name is a likely fusion to confirm with a molecular test.**
@@ -512,7 +512,44 @@ On the command line: `Rscript main.R -i in.txt -o out.tsv --gene-report --fusion
   `by = "breakpoint"` (`--fusion-frequency-by breakpoint`) gives one row per pair of bands. `samples` sets the
   denominator to all input samples, also those without a fusion.
 
+#### Gene annotations
+
+`--annotation` (`annotation =`) chooses the public annotation that gives gene coordinates, here and in the FISH decoder:
+
+| Annotation | GRCh38 | hg19 | hg18 |
+|---|---|---|---|
+| `refgene` (default): UCSC refGene | yes | yes | yes |
+| `refseq`: NCBI RefSeq, October 2023 | yes | yes | |
+| `gencode`: GENCODE / Ensembl | v40 (Ensembl 106) | Ensembl 75 (gene set of GENCODE v19) | |
+| `ucsc`: UCSC Genes (knownGene) | | yes | yes |
+
+`Rscript main.R --list-annotations` lists them. No annotation is shipped for hg17 or for builds you add, so genes are
+placed at their HGNC band there. Your own genes work with any build:
+
+| Your list | Option | Columns |
+|---|---|---|
+| Gene coordinates | `--gene-list my_genes.txt`, `--gene-list-mode append` or `replace` | `symbol`, `chr`, `start`, `end` |
+| Cancer genes | `--cancer-genes my_cancer_genes.txt`, `--cancer-genes-mode append` or `replace` | `symbol`; optional `role` (oncogene, tsg, both or fusion), `chr`, `start`, `end` |
+
+#### Sources of the cancer genes
+
+`Builds/genes/cancer_genes.txt` (889 genes) is built by `tools/build_cancer_genes.py` and names the sources of each gene:
+
+| Source | Gives | Licence |
+|---|---|---|
+| `uniprot`: UniProt 2026_04 keywords Proto-oncogene and Tumor suppressor | role | CC BY 4.0 |
+| `tcga`: oncogenic signalling pathways, Sanchez-Vega et al., Cell 2018 | role | table from maftools (MIT) |
+| `drivers`: TCGA driver genes, Bailey et al., Cell 2018 | role | table from oncoref (Apache 2.0) |
+| `civic`: CIViC, 1 October 2026 | clinical evidence | CC0 |
+| `mitelman`: genes of well-published fusions | fusion | see below |
+
+A role is what the sources say, not a judgement for one tumour type: NOTCH1 is a tumour suppressor here, though it is
+an oncogene in T-ALL. Use `--cancer-genes` to change a role or to add a gene.
+
+#### Rebuilding the tables
+
 Rebuild the fusion table from a newer Mitelman export with `python3 tools/build_fusion_table.py <mitelman_dir>`.
+`tools/build_gene_tables.py` rebuilds the annotations and lists their download addresses.
 Tests: `Rscript tests/gene_report/test_gene_report.R`.
 
 ## FISH (ish) Decoding

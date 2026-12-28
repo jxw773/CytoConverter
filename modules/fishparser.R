@@ -80,7 +80,63 @@ fish_user$genes <- list()
 fish_user$probes <- NULL
 fish_user$cytobands <- list()
 
-GENE_COLUMNS <- c("symbol", "chr", "start", "end", "strand", "band", "n_transcripts")
+GENE_COLUMNS <- c("symbol", "chr", "start", "end", "strand", "band", "n_transcripts", "type")
+
+# Public gene annotations a user can choose, see set_annotation(). refgene is the
+# default and its files are genes_<build>.txt.gz; the others are
+# genes_<build>_<annotation>.txt.gz.
+ANNOTATIONS <- c(
+    refgene = "UCSC refGene (NCBI RefSeq aligned by UCSC, August 2020)",
+    refseq = "NCBI RefSeq (UCSC ncbiRefSeq, October 2023)",
+    gencode = "GENCODE / Ensembl (GRCh38: GENCODE v40, Ensembl 106; hg19: Ensembl 75, the gene set of GENCODE v19)",
+    ucsc = "UCSC Genes (knownGene, downloaded July 2015)"
+)
+fish_user$annotation <- "refgene"
+
+#' File name of a gene annotation
+#'
+#' @param annotation name in ANNOTATIONS
+#' @param build build name
+#' @return file name inside the gene data folder
+#' @noRd
+annotation_file <- function(annotation, build) {
+    paste0("genes_", build, if (annotation != "refgene") paste0("_", annotation), ".txt.gz")
+}
+
+#' Gene annotations shipped for each build
+#'
+#' @param build only this build, or NULL for all
+#' @return data frame with build, annotation and source
+list_annotations <- function(build = NULL) {
+    builds <- if (is.null(build)) c("GRCh38", "hg19", "hg18", "hg17") else build
+    tab <- expand.grid(annotation = names(ANNOTATIONS), build = builds, stringsAsFactors = FALSE)
+    tab <- tab[file.exists(file.path(FISH_DATA_DIR, mapply(annotation_file, tab$annotation, tab$build))), ]
+    data.frame(build = tab$build, annotation = tab$annotation, source = unname(ANNOTATIONS[tab$annotation]),
+               stringsAsFactors = FALSE)
+}
+
+#' Choose the public gene annotation that gives gene coordinates
+#'
+#' A user gene list (set_gene_list()) is added to it, or used in its place.
+#'
+#' @param annotation refgene (default), refseq, gencode or ucsc
+#' @param build build of the run; stops when the annotation is not shipped for it
+#' @return Invisibly, annotation
+set_annotation <- function(annotation = "refgene", build = "GRCh38") {
+    annotation <- tolower(annotation)
+    if (!annotation %in% names(ANNOTATIONS))
+        stop("unknown annotation '", annotation, "': use ", paste(names(ANNOTATIONS), collapse = ", "))
+    # the default is always allowed: a build without it places genes by their band
+    if (annotation != "refgene" && !file.exists(file.path(FISH_DATA_DIR, annotation_file(annotation, basename(build))))) {
+        has <- list_annotations(basename(build))$annotation
+        stop("no ", annotation, " annotation for ", build, ": ",
+             if (length(has)) paste("use", paste(has, collapse = ", "), "or your own gene list")
+             else "no public annotation is shipped for this build, so give your own gene list")
+    }
+    fish_user$annotation <- annotation
+    clear_merged_cache()
+    invisible(annotation)
+}
 PROBE_COLUMNS <- c("probe", "kind", "target", "note")
 
 #' Read a user gene or probe list
@@ -132,7 +188,7 @@ clear_merged_cache <- function() {
 set_gene_list <- function(x, mode = c("append", "replace"), build = "*") {
     mode <- match.arg(mode)
     tab <- read_user_table(x, c("symbol", "chr", "start", "end"),
-                           list(strand = ".", band = "", n_transcripts = "", aliases = ""))
+                           list(strand = ".", band = "", n_transcripts = "", type = "", aliases = ""))
     tab$chr <- paste0("chr", sub("^chr", "", tab$chr, ignore.case = TRUE))
     if (any(is.na(suppressWarnings(as.numeric(tab$start)))) ||
         any(is.na(suppressWarnings(as.numeric(tab$end))))) {
@@ -171,13 +227,15 @@ set_cytoband <- function(build, file) {
     invisible(build)
 }
 
-#' Drop all user gene lists, probe lists and builds
+#' Drop all user gene lists, probe lists and builds, and go back to the default
+#' annotation
 #'
 #' @return Invisibly TRUE
 reset_user_lists <- function() {
     fish_user$genes <- list()
     fish_user$probes <- NULL
     fish_user$cytobands <- list()
+    fish_user$annotation <- "refgene"
     clear_merged_cache()
     invisible(TRUE)
 }
@@ -226,7 +284,7 @@ read_fish_file <- function(name) {
 
 #' Gene coordinates for one build
 #'
-#' The shipped table merged with the user gene lists (set_gene_list()) for this
+#' The table of the chosen annotation (set_annotation()) merged with the user gene lists (set_gene_list()) for this
 #' build and for any build, cached per build.
 #'
 #' @param build build name
@@ -237,7 +295,7 @@ load_gene_table <- function(build) {
     if (exists(key, envir = fish_cache, inherits = FALSE)) {
         return(get(key, envir = fish_cache, inherits = FALSE))
     }
-    tab <- read_fish_file(paste0("genes_", build, ".txt.gz"))
+    tab <- read_fish_file(annotation_file(fish_user$annotation, build))
     # User gene lists: one registered for this build, then one for any build ("*")
     for (b in c(build, "*")) {
         user <- fish_user$genes[[b]]

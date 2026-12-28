@@ -72,7 +72,7 @@ option_list = list(
         type="character",
         dest="gene_list",
         default=NULL,
-        help="Your own gene coordinates for the FISH decoder (tab-separated: symbol, chrom, start, end; optional band). Appended to the decoder's gene list by default (your rows replace the same symbol); see --gene-list-mode.",
+        help="Your own gene coordinates for the FISH decoder and --gene-report (tab-separated: symbol, chr, start, end; optional band). Appended to the chosen --annotation by default (your rows replace the same symbol); see --gene-list-mode.",
         metavar="file"
     ),
     optparse::make_option(
@@ -80,7 +80,7 @@ option_list = list(
         type="character",
         dest="gene_list_mode",
         default="append",
-        help="append (default): add your genes to the decoder's list; replace: use only your list.",
+        help="append (default): add your genes to the annotation; replace: use only your list.",
         metavar="append|replace"
     ),
     optparse::make_option(
@@ -307,8 +307,38 @@ option_list = list(
         type="character",
         dest="cancer_genes",
         default=NULL,
-        help="Your own cancer gene list for --gene-report instead of Builds/genes/cancer_genes.txt (tab-separated: symbol, role; role is oncogene, tsg, both or fusion). Turns on --gene-report.",
+        help="Your own cancer genes for --gene-report (tab-separated: symbol; optional role: oncogene, tsg, both or fusion; optional chr, start, end). Added to the shipped public list by default; see --cancer-genes-mode. Turns on --gene-report.",
         metavar="file"
+    ),
+    optparse::make_option(
+        c("--cancer-genes-mode"),
+        type="character",
+        dest="cancer_genes_mode",
+        default="append",
+        help="append (default): add your cancer genes to the public list, your rows replacing the same symbol; replace: use only your list.",
+        metavar="append|replace"
+    ),
+    optparse::make_option(
+        c("--annotation"),
+        type="character",
+        dest="annotation",
+        default="refgene",
+        help="Public gene annotation that gives gene coordinates for --gene-report and the FISH decoder: refgene (default; GRCh38, hg19, hg18), refseq (GRCh38, hg19), gencode (GRCh38, hg19) or ucsc (hg19, hg18). See --list-annotations. Your own genes: --gene-list.",
+        metavar="refgene|refseq|gencode|ucsc"
+    ),
+    optparse::make_option(
+        c("--list-annotations"),
+        action="store_true",
+        dest="list_annotations",
+        default=FALSE,
+        help="List the gene annotations shipped for each build and stop."
+    ),
+    optparse::make_option(
+        c("--all-genes"),
+        action="store_true",
+        dest="all_genes",
+        default=FALSE,
+        help="In <output>_genes.tsv, also list every protein-coding gene of the annotation in each gained or lost region, not only the cancer genes. Turns on --gene-report."
     ),
     optparse::make_option(
         c("-q", "--quiet"),
@@ -333,7 +363,8 @@ if (opt$view != "involved") opt$ideogram <- TRUE
 if (opt$cohort_ideogram || opt$genome_profile) opt$breakpoints <- TRUE
 opt$fusion_frequency_by <- match.arg(tolower(opt$fusion_frequency_by), c("fusion", "breakpoint"))
 if (opt$fusion_frequency_by == "breakpoint") opt$fusion_frequency <- TRUE
-if (!is.null(opt$cancer_genes)) opt$gene_report <- TRUE
+if (!is.null(opt[["cancer_genes", exact = TRUE]]) || opt$all_genes) opt$gene_report <- TRUE
+opt$cancer_genes_mode <- match.arg(tolower(opt$cancer_genes_mode), c("append", "replace"))
 if (opt$gene_report || opt$fusion_frequency) opt$fusions <- TRUE
 if (opt$ideogram || opt$breakpoints || !is.null(opt$tag_rules) || !is.null(opt$tag_doc)) opt$fusions <- TRUE
 
@@ -352,6 +383,12 @@ if (!is.null(opt$add_build) || opt$list_builds) {
 }
 if (!is.null(opt$build) && !file.exists(opt$build) && !file.exists(file.path("Builds", paste0("cytoBand_", opt$build, ".txt"))))
     stop("unknown build ", opt$build, ": use GRCh38, hg19, hg18, hg17, a build added with --add-build (see --list-builds) or a cytoBand file")
+if (opt$list_annotations) {
+    print(modules::use("modules/fishparser.R")$list_annotations(), row.names = FALSE, right = FALSE)
+    if (is.null(opt$input) && is.null(opt$output)) quit(save = "no")
+}
+# checked before the run, so a wrong choice fails fast
+if (tolower(opt$annotation) != "refgene") modules::use("modules/fishparser.R")$set_annotation(opt$annotation, opt$build)
 if (opt$reset_colors || !is.null(opt$save_colors) || !is.null(opt$colors)) {
     source("modules/fusion_colors.R")
     if (opt$reset_colors) {
@@ -429,7 +466,8 @@ result <- mod_cytoconverter$CytoConverter(
     mixed_methods=yes_no_auto(opt$mixed), segments=yes_no_auto(opt$segments),
     band_range=opt$band_range, tag_rules=opt$tag_rules,
     gene_list=opt[["gene_list", exact = TRUE]], gene_list_mode=opt$gene_list_mode,
-    probe_list=opt[["probe_list", exact = TRUE]], probe_list_mode=opt$probe_list_mode
+    probe_list=opt[["probe_list", exact = TRUE]], probe_list_mode=opt$probe_list_mode,
+    annotation=tolower(opt$annotation)
 )
 
 # Write output files
@@ -475,7 +513,10 @@ if (opt$breakpoints) write_tsv(result$Breakpoint_table, "_breakpoints.tsv")
 if (opt$gene_report || opt$fusion_frequency) {
     mod_genefusions <- modules::use('modules/genefusions.R')
     if (opt$gene_report) {
-        write_tsv(mod_genefusions$genes_by_region(result, opt$build, opt$cancer_genes), "_genes.tsv")
+        write_tsv(mod_genefusions$genes_by_region(
+            result, opt$build, genes = opt[["cancer_genes", exact = TRUE]], genes_mode = opt$cancer_genes_mode,
+            annotation = opt$annotation, gene_list = opt[["gene_list", exact = TRUE]],
+            gene_list_mode = opt$gene_list_mode, all_genes = opt$all_genes), "_genes.tsv")
         write_tsv(mod_genefusions$likely_fusions(result), "_likely_fusions.tsv")
     }
     if (opt$fusion_frequency)
