@@ -27,3 +27,8 @@ s25	46,XX,+8	1	converted	add up to 47
 s26		1	failed	no karyotype given
 s27	46,XX,t(6;7)(q21;q32.1)(108,985,886;128,310,022)	1	balanced	
 s28	46,XX,der(9)(9pter->9q34.3::5q34->5q35.1)	1	converted	
+u1	46,XY,der(9)t(9;22)(q34;q11),idic(22)(q11)t(9;22)(q34;q11)	1	partly read	not given for chromosome 22 and 9
+u2	46,XX,+8,der(1)t(1;11)(p12;q25)ins(1;11)(p32;q13q23)	1	partly read	1p32 was already removed by an earlier step
+u3	46,XX,der(2)t(2;12)(q21;q15),der(12)del(12)(q15)	1	converted	2q21 to 2qter is on no derivative
+u4	46,XX,der(15)t(15;17)(q22;q21),der(17)t(17;15)	1	balanced	
+u5	46,XX,der(1)t(1;1)	1	failed	no breakpoints given for t(1;1)

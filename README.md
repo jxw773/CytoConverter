@@ -551,6 +551,14 @@ abnormalities that were not read (`Not read`), those with no known position (`Un
 the reason. A chromosome count that does not match the abnormalities listed, such as `50,XX,+8`, is also reported in
 `Message`; it does not change the status. Everything not read is in the error log too.
 
+A derivative chromosome whose text can be read in more than one way is not guessed: the clone is "partly read", and
+no gains or losses are given for the chromosomes that derivative names. `Message` also says when a translocated piece is
+on no derivative of the karyotype and is therefore counted as lost.
+
+Breakpoints need to be written only once per sample: `der(17)t(15;17)` is read as the partner chromosome of the
+t(15;17) given elsewhere. How other notation is read is listed in
+[tests/fusion_validation/README.md](tests/fusion_validation/README.md).
+
 A status says that the notation was read, not that every coordinate is right.
 
 ## Ploidy Baseline

@@ -262,6 +262,8 @@ check_clone <- function(id, der, fus, junc, notes, gl, errs, karyotype, gene_fus
     count <- suppressWarnings(as.numeric(strsplit(karyotype, ",")[[1]][1]))
     if (!single_clone || is.na(count) || count > 57) {
         r$copynumber <- "not checked (clones, polyploid or unknown material)"
+    } else if (!is.null(errs) && any(errs[, 1] == id & grepl("gains and losses are not given", errs[, 3]))) {
+        r$copynumber <- "not checked (unclear derivative, reported as partly read)"
     } else if (nchar(r$notes) > 0) {
         r$copynumber <- "not checked (abnormality not rebuilt)"
     } else if (nchar(r$gainloss_error) > 0) {
@@ -269,7 +271,8 @@ check_clone <- function(id, der, fus, junc, notes, gl, errs, karyotype, gene_fus
     } else {
         g <- if (!is.null(gl)) gl[gl[["Sample ID"]] == id, , drop = FALSE] else data.frame()
         if (nrow(g) == 0) g <- data.frame(Chr = character(0), Start = numeric(0), End = numeric(0), Type = character(0))
-        iss <- cn_compare(d, g, karyotype)
+        # constitutional changes ("c") are left out of the gains and losses
+        iss <- cn_compare(if (is.null(d)) d else d[!grepl("\\)c$", d$Abnormality), , drop = FALSE], g, karyotype)
         if (length(iss) == 0) r$copynumber <- "pass" else {
             r$copynumber <- "MISMATCH"
             detail <- c(detail, iss)

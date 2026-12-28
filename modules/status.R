@@ -18,6 +18,7 @@
 export("STATUS_LEVELS", "item_problem", "item_unknown", "implied_count", "clone_status", "method_status", "empty_status")
 
 mod_methods <- modules::use('modules/methods.R')
+mod_fusionpaths <- modules::use('modules/fusionpaths.R')
 
 STATUS_LEVELS <- c("converted", "balanced", "unknown material", "normal", "partly read", "failed")
 
@@ -125,6 +126,8 @@ implied_count <- function(items, level) {
     if (any(grepl("\\?|~|inc|or[^a-z]|[0-9]-[0-9]|tas", ab))) return(c(NA_real_, NA_real_))
     listed <- nchar(gsub("[^XY]", "", items[2]))
     n <- 22 * level; sex_in <- 0; sex_lost <- 0; undone <- 0
+    # der(4;5)(p10;q10),der(4;5)(q10;p10) may stand for one 4 and one 5
+    shared <- if (mod_fusionpaths$whole_arm_pair(ab)) 2 else 0
     for (it in ab) {
         copies <- if (grepl("[xX][0-9]+$", it)) as.numeric(sub("^.*[xX]([0-9]+)$", "\\1", it)) else 1
         core <- sub("[xX][0-9]+$", "", it)
@@ -147,7 +150,7 @@ implied_count <- function(items, level) {
         sex_in <- sex_in + sum(chrs %in% c("X", "Y")) * copies
     }
     # 46,X,del(X)(q13): the sex chromosome that is not listed is the del(X)
-    n + c(if (listed >= level) listed - sex_lost else listed, max(listed, min(level, listed + sex_in)) + undone)
+    n + c(if (listed >= level) listed - sex_lost else listed, max(listed, min(level, listed + sex_in)) + undone + shared)
 }
 
 #' Put nucleotide positions and gene names back out of the fields
@@ -179,10 +182,13 @@ drop_positions <- function(items) {
 #' @param bt band table
 #' @param defined see item_problem()
 #' @param check_count FALSE when the count was not written by the user
+#' @param unclear reasons, named by field, for derivatives left out of the
+#'   gains and losses because their text can be read in more than one way
+#' @param remarks further messages that do not change the status
 #' @return one-row data frame: Sample ID, Karyotype, Status, Ploidy, Rows,
 #'   Not read, Unknown material, Message
 clone_status <- function(id, karyotype, items, rows, level, errors, bt, defined = character(0),
-                         check_count = TRUE) {
+                         check_count = TRUE, unclear = character(0), remarks = character(0)) {
     items <- gsub("\\s", "", items)
     # 46XXdel(5)(q13q33): commas left out
     glued <- regmatches(items[1], regexec("^([0-9~-]+(?:<[0-9]+n[+-]?>)?)([XY]+)(.+)$", items[1], perl = TRUE))[[1]]
@@ -194,6 +200,10 @@ clone_status <- function(id, karyotype, items, rows, level, errors, bt, defined 
     has_sex <- length(items) > 1 && grepl("^[XY?]+c?$", items[2])
     ab <- items[-seq_len(min(length(items), if (has_sex) 2 else 1))]
     why <- vapply(ab, item_problem, character(1), bt = bt, defined = defined, USE.NAMES = FALSE)
+    hit <- match(ab, names(unclear))
+    for (k in which(!is.na(hit))) why[k] <- paste0(
+        if (is.na(why[k])) unclear[hit[k]] else why[k], "; gains and losses are not given for chromosome ",
+        paste(unique(regmatches(ab[k], gregexpr("(?<=[(;])([0-9]+|X|Y)(?=[;)])", ab[k], perl = TRUE))[[1]]), collapse = " and "))
     # a plain gain or loss that left no trace in the result
     row_chr <- if (n_rows) sub("^chr", "", as.character(rows[, 1])) else character(0)
     for (k in which(is.na(why) & !item_unknown(ab))) {
@@ -231,7 +241,7 @@ clone_status <- function(id, karyotype, items, rows, level, errors, bt, defined 
     data.frame(`Sample ID` = id, Karyotype = karyotype, Status = status, Ploidy = if (is.na(level)) "" else paste0(level, "n"),
                Rows = n_rows, `Not read` = paste(ab[bad], collapse = ","),
                `Unknown material` = paste(ab[item_unknown(ab) & is.na(why)], collapse = ","),
-               Message = paste(c(msg, errors, notes), collapse = "; "),
+               Message = paste(c(msg, errors, notes, remarks), collapse = "; "),
                check.names = FALSE, stringsAsFactors = FALSE)
 }
 

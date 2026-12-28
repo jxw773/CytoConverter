@@ -56,27 +56,25 @@ Reports go to `results/` (one TSV per corpus and `SUMMARY.md`).
   `der(1;17)`), uncertain bands (`q13-q21`), rings of two chromosomes, and
   karyotype strings that Mitelman truncates.
 
-## Where the gain/loss table disagrees
+## Agreement with the gain/loss table
 
-75 clones have a copy-number mismatch. In the cases below the rebuilt
-chromosomes follow ISCN and the gain/loss engine looks wrong. These are not fixed
-here; they are in the gain/loss engine (`colparser.R` / `gainloss()`).
+No checked clone disagrees. For derivatives with more than one step the gains and losses are taken from the
+rebuilt chromosomes, so for those clones this check cannot find an error in the rebuild itself; the expected
+rows in `tests/regression/gain_loss.tsv` were read from the karyotypes instead.
 
-| karyotype | rebuilt chromosomes say | gain/loss table says |
-|---|---|---|
-| `46,XY,ider(7)(q10)del(7)(q22)` | 7q10->q22 +1, 7q22->qter -1 | 7q22->qter -2 (deletion counted twice), no gain |
-| `47,XX,+der(1;9)(q10;p10)` | 1q +1, 9p +1 (extra chromosome) | also 1p -1 and 9q -1, as if it replaced a 1 and a 9 |
-| `46,XX,der(1)del(1)(q21q23)dup(1)(q25q44)` | 1q21->q23 -1, 1q25->q44 +1 | also 1pter->q21 -1 |
-| `46,XX,der(6)inv(6)(p24q24)del(6)(q15q24)` | 6q15->q24 -1 | also 6p25 and 6q25->qter -1 |
-| `46,XY,ider(21)(q10)dup(21)(q22)` | 21q22 +3 (two arms, two copies each) | 21q22 +1 |
-| `46,XX,t(15;17)(q24;q22),der(16)t(15;16)(q24;q22)t(15;17)` | chr15 balanced | whole chr15 +1 |
-| `45,XX,der(7;9)(q10;q10)t(9;22)(q34;q11)` | 9p -1, 9q34->qter -1 | no change on chr9 |
+How the notation is read where it leaves a choice:
 
-Two disagreements are conventions rather than bugs, for you to decide:
-
-- `dup(1)(q12)` with one band: the paths duplicate band q12 only; the gain/loss
-  table duplicates q12->qter.
-- `dic(1;10)(q10;q24)`: the paths keep the named arm for p10/q10 (1q), as in
-  der(1;7)(q10;p10); the gain/loss table keeps 1p.
-
-The full list with coordinates is in the `detail` column of the reports.
+- **Breakpoints given once.** `der(17)t(15;17)` without breakpoints is the partner chromosome of the t(15;17)
+  written anywhere in the same sample, also as `t(17;15)`. In
+  `der(15)t(15;17)(q22;q21),der(17)t(15;17)del(17)(q21)` the deletion takes away chromosome 17 only: the der(17)
+  keeps 15q22->qter. A second `der(1)t(1;1)` without breakpoints is the other homolog.
+- **`dup(1)(q12)`** gains band 1q12 only. ISCN 2024 writes a duplication within one band as `dup(18)(q23q23)`.
+- **`dic(1;10)(q10;q24)`** keeps 1pter->1q10: a dicentric keeps the centromere side of each break (ISCN 2024
+  5.5.4). ISCN has no example of a dic with q10 on one side only. With p10/q10 on both chromosomes the named arms
+  are kept, as in whole-arm translocations.
+- **A break next to an inversion** at the same band is on the side that still runs to the telomere, as in
+  `der(7)inv(7)(p13q22)del(7)(q22)` (ISCN 2024 5.7).
+- **`del()` after `dup()` or `i()`** removes one copy, as in `der(8;8)(q10;q10)del(8)(q22)` (ISCN 2024 5.5.3).
+- **Unclear derivatives** give no gains or losses for the chromosomes they name, and the clone is "partly read":
+  bands that do not exist, an insertion into a part already removed, one break joined to two places, an
+  isochromosome made after two chromosomes were joined, and a translocation at the band where an idic joins.

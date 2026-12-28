@@ -9,7 +9,7 @@ sexY	45,X,-Y	GRCh38	2n	Loss chrY:0-57227415
 sexT	46,X,t(X;9;22)(q11;q34;q11)	GRCh38	2n		
 example1	45,XY,der(1;19)(q10;p10)	hg19	2n	Loss chr1:0-125000000; Loss chr19:26500000-59128983	
 example2	47,XX,+der(10)t(10;21)(p13;q21)	hg19	2n	Gain chr10:17300000-135534747; Gain chr21:16400000-48129895	
-example3	47,X,+X[30]/48,XX,+7,+9[50]	hg19	2n	Gain chrX:0-155270560; Gain chr7:0-159138663; Gain chr9:0-141213431	the shipped example (cyto_result.txt): the gain of X in the first clone is missing
+example3	47,X,+X[30]/48,XX,+7,+9[50]	hg19	2n	Gain chrX:0-155270560; Gain chr7:0-159138663; Gain chr9:0-141213431	
 p4	92,XXXX	GRCh38	sample		
 p4t	92,XXXX,t(8;14)(q24.1;q32)x2[10]	GRCh38	sample		
 p3	69<3n>,XXY,-5,-7,+10,+17[8]	GRCh38	sample	Loss chr5:0-181538259; Loss chr7:0-159345973; Gain chr10:0-133797422; Gain chr17:0-83257441	
@@ -17,12 +17,29 @@ p3x	68,XX,-X	GRCh38	sample	Loss chrX:0-156040895
 p4d	92<4n>,XXYY,del(5)(q13q33)x2	GRCh38	sample	Loss chr5:67400000-160500000; Loss chr5:67400000-160500000	
 p1	26,X,+14,+21,+Y	GRCh38	sample	Gain chr14:0-107043718; Gain chr21:0-46709983; Gain chrY:0-57227415	
 p2	47,XX,+8	GRCh38	sample	Gain chr8:0-145138636	
-known1	46,XY,ider(7)(q10)del(7)(q22)	GRCh38	2n	Loss chr7:0-60100000; Gain chr7:60100000-98400000; Loss chr7:98400000-159345973	gain/loss engine: ider() counts the deletion twice and misses the gained arm
-known2	47,XX,+der(1;9)(q10;p10)	GRCh38	2n	Gain chr1:123400000-248956422; Gain chr9:0-43000000	gain/loss engine: an added whole-arm der() is counted as replacing both chromosomes
-known3	46,XX,der(1)del(1)(q21q23)dup(1)(q25q44)	GRCh38	2n	Loss chr1:143200000-165500000; Gain chr1:173000000-248956422	gain/loss engine: del() and dup() in one der() lose the part they do not name
-known4	46,XX,der(6)inv(6)(p24q24)del(6)(q15q24)	GRCh38	2n	Loss chr6:87300000-148500000	gain/loss engine: inv() in a der() is counted as a loss outside the inversion
-known5	46,XY,ider(21)(q10)dup(21)(q22)	GRCh38	2n	Loss chr21:0-12000000; Gain chr21:12000000-30200000; Gain chr21:30200000-46709983; Gain chr21:30200000-46709983; Gain chr21:30200000-46709983	gain/loss engine: dup() inside ider() is counted once
-known6	46,XX,t(15;17)(q24;q22),der(16)t(15;16)(q24;q22)t(15;17)	GRCh38	2n	Loss chr16:66600000-90338345; Gain chr17:52100000-83257441	gain/loss engine: a chromosome that passes through a der() is counted as gained
-known7	45,XX,der(7;9)(q10;q10)t(9;22)(q34;q11)	GRCh38	2n	Loss chr7:0-60100000; Loss chr9:0-43000000; Loss chr9:127500000-138394717; Gain chr22:15000000-50818468	gain/loss engine: the t() after a whole-arm der() hides the losses of chromosome 9
-known8	45,XY,-Y	GRCh38	2n	Loss chrY:0-57227415	gain/loss engine: -Y after a full XY is counted as a loss of X
-known9	46,XX,t(X;9;22)(q11;q34;q11)	GRCh38	2n		gain/loss engine: an X in a translocation is counted on top of a full XX
+known1	46,XY,ider(7)(q10)del(7)(q22)	GRCh38	2n	Loss chr7:0-60100000; Gain chr7:60100000-98400000; Loss chr7:98400000-159345973	
+known2	47,XX,+der(1;9)(q10;p10)	GRCh38	2n	Gain chr1:123400000-248956422; Gain chr9:0-43000000	
+known3	46,XX,der(1)del(1)(q21q23)dup(1)(q25q44)	GRCh38	2n	Loss chr1:143200000-165500000; Gain chr1:173000000-248956422	
+known4	46,XX,der(6)inv(6)(p24q24)del(6)(q15q24)	GRCh38	2n	Loss chr6:87300000-148500000	
+known5	46,XY,ider(21)(q10)dup(21)(q22)	GRCh38	2n	Loss chr21:0-12000000; Gain chr21:12000000-30200000; Gain chr21:30200000-46709983; Gain chr21:30200000-46709983; Gain chr21:30200000-46709983	
+known6	46,XX,t(15;17)(q24;q22),der(16)t(15;16)(q24;q22)t(15;17)	GRCh38	2n	Loss chr16:66600000-90338345; Gain chr17:52100000-83257441	
+known7	45,XX,der(7;9)(q10;q10)t(9;22)(q34;q11)	GRCh38	2n	Loss chr7:0-60100000; Loss chr9:0-43000000; Loss chr9:127500000-138394717; Gain chr22:15000000-50818468	
+known8	45,XY,-Y	GRCh38	2n	Loss chrY:0-57227415	
+known9	46,XX,t(X;9;22)(q11;q34;q11)	GRCh38	2n		
+fix1	46,XX,der(15)t(15;17)(q22;q21),der(17)t(15;17)del(17)(q21)	GRCh38	2n		
+fix2	46,XX,der(17)t(15;17),der(15)t(15;17)(q22;q21)	GRCh38	2n		
+fix3	46,XX,der(15)t(15;17)(q22;q21),der(17)t(17;15)	GRCh38	2n		
+fix4	46,XX,der(1)t(1;1)(p31;q32)	GRCh38	2n	Gain chr1:198700000-248956422; Loss chr1:0-84400000	
+fix5	46,XX,der(1)t(1;1)(p31;q32),der(1)t(1;1)	GRCh38	2n		
+fix6	46,X,der(X)t(X;X)(p22;q13)	GRCh38	2n	Gain chrX:68500000-156040895; Loss chrX:0-24900000	
+fix7	46,X,der(X)ins(X;7)(p21;q22q21)	GRCh38	2n	Gain chr7:77900000-107800000	
+fix8	46,XX,+dic(1;10)(q10;q24),-21	GRCh38	2n	Gain chr10:0-95300000; Gain chr1:0-123400000; Loss chr21:0-46709983	
+fix9	46,XY,dup(1)(q12)	GRCh38	2n	Gain chr1:125100000-143200000	
+fix10	47,XY,+der(8)i(8)(q10)del(8)(q24q24)	GRCh38	2n	Gain chr8:116700000-145138636; Gain chr8:45200000-116700000; Gain chr8:45200000-116700000	
+fix11	46,X,t(X;14)(p11;q32),der(21)dup(21)(q21q22)del(21)(q22q22),dup(22)(q11q13)	GRCh38	2n	Gain chr21:15000000-30200000; Gain chr22:15000000-50818468	
+fix12	47,XX,+X,ider(21)(q10)qdp(21)(q11q22)	GRCh38	2n	Gain chr21:12000000-46709983; Gain chr21:12000000-46709983; Gain chr21:12000000-46709983; Gain chr21:12000000-46709983; Gain chr21:12000000-46709983; Gain chr21:12000000-46709983; Gain chr21:12000000-46709983; Gain chrX:0-156040895; Loss chr21:0-12000000	
+fix13	46,XX,der(4;5)(p10;q10)t(5;13)(q13;q14)del(4)(p14),der(4;5)(q10;p10),der(13)t(13;15)(q14;q15),der(15)t(4;15)(p14;q15)	GRCh38	2n	Loss chr5:67400000-181538259	
+fix14	46,XX,ider(7)(p10)inv(7)(p14q22)c	GRCh38	2n		
+fix15	46,XX,der(1)del(1)(p34p22)ins(1;17)(p34;q25q11.2)	GRCh38	2n	Gain chr17:27400000-83257441; Loss chr1:34300000-94300000	
+fix16	46,XX,inv(2)(p13q21),der(2)inv(2)(p13q21)t(2;11)(q21;q13)	GRCh38	2n	Gain chr11:63600000-135086622; Loss chr2:129100000-242193529	
+fix17	46,XX,del(X)(q22)	GRCh38	2n	Loss chrX:99100000-156040895	
