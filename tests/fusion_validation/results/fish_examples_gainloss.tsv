@@ -1,0 +1,13 @@
+Sample ID	Chr	Start	End	Type	Cells Present
+FISH005_1	chr19	0	6900000	Loss	unknown
+FISH007_ish	chr22	19330698	19431733	Loss	unknown
+FISH008_ish	chr7	74027788	74069906	Loss	unknown
+FISH009_ish	chr5	138465478	138469303	Loss	unknown
+FISH010_ish	chrY	2786854	2787682	Gain	unknown
+FISH010_ish	chrY	10300000	10600000	Gain	unknown
+FISH011_ish	chr22	19330698	19431733	Loss	unknown
+FISH015_nucish	chr12	11649673	11895377	Gain	unknown
+FISH015_nucish	chr21	34787800	35049298	Gain	unknown
+FISH016_nucish	chr7	115000000	117700000	Loss	unknown
+FISH017_nucish	chr17	7668401	7687550	Loss	unknown
+FISH020_nucish	chr17	39688083	39728662	Gain	unknown

@@ -1,0 +1,29 @@
+id	karyotype	clone	status	message
+s1	46,XX	1	normal	
+s2	46,XX[20]	1	normal	
+s3	92,XXYY	1	normal	
+s4	46,XX,t(9;22)(q34;q11.2)	1	balanced	
+s5	47,XY,+8	1	converted	
+s6	46,XX,t(9;22)(q34;q11.2)[5]/47,idem,+8[3]	2	converted	
+s7	45,XY,-Y	1	converted	
+s8	45,X,-Y	1	converted	
+s9	48,XX,+7,+9,+11,+13[cp5]	1	converted	
+s10	del(5)(q13q33),+8	1	converted	
+s11	49,XY,+3mar,~14dmin[15]	1	unknown material	
+s12	46,XX,add(5)(q31),del(7)(q22)	1	converted	
+s13	46,XX,dle(5)(q13q33)	1	failed	'dle' is not an ISCN symbol
+s14	46,XX,del(5)(q13q33	1	failed	a bracket is not closed
+s15	47,XX,trisomy 8	1	failed	not ISCN notation
+s16	46,XX,del(25)(q13)	1	failed	there is no chromosome 25
+s17	46,XX,del(5)(q99)	1	failed	not in the band table
+s18	46,XX,del(5)	1	failed	no breakpoints given
+s19	46,XX,i(17)	1	failed	no breakpoints given
+s20	46,XX,dle(5)(q13q33),+8	1	partly read	'dle' is not an ISCN symbol
+s21	46,XX,del(5)(q13;q33)	1	partly read	2 breakpoint groups for 1 chromosome
+s22	46XXdel(5)(q13q33)	1	partly read	commas are missing
+s23	47,XX,del(9)(p21)x2,t(12;21)(p13;q22)+del(21)(q22)	1	partly read	a comma is missing before +
+s24	50,XX,+8	1	converted	the count is 50 but the abnormalities listed add up to 47
+s25	46,XX,+8	1	converted	add up to 47
+s26		1	failed	no karyotype given
+s27	46,XX,t(6;7)(q21;q32.1)(108,985,886;128,310,022)	1	balanced	
+s28	46,XX,der(9)(9pter->9q34.3::5q34->5q35.1)	1	converted	

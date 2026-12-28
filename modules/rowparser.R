@@ -75,6 +75,11 @@ rowparse <- function(
         count_fusions
 ) {
 
+    # id and karyotype of this clone, the first two columns of an error log row
+    log_row <- as.character(unlist(Con_data))[1:2]
+    # whole chromosome sets added to (or taken from) 2n to reach the count
+    sets_added <- 0
+
     sample_table <- matrix(ncol = 4, nrow = 0)
     colnames(sample_table) <- c("Chr", "Start", "End", "Type")
 
@@ -195,7 +200,7 @@ rowparse <- function(
                 xcount=1
               }
             }
-            Dump_table <- rbind(Dump_table, c(Con_data[1], "Warning in ambiguous sex chromosome count. Default of XX set"))
+            Dump_table <- rbind(Dump_table, c(log_row, "Warning in ambiguous sex chromosome count. Default of XX set"))
             
           }
         }  else {
@@ -217,11 +222,11 @@ rowparse <- function(
             {
               xcount=1
               ycount=1
-              Dump_table <- rbind(Dump_table, c(Con_data[1], "Warning in ambiguous sex chromosome count. Default of XY set"))
+              Dump_table <- rbind(Dump_table, c(log_row, "Warning in ambiguous sex chromosome count. Default of XY set"))
               
             }else{
               xcount=2
-              Dump_table <- rbind(Dump_table, c(Con_data[1], "Warning in ambiguous sex chromosome count. Default of XX set"))
+              Dump_table <- rbind(Dump_table, c(log_row, "Warning in ambiguous sex chromosome count. Default of XX set"))
               
             }
           }
@@ -316,7 +321,7 @@ rowparse <- function(
                 })
          
          if (is.character(miniverter_data)) {
-           Dump_table <- rbind(Dump_table, c(Con_data[1], miniverter_data))
+           Dump_table <- rbind(Dump_table, c(log_row, miniverter_data))
            
          }else if (is.null(miniverter_data)) {
            
@@ -324,7 +329,7 @@ rowparse <- function(
            Dump_table <- rbind(
              Dump_table,
              c(
-               Con_data[1],
+               log_row,
                "Error in more than one band associated with a chromosome in a translocation"
              )
            )
@@ -464,7 +469,7 @@ rowparse <- function(
       if (any(is.na(val)))
       {
         Dump_table <-
-          rbind(Dump_table, c(as.vector(Con_data[1]), "Error in unclear chrom number"))
+          rbind(Dump_table, c(log_row, "Error in unclear chrom number"))
       } else
       {
         idealval = 46 + addtot - deltot- xcount - ycount -(xadd+yadd-xdel-ydel)
@@ -485,6 +490,7 @@ rowparse <- function(
         val_divider_2=diffval/23
         val_temp=0
         
+        rows_before_sets <- nrow(sample_table)
         if (!is.null(val_remainder))
         {
           if (any(val_remainder == 0))
@@ -728,7 +734,7 @@ rowparse <- function(
             Dump_table <-
               rbind(Dump_table,
                     c(
-                      as.vector(Con_data[1]),
+                      log_row,
                       "Warning in some chromosomes unaccounted for"
                     ))
             debug_print(c("unaccounted", Cyto_sample))
@@ -840,7 +846,7 @@ rowparse <- function(
             Dump_table <-
               rbind(Dump_table,
                     c(
-                      as.vector(Con_data[1]),
+                      log_row,
                       "Warning in some chromosomes unaccounted for"
                     ))
             debug_print(c("unaccounted", Cyto_sample))
@@ -878,7 +884,7 @@ rowparse <- function(
             Dump_table <-
               rbind(Dump_table,
                     c(
-                      as.vector(Con_data[1]),
+                      log_row,
                       "Warning in some chromosomes unaccounted for"
                     ))
             debug_print(c("unaccounted", Cyto_sample))
@@ -889,6 +895,11 @@ rowparse <- function(
           
           
         }
+      }
+      if (exists("rows_before_sets", inherits = FALSE) && nrow(sample_table) > rows_before_sets) {
+        set_rows <- sample_table[(rows_before_sets + 1):nrow(sample_table), , drop = FALSE]
+        set_rows <- set_rows[set_rows[, 1] == "chr1", , drop = FALSE]
+        sets_added <- sum(set_rows[, 4] == "Gain") - sum(set_rows[, 4] == "Loss")
       }
       ##Deal with sex chromosomes here
       #remember to deal with 46,xxx
@@ -1431,9 +1442,9 @@ rowparse <- function(
         
         if(count_fusions==F)
         {
-          return(list(sorted_sample_table, Dump_table, transloctable,NULL))
+          return(list(sorted_sample_table, Dump_table, transloctable, NULL, sets_added))
         }else{
-          return(list(sorted_sample_table, Dump_table, transloctable,sorted_sample_fusion_table))
+          return(list(sorted_sample_table, Dump_table, transloctable, sorted_sample_fusion_table, sets_added))
           
         }
     }

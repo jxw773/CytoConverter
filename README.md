@@ -15,6 +15,9 @@ Cytogenetic nomenclature is used to describe chromosomal aberrations (or lack th
 - [Code Structure](#code-structure)
 - [Fusion Capabilities](#fusion-capabilities)
 - [Visualization Functions](#visualization-functions)
+- [Reading Status](#reading-status)
+- [Ploidy Baseline](#ploidy-baseline)
+- [Tests](#tests)
 - [Additional Information](#additional-information)
 - [Documentation](#documentation)
 
@@ -86,6 +89,10 @@ Run CytoConverter with the wrapper script using the following command:
 - **output**: Output file containing genomic coordinates and indications of gain or loss for all samples.
 - **log**: Log file containing any warnings or errors encountered during processing.
 
+- **ploidy** (optional): `2n` (default) or `sample`, see [Ploidy Baseline](#ploidy-baseline).
+
+Every run also writes `<output>_status.tsv`, see [Reading Status](#reading-status).
+
 The wrapper splits the input and runs `main.R` on each piece for gains and losses only. For every other
 option, run `main.R` directly (`Rscript main.R --help` lists them all):
 
@@ -101,6 +108,7 @@ option, run `main.R` directly (`Rscript main.R --help` lists them all):
 | `-d`, `--ideogram`, `-v`, `--view` | ideograms of each clone `<output>_ideograms.pdf` (views involved, derivatives, full) |
 | `--highlight`, `--highlight-filter` | part (default), part_group or none, and which parts (default: every altered part): colour the fusion graph, ideograms and cohort ideogram by the altered parts of each rebuilt chromosome (see [Highlighting Altered Parts](#highlighting-altered-parts)) |
 | `--cohort-ideogram`, `--cohort-fusions`, `--chromosome-pictures` | cohort ideogram and chromosome pictures (see [Fusion Tags](#fusion-tags)) |
+| `-p`, `--ploidy` | 2n (default) or sample: what gains and losses are counted against (see [Ploidy Baseline](#ploidy-baseline)) |
 | `-m`, `--mixed` | auto (default), yes or no: run each technique of a mixed result (karyotype, ish, arr, rsa, ogm, seq) with its own parser; writes `<output>_methods.tsv` and, for FISH, `<output>_fish.tsv` |
 | `-s`, `--segments` | auto (default), yes or no: run abnormalities written without a chromosome count, e.g. `del(5)(q13q33)`, on a nominal 46,XX/XY |
 | `-r`, `--band-range` | first (default) or second: which end of a band range written with a dash, e.g. `q21-32`, to use |
@@ -255,8 +263,10 @@ The code is split into "modules" (loaded with `modules::use`) and stand-alone sc
   └───┬──────────────┘    └───────────────┘   └───────────────────────────────────┘
       ▼
   utils.R  positionSorter()  mergeIntOverlap()  detectAdd()
+      ▼
+  ploidy.R  own_ploidy_rows()   (ploidy_baseline = "sample")
 
-  Result list: Result, Error_log, Fusion_table, Derivative_table, Fusion_junctions,
+  Result list: Result, Error_log, Status_table (status.R), Fusion_table, Derivative_table, Fusion_junctions,
                Fusion_notes, Breakpoint_table, Alteration_table, Method_table,
                Fish_table, Tag_rules
       │
@@ -523,13 +533,53 @@ hg17 has no gene coordinate table yet, so genes are placed at their HGNC cytoban
 Rebuild the gene tables with `python3 tools/build_gene_tables.py <download_dir>` (sources are listed in the script).
 Probes that cannot be resolved are reported in the error log.
 
+## Reading Status
+
+Every clone gets a status, in `<output>_status.tsv`, in `result$Status_table` and on the web app's Main Page:
+
+| Status | Meaning |
+|---|---|
+| converted | every abnormality was read, and there are gains or losses |
+| balanced | abnormalities were read, and none gains or loses material |
+| unknown material | nothing could be placed, but there is a marker, add() or "?" |
+| normal | no abnormality is listed |
+| partly read | some abnormalities were not read, or may have been misread |
+| failed | nothing could be read |
+
+The other columns give the ploidy level, the number of gain and loss rows (against the clone's own ploidy), the
+abnormalities that were not read (`Not read`), those with no known position (`Unknown material`), and a `Message` with
+the reason. A chromosome count that does not match the abnormalities listed, such as `50,XX,+8`, is also reported in
+`Message`; it does not change the status. Everything not read is in the error log too.
+
+A status says that the notation was read, not that every coordinate is right.
+
+## Ploidy Baseline
+
+By default gains and losses are counted against 2n, so every chromosome of `92,XXXX` is gained twice. With
+`--ploidy sample` (`ploidy_baseline = "sample"`, or "Gains and losses against" in the web app) they are counted against
+the clone's own ploidy, which is how the ISCN writes them: `92,XXXX` has no gains, and `69<3n>,XXY,-5` has one loss of
+chromosome 5. The level is the one written (`<3n>`), else it is worked out from the chromosome count. Clones at 2n are
+the same either way. Arrays and FISH stay against 2n.
+
+## Tests
+
+```bash
+Rscript tests/run_tests.R            # everything, about a minute on four cores
+Rscript tests/run_tests.R --quick    # without the Mitelman corpora
+Rscript tests/run_tests.R --update   # accept the corpora's new results after an intended change
+```
+
+The run stops with exit status 1 when a test fails, and GitHub runs it on every push and pull request. Add a karyotype
+to `tests/regression/gain_loss.tsv` (the rows it must give) or `tests/regression/status.tsv`. A reason in the `known`
+column of `gain_loss.tsv` marks a wrong result that is not fixed yet: it is listed but does not fail the run.
+
 ## Additional Information
 
 Builds are at 850 resolution and provided for human genome builds GRCh38, hg19, hg18, and hg17.
 If desired, the user can supply their own list of cytobands to process as CytoConverter uses the 
 bands at 850 resolution for build GRCh38 as default.
 
-The function CytoConverter returns a list: `Result` (gains and losses), `Error_log` (errors and warnings), and,
+The function CytoConverter returns a list: `Result` (gains and losses), `Error_log` (errors and warnings), `Status_table` (one status per clone), and,
 depending on the options, the fusion tables above, `Method_table` and `Fish_table` (mixed-method results) and
 `Tag_rules`. The main parameters are below; the roxygen block of `CytoConverter()` in `modules/cytoconverter.R`
 documents them all.
@@ -541,6 +591,7 @@ documents them all.
 - **guess** - guess ambiguous regions (default: FALSE; main.R uses TRUE)
 - **mixed_methods**, **segments** - "auto" (default), TRUE or FALSE; see the main.R `--mixed` and `--segments` options
 - **band_range** - "first" (default) or "second"
+- **ploidy_baseline** - "2n" (default) or "sample"
 - **tag_rules**, **gene_list**, **probe_list** - your own fusion tag rules and FISH lists
 
 ```r
