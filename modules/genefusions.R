@@ -5,7 +5,7 @@
 #' read the result and do not change it.
 #'
 #' \itemize{
-#'   \item \code{genes_by_region()}: the cancer genes inside each gained or lost region
+#'   \item \code{genes_by_region()}: the genes inside each gained or lost region
 #'   \item \code{likely_fusions()}: the gene fusion each rearrangement most likely
 #'         makes, e.g. BCR::ABL1 for t(9;22)(q34;q11.2)
 #'   \item \code{fusion_frequency()}: how many samples have each fusion, most frequent first
@@ -20,11 +20,8 @@
 #' \itemize{
 #'   \item Builds/genes/fusion_breakpoints.txt: fusions by breakpoint bands with the
 #'         number of publications, from the Mitelman Database (tools/build_fusion_table.py)
-#'   \item Builds/genes/cancer_genes.txt: cancer genes with their role (oncogene, tsg,
-#'         both, fusion or none) and the public sources that name them
-#'         (tools/build_cancer_genes.py)
-#'   \item Builds/genes/genes_<build>*.txt.gz: gene coordinates of the public
-#'         annotations (list_annotations(); tools/build_gene_tables.py)
+#'   \item Builds/genes/genes_<build>*.txt.gz: genes of the public annotations, with
+#'         HGNC (HUGO) symbols (list_annotations(); tools/build_gene_tables.py)
 #' }
 
 mod_fish <- modules::use('modules/fishparser.R')
@@ -78,33 +75,65 @@ hgnc_band <- function(symbols) {
     band
 }
 
-#' Cancer genes with their coordinates in a build
+#' Protein-coding genes of the chosen annotation
+#'
+#' A build without an annotation (hg17, added builds) gets the HGNC genes placed at
+#' their bands.
 #'
 #' @param build build name (GRCh38, hg19, hg18, hg17) or cytoBand file
-#' @param genes NULL for the shipped list, or your own: a file or data frame with
-#'   the column symbol, and optionally role (oncogene, tsg, both or fusion) and
-#'   chr, start, end in the coordinates of build
-#' @param genes_mode "append" (default) adds your genes to the shipped list, a row
-#'   replacing the gene of the same symbol; "replace" uses your genes alone
 #' @param annotation,gene_list,gene_list_mode see use_annotation()
-#' @return data frame with symbol, role, chr, start, end. Genes without
-#'   coordinates in the annotation are placed at their band; genes that cannot be
-#'   placed are left out with a warning
-cancer_genes <- function(build = "GRCh38", genes = NULL, genes_mode = c("append", "replace"),
-                         annotation = "refgene", gene_list = NULL, gene_list_mode = "append") {
-    genes_mode <- match.arg(genes_mode)
+#' @return data frame with symbol, chr, start, end. All genes of your own gene_list
+#'   are kept, whatever their type
+annotation_genes <- function(build = "GRCh38", annotation = "refgene", gene_list = NULL, gene_list_mode = "append") {
     use_annotation(build, annotation, gene_list, gene_list_mode)
-    shipped <- read_gene_file("Builds/genes/cancer_genes.txt")
-    wanted <- c("symbol", "role", "chr", "start", "end")
-    shipped[c("chr", "start", "end")] <- NA_character_
-    if (is.null(genes)) {
-        genes <- shipped[wanted]
-    } else {
-        genes <- mod_fish$read_user_table(genes, "symbol", list(role = "", chr = NA, start = NA, end = NA))[wanted]
-        genes$symbol <- trimws(genes$symbol)
-        if (genes_mode == "append")
-            genes <- rbind(genes, shipped[!toupper(shipped$symbol) %in% toupper(genes$symbol), wanted])
+    tab <- mod_fish$load_gene_table(build)
+    if (!annotation_shipped(build) && !(!is.null(gene_list) && gene_list_mode == "replace")) {
+        tab <- rbind(genes_by_band(build, skip = tab$symbol), tab[c("symbol", "chr", "start", "end", "type")])
     }
+    tab <- tab[tab$type != "other", c("symbol", "chr", "start", "end")]
+    tab$start <- as.numeric(tab$start); tab$end <- as.numeric(tab$end)
+    tab <- tab[order(tab$chr, tab$start), ]
+    rownames(tab) <- NULL
+    tab
+}
+
+#' Is a gene annotation shipped for a build?
+#'
+#' @param build build name or cytoBand file
+#' @return TRUE or FALSE
+annotation_shipped <- function(build) nrow(mod_fish$list_annotations(build)) > 0
+
+#' Protein-coding genes placed at their HGNC bands
+#'
+#' @param build build name or cytoBand file
+#' @param skip symbols to leave out
+#' @return data frame with symbol, chr, start, end, type
+genes_by_band <- function(build, skip = NULL) {
+    tab <- mod_fish$read_fish_file("genes_GRCh38.txt.gz")
+    tab <- tab[tab$type == "protein_coding" & nzchar(tab$band) & !toupper(tab$symbol) %in% toupper(skip), ]
+    cyto <- mod_fish$load_cytobands(build)
+    bands <- unique(tab$band)
+    place <- do.call(rbind, lapply(bands, function(b) {
+        loc <- mod_fish$split_location(b)
+        coords <- if (!is.null(loc)) mod_fish$band_to_coords(loc$chr, loc$band, cyto)
+        if (is.null(coords)) c(NA, NA) else as.numeric(coords)
+    }))
+    at <- match(tab$band, bands)
+    tab$start <- place[at, 1]; tab$end <- place[at, 2]
+    tab[!is.na(tab$start), c("symbol", "chr", "start", "end", "type")]
+}
+
+#' Your own cancer genes with their coordinates in a build
+#'
+#' @param genes a file or data frame with the column symbol, and optionally role
+#'   (oncogene, tsg, both or fusion) and chr, start, end in the coordinates of build
+#' @param build build name (GRCh38, hg19, hg18, hg17) or cytoBand file
+#' @return data frame with symbol, role, chr, start, end. Genes without coordinates
+#'   of their own take those of the annotation in use, else their HGNC band; genes
+#'   that cannot be placed are left out with a warning
+cancer_genes <- function(genes, build = "GRCh38") {
+    genes <- mod_fish$read_user_table(genes, "symbol", list(role = "", chr = NA, start = NA, end = NA))
+    genes$symbol <- trimws(genes$symbol)
     genes$role[is.na(genes$role)] <- ""
     genes$role <- tolower(trimws(genes$role))
     genes <- genes[!duplicated(toupper(genes$symbol)) & nzchar(genes$symbol), ]
@@ -124,67 +153,57 @@ cancer_genes <- function(build = "GRCh38", genes = NULL, genes_mode = c("append"
     found <- !vapply(place, is.null, logical(1))
     if (any(!found)) warning("no position in ", build, " for: ", paste(genes$symbol[!found], collapse = ", "))
     place <- place[found]
-    data.frame(symbol = genes$symbol[found], role = genes$role[found],
-               chr = vapply(place, function(p) p$chr, ""),
-               start = vapply(place, function(p) as.numeric(p$start), 0),
-               end = vapply(place, function(p) as.numeric(p$end), 0), stringsAsFactors = FALSE)
+    out <- data.frame(symbol = genes$symbol[found], role = genes$role[found],
+                      chr = vapply(place, function(p) p$chr, ""),
+                      start = vapply(place, function(p) as.numeric(p$start), 0),
+                      end = vapply(place, function(p) as.numeric(p$end), 0), stringsAsFactors = FALSE)
+    out[order(out$chr, out$start), ]
 }
 
 #' Genes in each gained or lost region
 #'
+#' Lists the protein-coding genes of a public annotation, with HGNC (HUGO) symbols.
 #' A gene is listed when any part of it overlaps the region. Region ends are band
 #' borders, so genes near an end are less certain than genes in the middle.
 #'
 #' @param result list returned by CytoConverter(), or its Result table
 #' @param build build the result was made with
-#' @param genes,genes_mode your own cancer genes, see cancer_genes()
 #' @param annotation,gene_list,gene_list_mode see use_annotation()
-#' @param all_genes TRUE also lists every protein-coding gene of the annotation in
-#'   the region (and every gene of your own gene_list)
+#' @param cancer your own cancer genes, see cancer_genes(), or NULL. No cancer gene
+#'   list is shipped
 #' @return data frame with one row per row of the Result table, its columns, and
 #'   \itemize{
-#'     \item Cancer_genes: number of cancer genes in the region
-#'     \item Matching_genes: genes whose role fits the change (oncogenes in a
-#'           gain, tumour suppressors in a loss)
-#'     \item Other_genes: the other cancer genes in the region
-#'     \item Gene_count, Genes: with all_genes, the number and names of the genes
+#'     \item Gene_count, Genes: number and names of the genes, in chromosome order
+#'     \item with cancer: Cancer_genes, the number of your genes in the region;
+#'           Matching_genes, those whose role fits the change (oncogenes in a gain,
+#'           tumour suppressors in a loss); Other_genes, the rest
 #'   }
-genes_by_region <- function(result, build = "GRCh38", genes = NULL, genes_mode = c("append", "replace"),
-                            annotation = "refgene", gene_list = NULL, gene_list_mode = "append", all_genes = FALSE) {
+genes_by_region <- function(result, build = "GRCh38", annotation = "refgene", gene_list = NULL,
+                            gene_list_mode = "append", cancer = NULL) {
     tab <- if (is.list(result) && !is.data.frame(result)) result$Result else result
     tab <- as.data.frame(tab, stringsAsFactors = FALSE)
     tab[] <- lapply(tab, as.character)
-    cg <- cancer_genes(build, genes, match.arg(genes_mode), annotation, gene_list, gene_list_mode)
-    cg <- cg[order(cg$chr, cg$start), ]
-    every <- NULL
-    if (all_genes) {
-        every <- mod_fish$load_gene_table(build)
-        if (is.null(every)) stop("no gene annotation for ", build, ": give your own gene list")
-        every <- every[every$type != "other", ]
-        every$start <- as.numeric(every$start); every$end <- as.numeric(every$end)
-        every <- every[order(every$chr, every$start), ]
-    }
+    genes <- annotation_genes(build, annotation, gene_list, gene_list_mode)
+    if (!is.null(cancer)) cancer <- cancer_genes(cancer, build)
 
     # large cohorts repeat the same regions, so look each one up once
     key <- paste(tab$Chr, tab$Start, tab$End, tab$Type, sep = "\t")
     first <- which(!duplicated(key))
-    looked_up <- lapply(first, function(i) {
-        start <- as.numeric(tab$Start[i]); end <- as.numeric(tab$End[i])
-        within <- function(g) g[g$chr == tab$Chr[i] & g$start < end & g$end > start, ]
-        inside <- within(cg)
-        fits <- inside$role == "both" | inside$role == if (grepl("^gain", tab$Type[i], ignore.case = TRUE)) "oncogene" else "tsg"
-        names <- if (all_genes) unique(within(every)$symbol)
-        list(n = nrow(inside), fits = paste(inside$symbol[fits], collapse = ","),
-             other = paste(inside$symbol[!fits], collapse = ","),
-             count = length(names), names = paste(names, collapse = ","))
-    })
     at <- match(key, key[first])
-    tab$Cancer_genes <- vapply(looked_up, function(x) x$n, 0L)[at]
-    tab$Matching_genes <- vapply(looked_up, function(x) x$fits, "")[at]
-    tab$Other_genes <- vapply(looked_up, function(x) x$other, "")[at]
-    if (all_genes) {
-        tab$Gene_count <- vapply(looked_up, function(x) x$count, 0L)[at]
-        tab$Genes <- vapply(looked_up, function(x) x$names, "")[at]
+    listed <- function(x) paste(x, collapse = ",")
+    within <- function(g, i) g[g$chr == tab$Chr[i] & g$start < as.numeric(tab$End[i]) & g$end > as.numeric(tab$Start[i]), ]
+    found <- lapply(first, function(i) unique(within(genes, i)$symbol))
+    tab$Gene_count <- lengths(found)[at]
+    tab$Genes <- vapply(found, listed, "")[at]
+    if (!is.null(cancer)) {
+        own <- lapply(first, function(i) {
+            inside <- within(cancer, i)
+            role <- if (grepl("^gain", tab$Type[i], ignore.case = TRUE)) "oncogene" else "tsg"
+            split(inside$symbol, factor(inside$role %in% c("both", role), c(TRUE, FALSE)))
+        })
+        tab$Cancer_genes <- vapply(own, function(x) sum(lengths(x)), 0L)[at]
+        tab$Matching_genes <- vapply(own, function(x) listed(x[["TRUE"]]), "")[at]
+        tab$Other_genes <- vapply(own, function(x) listed(x[["FALSE"]]), "")[at]
     }
     rownames(tab) <- NULL
     tab
@@ -547,8 +566,7 @@ fusion_frequency <- function(result, by = c("fusion", "breakpoint"), samples = N
 #' @param build build the result was made with
 #' @param samples the sample ids of the input, see fusion_frequency()
 #' @param min_reports,fusions see likely_fusions()
-#' @param ... genes, genes_mode, annotation, gene_list, gene_list_mode and
-#'   all_genes, see genes_by_region()
+#' @param ... annotation, gene_list, gene_list_mode and cancer, see genes_by_region()
 #' @return list with Genes, Likely_fusions and Fusion_frequency
 #' @examples
 #' \dontrun{

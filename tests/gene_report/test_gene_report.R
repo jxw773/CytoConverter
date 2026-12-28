@@ -48,52 +48,53 @@ check("unnamed = none keeps named fusions only",
 by_band <- gf$fusion_frequency(result, by = "breakpoint", samples = input[, 1])
 check("by breakpoint, both t(11;19) share a row", by_band$Samples[by_band$Breakpoints == "11q23::19p13"] == 2)
 
+has <- function(genes, symbol) grepl(paste0("(^|,)", symbol, "(,|$)"), genes)
+region <- function(tab, id, chr) tab[tab[["Sample ID"]] == id & tab$Chr == chr, ]
 genes <- report$Genes
-row <- genes[genes[["Sample ID"]] == "A_2" & genes$Chr == "chr8", ]
 check("one row per gained or lost region", nrow(genes) == nrow(result$Result))
-check("MYC matches a gain of chromosome 8", grepl("(^|,)MYC(,|$)", row$Matching_genes))
-row <- genes[genes[["Sample ID"]] == "H_1", ]
-check("CDKN2A matches a loss of 9p21", grepl("(^|,)CDKN2A(,|$)", row$Matching_genes))
-mine <- data.frame(symbol = c("MYC", "MYGENE"), role = c("tsg", "oncogene"), chr = c("", "8"),
-                   start = c("", "1000"), end = c("", "2000"))
-own <- gf$genes_by_region(result, genes = mine, genes_mode = "replace")
-own <- own[own$Cancer_genes > 0, ]
-check("own cancer genes alone, one with its own position",
-      nrow(own) == 1 && own$Matching_genes == "MYGENE" && own$Other_genes == "MYC")
-own <- gf$genes_by_region(result, genes = mine)
-own <- own[own[["Sample ID"]] == "A_2" & own$Chr == "chr8", ]
-check("own cancer genes added, with my role for a listed gene",
-      own$Cancer_genes == genes$Cancer_genes[genes[["Sample ID"]] == "A_2" & genes$Chr == "chr8"] + 1 &&
-          grepl("(^|,)MYC(,|$)", own$Other_genes))
+check("no cancer gene columns without your own list", !"Cancer_genes" %in% names(genes))
+check("MYC is in a gain of chromosome 8", has(region(genes, "A_2", "chr8")$Genes, "MYC"))
+loss <- region(genes, "H_1", "chr9")
+check("CDKN2A and IFNB1 are in a loss of 9p21, JAK2 is not",
+      has(loss$Genes, "CDKN2A") && has(loss$Genes, "IFNB1") && !has(loss$Genes, "JAK2"))
+check("non-coding genes are left out", !has(loss$Genes, "CDKN2B-AS1"))
+
+# your own lists
+cancer <- data.frame(symbol = c("MYC", "RUNX1T1", "MYGENE"), role = c("oncogene", "", "tsg"), chr = c("", "", "8"),
+                     start = c("", "", "1000"), end = c("", "", "2000"))
+own <- region(gf$genes_by_region(result, cancer = cancer), "A_2", "chr8")
+check("own cancer genes: role that fits, others, and own position",
+      own$Cancer_genes == 3 && own$Matching_genes == "MYC" && own$Other_genes == "MYGENE,RUNX1T1")
+mine <- data.frame(symbol = "MINE", chr = "chr9", start = 21e6, end = 21.1e6)
+own <- region(gf$genes_by_region(result, gene_list = mine), "H_1", "chr9")
+check("own gene list is added to the annotation", has(own$Genes, "MINE") && own$Gene_count == loss$Gene_count + 1)
+own <- gf$genes_by_region(result, gene_list = mine, gene_list_mode = "replace")
+check("own gene list in place of the annotation", identical(unique(own$Genes[own$Gene_count > 0]), "MINE"))
 
 # public annotations by build
 shipped <- gf$list_annotations()
-check("GRCh38 and hg19 have several annotations, hg17 has none",
-      all(c("refgene", "refseq", "gencode") %in% shipped$annotation[shipped$build == "GRCh38"]) &&
+check("annotations shipped for each build",
+      setequal(shipped$annotation[shipped$build == "GRCh38"], c("refgene", "refseq", "gencode")) &&
           setequal(shipped$annotation[shipped$build == "hg19"], c("refgene", "refseq", "gencode", "ucsc")) &&
           setequal(shipped$annotation[shipped$build == "hg18"], c("refgene", "ucsc")) && !"hg17" %in% shipped$build)
-cancer <- nrow(read.delim("Builds/genes/cancer_genes.txt"))
-abl1 <- list()
+starts <- c()
 for (i in seq_len(nrow(shipped))) {
     b <- shipped$build[i]; a <- shipped$annotation[i]
-    cg <- gf$cancer_genes(b, annotation = a)
-    abl1[[paste(b, a)]] <- cg[cg$symbol == "ABL1", ]
-    check(paste("every cancer gene has a position:", b, a), nrow(cg) == cancer)
+    g <- gf$annotation_genes(b, annotation = a)
+    starts[paste(b, a)] <- g$start[g$symbol == "ABL1"]
+    check(paste("18,000 to 22,000 coding genes with current HGNC names:", b, a),
+          nrow(g) > 18000 && nrow(g) < 22000 && all(c("KMT2A", "NSD2", "TP53") %in% g$symbol) && !"MLL" %in% g$symbol)
 }
-check("every cancer gene has a position by band: hg17", nrow(gf$cancer_genes("hg17")) == cancer)
-starts <- vapply(abl1, function(x) x$start, 0)
 check("ABL1 starts within 2 kb in every annotation of a build, and differs between builds",
       all(tapply(starts, sub(" .*", "", names(starts)), function(x) diff(range(x))) < 2000) &&
           abs(starts[["GRCh38 refgene"]] - starts[["hg19 refgene"]]) > 1e6)
 check("an annotation that a build lacks stops with a message",
-      grepl("use refgene, ucsc", tryCatch(gf$cancer_genes("hg18", annotation = "refseq"), error = conditionMessage)))
-
-every <- gf$genes_by_region(result, all_genes = TRUE, annotation = "gencode")
-loss <- every[every[["Sample ID"]] == "H_1", ]
-check("all_genes lists genes that are not cancer genes", loss$Gene_count > 20 && grepl("(^|,)IFNB1(,|$)", loss$Genes))
-list_only <- gf$genes_by_region(result, all_genes = TRUE, gene_list_mode = "replace",
-                                gene_list = data.frame(symbol = "MINE", chr = "chr9", start = 21e6, end = 21.1e6))
-check("own gene list in place of the annotation", identical(unique(list_only$Genes[list_only$Gene_count > 0]), "MINE"))
+      grepl("use refgene, ucsc", tryCatch(gf$annotation_genes("hg18", "refseq"), error = conditionMessage)))
+g <- gf$annotation_genes("hg17")
+check("hg17 has no annotation, so HGNC genes are placed by band",
+      nrow(g) > 17000 && identical(g$chr[g$symbol == "ABL1"], "chr9"))
+g <- gf$annotation_genes("hg17", gene_list = mine)
+check("hg17 takes an own gene list too", "MINE" %in% g$symbol && nrow(g) > 17000)
 
 invisible(utils::capture.output(suppressWarnings(
     normal <- cc$CytoConverter(input[input[, 1] == "F", , drop = FALSE], constitutional = FALSE, guess = TRUE,

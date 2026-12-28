@@ -101,7 +101,7 @@ option, run `main.R` directly (`Rscript main.R --help` lists them all):
 | `-d`, `--ideogram`, `-v`, `--view` | ideograms of each clone `<output>_ideograms.pdf` (views involved, derivatives, full) |
 | `--highlight`, `--highlight-filter` | part (default), part_group or none, and which parts (default: every altered part): colour the fusion graph, ideograms and cohort ideogram by the altered parts of each rebuilt chromosome (see [Highlighting Altered Parts](#highlighting-altered-parts)) |
 | `--cohort-ideogram`, `--cohort-fusions`, `--chromosome-pictures` | cohort ideogram and chromosome pictures (see [Fusion Tags](#fusion-tags)) |
-| `--gene-report`, `--cancer-genes`, `--all-genes` | cancer genes in each gained or lost region (`<output>_genes.tsv`) and the likely gene fusion of each rearrangement (`<output>_likely_fusions.tsv`), see [Genes and Likely Fusions](#genes-and-likely-fusions) |
+| `--gene-report`, `--cancer-genes` | genes in each gained or lost region (`<output>_genes.tsv`) and the likely gene fusion of each rearrangement (`<output>_likely_fusions.tsv`), see [Genes and Likely Fusions](#genes-and-likely-fusions) |
 | `--annotation`, `--list-annotations` | public gene annotation that gives gene coordinates: refgene (default), refseq, gencode or ucsc, by build (see [Gene annotations](#gene-annotations)) |
 | `--fusion-frequency`, `--fusion-frequency-by` | how many samples have each fusion, most frequent first (`<output>_fusion_frequency.tsv`) |
 | `-m`, `--mixed` | auto (default), yes or no: run each technique of a mixed result (karyotype, ish, arr, rsa, ogm, seq) with its own parser; writes `<output>_methods.tsv` and, for FISH, `<output>_fish.tsv` |
@@ -192,7 +192,7 @@ The code is split into "modules" (loaded with `modules::use`) and stand-alone sc
   (`build_sample()`), from which come the Fusion_table, Derivative_table, Fusion_junctions and Breakpoint_table, and
   gains and losses for fields the gain/loss engine cannot parse (`gainloss_from_derivatives()`).
 - **fusiontags.R**: the faceted fusion tags (rules, validation, `Tags` column, lookup document).
-- **genefusions.R**: cancer genes in gained and lost regions, likely gene fusions and their frequencies (stand-alone; reads the result list).
+- **genefusions.R**: genes in gained and lost regions, likely gene fusions and their frequencies (stand-alone; reads the result list).
 - **fishparser.R**: the FISH (ish, nuc ish) decoder, `DecodeFISH()`, with user gene and probe lists.
 - **builds.R**: build lookup by name or file, `add_build()`, `list_builds()`.
 - **mergefusions.R**: merge functions for the legacy fusion table; not called by the current pipeline.
@@ -485,16 +485,16 @@ to the cluster assignments, and a clusters-by-group table with the adjusted Rand
 ```r
 genefusions <- modules::use("modules/genefusions.R")
 report <- genefusions$gene_report(result, build = "GRCh38", samples = data[, 1])
-report$Genes              # genes_by_region(): cancer genes in each gained or lost region
+report$Genes              # genes_by_region(): genes in each gained or lost region
 report$Likely_fusions     # likely_fusions(): e.g. BCR::ABL1 for t(9;22)(q34;q11.2)
 report$Fusion_frequency   # fusion_frequency(): samples with each fusion, most frequent first
 ```
 
 On the command line: `Rscript main.R -i in.txt -o out.tsv --gene-report --fusion-frequency`.
 
-- **Genes**: `Matching_genes` have a role that fits the change (oncogene in a gain, tumour suppressor in a loss);
-  `Other_genes` are the other cancer genes in the region, including those that no source gives a role. With
-  `--all-genes` (`all_genes = TRUE`) every protein-coding gene in the region is listed too.
+- **Genes**: the protein-coding genes of the chosen annotation in each region, under their HGNC (HUGO) symbols.
+  No cancer gene list is shipped. With your own (`--cancer-genes`, `cancer =`), `Matching_genes` have a role that fits
+  the change (oncogene in a gain, tumour suppressor in a loss) and `Other_genes` are the rest of your genes in the region.
 - **Likely fusions**: the bands joined in each rebuilt chromosome are looked up in
   `Builds/genes/fusion_breakpoints.txt`, the fusions with at least 3 publications in the Mitelman Database for the
   same bands. **A karyotype does not show genes, so a name is a likely fusion to confirm with a molecular test.**
@@ -529,22 +529,7 @@ placed at their HGNC band there. Your own genes work with any build:
 | Your list | Option | Columns |
 |---|---|---|
 | Gene coordinates | `--gene-list my_genes.txt`, `--gene-list-mode append` or `replace` | `symbol`, `chr`, `start`, `end` |
-| Cancer genes | `--cancer-genes my_cancer_genes.txt`, `--cancer-genes-mode append` or `replace` | `symbol`; optional `role` (oncogene, tsg, both or fusion), `chr`, `start`, `end` |
-
-#### Sources of the cancer genes
-
-`Builds/genes/cancer_genes.txt` (889 genes) is built by `tools/build_cancer_genes.py` and names the sources of each gene:
-
-| Source | Gives | Licence |
-|---|---|---|
-| `uniprot`: UniProt 2026_04 keywords Proto-oncogene and Tumor suppressor | role | CC BY 4.0 |
-| `tcga`: oncogenic signalling pathways, Sanchez-Vega et al., Cell 2018 | role | table from maftools (MIT) |
-| `drivers`: TCGA driver genes, Bailey et al., Cell 2018 | role | table from oncoref (Apache 2.0) |
-| `civic`: CIViC, 1 October 2026 | clinical evidence | CC0 |
-| `mitelman`: genes of well-published fusions | fusion | see below |
-
-A role is what the sources say, not a judgement for one tumour type: NOTCH1 is a tumour suppressor here, though it is
-an oncogene in T-ALL. Use `--cancer-genes` to change a role or to add a gene.
+| Cancer genes | `--cancer-genes my_cancer_genes.txt` | `symbol`; optional `role` (oncogene, tsg, both or fusion), `chr`, `start`, `end` |
 
 #### Rebuilding the tables
 
@@ -693,7 +678,7 @@ Individual R module files contain detailed roxygen documentation:
 - `modules/fusionpaths.R` - Rebuilt chromosomes, junctions and breakpoints
 - `modules/fusiontags.R`, `modules/fusion_colors.R` - Fusion tags and graph colours
 - `modules/fishparser.R` - FISH decoder
-- `modules/genefusions.R` - Cancer genes, likely gene fusions and fusion frequencies
+- `modules/genefusions.R` - Genes in gained and lost regions, likely gene fusions and fusion frequencies
 - `modules/builds.R` - Builds
 - `cluster_cytoconverter.R`, `cluster_example.R`, `plot_*.R` - Clustering and graphs
 

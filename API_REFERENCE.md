@@ -289,8 +289,8 @@ Validation against Mitelman examples: `tests/fusion_validation/README.md`.
 
 ```r
 gene_report(result, build = "GRCh38", samples = NULL, min_reports = 3, fusions = NULL, ...)
-genes_by_region(result, build = "GRCh38", genes = NULL, genes_mode = c("append", "replace"),
-                annotation = "refgene", gene_list = NULL, gene_list_mode = "append", all_genes = FALSE)
+genes_by_region(result, build = "GRCh38", annotation = "refgene", gene_list = NULL,
+                gene_list_mode = "append", cancer = NULL)
 list_annotations(build = NULL)
 likely_fusions(result, min_reports = 3, fusions = NULL)
 fusion_frequency(result, by = c("fusion", "breakpoint"), samples = NULL, min_samples = 1,
@@ -299,10 +299,9 @@ fusion_frequency(result, by = c("fusion", "breakpoint"), samples = NULL, min_sam
 
 - `result` - list returned by `CytoConverter(count_fusions = TRUE)`
 - `samples` - the input's sample ids, so percentages are of all samples
-- `genes`, `genes_mode` - your own cancer genes (`symbol`; optional `role`, `chr`, `start`, `end`), added to the shipped list or used alone
 - `annotation` - refgene, refseq, gencode or ucsc, as shipped for the build
 - `gene_list`, `gene_list_mode` - your own gene coordinates, added to the annotation or used alone
-- `all_genes` - also list every protein-coding gene in each region
+- `cancer` - your own cancer genes (`symbol`; optional `role`, `chr`, `start`, `end`); none are shipped
 - `...` in `gene_report()` - the arguments of `genes_by_region()`
 - `min_reports` - fewest publications of a named fusion
 - `fusions` - your own fusion table with the columns of `Builds/genes/fusion_breakpoints.txt`

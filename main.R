@@ -285,7 +285,7 @@ option_list = list(
         action="store_true",
         dest="gene_report",
         default=FALSE,
-        help="Write <output>_genes.tsv (the cancer genes in each gained or lost region) and <output>_likely_fusions.tsv (the gene fusion published for each rearrangement's breakpoints, e.g. BCR::ABL1 for t(9;22)). Turns on --fusions."
+        help="Write <output>_genes.tsv (the protein-coding genes in each gained or lost region, from --annotation) and <output>_likely_fusions.tsv (the gene fusion published for each rearrangement's breakpoints, e.g. BCR::ABL1 for t(9;22)). Turns on --fusions."
     ),
     optparse::make_option(
         c("--fusion-frequency"),
@@ -307,16 +307,8 @@ option_list = list(
         type="character",
         dest="cancer_genes",
         default=NULL,
-        help="Your own cancer genes for --gene-report (tab-separated: symbol; optional role: oncogene, tsg, both or fusion; optional chr, start, end). Added to the shipped public list by default; see --cancer-genes-mode. Turns on --gene-report.",
+        help="Your own cancer genes for --gene-report (tab-separated: symbol; optional role: oncogene, tsg, both or fusion; optional chr, start, end). Adds columns with your genes in each region and whether their role fits the change. No cancer gene list is shipped. Turns on --gene-report.",
         metavar="file"
-    ),
-    optparse::make_option(
-        c("--cancer-genes-mode"),
-        type="character",
-        dest="cancer_genes_mode",
-        default="append",
-        help="append (default): add your cancer genes to the public list, your rows replacing the same symbol; replace: use only your list.",
-        metavar="append|replace"
     ),
     optparse::make_option(
         c("--annotation"),
@@ -332,13 +324,6 @@ option_list = list(
         dest="list_annotations",
         default=FALSE,
         help="List the gene annotations shipped for each build and stop."
-    ),
-    optparse::make_option(
-        c("--all-genes"),
-        action="store_true",
-        dest="all_genes",
-        default=FALSE,
-        help="In <output>_genes.tsv, also list every protein-coding gene of the annotation in each gained or lost region, not only the cancer genes. Turns on --gene-report."
     ),
     optparse::make_option(
         c("-q", "--quiet"),
@@ -363,8 +348,7 @@ if (opt$view != "involved") opt$ideogram <- TRUE
 if (opt$cohort_ideogram || opt$genome_profile) opt$breakpoints <- TRUE
 opt$fusion_frequency_by <- match.arg(tolower(opt$fusion_frequency_by), c("fusion", "breakpoint"))
 if (opt$fusion_frequency_by == "breakpoint") opt$fusion_frequency <- TRUE
-if (!is.null(opt[["cancer_genes", exact = TRUE]]) || opt$all_genes) opt$gene_report <- TRUE
-opt$cancer_genes_mode <- match.arg(tolower(opt$cancer_genes_mode), c("append", "replace"))
+if (!is.null(opt$cancer_genes)) opt$gene_report <- TRUE
 if (opt$gene_report || opt$fusion_frequency) opt$fusions <- TRUE
 if (opt$ideogram || opt$breakpoints || !is.null(opt$tag_rules) || !is.null(opt$tag_doc)) opt$fusions <- TRUE
 
@@ -509,14 +493,13 @@ if (opt$fusions) {
 }
 if (opt$breakpoints) write_tsv(result$Breakpoint_table, "_breakpoints.tsv")
 
-# cancer genes, likely gene fusions and their frequencies (modules/genefusions.R)
+# genes in each region, likely gene fusions and their frequencies (modules/genefusions.R)
 if (opt$gene_report || opt$fusion_frequency) {
     mod_genefusions <- modules::use('modules/genefusions.R')
     if (opt$gene_report) {
         write_tsv(mod_genefusions$genes_by_region(
-            result, opt$build, genes = opt[["cancer_genes", exact = TRUE]], genes_mode = opt$cancer_genes_mode,
-            annotation = opt$annotation, gene_list = opt[["gene_list", exact = TRUE]],
-            gene_list_mode = opt$gene_list_mode, all_genes = opt$all_genes), "_genes.tsv")
+            result, opt$build, annotation = opt$annotation, gene_list = opt[["gene_list", exact = TRUE]],
+            gene_list_mode = opt$gene_list_mode, cancer = opt$cancer_genes), "_genes.tsv")
         write_tsv(mod_genefusions$likely_fusions(result), "_likely_fusions.tsv")
     }
     if (opt$fusion_frequency)
